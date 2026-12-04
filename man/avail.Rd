@@ -2,7 +2,7 @@
 % Please edit documentation in R/helpers.R
 \name{avail}
 \alias{avail}
-\title{Availability (1 - unavailability / total)}
+\title{Availability from unavailable time}
 \usage{
 avail(unavailTime, totalTime)
 }
@@ -12,13 +12,28 @@ avail(unavailTime, totalTime)
 \item{totalTime}{Numeric scalar or numeric vector of total times (same units as unavailTime).}
 }
 \value{
-Numeric scalar: availability for the period (between 0 and 1).
+Numeric scalar between 0 and 1.
 }
 \description{
-Availability is the proportion of time a system is in a functioning condition.
-This function computes availability given unavailable times and total times.
+Computes availability as one minus the fraction of total time the item was
+unavailable: \code{1 - sum(unavailTime) / sum(totalTime)}, clamped to the range
+0 to 1. Unavailable time includes both forced outages and planned maintenance.
+}
+\details{
+Vector inputs are summed before dividing, so the result is the availability of
+the combined period. Inputs must be non-negative and contain no \code{NA}
+values, and vectors must have the same length unless one is a scalar. An error
+is raised if \code{sum(totalTime)} is zero.
 }
 \examples{
 avail(100, 1000)
 avail(c(5,10), c(500,600))
 }
+\seealso{
+Other ram-helpers: 
+\code{\link{fr}()},
+\code{\link{mtbf}()},
+\code{\link{mttf}()},
+\code{\link{rel}()}
+}
+\concept{ram-helpers}

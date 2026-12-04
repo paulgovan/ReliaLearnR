@@ -11,6 +11,27 @@ navbar:
     - text: "Companion Book"
       href: https://paulgovan.github.io/ReliaLearnR/book/
       icon: fa-book
+reference:
+- title: Tutorial launchers
+  desc: Start an interactive tutorial. They are listed in the recommended order.
+  contents:
+  - ram
+  - rbd
+  - lda
+  - rt
+  - rs
+- title: RAM helpers
+  desc: Compute common reliability, availability, and maintainability metrics.
+  contents:
+  - rel
+  - avail
+  - mttf
+  - mtbf
+  - fr
+- title: Package
+  contents:
+  - ReliaLearnR-package
+
 tutorials:
 - name: ram
   title: Reliability, Availability, and Maintainability (RAM)

@@ -10,9 +10,20 @@ rbd()
 This function does not return a value.
 }
 \description{
-This function launches an interactive tutorial on Reliability Block Diagrams
-and system reliability, covering series, parallel, mixed, and k-out-of-n
-configurations as well as an introduction to Fault Tree Analysis.
+Starts the interactive tutorial on Reliability Block Diagrams and system
+reliability with \code{learnr::run_tutorial()}.
+}
+\details{
+\strong{Covers:} series, parallel, mixed, and k-out-of-n systems, system
+MTTF, an introduction to Fault Tree Analysis, and a worked case study.
+
+\strong{Assumes:} basic R and the component reliability concepts from
+\code{\link{ram}()}.
+
+\strong{Length:} about 1-2 hours.
+
+The tutorial can also be opened in a browser without installing R:
+\url{https://govan.shinyapps.io/ReliabilityBlocks/}.
 }
 \examples{
 if (interactive()) {
@@ -20,5 +31,13 @@ if (interactive()) {
 }
 }
 \seealso{
-\url{https://paulgovan.github.io/ReliaLearnR/}
+The companion book chapter:
+  \url{https://paulgovan.github.io/ReliaLearnR/book/02-rbd.html}
+
+Other tutorials: 
+\code{\link{lda}()},
+\code{\link{ram}()},
+\code{\link{rs}()},
+\code{\link{rt}()}
 }
+\concept{tutorials}

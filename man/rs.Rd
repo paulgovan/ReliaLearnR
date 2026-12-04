@@ -10,7 +10,22 @@ rs()
 This function does not return a value.
 }
 \description{
-This function launches an interactive tutorial on Repairable Systems Analysis.
+Starts the interactive tutorial on Repairable Systems Analysis with
+\code{learnr::run_tutorial()}.
+}
+\details{
+\strong{Covers:} repairable and non-repairable systems, the HPP and NHPP
+failure processes, the Power Law Process, NHPP and piecewise NHPP fitting,
+exposure analysis, the Mean Cumulative Function, interpreting the shape
+parameter, and predicting future failures, all with ReliaGrowR.
+
+\strong{Assumes:} basic R, the MTBF and failure rate concepts from
+\code{\link{ram}()}, and the Crow-AMSAA model from \code{\link{rt}()}.
+
+\strong{Length:} about 1-2 hours.
+
+The tutorial can also be opened in a browser without installing R:
+\url{https://govan.shinyapps.io/RepairableSystems/}.
 }
 \examples{
 if (interactive()) {
@@ -18,5 +33,13 @@ if (interactive()) {
 }
 }
 \seealso{
-\url{https://paulgovan.github.io/ReliaLearnR/}
+The companion book chapter:
+  \url{https://paulgovan.github.io/ReliaLearnR/book/06-rs.html}
+
+Other tutorials: 
+\code{\link{lda}()},
+\code{\link{ram}()},
+\code{\link{rbd}()},
+\code{\link{rt}()}
 }
+\concept{tutorials}

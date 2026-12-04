@@ -28,3 +28,4 @@
 ^ReliaLearnR/inst/tutorials/rt/rsconnect$
 ^book$
 ^inst/paper$
+^vignettes/articles$

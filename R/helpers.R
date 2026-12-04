@@ -11,15 +11,21 @@
 }
 
 
-#' Reliability (1 - outage / total)
+#' Reliability from outage time
 #'
-#' Reliability is the probability that an item will perform its intended function
-#' without failure over a specified period under stated conditions. This function
-#' computes reliability given outage times and total times.
+#' Computes reliability as one minus the fraction of total time spent in forced
+#' outage: \code{1 - sum(outageTime) / sum(totalTime)}, clamped to the range 0 to 1.
+#'
+#' @details
+#' Vector inputs are summed before dividing, so the result is the reliability of
+#' the combined period. Inputs must be non-negative and contain no \code{NA}
+#' values, and vectors must have the same length unless one is a scalar. An error
+#' is raised if \code{sum(totalTime)} is zero.
 #'
 #' @param outageTime Numeric scalar or numeric vector of forced outage times.
 #' @param totalTime Numeric scalar or numeric vector of total times (same units as outageTime).
-#' @return Numeric scalar: reliability for the period (between 0 and 1).
+#' @return Numeric scalar between 0 and 1.
+#' @family ram-helpers
 #' @examples
 #' rel(100, 1000)
 #' rel(c(10,20), c(500, 600))
@@ -37,14 +43,22 @@ rel <- function(outageTime, totalTime) {
 }
 
 
-#' Availability (1 - unavailability / total)
+#' Availability from unavailable time
 #'
-#' Availability is the proportion of time a system is in a functioning condition.
-#' This function computes availability given unavailable times and total times.
+#' Computes availability as one minus the fraction of total time the item was
+#' unavailable: \code{1 - sum(unavailTime) / sum(totalTime)}, clamped to the range
+#' 0 to 1. Unavailable time includes both forced outages and planned maintenance.
+#'
+#' @details
+#' Vector inputs are summed before dividing, so the result is the availability of
+#' the combined period. Inputs must be non-negative and contain no \code{NA}
+#' values, and vectors must have the same length unless one is a scalar. An error
+#' is raised if \code{sum(totalTime)} is zero.
 #'
 #' @param unavailTime Numeric scalar or numeric vector of unavailable times.
 #' @param totalTime Numeric scalar or numeric vector of total times (same units as unavailTime).
-#' @return Numeric scalar: availability for the period (between 0 and 1).
+#' @return Numeric scalar between 0 and 1.
+#' @family ram-helpers
 #' @examples
 #' avail(100, 1000)
 #' avail(c(5,10), c(500,600))
@@ -60,15 +74,24 @@ avail <- function(unavailTime, totalTime) {
   return(a)
 }
 
-#' Mean Time Between Failures (MTBF) for repairable items.
+#' Mean time between failures (MTBF)
 #'
-#' MTBF = total operating time / number of failures. The MTBF is the expected time
-#' between consecutive failures. It is commonly used for repairable items. The
-#' behavior is the same as mttf here; keep separate name for semantic clarity.
+#' Computes the mean time between failures of a repairable item as total
+#' operating time divided by the number of failures:
+#' \code{sum(totalTime) / sum(failures)}.
+#'
+#' @details
+#' \code{\link{mttf}()} uses the same calculation. Use \code{mtbf()} for
+#' repairable items, which are restored to service after each failure, and
+#' \code{mttf()} for non-repairable items. Inputs must be non-negative and
+#' contain no \code{NA} values, and vectors must have the same length unless one
+#' is a scalar. An error is raised if \code{sum(totalTime)} is zero.
 #'
 #' @param failures Numeric scalar or numeric vector of failure counts (non-negative).
 #' @param totalTime Numeric scalar or numeric vector of total operating times.
-#' @return Numeric scalar: MTBF. If number of failures is zero, returns Inf (with a warning).
+#' @return Numeric scalar: MTBF, in the units of \code{totalTime}. If there are
+#'   no failures, returns \code{Inf} with a warning.
+#' @family ram-helpers
 #' @examples
 #' mtbf(5, 1000)
 #' mtbf(c(2,3), c(500,500))
@@ -89,15 +112,24 @@ mtbf <- function(failures, totalTime) {
 }
 
 
-#' Mean Time To Failure (MTTF)
+#' Mean time to failure (MTTF)
 #'
-#' For non-repairable items MTTF = total operating time / number of failures. The
-#' MTTF is the expected time to the first failure. It is commonly used for non-repairable items.
-#' The behavior implemented is the same as mtbf here; keep separate name for semantic clarity.
+#' Computes the mean time to failure of a non-repairable item as total
+#' operating time divided by the number of failures:
+#' \code{sum(totalTime) / sum(failures)}.
+#'
+#' @details
+#' \code{\link{mtbf}()} uses the same calculation. Use \code{mttf()} for
+#' non-repairable items, which are replaced rather than repaired, and
+#' \code{mtbf()} for repairable items. Inputs must be non-negative and contain no
+#' \code{NA} values, and vectors must have the same length unless one is a
+#' scalar. An error is raised if \code{sum(totalTime)} is zero.
 #'
 #' @param failures Numeric scalar or numeric vector of failure counts (non-negative).
 #' @param totalTime Numeric scalar or numeric vector of total operating times.
-#' @return Numeric scalar: MTTF. If number of failures is zero, returns Inf (with a warning).
+#' @return Numeric scalar: MTTF, in the units of \code{totalTime}. If there are
+#'   no failures, returns \code{Inf} with a warning.
+#' @family ram-helpers
 #' @examples
 #' mttf(5, 1000)
 #' mttf(c(2,3), c(500,500))
@@ -119,13 +151,18 @@ mttf <- function(failures, totalTime) {
 
 #' Failure rate (lambda)
 #'
-#' Failure rate is the frequency with which an engineered system or component fails,
-#' expressed in failures per unit of time. This function computes failure rate given
-#' failure counts and total operating times.
+#' Computes the failure rate as the number of failures per unit of operating
+#' time: \code{sum(failures) / sum(totalTime)}.
+#'
+#' @details
+#' Inputs must be non-negative and contain no \code{NA} values, and vectors must
+#' have the same length unless one is a scalar. An error is raised if
+#' \code{sum(totalTime)} is zero. Zero failures gives a rate of 0.
 #'
 #' @param failures Numeric scalar or numeric vector of failure counts (non-negative).
 #' @param totalTime Numeric scalar or numeric vector of total operating times.
-#' @return Numeric scalar: failures per unit time (failures / totalTime).
+#' @return Numeric scalar: failures per unit of \code{totalTime}.
+#' @family ram-helpers
 #' @examples
 #' fr(75, 5000)
 #' fr(c(10,5), c(1000,2000))
