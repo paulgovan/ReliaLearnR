@@ -1,12 +1,8 @@
-# Web-Based Analysis with ReliaShiny {#sec-reliashiny}
+# How to Run an Analysis in ReliaShiny {#sec-reliashiny}
 
-## Introduction
+This guide shows how to run a reliability analysis without writing code, using [ReliaShiny]{.idx} [@ReliaShiny], a point-and-click [Shiny]{.idx} [@shiny] web app. It covers launching the app, running each of its four analysis modules on your own data, and downloading the results. You need R installed to launch the app, but no R programming. For when to use ReliaShiny rather than scripted R, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
-All of the analyses in this book require writing R code. **ReliaShiny** [@ReliaShiny] removes that requirement; it is a point-and-click Shiny [@shiny] web application that exposes the same reliability analysis workflows (life data analysis, reliability growth, accelerated life testing, repairable systems) through a graphical interface. No R programming knowledge is needed to run an analysis.
-
-This chapter introduces ReliaShiny, tours its modules, and explains when to reach for it versus a scripted R workflow.
-
-## Installation and Launch
+## Install and Launch the App {#sec-reliashiny-launch}
 
 ReliaShiny is available on CRAN:
 
@@ -25,9 +21,7 @@ ReliaShiny()
 
 This opens the application in your default web browser. The app runs locally; no internet connection or account is required.
 
-## App Overview
-
-When ReliaShiny opens, the left sidebar displays the available analysis modules, each corresponding to a chapter in this book:
+When ReliaShiny opens, the left sidebar lists the analysis modules. Each one corresponds to a chapter in this book:
 
 ![ReliaShiny landing page showing the sidebar module list.](images/Landing.png){width=100% fig-alt="ReliaShiny web app with a left sidebar listing modules: Life Data Analysis, Reliability Growth, Accelerated Life Testing, and Repairable Systems."}
 
@@ -38,30 +32,22 @@ When ReliaShiny opens, the left sidebar displays the available analysis modules,
 | **Accelerated Life Testing** | @sec-alt | Arrhenius and Power Law models; relationship plots |
 | **Repairable Systems** | @sec-rs | Power Law Process (NHPP); MCF; fleet exposure |
 
-Each module follows the same three-step workflow:
+Each module follows the same three steps: load or upload data in the **Data** sub-menu, choose a model in the **Model** sub-menu, then fit it and read the plots and estimates. Every module comes with a preloaded example dataset, so you can try the steps before uploading your own data.
 
-1. **Input**: enter or upload your data using form fields, tables, or file uploads.
-2. **Analyze**: click **Run** to fit the model.
-3. **Output**: view plots, parameter estimates, and summary statistics; download results.
+## Fit a Weibull Model to Life Data {#sec-reliashiny-lda}
 
-## Module Walkthroughs
-
-### Life Data Analysis Module
-
-The LDA module fits Weibull models and generates probability and contour plots. The app includes a preloaded **Time-to-Failure** dataset so you can explore the workflow immediately without uploading data.
+The [life data analysis]{.idx} module fits Weibull models and produces probability and contour plots.
 
 ![LDA module showing a fitted Weibull probability plot.](images/ProbPlot.png){width=100% fig-alt="ReliaShiny Life Data Analysis module with a Weibull probability plot in the main panel and parameter estimates in the sidebar."}
 
-**Workflow:**
-
 1. Select the *Life Data Analysis* tab in the sidebar.
-2. Navigate to the **Data** sub-menu. The preloaded *Time-to-Failure* dataset is already loaded; explore additional options for data arrangement or upload your own CSV with columns `time` and `event` (1 = failure, 0 = suspension).
-3. Navigate to the **Model** sub-menu. Select the distribution (2-parameter Weibull by default) and estimation method (MRR or MLE).
-4. Click **Fit Model**. The **Probability Plot** appears in the main panel, with $\hat{\beta}$, $\hat{\eta}$, and the Anderson-Darling statistic.
-5. Switch to the **Contour Plot** tab for an interactive likelihood ratio contour showing the joint confidence region for $\hat{\beta}$ and $\hat{\eta}$.
+2. Open the **Data** sub-menu. The preloaded *Time-to-Failure* dataset is already loaded. To use your own data, upload a CSV with columns `time` and `event` (1 = failure, 0 = suspension), as shown below.
+3. Open the **Model** sub-menu. Select the distribution (2-parameter Weibull by default) and the estimation method ([MRR]{.idx key="parameter estimation!MRR"} or [MLE]{.idx key="parameter estimation!MLE"}).
+4. Click **Fit Model**. The [Weibull probability plot]{.idx} appears in the main panel, with $\hat{\beta}$, $\hat{\eta}$, and the [Anderson-Darling statistic]{.idx}.
+5. For the joint confidence region of $\hat{\beta}$ and $\hat{\eta}$, switch to the **Contour Plot** tab to see the likelihood ratio [contour plot]{.idx}.
 6. Click **Download Plot** to save the current chart as a PNG.
 
-**CSV format for upload:**
+A CSV for upload looks like this:
 
 ```
 time,event
@@ -75,59 +61,53 @@ time,event
 10,0
 ```
 
-A `0` in the `event` column marks a suspension (right-censored observation).
+A `0` in the `event` column marks a [suspension]{.idx key="suspensions"} (right-censored observation).
 
 See the [Life Data Analysis article](https://paulgovan.github.io/ReliaShiny/articles/LDA.html) for a full walkthrough.
 
-### Reliability Growth Module
+## Fit a Reliability Growth Model {#sec-reliashiny-rga}
 
-The Reliability Growth module fits Crow-AMSAA and Duane reliability growth models. The app includes a preloaded **Simple Data** dataset for immediate exploration.
+The [reliability growth]{.idx} module fits Crow-AMSAA and Duane models. Its preloaded example dataset is called *Simple Data*.
 
 ![Reliability Growth module showing a fitted Crow-AMSAA cumulative failures plot.](images/GrowthPlot.png){width=100% fig-alt="ReliaShiny Reliability Growth module displaying a Crow-AMSAA cumulative failures plot with fitted model curve."}
 
-**Workflow:**
-
 1. Select *Reliability Growth* in the sidebar.
-2. Navigate to the **Data** sub-menu. The preloaded *Simple Data* dataset is loaded; designate the **failures** column as the failure indicator, or upload your own data.
-3. Navigate to the **Model** sub-menu.
-4. Click **Fit**. The **Reliability Growth Plot** (Crow-AMSAA cumulative failures) appears with the fitted curve and $\hat{\beta}$.
-5. Switch to the **Duane Plot** tab to view the log-log cumulative MTBF plot for the same data.
+2. Open the **Data** sub-menu. The preloaded *Simple Data* dataset is loaded. Designate the **failures** column as the failure indicator, or upload your own data.
+3. Open the **Model** sub-menu and choose the model settings.
+4. Click **Fit**. The [Crow-AMSAA model]{.idx} cumulative failures plot appears with the fitted curve and $\hat{\beta}$.
+5. For the log-log cumulative MTBF plot of the same data, switch to the **Duane Plot** tab to see the [Duane model]{.idx}.
 
 See the [Reliability Growth Analysis article](https://paulgovan.github.io/ReliaShiny/articles/RGA.html) for a full walkthrough.
 
-### Accelerated Life Testing Module
+## Fit an Accelerated Life Testing Model {#sec-reliashiny-alt}
 
-The ALT module fits Arrhenius and Power Law acceleration models using the `WeibullR.ALT` package (see @sec-alt). The app includes the preloaded **Nelson Data** dataset.
+The [accelerated life testing]{.idx} module fits Arrhenius and Power Law models using the `WeibullR.ALT` package (see @sec-alt). Its preloaded example dataset is called *Nelson Data*.
 
 ![ALT module showing a probability plot and life-stress relationship.](images/ALTPlot.png){width=100% fig-alt="ReliaShiny Accelerated Life Testing module showing an ALT probability plot with stress-level curves and a life-stress relationship plot."}
 
-**Workflow:**
-
 1. Select *Accelerated Life Testing* in the sidebar.
-2. Navigate to the **Data** sub-menu. The preloaded *Nelson Data* is already loaded. Map the columns: select the **Stress Level**, **Time to Failure**, and **Event Indicator** columns from the dropdowns.
-3. Navigate to the **Model** sub-menu. Choose the acceleration model (**Arrhenius** for temperature, **Power Law** for voltage/mechanical stress) and distribution (Weibull or Lognormal).
-4. Click **Fit ALT Model**. The **ALT Probability Plot** appears, with one curve per stress level.
-5. Switch to the **Life-Stress Relationship** tab to view how predicted life varies across the stress range, with percentile lines (P10, P63.2, P90).
+2. Open the **Data** sub-menu. The preloaded *Nelson Data* is already loaded. Map the columns by selecting the **Stress Level**, **Time to Failure**, and **Event Indicator** columns from the dropdowns.
+3. Open the **Model** sub-menu. Choose the acceleration model ([Arrhenius]{.idx key="Arrhenius model"} for temperature, [Power Law]{.idx key="Power Law model"} for voltage or mechanical stress) and the distribution (Weibull or Lognormal).
+4. Click **Fit ALT Model**. The ALT probability plot appears, with one curve per stress level.
+5. To see how predicted life varies across the stress range, switch to the **Life-Stress Relationship** tab. It shows the [life-stress relationship]{.idx} with percentile lines (P10, P63.2, P90).
 
 See the [Accelerated Life Testing article](https://paulgovan.github.io/ReliaShiny/articles/ALT.html) for a full walkthrough.
 
-### Repairable Systems Module
+## Analyze a Repairable Fleet {#sec-reliashiny-rs}
 
-The Repairable Systems module fits the Power Law Process (Crow-AMSAA) and computes the MCF and exposure for fleet data. The app includes a preloaded **Simple Data Set**.
+The [repairable systems]{.idx} module fits the Power Law Process (Crow-AMSAA) and computes the MCF and exposure for fleet data. Its preloaded example dataset is called *Simple Data Set*.
 
 ![Repairable Systems module showing a Mean Cumulative Function plot.](images/RepairablePlot.png){width=100% fig-alt="ReliaShiny Repairable Systems module displaying an MCF cumulative failures curve with confidence bounds for a fleet of systems."}
 
-**Workflow:**
-
 1. Select *Repairable Systems* in the sidebar.
-2. Navigate to the **Data** sub-menu. The preloaded *Simple Data Set* is loaded; map the **System ID**, **Event Time**, and **Event Indicator** columns, or upload your own fleet data with columns `id`, `time`, and `event`.
-3. Navigate to the **Model** sub-menu.
+2. Open the **Data** sub-menu. The preloaded *Simple Data Set* is loaded. Map the **System ID**, **Event Time**, and **Event Indicator** columns, or upload your own fleet data with columns `id`, `time`, and `event`, as shown below.
+3. Open the **Model** sub-menu and choose the model settings.
 4. Click **Analyze**. Three plots are produced:
-   - **NHPP Plot**: Crow-AMSAA Power Law fit with cumulative failures curve and $\hat{\beta}$, $\hat{\lambda}$.
-   - **Exposure Plot**: fleet-level event rate as a function of operating time.
-   - **MCF Plot**: non-parametric Mean Cumulative Function with confidence bounds.
+   - **NHPP Plot**: the Crow-AMSAA Power Law [NHPP]{.idx} fit, with the cumulative failures curve and $\hat{\beta}$, $\hat{\lambda}$.
+   - **Exposure Plot**: the fleet-level event rate as a function of operating time ([exposure]{.idx}).
+   - **MCF Plot**: the non-parametric [Mean Cumulative Function]{.idx} with confidence bounds.
 
-**Example CSV format:**
+A fleet CSV for upload looks like this:
 
 ```
 id,time,event
@@ -143,35 +123,22 @@ The last row for system 2 (`event = 0`) indicates that system 2 was observed unt
 
 See the [Repairable Systems Analysis article](https://paulgovan.github.io/ReliaShiny/articles/RS.html) for a full walkthrough.
 
-## Data Upload Tips
+## Prepare Your Data for Upload {#sec-reliashiny-upload}
 
-- **CSV files**: core column names (`time`, `event`, `id`, `qty`) are case-sensitive and must be **lowercase**. Stress column names (e.g., `TempC`, `Voltage`) may use any valid R name; they are selected in the app's dropdown.
+Before uploading a CSV, check that it meets these requirements:
+
+- **Column names**: core column names (`time`, `event`, `id`, `qty`) are case-sensitive and must be **lowercase**. Stress column names (e.g., `TempC`, `Voltage`) may use any valid R name; they are selected in the app's dropdown.
 - **Missing values**: rows with `NA` in the `time` column are automatically excluded.
 - **Large datasets**: the app handles datasets up to ~10,000 rows without performance issues.
 - **Units**: ReliaShiny is unit-agnostic; use hours, years, cycles, or any consistent unit. Label your outputs accordingly.
 
-## Downloading Results
+## Download the Results {#sec-reliashiny-download}
 
-Every module provides download buttons for:
+Every module has download buttons for:
 
 - **Plot PNG**: the current chart at screen resolution.
 - **Results CSV**: parameter estimates and summary statistics in tabular form.
 - **Report HTML**: a self-contained report combining the inputs, plot, and results (available in LDA and RT modules).
-
-## When to Use ReliaShiny vs Scripted R
-
-| Situation | ReliaShiny | Scripted R |
-|---|:---:|:---:|
-| Quick one-off analysis | ✅ | |
-| Teaching / demonstration | ✅ | |
-| Sharing with non-R users | ✅ | |
-| Automating repeated analyses | | ✅ |
-| Custom plots and formatting | | ✅ |
-| Reproducible research / version control | | ✅ |
-| Embedding results in a Quarto book | | ✅ |
-| Large batch processing | | ✅ |
-
-ReliaShiny excels at rapid exploration, prototyping, and sharing results with stakeholders who do not use R. For production workflows, automated pipelines, and fully reproducible analyses, scripted R with the underlying packages (WeibullR, ReliaGrowR, WeibullR.ALT) gives more control.
 
 ## Getting Help
 
@@ -188,8 +155,4 @@ Additional resources:
 
 - CRAN page: <https://CRAN.R-project.org/package=ReliaShiny>
 - Articles and walkthroughs: <https://paulgovan.github.io/ReliaShiny/>
-
-## Summary
-
-ReliaShiny provides a point-and-click interface to the ReliaLearnR analysis ecosystem, covering life data analysis, reliability growth, accelerated life testing, and repairable systems, with no R coding required. Install it with `install.packages("ReliaShiny")` and launch it with `ReliaShiny()`. Use it for rapid exploration, stakeholder demonstrations, and sharing results; switch to scripted R for reproducibility, automation, and custom outputs.
 

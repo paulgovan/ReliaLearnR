@@ -1,16 +1,12 @@
-# AI-Assisted Reliability Analysis with MCP {#sec-mcp}
+# How to Run Reliability Analyses with an AI Assistant (MCP) {#sec-mcp}
 
-## Introduction
+This guide shows how to let an [AI assistant]{.idx} run reliability analyses for you: you describe the analysis in plain language, and the assistant calls your R functions, reports the results, and saves the plots. It does this by exposing `ReliaGrowR` [@ReliaGrowR] and `ReliaPlotR` [@ReliaPlotR] as a [Model Context Protocol (MCP)]{.idx key="MCP (Model Context Protocol)"} server that Claude Desktop, Claude Code, or any other MCP-compatible client can connect to. MCP is an open standard for how an AI assistant discovers and calls external tools.
 
-All of the analyses in this book require writing R code or navigating a Shiny app. **Model Context Protocol (MCP)** opens a third path: letting an AI assistant call your R functions directly during a conversation, so you can describe what you want in plain language and the AI runs the analysis, interprets the results, and generates the plots.
+It assumes you are familiar with the reliability growth and repairable systems analyses in @sec-rt and @sec-rs. For when to use an AI assistant rather than scripted R, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
-MCP is an open standard that defines how an AI assistant discovers and calls external tools in the same way a web browser calls REST APIs. Reliability workflows are a natural fit: fitting a growth model, predicting future failures, computing a fleet MCF, and saving an interactive plot are all discrete, well-defined operations that map cleanly to MCP tools.
+## Install the Packages {#sec-mcp-install}
 
-This chapter shows how to expose `ReliaGrowR` [@ReliaGrowR] and `ReliaPlotR` [@ReliaPlotR] as an MCP server so that Claude Desktop, Claude Code, or any other MCP-compatible client can run reliability analyses on demand.
-
-## Prerequisites
-
-Install the MCP infrastructure packages. `ellmer` [@ellmer] provides the `tool()` constructor; `mcptools` [@mcptools] provides the server transport:
+Install the MCP infrastructure packages. [`ellmer`]{.idx} [@ellmer] provides the `tool()` constructor; [`mcptools`]{.idx} [@mcptools] provides the server transport:
 
 ```{r}
 #| eval: false
@@ -24,9 +20,9 @@ Ensure the reliability packages are also installed:
 install.packages(c("ReliaGrowR", "ReliaPlotR", "htmlwidgets"))
 ```
 
-## MCP Tools for ReliaGrowR
+## Define the Analysis Tools {#sec-mcp-analysis-tools}
 
-The `reliagrow_mcp_tools()` function below returns a named list of `ellmer::tool()` objects. Each tool is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying `ReliaGrowR` function, extracts the key scalar results, and returns a plain list that the AI receives as JSON.
+Define a function that returns the analysis tools as a named list of `ellmer::tool()` objects. Each [MCP tool]{.idx key="MCP (Model Context Protocol)!tools"} is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying [ReliaGrowR]{.idx} function, extracts the key scalar results, and returns a plain list that the AI receives as JSON. The seven tools below fit a Duane model, a Crow-AMSAA model, and a piecewise NHPP; forecast growth; fit an NHPP to repairable system data; compute an MCF; and plan a reliability demonstration test.
 
 ```{r}
 #| eval: false
@@ -198,9 +194,9 @@ reliagrow_mcp_tools <- function() {
 Each `tool()` call takes a `.name`, a `.description` that the AI reads to decide when to call the tool, named argument descriptors (`type_string()`, `type_number()`, etc.), and a handler function. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON.
 :::
 
-## MCP Tools for ReliaPlotR
+## Define the Plotting Tools {#sec-mcp-plot-tools}
 
-The `reliaplotr_mcp_tools()` function wraps the four main `ReliaGrowR`-backed plot functions. Because `plotly` widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.
+Define a second function that wraps four [ReliaPlotR]{.idx} plot functions. Because `plotly` widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.
 
 ```{r}
 #| eval: false
@@ -301,7 +297,7 @@ reliaplotr_mcp_tools <- function() {
 }
 ```
 
-## Launching the MCP Server
+## Start the MCP Server {#sec-mcp-server}
 
 Save the two tool-list functions and the launch call in a single script, for example `mcp-server.R`:
 
@@ -323,9 +319,9 @@ mcptools::mcp_server(
 
 Running this script starts an MCP server on the standard-IO transport, ready to accept tool calls from any connected client.
 
-## Connecting to Claude Desktop
+## Connect Claude Desktop {#sec-mcp-desktop}
 
-Claude Desktop reads its MCP server list from a JSON config file. On macOS, open or create `~/Library/Application Support/Claude/claude_desktop_config.json` and add an entry for the reliability server:
+[Claude Desktop]{.idx} reads its MCP server list from a JSON config file. On macOS, open or create `~/Library/Application Support/Claude/claude_desktop_config.json` and add an entry for the reliability server:
 
 ```json
 {
@@ -340,9 +336,9 @@ Claude Desktop reads its MCP server list from a JSON config file. On macOS, open
 
 Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.
 
-## Connecting to Claude Code
+## Connect Claude Code {#sec-mcp-code}
 
-From the terminal, register the server with Claude Code using the `claude mcp add` command:
+From the terminal, register the server with [Claude Code]{.idx} using the `claude mcp add` command:
 
 ```bash
 claude mcp add -s user reliagrow -- Rscript /absolute/path/to/mcp-server.R
@@ -356,9 +352,9 @@ claude mcp list
 
 From that point, any Claude Code session will have access to the reliability tools.
 
-## Example AI Conversations
+## Ask for an Analysis {#sec-mcp-examples}
 
-Once connected, you can have conversations like the following.
+Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.
 
 **Example 1 — Crow-AMSAA fit and interpretation:**
 
@@ -378,21 +374,6 @@ Once connected, you can have conversations like the following.
 >
 > **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to `/var/folders/.../mcf_abc123.html`. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF is concave upward across the fleet, indicating that failure rate is increasing with age; a preventive maintenance interval may be warranted.
 
-## When to Use AI vs Scripted R
-
-| Situation | AI + MCP | Scripted R |
-|---|:---:|:---:|
-| Quick one-off fit during a conversation | ✅ | |
-| Explaining results to non-R stakeholders | ✅ | |
-| Iterating on model choice interactively | ✅ | |
-| Automating repeated batch analyses | | ✅ |
-| Reproducible research / version control | | ✅ |
-| Full custom plot formatting | | ✅ |
-| Embedding results in a Quarto report | | ✅ |
-| Large datasets or performance-sensitive work | | ✅ |
-
-The AI + MCP path excels at conversational exploration, where you want to ask a question, get an answer in plain language, and then ask a follow-up. Scripted R remains the right choice for production pipelines and fully reproducible analyses.
-
 ## Getting Help
 
 ```{r}
@@ -405,6 +386,3 @@ help(package = "ReliaPlotR")
 - `ellmer` GitHub: <https://github.com/tidyverse/ellmer>
 - MCP specification: <https://modelcontextprotocol.io>
 
-## Summary
-
-MCP lets an AI assistant call ReliaGrowR and ReliaPlotR functions directly during a conversation. The `reliagrow_mcp_tools()` function defines seven tools, Duane fit, Crow-AMSAA fit, piecewise NHPP, growth forecast, NHPP for repairable systems, MCF, and RDT planning,  that each return plain JSON results. The `reliaplotr_mcp_tools()` function adds four plot tools that save self-contained interactive HTML files. Register the server with Claude Desktop via `claude_desktop_config.json` or with Claude Code via `claude mcp add`, then describe your data in plain language and let the AI run the analysis.

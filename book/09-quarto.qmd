@@ -1,46 +1,20 @@
-# Reproducible Reliability Analysis with Quarto {#sec-quarto}
+# How to Produce Reproducible Reliability Reports with Quarto {#sec-quarto}
 
-Scripted R solves the *computation* problem, producing analyses that are exact, repeatable, and version-controlled. But a folder of R scripts and PNG plots is still hard to share, audit, or publish. Quarto [@Quarto] solves the *documentation* problem by weaving code, equations, narrative, and figures into a single re-executable source file. The result is a document that is both the analysis *and* the report, one that any colleague can re-run months later and reproduce every number exactly. See @sec-quarto-vs-tools for guidance on when to choose Quarto over ReliaShiny or AI/MCP.
+This guide shows how to turn a reliability analysis into a [Quarto]{.idx} [@Quarto] report that re-runs the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in @sec-lda and @sec-rt in R.
 
-## Learning Objectives
+For why [reproducibility]{.idx} matters in reliability work, see [Why Reproducibility Matters](index.qmd#sec-quarto-repro). For when to choose Quarto over ReliaShiny or an AI assistant, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
-By the end of this chapter, you will be able to:
+## Install Quarto {#sec-quarto-install}
 
-- Explain what reproducibility means in a reliability analysis context and why it matters for audits, re-analysis, and team collaboration.
-- Describe the role of Quarto as a literate-programming tool for combining R code, equations, and narrative.
-- Create a `.qmd` document with a YAML front matter block, code chunks, and inline LaTeX equations.
-- Render a `.qmd` to HTML, PDF, and Word from the R console or terminal.
-- Use parameterized Quarto reports to run the same analysis on different datasets without editing code.
-- Embed WeibullR, ReliaGrowR, and ReliaLearnR analyses inside a `.qmd` and save publication-quality plots.
-- Distinguish when to use Quarto, ReliaShiny, and AI/MCP for a given reliability task.
+Quarto is an open-source publishing system built on Pandoc. The Quarto CLI is a standalone download from <https://quarto.org/docs/get-started/>. The `quarto` R package [@quartoR] provides R-level wrappers:
 
-## Why Reproducibility Matters {#sec-quarto-repro}
+```{r}
+#| eval: false
+install.packages("quarto")
+quarto::quarto_version()   # confirm the CLI is found
+```
 
-### Audits and Regulatory Compliance
-
-Defence, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an `renv.lock` package snapshot provides an exact, time-stamped audit trail. Regulators can re-run the analysis years later and confirm the results.
-
-### Re-Analysis and Collaboration
-
-A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A `.qmd` file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.
-
-### Version Control
-
-Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.
-
-::: {.callout-tip}
-## Review
-
-Name two situations in a reliability engineering context where a fully reproducible analysis would be required.
-
-<details><summary>Answer</summary>
-Examples include: regulatory or contractual audits requiring traceability of parameter estimates; re-analysis after a field event using updated failure data; peer review of a reliability growth claim; handing off an analysis to a new team member.
-</details>
-:::
-
-## Introduction to Quarto {#sec-quarto-intro}
-
-Quarto is an open-source scientific and technical publishing system built on Pandoc and maintained by Posit. A `.qmd` file is a plain-text document that interleaves YAML front matter, Markdown prose, and executable code chunks. When rendered, Quarto executes the code, captures the output, and produces HTML, PDF, Word, or presentations from the same source.
+These terms are used throughout this guide:
 
 | Term | Meaning |
 |---|---|
@@ -51,19 +25,9 @@ Quarto is an open-source scientific and technical publishing system built on Pan
 | Render | Convert the `.qmd` to its target format |
 | `_quarto.yml` | Project-level configuration for multi-file books and websites |
 
-### Installing Quarto
+## Create a Report {#sec-quarto-basic}
 
-The Quarto CLI is a standalone download from <https://quarto.org/docs/get-started/>. The `quarto` R package [@quartoR] provides R-level wrappers:
-
-```{r}
-#| eval: false
-install.packages("quarto")
-quarto::quarto_version()   # confirm the CLI is found
-```
-
-### Anatomy of a .qmd File
-
-A minimal `.qmd` has three zones: a YAML front matter block, Markdown prose, and fenced R chunks.
+A [`.qmd` file]{.idx key=".qmd file"} has three parts: a [YAML front matter]{.idx} block, Markdown prose, and fenced R [code chunks]{.idx key="code chunk"}. A minimal report looks like this:
 
 ````{.markdown}
 ---
@@ -86,30 +50,11 @@ plot(fit)
 ```
 ````
 
-### Rendering
+The following steps build a fuller report, `pump-report.qmd`, section by section.
 
-From the R console:
+### Set Up the Front Matter
 
-```{r}
-#| eval: false
-library(quarto)
-quarto_render("my-report.qmd")                         # default format
-quarto_render("my-report.qmd", output_format = "pdf")
-quarto_render("my-report.qmd", output_format = "docx")
-```
-
-From the terminal:
-
-```bash
-quarto render my-report.qmd
-quarto render my-report.qmd --to pdf
-```
-
-## A Basic Reliability Report in Quarto {#sec-quarto-basic}
-
-### YAML Front Matter for Reliability Reports
-
-A professional deliverable typically targets both HTML and PDF. The `code-fold: true` option collapses code blocks in HTML output, keeping reports tidy for stakeholders while keeping the code accessible.
+A deliverable usually targets both HTML and PDF. Start the file with front matter like this. The `code-fold: true` option collapses code blocks in the HTML output, which keeps the report tidy for stakeholders while leaving the code one click away.
 
 ```yaml
 ---
@@ -132,31 +77,9 @@ execute:
 ---
 ```
 
-### Embedding Equations
+### Add the Analysis
 
-Quarto uses LaTeX for mathematical notation. Display equations are delimited by `$$...$$`:
-
-```markdown
-The Weibull reliability function is:
-
-$$R(t) = e^{-(t/\eta)^\beta}$$
-
-where $\beta$ is the shape parameter and $\eta$ is the characteristic life.
-```
-
-### Code Chunk Options
-
-| Option | Effect |
-|---|---|
-| `#\| eval: false` | Show code but do not run it |
-| `#\| echo: false` | Run code but hide the source block |
-| `#\| include: false` | Run code, hide both code and output |
-| `#\| fig-cap: "..."` | Add a figure caption |
-| `#\| fig-width: 6` | Set output figure width in inches |
-| `#\| label: fig-xxx` | Enable cross-referencing with `@fig-xxx` |
-| `#\| cache: true` | Cache the result; re-run only when the chunk changes |
-
-### A Complete Weibull Report Block
+Put the analysis in an R code chunk. Quarto runs it when the report is rendered and inserts the output, here a [Weibull probability plot]{.idx}:
 
 ```{r}
 #| echo: true
@@ -173,40 +96,64 @@ obj <- wblr.conf(obj, method.conf = "lrb")
 plot(obj)
 ```
 
-Inline R expressions embed computed values directly in prose without hard-coding numbers, a key reproducibility benefit. For example:
+Control how each chunk appears with [chunk options]{.idx}:
+
+| Option | Effect |
+|---|---|
+| `#\| eval: false` | Show code but do not run it |
+| `#\| echo: false` | Run code but hide the source block |
+| `#\| include: false` | Run code, hide both code and output |
+| `#\| fig-cap: "..."` | Add a figure caption |
+| `#\| fig-width: 6` | Set output figure width in inches |
+| `#\| label: fig-xxx` | Enable cross-referencing with `@fig-xxx` |
+| `#\| cache: true` | Cache the result; re-run only when the chunk changes |
+
+### Report Computed Values in the Text
+
+Use [inline R code]{.idx} to put computed values in the prose instead of typing numbers by hand:
 
 ```{verbatim}
 The fitted shape parameter is $\hat{\beta}$ = `r round(obj$fit[[1]]$beta, 2)`.
 ```
 
-When the analysis is re-run with updated data, this sentence updates automatically.
+When the report is rendered with updated data, the sentence updates too.
 
-::: {.callout-note}
-## Try It
+### Add Equations
 
-Create a file `pump-report.qmd` with the YAML front matter shown above. Add a code chunk that fits a Weibull model to failure times `c(120, 205, 310, 445, 590, 780)` using MLE and plots the result. Render it to HTML.
+Write equations in LaTeX notation. Delimit display equations with `$$...$$`:
 
-<details><summary>Solution</summary>
+```markdown
+The Weibull reliability function is:
+
+$$R(t) = e^{-(t/\eta)^\beta}$$
+
+where $\beta$ is the shape parameter and $\eta$ is the characteristic life.
+```
+
+## Render the Report {#sec-quarto-render}
+
+To render from the R console, use [`quarto_render()`]{.idx}:
 
 ```{r}
 #| eval: false
-library(WeibullR)
-failures <- c(120, 205, 310, 445, 590, 780)
-obj <- wblr.fit(wblr(failures), method.fit = "mle")
-plot(obj)
+library(quarto)
+quarto_render("my-report.qmd")                         # default format
+quarto_render("my-report.qmd", output_format = "pdf")
+quarto_render("my-report.qmd", output_format = "docx")
 ```
 
-Add `quarto_render("pump-report.qmd")` in a separate R session to render.
-</details>
-:::
+To render from the terminal:
 
-## Parameterized Reports {#sec-quarto-params}
+```bash
+quarto render my-report.qmd
+quarto render my-report.qmd --to pdf
+```
 
-### What Are Parameters?
+## Produce One Report per Component {#sec-quarto-params}
 
-Quarto parameters let a single `.qmd` template run against different datasets or settings without touching any code. Parameters are declared in YAML and accessed in R via `params$name`.
+To run the same analysis on different datasets without editing any code, turn the report into a template with [parameterized reports]{.idx key="parameterized report"}.
 
-### Declaring Parameters in YAML
+**Step 1.** Declare the parameters in the YAML front matter:
 
 ```yaml
 ---
@@ -218,7 +165,7 @@ params:
 ---
 ```
 
-### Using Parameters in Code
+**Step 2.** Refer to them in the code as `params$name`:
 
 ```{r}
 #| eval: false
@@ -229,9 +176,7 @@ cat("Component:", params$component, "\n")
 cat("Confidence level:", params$conf_level, "\n")
 ```
 
-### Rendering Multiple Reports
-
-A loop over `quarto_render()` produces one report per component from a single template:
+**Step 3.** Render the template once per component by looping over `quarto_render()` with `execute_params`:
 
 ```{r}
 #| eval: false
@@ -252,19 +197,11 @@ for (i in seq_along(components)) {
 }
 ```
 
-::: {.callout-tip}
-## Review
+Any change to the analysis is then made once, in the template, and appears in every report the next time they are rendered.
 
-A reliability engineer must produce monthly Weibull reports for six pump models. Without parameterization, how many `.qmd` files are needed? With parameterization?
+## Include Results from the Reliability Packages {#sec-quarto-packages}
 
-<details><summary>Answer</summary>
-Without parameters: six separate files, each requiring manual edits when the analysis changes. With parameters: one template file rendered six times, with changes to the analysis logic made in one place and propagated to all reports automatically.
-</details>
-:::
-
-## Integration with Reliability R Packages {#sec-quarto-packages}
-
-All reliability packages used in this book work inside `.qmd` files without modification, and Quarto captures their output automatically.
+All the reliability packages used in this book work inside `.qmd` files without modification, and Quarto captures their output automatically.
 
 ### WeibullR: Life Data Analysis
 
@@ -287,7 +224,7 @@ plot(obj)
 
 ### ReliaGrowR: Reliability Growth
 
-See @sec-rt for Crow-AMSAA model details:
+See @sec-rt for details of the [Crow-AMSAA model]{.idx}:
 
 ```{r}
 #| echo: true
@@ -318,9 +255,9 @@ cat(sprintf("Availability:   %.1f%%\n", availability * 100))
 cat(sprintf("Failure rate:   %.4f failures/day\n", failure_rate))
 ```
 
-### Saving Plots
+### Save Plots to Files
 
-To save a static plot from inside a `.qmd` for use in presentations or other documents:
+To save a static plot for use in presentations or other documents:
 
 ```{r}
 #| eval: false
@@ -329,7 +266,7 @@ plot(obj)
 dev.off()
 ```
 
-For interactive ReliaPlotR plots (see @sec-reliaplotr):
+To save an interactive [ReliaPlotR]{.idx} plot (see @sec-reliaplotr) as a self-contained HTML file:
 
 ```{r}
 #| eval: false
@@ -340,36 +277,23 @@ p <- plotly_wblr(obj)
 saveWidget(p, "weibull_interactive.html", selfcontained = TRUE)
 ```
 
-::: {.callout-note}
-## Try It
+## Build a Multi-Chapter Book {#sec-quarto-books}
 
-In a `.qmd` file, fit a Crow-AMSAA model to failure times `c(50, 100, 180, 310, 450, 620)` with `T = 800`, plot the result, and add a prose sentence using inline R that reports the fitted $\hat{\beta}$.
+To combine several analyses into one document, such as a reliability handbook, create a [Quarto book]{.idx}: a `type: book` project in which [`_quarto.yml`]{.idx} controls the chapter order, sidebar search, bibliography, HTML theme, PDF layout, and global execution options. To add a chapter, create a `.qmd` file and add one line to the chapters list.
 
-<details><summary>Solution</summary>
+The global `execute:` block in `_quarto.yml` sets default chunk behaviour across all chapters:
 
-```{r}
-#| eval: false
-library(ReliaGrowR)
-times    <- c(50, 100, 180, 310, 450, 620)
-failures <- rep(1, length(times))
-fit      <- rga(times, failures)
-plot(fit)
+```yaml
+execute:
+  echo: true
+  warning: false
+  message: false
+  cache: false
 ```
 
-```{verbatim}
-Inline sentence: "The fitted shape parameter is $\hat{\beta}$ = `r round(fit$betas, 3)`."
-```
-</details>
-:::
+Individual chunks can override these defaults with their own `#|` options. Keep `cache: false` while writing so output is always fresh, then set `#| cache: true` on individual chunks that are slow to compute.
 
-## This Book Is Built with Quarto {#sec-quarto-meta}
-
-::: {.callout-note}
-## This Book Is a Quarto Project
-
-*Reliability Analysis with R: A Companion Guide* is itself built with Quarto. Every chapter is a `.qmd` file. Every code block you have read in this book was executed by Quarto at render time and its output captured automatically. The project configuration lives in `_quarto.yml` at the root of the book directory, which specifies the chapter order, HTML theme (`cosmo`/`darkly`), PDF document class (`scrreprt`), TOC depth, and global chunk options (`echo: true`, `warning: false`, `message: false`).
-
-To build the book yourself, clone the repository and run:
+This book is itself a Quarto book. Every code block in it is run by Quarto at render time. To build it yourself, clone the repository and run, from the `book/` directory:
 
 ```{r}
 #| eval: false
@@ -384,41 +308,6 @@ quarto render
 ```
 
 The rendered book is published to GitHub Pages on each push, so the online version always reflects the exact source in the repository.
-:::
-
-## Quarto Books and Multi-File Projects {#sec-quarto-books}
-
-A Quarto book is a `type: book` project where `_quarto.yml` controls everything: chapter order, sidebar search, bibliography, HTML theme, PDF layout, and global execution options. Adding a new chapter requires only creating a `.qmd` file and adding one line to the chapters list, with no other configuration changes needed.
-
-The global `execute:` block in `_quarto.yml` sets default chunk behaviour across all chapters:
-
-```yaml
-execute:
-  echo: true
-  warning: false
-  message: false
-  cache: false
-```
-
-Individual chunks can override these defaults with their own `#|` options. `cache: false` is appropriate during active writing to ensure output is always fresh; switch to `#| cache: true` on individual chunks for computationally expensive analyses.
-
-## When to Use Quarto vs. ReliaShiny vs. AI/MCP {#sec-quarto-vs-tools}
-
-Each tool in the ReliaLearnR ecosystem excels in a different context. Quarto is the right choice when the deliverable must be reproducible, auditable, or version-controlled. ReliaShiny (see @sec-reliashiny) suits rapid exploration or stakeholder demonstrations with no R requirement. AI + MCP (see @sec-mcp) enables conversational, interpretive, and iterative analysis in plain language.
-
-| Situation | Quarto | ReliaShiny | AI + MCP |
-|---|:---:|:---:|:---:|
-| Reproducible analysis with version control | ✅ | | |
-| Automated batch reports across multiple datasets | ✅ | | |
-| Embedding results in a book, paper, or report | ✅ | | |
-| Custom plot formatting and multi-panel layouts | ✅ | | |
-| Long-running or computationally intensive analyses | ✅ | | |
-| Quick one-off exploration without writing code | | ✅ | |
-| Sharing analysis with non-R users via a browser | | ✅ | |
-| Teaching or live stakeholder demonstration | | ✅ | ✅ |
-| Conversational model selection and interpretation | | | ✅ |
-| Iterating on an analysis in plain language | | | ✅ |
-| Explaining results to a non-technical audience | | ✅ | ✅ |
 
 ## Getting Help
 
@@ -430,50 +319,3 @@ help(package = "quarto")
 - Quarto documentation: <https://quarto.org/docs/guide/>
 - Quarto for R: <https://quarto.org/docs/computations/r.html>
 - Quarto gallery: <https://quarto.org/docs/gallery/>
-
-## Summary
-
-Quarto is the standard tool for reproducible, publishable reliability analysis in R. By combining code, equations, prose, and figures in a single `.qmd` source file, it eliminates the gap between analysis and report and makes every result traceable back to its inputs.
-
-- **Reproducibility**: a `.qmd` file is the complete specification of an analysis; anyone with the file, data, and packages can regenerate every number and plot.
-- **Parameterization**: `params:` in YAML enables one template to produce reports for many components, datasets, or time periods without changing any code.
-- **Integration**: WeibullR, ReliaGrowR, WeibullR.ALT, ReliaPlotR, and ReliaLearnR all work inside `.qmd` files without modification.
-- **Formats**: `quarto_render()` produces HTML, PDF, Word, and more from the same source file.
-- **Books**: this guide is a `type: book` Quarto project; `_quarto.yml` controls chapter order, theme, sidebar, and global chunk options.
-- **Complement, not replacement**: Quarto does not replace ReliaShiny (use ReliaShiny for point-and-click exploration) or AI + MCP (use MCP for conversational analysis), as each tool excels in a different context (see @sec-quarto-vs-tools).
-
-## Review Questions
-
-::: {.callout-tip}
-## Review Questions
-
-**1.** What is the difference between `#| eval: false` and `#| echo: false` in a Quarto code chunk?
-
-<details><summary>Answer</summary>
-`eval: false` shows the code but does not run it, so no output is produced. `echo: false` runs the code and captures the output but hides the code block from the reader.
-</details>
-
-**2.** You need to produce monthly Weibull reports for eight pump families. How would you structure a parameterized Quarto workflow?
-
-<details><summary>Answer</summary>
-Declare `params: dataset:` and `params: component:` in the YAML front matter. Write the analysis once using `params$dataset` and `params$component`. Call `quarto_render()` in a loop with different `execute_params` for each family. Eight reports are produced from one `.qmd` source file.
-</details>
-
-**3.** Name two chunk options that control figure output in a Quarto document.
-
-<details><summary>Answer</summary>
-Any two of: `fig-cap` (caption text), `fig-width` / `fig-height` (dimensions in inches), `label` (enables `@fig-xxx` cross-referencing), `fig-alt` (accessibility alt text).
-</details>
-
-**4.** This book is itself a Quarto project. What file controls the chapter order, HTML theme, and global chunk options?
-
-<details><summary>Answer</summary>
-`_quarto.yml`, the project configuration file at the root of the book directory.
-</details>
-
-**5.** When would you choose ReliaShiny over a Quarto document for a reliability analysis?
-
-<details><summary>Answer</summary>
-When the audience does not use R (ReliaShiny requires no coding), when the goal is rapid interactive exploration rather than a deliverable document, or when a live stakeholder demonstration is needed.
-</details>
-:::

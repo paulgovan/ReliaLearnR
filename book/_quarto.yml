@@ -1,5 +1,7 @@
 project:
   type: book
+  # Regenerates subject-index.qmd from the [term]{.idx} marks in the chapters
+  pre-render: scripts/build-index.R
 
 prefer-html: true
 
@@ -20,22 +22,34 @@ book:
   downloads: []
   chapters:
     - index.qmd
-    - 01-ram.qmd
-    - 02-rbd.qmd
-    - 03-lda.qmd
-    - 04-rt.qmd
-    - 05-alt.qmd
-    - 06-rs.qmd
-    - 07-reliaplotr.qmd
-    - 08-reliashiny.qmd
-    - 09-quarto.qmd
-    - 10-mcp.qmd
-    - 98-appendix.qmd
-    - 99-glossary.qmd
+    - part: "Understanding Reliability Analysis"
+      chapters:
+        - 01-ram.qmd
+        - 02-rbd.qmd
+        - 03-lda.qmd
+        - 04-rt.qmd
+        - 05-alt.qmd
+        - 06-rs.qmd
+    - part: "How-To Guides"
+      chapters:
+        - 07-reliaplotr.qmd
+        - 08-reliashiny.qmd
+        - 09-quarto.qmd
+        - 10-mcp.qmd
+    - part: "Reference"
+      chapters:
+        - 98-appendix.qmd
+        - 99-glossary.qmd
+        - references.qmd
+        - subject-index.qmd
   sidebar:
     search: true
 
 bibliography: references.bib
+
+# Turns [term]{.idx} marks into \index{} entries in the PDF; drops them elsewhere
+filters:
+  - filters/index-terms.lua
 
 format:
   html:
@@ -58,6 +72,11 @@ format:
       text: |
         \usepackage{fvextra}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+        \usepackage{imakeidx}
+        \makeindex
+        % subject-index.qmd supplies the "Index" chapter heading, so print the index without its own
+        \newcommand{\noindexheading}[1]{}
+        \indexsetup{level=\noindexheading,noclearpage}
   epub:
     cover-image: cover.png
     toc: true

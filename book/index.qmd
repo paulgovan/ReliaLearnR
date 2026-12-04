@@ -1,6 +1,6 @@
 # Preface {.unnumbered}
 
-This book is a companion reference guide to the **ReliaLearnR** interactive learning modules. Where the tutorials offer hands-on practice with immediate feedback and interactive widgets, this book provides readable, searchable, printable chapters that cover the same material in a narrative format, plus two additional chapters on the wider ReliaLearnR ecosystem.
+This book is a companion reference guide to the **ReliaLearnR** interactive learning modules. Where the tutorials offer hands-on practice with immediate feedback and interactive widgets, this book provides readable, searchable, printable chapters that cover the same material in a narrative format, plus four how-to guides for working with the wider ReliaLearnR ecosystem.
 
 ## How to Use This Book and the Tutorials Together
 
@@ -13,7 +13,7 @@ The interactive tutorials and this book cover the same core content but serve di
 | Interactive sliders | Yes | Static equivalents |
 | Searchable / printable | No | Yes |
 | Copy-paste code | Limited | Full |
-| Ecosystem chapters (ReliaPlotR, ReliaShiny) | No | Yes |
+| How-to guides (ReliaPlotR, ReliaShiny, Quarto, MCP) | No | Yes |
 
 **Recommended workflow**: Read a chapter here first to understand the concepts and see the code, then open the corresponding tutorial to practice. The chapter order mirrors the tutorial progression.
 
@@ -51,18 +51,56 @@ install.packages(c(
 
 ## Chapter Overview
 
+The book is in three parts.
+
+**Understanding Reliability Analysis** explains the methods, with worked examples and practice exercises:
+
 1. **RAM**: Foundational reliability, availability, and maintainability metrics.
 2. **Reliability Block Diagrams**: Series, parallel, mixed, k-out-of-n systems, and fault tree analysis.
 3. **Life Data Analysis**: Weibull distribution, censoring, MRR vs. MLE, and contour plots.
 4. **Reliability Growth Analysis**: Duane and Crow-AMSAA growth models, test planning, and forecasting.
 5. **Accelerated Life Testing**: Arrhenius and Power Law acceleration models for compressed test time.
 6. **Repairable Systems**: Power Law Process, MCF, and fleet-level analysis.
-7. **Interactive Plots with ReliaPlotR**: Publishable interactive reliability charts.
-8. **Web-Based Analysis with ReliaShiny**: Point-and-click reliability analysis.
-9. **Reproducible Reports with Quarto**: Literate programming, parameterized reports, and version-controlled reliability analysis.
-10. **AI-Assisted Analysis with MCP**: Conversational reliability analysis using Model Context Protocol.
 
-The book also includes an **Appendix** (helper function reference) and a **Glossary** (key symbols and formulas).
+**How-To Guides** give the steps for specific tasks once you know the methods:
+
+7. **How to Create Interactive Plots with ReliaPlotR**: Turn fitted models into interactive charts and embed them in reports and apps.
+8. **How to Run an Analysis in ReliaShiny**: Run each kind of analysis in a point-and-click app, without writing code.
+9. **How to Produce Reproducible Reliability Reports with Quarto**: Create, render, and parameterize reports that re-run the analysis.
+10. **How to Run Reliability Analyses with an AI Assistant (MCP)**: Let an AI assistant call reliability functions during a conversation.
+
+**Reference** collects material to look up while you work: an **Appendix** (R function reference), a **Glossary** (key symbols and formulas), and an **Index** of terms.
+
+## Choosing a Tool {#sec-choosing-tool}
+
+This book shows four ways to run a reliability analysis: scripted R (chapters 1–6), the point-and-click ReliaShiny app (@sec-reliashiny), Quarto reports (@sec-quarto), and an AI assistant connected through MCP (@sec-mcp). They complement rather than replace each other, and many projects use more than one.
+
+| Situation | Good fit |
+|---|---|
+| Quick one-off exploration without writing code | ReliaShiny |
+| Sharing an analysis with people who don't use R | ReliaShiny, or an HTML report made with Quarto and ReliaPlotR |
+| Teaching or a live demonstration | ReliaShiny or an AI assistant |
+| Asking about results in plain language and iterating on model choice | An AI assistant |
+| Explaining results to a non-technical audience | ReliaShiny or an AI assistant |
+| Automating repeated or batch analyses | Scripted R, or parameterized Quarto reports |
+| A reproducible, version-controlled, auditable analysis | Quarto |
+| Embedding results in a report, book, or paper | Quarto |
+| Custom plot formatting and multi-panel layouts | Scripted R or Quarto |
+| Large or computationally intensive analyses | Scripted R or Quarto |
+
+ReliaShiny is fastest for exploration and for audiences who don't use R, but each session is hard to repeat exactly. An AI assistant is best at conversation: ask a question, get an answer in plain language, then ask a follow-up. Scripted R, and Quarto reports built on it, give the most control and are the right choice for production pipelines and analyses that must be reproduced later.
+
+### Interactive or Static Plots
+
+The base plots from WeibullR and ReliaGrowR suit quick exploratory work in a script, PDF or print output, and batch processing. Interactive ReliaPlotR plots (@sec-reliaplotr) are worth the extra step when the results go to people who will want to hover over and inspect individual points, in an HTML report, a dashboard, a Shiny app, or a browser presentation.
+
+### Why Reproducibility Matters {#sec-quarto-repro}
+
+**Audits and regulatory compliance.** Defence, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an `renv.lock` package snapshot provides an exact, time-stamped audit trail. Regulators can re-run the analysis years later and confirm the results.
+
+**Re-analysis and collaboration.** A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A `.qmd` file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.
+
+**Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.
 
 ## About the Author
 

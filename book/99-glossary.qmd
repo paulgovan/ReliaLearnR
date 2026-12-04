@@ -1,6 +1,6 @@
 # Glossary and Formula Reference {#sec-glossary .unnumbered}
 
-A quick-reference guide to the key symbols and formulas used throughout this book. Each entry links back to the chapter where it is first introduced. Symbols are listed in order of first introduction.
+A quick-reference guide to the key symbols and formulas used throughout this book. Each entry links back to the chapter where it is first introduced. Symbols are listed in order of first introduction. To find every place a term is discussed, see the [Index](subject-index.qmd#sec-index).
 
 ## Key Symbols
 

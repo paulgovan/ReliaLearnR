@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**Life Data Analysis** is the study of how systems function over time. Life data tells us how long a system will last, when it will likely fail, and how often it will need maintenance. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model [@Weibull].
+**[Life Data Analysis]{.idx key="life data analysis"}** is the study of how systems function over time. Life data tells us how long a system will last, when it will likely fail, and how often it will need maintenance. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model [@Weibull].
 
 ## Learning Objectives
 
@@ -93,7 +93,7 @@ fit <- MLEw2p(failures, bounds = TRUE, show = TRUE)
 
 ### Reading the Probability Plot
 
-The **Weibull probability plot** shows time on the horizontal axis (log scale) and cumulative unreliability $F(t)$ on the vertical axis (log-log scale). This double-log transformation linearizes Weibull data; the result is a straight line when the Weibull model fits.
+The **[Weibull probability plot]{.idx}** shows time on the horizontal axis (log scale) and cumulative unreliability $F(t)$ on the vertical axis (log-log scale). This double-log transformation linearizes Weibull data; the result is a straight line when the Weibull model fits.
 
 - Read off $F(t)$ at any time to get the probability of failure by that time.
 - Reliability at time $t$ is $R(t) = 1 - F(t)$.
@@ -123,7 +123,7 @@ In life data analysis, data is often **censored**: the exact time to failure is 
 
 ### Right-Censored Data (Suspensions)
 
-**Right censoring** occurs when a unit has operated for a period of time without failing (a **suspension**). The unit was removed from service before failing.
+**Right censoring** occurs when a unit has operated for a period of time without failing (a **[suspension]{.idx key="suspensions"}**). The unit was removed from service before failing.
 
 ```{r}
 failures    <- c(30, 49, 82, 90, 96)
@@ -192,9 +192,9 @@ $5 + 16 + 12 + 18 + 18 + 2 + 6 + 17 = 94$ failures. The 73 suspensions were unit
 
 ### MRR vs MLE
 
-**Median Rank Regression (MRR)** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).
+**[Median Rank Regression (MRR)]{.idx key="parameter estimation!MRR"}** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).
 
-**Maximum Likelihood Estimation (MLE)** finds the parameters that make the observed data most probable: it maximizes the likelihood function.
+**[Maximum Likelihood Estimation (MLE)]{.idx key="parameter estimation!MLE"}** finds the parameters that make the observed data most probable: it maximizes the likelihood function.
 
 Comparing both methods on the same data:
 
@@ -211,7 +211,7 @@ Both methods fit the same data. Slight differences in $\beta$ and $\eta$ are vis
 
 ## Goodness of Fit
 
-The **Anderson-Darling (AD) statistic** measures how closely the fitted CDF matches the empirical distribution. A **lower AD** value indicates a better fit:
+The **[Anderson-Darling (AD) statistic]{.idx key="Anderson-Darling statistic"}** measures how closely the fitted CDF matches the empirical distribution. A **lower AD** value indicates a better fit:
 
 | AD Value | Interpretation |
 |---|---|
@@ -387,7 +387,7 @@ The red model (without suspensions) has a higher beta and lower eta than the pur
 
 ## Competing Failure Modes
 
-When a component can fail in several distinct ways (corrosion, fatigue, overload), fitting a single Weibull to the combined data produces a poor fit because each mode has its own distribution.
+When a component can fail in [several distinct ways]{.idx key="competing failure modes"} (corrosion, fatigue, overload), fitting a single Weibull to the combined data produces a poor fit because each mode has its own distribution.
 
 The approach: fit a separate Weibull to each failure mode, treating failures from other modes as suspensions.
 
@@ -420,7 +420,7 @@ Each failure mode has a distinct $\beta$: Mode A ($\beta < 1$, decreasing rate, 
 
 ## Contour Plots
 
-A **contour plot** shows the joint confidence region for $\beta$ and $\eta$. Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level.
+A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$. Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level.
 
 ```{r}
 #| results: hide
