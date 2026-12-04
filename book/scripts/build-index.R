@@ -55,6 +55,7 @@ for (file in chapters) {
   chapter_id <- NA_character_
   current_id <- NA_character_
   unnumbered <- FALSE
+  div_depth  <- 0
 
   for (i in seq.int(start, length(lines))) {
     line <- lines[i]
@@ -70,7 +71,11 @@ for (file in chapters) {
       next
     }
 
-    if (grepl(heading_re, line, perl = TRUE)) {
+    # Track fenced divs (callouts etc.); their "## Title" lines are not sections
+    if (grepl("^:{3,}\\s*$", line)) { div_depth <- max(0, div_depth - 1); next }
+    if (grepl("^:{3,}\\s*\\S", line)) { div_depth <- div_depth + 1; next }
+
+    if (div_depth == 0 && grepl(heading_re, line, perl = TRUE)) {
       level <- nchar(sub(heading_re, "\\1", line, perl = TRUE))
       id <- if (grepl(sec_id_re, line)) sub(paste0("^.*", sec_id_re, ".*$"), "\\1", line) else NA
       if (level == 1) {
