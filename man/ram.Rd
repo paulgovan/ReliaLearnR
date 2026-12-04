@@ -10,8 +10,21 @@ ram()
 This function does not return a value.
 }
 \description{
-This function launches an interactive tutorial on Reliability, Availability,
-and Maintainability (RAM) analysis.
+Starts the interactive tutorial on Reliability, Availability, and
+Maintainability (RAM) with \code{learnr::run_tutorial()}. This is the first
+tutorial in the series.
+}
+\details{
+\strong{Covers:} reliability, availability, MTTR, MTTF, MTBF, failure rate,
+probability of failure, \eqn{B_n} life, the exponential and Weibull models,
+and series and parallel system reliability.
+
+\strong{Assumes:} basic R. No prior reliability knowledge is needed.
+
+\strong{Length:} about 1-2 hours.
+
+The tutorial can also be opened in a browser without installing R:
+\url{https://paulgovan.shinyapps.io/RAMAnalysis/}.
 }
 \examples{
 if (interactive()) {
@@ -19,5 +32,13 @@ if (interactive()) {
 }
 }
 \seealso{
-\url{https://paulgovan.github.io/ReliaLearnR/}
+The companion book chapter:
+  \url{https://paulgovan.github.io/ReliaLearnR/book/01-ram.html}
+
+Other tutorials: 
+\code{\link{lda}()},
+\code{\link{rbd}()},
+\code{\link{rs}()},
+\code{\link{rt}()}
 }
+\concept{tutorials}

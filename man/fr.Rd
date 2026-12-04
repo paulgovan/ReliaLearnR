@@ -12,14 +12,26 @@ fr(failures, totalTime)
 \item{totalTime}{Numeric scalar or numeric vector of total operating times.}
 }
 \value{
-Numeric scalar: failures per unit time (failures / totalTime).
+Numeric scalar: failures per unit of \code{totalTime}.
 }
 \description{
-Failure rate is the frequency with which an engineered system or component fails,
-expressed in failures per unit of time. This function computes failure rate given
-failure counts and total operating times.
+Computes the failure rate as the number of failures per unit of operating
+time: \code{sum(failures) / sum(totalTime)}.
+}
+\details{
+Inputs must be non-negative and contain no \code{NA} values, and vectors must
+have the same length unless one is a scalar. An error is raised if
+\code{sum(totalTime)} is zero. Zero failures gives a rate of 0.
 }
 \examples{
 fr(75, 5000)
 fr(c(10,5), c(1000,2000))
 }
+\seealso{
+Other ram-helpers: 
+\code{\link{avail}()},
+\code{\link{mtbf}()},
+\code{\link{mttf}()},
+\code{\link{rel}()}
+}
+\concept{ram-helpers}

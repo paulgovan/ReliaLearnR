@@ -2,7 +2,7 @@
 % Please edit documentation in R/helpers.R
 \name{rel}
 \alias{rel}
-\title{Reliability (1 - outage / total)}
+\title{Reliability from outage time}
 \usage{
 rel(outageTime, totalTime)
 }
@@ -12,14 +12,27 @@ rel(outageTime, totalTime)
 \item{totalTime}{Numeric scalar or numeric vector of total times (same units as outageTime).}
 }
 \value{
-Numeric scalar: reliability for the period (between 0 and 1).
+Numeric scalar between 0 and 1.
 }
 \description{
-Reliability is the probability that an item will perform its intended function
-without failure over a specified period under stated conditions. This function
-computes reliability given outage times and total times.
+Computes reliability as one minus the fraction of total time spent in forced
+outage: \code{1 - sum(outageTime) / sum(totalTime)}, clamped to the range 0 to 1.
+}
+\details{
+Vector inputs are summed before dividing, so the result is the reliability of
+the combined period. Inputs must be non-negative and contain no \code{NA}
+values, and vectors must have the same length unless one is a scalar. An error
+is raised if \code{sum(totalTime)} is zero.
 }
 \examples{
 rel(100, 1000)
 rel(c(10,20), c(500, 600))
 }
+\seealso{
+Other ram-helpers: 
+\code{\link{avail}()},
+\code{\link{fr}()},
+\code{\link{mtbf}()},
+\code{\link{mttf}()}
+}
+\concept{ram-helpers}

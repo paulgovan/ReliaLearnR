@@ -2,7 +2,7 @@
 % Please edit documentation in R/helpers.R
 \name{mttf}
 \alias{mttf}
-\title{Mean Time To Failure (MTTF)}
+\title{Mean time to failure (MTTF)}
 \usage{
 mttf(failures, totalTime)
 }
@@ -12,14 +12,30 @@ mttf(failures, totalTime)
 \item{totalTime}{Numeric scalar or numeric vector of total operating times.}
 }
 \value{
-Numeric scalar: MTTF. If number of failures is zero, returns Inf (with a warning).
+Numeric scalar: MTTF, in the units of \code{totalTime}. If there are
+  no failures, returns \code{Inf} with a warning.
 }
 \description{
-For non-repairable items MTTF = total operating time / number of failures. The
-MTTF is the expected time to the first failure. It is commonly used for non-repairable items.
-The behavior implemented is the same as mtbf here; keep separate name for semantic clarity.
+Computes the mean time to failure of a non-repairable item as total
+operating time divided by the number of failures:
+\code{sum(totalTime) / sum(failures)}.
+}
+\details{
+\code{\link{mtbf}()} uses the same calculation. Use \code{mttf()} for
+non-repairable items, which are replaced rather than repaired, and
+\code{mtbf()} for repairable items. Inputs must be non-negative and contain no
+\code{NA} values, and vectors must have the same length unless one is a
+scalar. An error is raised if \code{sum(totalTime)} is zero.
 }
 \examples{
 mttf(5, 1000)
 mttf(c(2,3), c(500,500))
 }
+\seealso{
+Other ram-helpers: 
+\code{\link{avail}()},
+\code{\link{fr}()},
+\code{\link{mtbf}()},
+\code{\link{rel}()}
+}
+\concept{ram-helpers}
