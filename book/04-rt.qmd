@@ -2,41 +2,281 @@
 
 ## Introduction
 
-**[Reliability Growth Analysis (RGA)]{.idx key="reliability growth"}** monitors and improves reliability over time by analyzing failure data collected during testing. It identifies trends in the failure rate, confirming whether corrective actions are having the intended effect.
+**[Reliability Growth Analysis (RGA)]{.idx key="reliability growth"}** measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a *test-analyze-fix* program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.
 
-## Learning Objectives
+The examples in this chapter follow the development of a new pump controller, the same scenario as the interactive tutorial.
 
-By the end of this chapter, you will be able to:
+::: {.callout-note}
+## Interactive Tutorial
 
-- Define key reliability growth concepts: Crow-AMSAA and Duane models.
-- Use `rdt()` to plan a reliability demonstration test (required test time and sample size).
-- Fit reliability growth models using R.
-- Apply the Duane model to assess reliability growth on a log-log plot.
-- Apply the Crow-AMSAA model and interpret its shape parameter $\beta$.
-- Use piecewise NHPP models to detect design changes during testing.
-- Forecast future failures from a fitted growth model using `predict_rga()` and visualize the result.
-- Interpret reliability growth plots and make decisions from the results.
+To work through these analyses step by step with instant feedback, run `ReliaLearnR::rt()` in R, or open the [Reliability Testing tutorial](https://paulgovan.shinyapps.io/ReliabilityTesting/) in a browser. The tutorial also covers accelerated life testing (@sec-alt).
+:::
 
-## Reliability Growth Analysis
-
-The `ReliaGrowR` package [@ReliaGrowR] provides functions for reliability growth analysis in R.
+The `ReliaGrowR` package [@ReliaGrowR] provides the growth models used in this chapter.
 
 ```{r}
 #| message: false
 library(ReliaGrowR)
 ```
 
-## Test Planning
+### Growth Test Data
 
-Before analyzing test data, it helps to answer two design questions: *How long must we test?* and *How many failures should we expect?* ReliaGrowR provides tools for both.
-
-### Reliability Demonstration Tests: `rdt()`
-
-A **Reliability Demonstration Test (RDT)** is a pass/fail test designed to demonstrate that a product meets a reliability target at a specified confidence level. `rdt()` calculates the required test time given the sample size (or vice versa).
+Growth data records the test time and the number of failures in each period of the test. The controller prototypes were tested in five periods:
 
 ```{r}
-# How long must we test 10 units to demonstrate R(1000 hrs) >= 0.90
-# at 80% confidence? Assume Weibull shape beta = 2, zero allowable failures.
+times    <- c(100, 200, 300, 400, 500)  # test hours in each period
+failures <- c(1, 2, 1, 3, 2)            # failures in each period
+```
+
+By default, ReliaGrowR adds the test hours up, so the [cumulative test time]{.idx key="cumulative time"} at the end of each period is 100, 300, 600, 1000, and 1500 hours, with 9 failures in all. Growth models are written in terms of cumulative time $t$. If your data already holds cumulative times, pass `times_type = "cumulative_failure_times"` to `rga()`.
+
+## The Duane Model {#sec-rt-duane}
+
+The **[Duane Model]{.idx key="Duane model"}** [@Duane1964] is the oldest and simplest growth model. At each point in a test, the **[cumulative MTBF]{.idx}** is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:
+
+$$\text{CMTBF}(t) = K \cdot t^{\alpha}$$
+
+where $K > 0$ is set by the early failure rate and $\alpha$ is the **[growth rate]{.idx}**: the slope of the line on the log-log plot.
+
+| Growth rate ($\alpha$) | Meaning |
+|:---:|---|
+| $> 0$ | Cumulative MTBF rising: reliability improving |
+| $= 0$ | No change |
+| $< 0$ | Cumulative MTBF falling: reliability getting worse |
+
+Growth rates between about 0.2 and 0.6 are typical of development programs; a higher rate means the fixes are more effective.
+
+```{r}
+t <- seq(1, 100, by = 0.1)
+plot(t, 10 * t^0.5, log = "xy", type = "l", col = "blue", lwd = 2,
+     xlab = "Cumulative Time (log scale)", ylab = "Cumulative MTBF (log scale)",
+     main = "Duane Plot: Three Growth Rates", ylim = c(1, 100))
+lines(t, 10 * t^0,    col = "red",       lwd = 2)
+lines(t, 10 * t^-0.3, col = "darkgreen", lwd = 2)
+legend("topleft",
+       legend = c("α = 0.5 (improving)", "α = 0 (no change)", "α = -0.3 (getting worse)"),
+       col = c("blue", "red", "darkgreen"), lwd = 2)
+```
+
+The Duane model is an empirical fit, not a probability model: it describes the trend but does not, on its own, give confidence bounds on the number of failures. That is the job of the Crow-AMSAA model.
+
+### Fitting with ReliaGrowR
+
+`duane()` fits the line by least squares on the log-log scale:
+
+```{r}
+fit <- duane(times, failures)
+fit
+plot(fit, main = "Duane Plot: Controller Growth Test",
+     xlab = "Cumulative Time", ylab = "Cumulative MTBF")
+```
+
+The slope, the `log_cum_times` coefficient, is $\hat\alpha \approx 0.20$: the controller's reliability is improving, though slowly.
+
+::: {.callout-note}
+## Try It
+
+A second batch of prototypes was tested in six periods. Fit a Duane model and plot the result.
+
+You can also try this interactively in the *Duane Model* topic of the `rt()` tutorial.
+
+```{r}
+times    <- c(200, 450, 750, 1100, 1500, 2000)
+failures <- c(3, 2, 2, 1, 1, 1)
+# fit <- duane(times, failures)
+# plot(fit)
+```
+
+<details><summary>Solution</summary>
+```{r}
+times    <- c(200, 450, 750, 1100, 1500, 2000)
+failures <- c(3, 2, 2, 1, 1, 1)
+fit <- duane(times, failures)
+fit
+plot(fit, main = "Duane Plot: Second Batch",
+     xlab = "Cumulative Test Time", ylab = "Cumulative MTBF")
+```
+
+$\hat\alpha \approx 0.65$: much faster growth than the first batch.
+</details>
+:::
+
+## The Crow-AMSAA Model {#sec-rt-crow-amsaa}
+
+The **[Crow-AMSAA Model]{.idx key="Crow-AMSAA model"}** [@Crow1975] puts the Duane trend on a statistical footing. It treats failures as a [non-homogeneous Poisson process (NHPP)]{.idx key="non-homogeneous Poisson process"}, a process whose failure rate changes over time, with the expected cumulative number of failures
+
+$$N(t) = \lambda \cdot t^{\beta}$$
+
+where $\lambda > 0$ is the scale parameter and $\beta$ is the shape parameter. The failure intensity, the rate at which failures are occurring at time $t$, is the derivative $\lambda \beta t^{\beta - 1}$.
+
+| $\beta$ | Meaning |
+|:---:|---|
+| $< 1$ | Failures arriving more slowly: reliability improving |
+| $= 1$ | Constant failure rate |
+| $> 1$ | Failures arriving faster: reliability getting worse |
+
+```{r}
+t <- seq(0.1, 100, by = 0.1)
+plot(t, 0.5 * t^0.6, type = "l", col = "blue", lwd = 2,
+     xlab = "Cumulative Time", ylab = "Cumulative Failures",
+     main = "Crow-AMSAA: Three Shapes", ylim = c(0, 20))
+lines(t, 0.5 * t^1.0, col = "red",       lwd = 2)
+lines(t, 0.5 * t^1.5, col = "darkgreen", lwd = 2)
+legend("topleft",
+       legend = c("β = 0.6 (improving)", "β = 1.0 (constant)", "β = 1.5 (getting worse)"),
+       col = c("blue", "red", "darkgreen"), lwd = 2)
+```
+
+::: {.callout-important}
+## Two Views of the Same Trend
+
+The Duane and Crow-AMSAA models describe the same trend from two directions. Cumulative MTBF is $t / N(t)$, so
+
+$$\text{CMTBF}(t) = \frac{t}{\lambda t^{\beta}} = \frac{1}{\lambda}\, t^{1 - \beta}, \qquad \text{so} \qquad \alpha = 1 - \beta \quad \text{and} \quad K = 1/\lambda.$$
+
+A Duane growth rate of 0.2 is a Crow-AMSAA $\beta$ of 0.8. Improvement shows up as $\alpha > 0$ on a Duane plot and as $\beta < 1$ on a Crow-AMSAA plot. When you report a growth result, say which parameter you mean.
+:::
+
+### Fitting with ReliaGrowR
+
+`rga()` fits the Crow-AMSAA model. By default it uses least squares on the log-log scale (`method = "LS"`); `method = "MLE"` gives maximum likelihood estimates instead.
+
+```{r}
+times    <- c(100, 200, 300, 400, 500)
+failures <- c(1, 2, 1, 3, 2)
+
+result <- rga(times, failures)
+result
+plot(result, main = "Crow-AMSAA: Controller Growth Test",
+     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+```
+
+$\hat\beta \approx 0.80$, and the reported growth rate, 0.20, is $1 - \hat\beta$: the same trend as the Duane fit.
+
+::: {.callout-note}
+## Try It
+
+A development test of a third controller design ran in seven periods. Fit a Crow-AMSAA model with `rga()` and plot it.
+
+You can also try this interactively in the *Crow-AMSAA Model* topic of the `rt()` tutorial.
+
+```{r}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+# fit <- rga(times, failures)
+# plot(fit)
+```
+
+<details><summary>Solution</summary>
+```{r}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+fit <- rga(times, failures)
+fit
+plot(fit, main = "Crow-AMSAA: Third Design",
+     xlab = "Cumulative Test Time", ylab = "Cumulative Failures")
+```
+
+$\hat\beta \approx 0.34$, a growth rate of about 0.66: strong growth.
+</details>
+:::
+
+::: {.callout-tip}
+## Review
+
+A Duane plot of a test has a slope of 0.4. What is the Crow-AMSAA $\beta$, and is reliability improving?
+
+<details><summary>Answer</summary>
+$\beta = 1 - \alpha = 0.6$. Both parameters say the same thing: $\alpha > 0$ and $\beta < 1$, so reliability is **improving**.
+</details>
+:::
+
+## Design Changes: the Piecewise NHPP {#sec-rt-piecewise}
+
+A single Crow-AMSAA curve assumes that the growth rate stays the same for the whole test. A major design change can break that assumption: failures before and after the change follow different curves, and one curve fitted through both describes neither. The **[piecewise NHPP]{.idx}** [@Guo2010] fits a separate curve to each phase of the test, joined at breakpoints:
+
+$$N_i(t) = N(t_{i-1}) + \lambda_i (t - t_{i-1})^{\beta_i}, \quad t_{i-1} < t \leq t_i$$
+
+A longer test of the controller ran in 15 periods. After about 500 cumulative hours, the team redesigned the power supply. Give the breakpoint in cumulative hours:
+
+```{r}
+times    <- c(25, 55, 97, 146, 201, 268, 341, 423, 513, 609, 710, 820, 940, 1072, 1217)
+failures <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
+
+result <- rga(times, failures, model_type = "Piecewise NHPP", breaks = 500)
+result
+plot(result, main = "Piecewise NHPP: Known Design Change",
+     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+```
+
+$\hat\beta$ drops from about 0.82 before the change to about 0.39 after it: the redesign sped up reliability growth.
+
+### Change Point Detection
+
+When the time of the change is unknown, or you want to check whether a change had any effect, leave out `breaks`. `rga()` then searches for the [change point]{.idx} [@Fasola2018]:
+
+```{r}
+result_auto <- rga(times, failures, model_type = "Piecewise NHPP")
+result_auto
+plot(result_auto, main = "Piecewise NHPP: Detected Change Point",
+     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+```
+
+The detected change point is at about 524 cumulative hours: the end of the test period in which the redesign was made. A detected change point that matches a known event is good evidence that the event changed the failure behavior.
+
+## Forecasting Growth {#sec-rt-forecast}
+
+Once a growth test is underway, [`predict_rga()`]{.idx} projects the cumulative number of failures beyond the end of the test, with confidence bounds. A [forecast]{.idx key="reliability growth!forecasting"} helps you decide whether to keep testing, and whether a target will be met by a program deadline.
+
+The controller growth test ended at 1500 cumulative hours with 9 failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:
+
+```{r}
+times    <- c(100, 200, 300, 400, 500)
+failures <- c(1, 2, 1, 3, 2)
+
+fit  <- rga(times, failures)
+pred <- predict_rga(fit, times = c(2000, 2500, 3000))
+pred
+plot(pred, main = "Crow-AMSAA Forecast",
+     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+```
+
+The model expects about 16 failures by 3000 hours, with 95% bounds of roughly 11 to 23. The bounds reflect the uncertainty in $\hat\lambda$ and $\hat\beta$, and they widen the further the forecast reaches past the data: a narrow band means the trend is well established; a wide one means more test time is needed before relying on the forecast. Forecast only past the end of the test. `predict_rga()` warns when asked for times inside it.
+
+::: {.callout-note}
+## Try It
+
+The third design's test ended at 3020 cumulative hours with 16 failures. Forecast its cumulative failures at 4000, 5000, and 6000 hours.
+
+You can also try this interactively in the *Forecast Failures* topic of the `rt()` tutorial.
+
+```{r}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+# fit  <- rga(times, failures)
+# pred <- predict_rga(fit, times = c(4000, 5000, 6000))
+```
+
+<details><summary>Solution</summary>
+```{r}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+fit  <- rga(times, failures)
+pred <- predict_rga(fit, times = c(4000, 5000, 6000))
+pred
+```
+
+About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about 7 more failures are expected in the next 3000 hours.
+</details>
+:::
+
+## Demonstration Tests {#sec-rt-demonstration}
+
+Growth testing improves the design; a **[reliability demonstration test (RDT)]{.idx key="reliability demonstration test"}** proves that it meets its target. A set of units runs for a fixed time; if no more than an allowed number fail, the target is demonstrated at the chosen confidence level. The required test time depends heavily on what you assume about the life distribution, here a Weibull with a known shape, so base that assumption on data from earlier tests or similar products.
+
+[`rdt()`]{.idx} calculates the required test time for a given sample size (or the sample size for a given test time). Suppose the target is 90% reliability at 1000 hours, demonstrated with 80% confidence on 10 controllers whose life follows a Weibull distribution with $\beta = 2$:
+
+```{r}
 plan <- rdt(
   target       = 0.90,   # target reliability
   mission_time = 1000,   # mission time (hours)
@@ -44,18 +284,19 @@ plan <- rdt(
   beta         = 2,      # assumed Weibull shape parameter
   n            = 10      # number of test units
 )
-print(plan)
+plan
 ```
 
-Each unit must be tested for approximately 1,236 hours without failure. If the test passes, we have demonstrated $R(1000) \geq 0.90$ with 80% confidence.
+Each controller must run for about 1236 hours without failure. If the test passes, $R(1000) \geq 0.90$ is demonstrated with 80% confidence.
 
 ::: {.callout-note}
 ## Try It
 
-Compare the required test time for sample sizes of 5, 10, and 20 units (keep all other parameters the same). What is the trade-off?
+Compare the required test time for 5, 10, and 20 controllers, keeping the other settings the same. How do the total unit-hours (units × test time) compare?
+
+You can also try this interactively in the *Plan a Demonstration Test* topic of the `rt()` tutorial.
 
 ```{r}
-# Vary n to see the effect on required test time
 for (n in c(5, 10, 20)) {
   # plan <- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80,
   #             beta = 2, n = n)
@@ -72,215 +313,7 @@ for (n in c(5, 10, 20)) {
 }
 ```
 
-More test units means shorter required test time per unit, but total test effort (n × T) stays roughly constant. Larger fleets reduce calendar time at the cost of more physical units.
-</details>
-:::
-
-## The Duane Model
-
-The **[Duane Model]{.idx key="Duane model"}** [@Duane1964] is one of the earliest and most widely used models for reliability growth. It is a log-log plot of cumulative MTBF vs cumulative time, where the MTBF is the total operating time divided by the number of failures up to that time.
-
-$$\text{CMTBF}(t) = K \cdot t^{\beta - 1}$$
-
-where $K > 0$ is a scale parameter estimated from the data and $\beta$ is the growth slope. The slope of the line on the log-log plot indicates the rate of reliability growth:
-
-| Slope ($\beta$) | Meaning |
-|:---:|---|
-| $> 1$ | Reliability improving (failure rate decreasing) |
-| $= 1$ | No change (stable) |
-| $< 1$ | Reliability worsening (failure rate increasing) |
-
-Plotting the Duane model for three beta values:
-
-```{r}
-t <- seq(1, 100, by = 0.1)
-
-# Three scenarios
-plot(log(t), log(0.1 * t^(1.5 - 1)), type = "l", col = "blue", lwd = 2,
-     xlab = "log(Cumulative Time)", ylab = "log(Cumulative MTBF)",
-     main = "Duane Plot: Three Reliability Growth Scenarios",
-     ylim = c(-4, 1))
-lines(log(t), log(0.1 * t^(1.0 - 1)), col = "red",       lwd = 2)
-lines(log(t), log(0.1 * t^(0.6 - 1)), col = "darkgreen", lwd = 2)
-legend("topleft",
-       legend = c("β = 1.5 (improving)", "β = 1.0 (stable)", "β = 0.6 (worsening)"),
-       col = c("blue", "red", "darkgreen"), lwd = 2)
-```
-
-### Fitting with ReliaGrowR
-
-```{r}
-times    <- c(100, 200, 300, 400, 500)
-failures <- c(1, 2, 1, 3, 2)
-
-fit <- duane(times, failures)
-plot(fit, main = "Duane Model Example",
-     xlab = "Cumulative Time", ylab = "Cumulative MTBF")
-```
-
-::: {.callout-note}
-## Try It
-
-A new system was tested and the following cumulative failure counts were recorded. Fit a Duane model and plot the result.
-
-```{r}
-times    <- c(200, 450, 750, 1100, 1500, 2000)
-failures <- c(3, 2, 2, 1, 1, 1)
-# fit <- duane(times, failures)
-# plot(fit)
-```
-
-<details><summary>Solution</summary>
-```{r}
-times    <- c(200, 450, 750, 1100, 1500, 2000)
-failures <- c(3, 2, 2, 1, 1, 1)
-fit <- duane(times, failures)
-plot(fit, main = "Duane Reliability Growth Plot",
-     xlab = "Cumulative Test Time", ylab = "Cumulative MTBF")
-```
-</details>
-:::
-
-::: {.callout-tip}
-## Review
-
-What does a Duane plot with a slope greater than 1 indicate?
-
-<details><summary>Answer</summary>
-The system's reliability is **improving**: the failure rate is decreasing over time.
-</details>
-:::
-
-## The Crow-AMSAA Model
-
-The **[Crow-AMSAA Model]{.idx key="Crow-AMSAA model"}** [@Crow1975] models cumulative failures vs cumulative time using a Non-Homogeneous Poisson Process (NHPP):
-
-$$N(t) = \lambda_0 \cdot t^{\beta}$$
-
-where $\lambda_0 > 0$ is the scale parameter and $\beta$ is the shape parameter.
-
-The shape parameter $\beta$ interpretation:
-
-| $\beta$ | Meaning |
-|:---:|---|
-| $> 1$ | Failures increasing (reliability worsening) |
-| $= 1$ | Constant rate (stable) |
-| $< 1$ | Failures decreasing (reliability improving) |
-
-::: {.callout-warning}
-## β Interpretation is Reversed Between Models
-
-The Crow-AMSAA $\beta$ means the **opposite** of the Duane $\beta$:
-
-- **Duane**: $\beta > 1$ = reliability *improving* (MTBF is rising).
-- **Crow-AMSAA**: $\beta > 1$ = reliability *worsening* (cumulative failures are accelerating).
-
-This reversal occurs because Duane plots MTBF (higher is better), while Crow-AMSAA plots cumulative failures (a lower slope means fewer failures, so *improving*). Always check which model produced your $\beta$ before interpreting the result.
-:::
-
-```{r}
-t <- seq(0.1, 100, by = 0.1)
-
-# Three beta scenarios for cumulative failures
-plot(t, 0.5 * t^0.6, type = "l", col = "blue", lwd = 2,
-     xlab = "Cumulative Time", ylab = "Cumulative Failures",
-     main = "Crow-AMSAA: Three Reliability Scenarios",
-     ylim = c(0, 20))
-lines(t, 0.5 * t^1.0, col = "red",       lwd = 2)
-lines(t, 0.5 * t^1.5, col = "darkgreen", lwd = 2)
-legend("topleft",
-       legend = c("β = 0.6 (improving)", "β = 1.0 (stable)", "β = 1.5 (worsening)"),
-       col = c("blue", "red", "darkgreen"), lwd = 2)
-```
-
-### Fitting with ReliaGrowR
-
-```{r}
-result <- rga(times, failures)
-plot(result, main = "Crow-AMSAA Model Example",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
-```
-
-::: {.callout-note}
-## Try It
-
-A development test recorded these cumulative failure counts. Use `rga()` with `model_type = "Crow-AMSAA"` to fit the model.
-
-```{r}
-times    <- c(50, 120, 220, 360, 530, 740, 1000)
-failures <- c(4, 3, 3, 2, 2, 1, 1)
-# fit <- rga(times, failures, model_type = "Crow-AMSAA")
-# plot(fit)
-```
-
-<details><summary>Solution</summary>
-```{r}
-times    <- c(50, 120, 220, 360, 530, 740, 1000)
-failures <- c(4, 3, 3, 2, 2, 1, 1)
-fit <- rga(times, failures, model_type = "Crow-AMSAA")
-plot(fit, main = "Crow-AMSAA Reliability Growth",
-     xlab = "Cumulative Test Time", ylab = "Cumulative Failures")
-```
-</details>
-:::
-
-### The Piecewise NHPP Model
-
-The **Piecewise NHPP** fits a separate Power Law to each segment of the time axis, separated by breakpoints. This is useful when a design change occurs during testing.
-
-$$N_i(t) = N(t_{i-1}) + \lambda_i (t - t_{i-1})^{\beta_i}, \quad t_{i-1} < t \leq t_i$$
-
-```{r}
-times    <- c(25, 55, 97, 146, 201, 268, 341, 423, 513, 609, 710, 820, 940, 1072, 1217)
-failures <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
-breaks   <- 500
-
-result <- rga(times, failures, model_type = "Piecewise NHPP", breaks = breaks)
-plot(result, main = "Piecewise NHPP Model",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
-```
-
-The two segments have different slopes; the first segment (pre-change) has a higher slope than the second (post-change), confirming the design change reduced the failure rate.
-
-### Change Point Detection
-
-Without a known breakpoint, `rga()` can detect the change point automatically:
-
-```{r}
-result_auto <- rga(times, failures, model_type = "Piecewise NHPP")
-plot(result_auto, main = "Piecewise NHPP with Change Point Detection",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
-```
-
-The automatically detected change point is near time 500, consistent with the known design change.
-
-## Forecasting Growth: `predict_rga()`
-
-Once a growth test is underway, `predict_rga()` projects cumulative failures beyond the current endpoint, useful for deciding whether to continue testing or whether a reliability target will be met by a program deadline.
-
-```{r}
-times    <- c(100, 200, 300, 400, 500)
-failures <- c(1, 2, 1, 3, 2)
-
-fit  <- rga(times, failures)
-pred <- predict_rga(fit, times = seq(600, 1000, by = 100))
-print(pred)
-```
-
-```{r}
-plot(pred, main = "Crow-AMSAA Forecast (600–1000 hrs)",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
-```
-
-The confidence band reflects the uncertainty in the Crow-AMSAA parameter estimates. A narrow band indicates the growth trend is well characterized; a wide band suggests more test time is needed.
-
-::: {.callout-tip}
-## Review
-
-The fitted model gives $\hat{\beta} < 1$. Is the system still improving at time 1,000?
-
-<details><summary>Answer</summary>
-Yes, for the Crow-AMSAA model, $\beta < 1$ means the cumulative failure rate is **decreasing** (the growth curve is concave), so reliability is still improving at time 1,000. Testing should continue until $\beta$ stabilizes near the growth target.
+The test time falls from about 1748 to 1236 to 874 hours, but the total unit-hours rise from about 8700 to 12,400 to 17,500. For a zero-failure Weibull test, $n \, T^{\beta}$ is fixed, so $T$ shrinks only as $n^{-1/\beta}$: with $\beta > 1$, more units shorten the calendar time but cost more total test effort.
 </details>
 :::
 
@@ -288,9 +321,9 @@ Yes, for the Crow-AMSAA model, $\beta < 1$ means the cumulative failure rate is 
 
 **Key takeaways:**
 
-- **Duane model**: log-log of MTBF vs time; positive slope ($\beta > 1$) = improving.
-- **Crow-AMSAA**: log of cumulative failures vs time; concave downward = improving ($\beta < 1$).
-- **Piecewise NHPP**: fits multiple segments; use when a known change occurs during testing.
-- **Forecasting**: `predict_rga()` projects cumulative failures with confidence bounds beyond the current test endpoint.
+- **Duane model**: cumulative MTBF against cumulative time on log-log axes; a positive slope ($\alpha > 0$) means reliability is improving.
+- **Crow-AMSAA model**: cumulative failures as an NHPP, $N(t) = \lambda t^{\beta}$; $\beta < 1$ means reliability is improving. The two models are linked by $\alpha = 1 - \beta$.
+- **Piecewise NHPP**: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.
+- **Forecasting**: `predict_rga()` projects cumulative failures past the end of the test, with bounds that widen with distance.
+- **Demonstration tests**: `rdt()` sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.
 - For accelerated life testing (Arrhenius, Power Law, relationship plots), see @sec-alt.
-

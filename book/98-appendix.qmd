@@ -86,7 +86,7 @@ plot(da)
 
 ## WeibullR.ALT
 
-Accelerated Life Testing (ALT): fit life-stress relationships such as Arrhenius, Power Law, and Eyring to multi-stress datasets.
+Accelerated Life Testing (ALT): fit Arrhenius (temperature) and Power Law (non-thermal stress) life-stress relationships to data from tests at several stress levels.
 
 ```{r}
 #| eval: false
