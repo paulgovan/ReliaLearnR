@@ -40,7 +40,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/helpers.html">Helper Functions</a></li>
+<li><a class="dropdown-item" href="articles/about.html">About ReliaLearnR</a></li>
+    <li><a class="dropdown-item" href="articles/helpers.html">Helper Functions</a></li>
   </ul>
 </li>
 <li class="nav-item dropdown">
@@ -91,56 +92,136 @@
 <p>ReliaLearnR is designed for students and professionals who are interested in learning the fundamentals of reliability analysis. No prior experience is required, but a basic understanding of R and statistics is helpful. For a complete beginners’ guide to R, check out the resources at <a href="https://education.rstudio.com/learn/beginner/" class="external-link uri">https://education.rstudio.com/learn/beginner/</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
+<h2 id="where-to-start">Where to Start<a class="anchor" aria-label="anchor" href="#where-to-start"></a>
 </h2>
-<p>The package includes five interactive learning modules. To launch the modules, load the package and call the respective function:</p>
-<ul>
-<li>
-<code><a href="reference/ram.html">ram()</a></code> - A quick reference for common Reliability, Availability, and Maintainability (RAM) concepts</li>
-<li>
-<code><a href="reference/rbd.html">rbd()</a></code> - An introduction to Reliability Block Diagrams</li>
-<li>
-<code><a href="reference/lda.html">lda()</a></code> - An introduction to Life Data Analysis</li>
-<li>
-<code><a href="reference/rt.html">rt()</a></code> - An introduction to Reliability Testing</li>
-<li>
-<code><a href="reference/rs.html">rs()</a></code> - An introduction to Repairable Systems Analysis</li>
-</ul>
-<p>The modules can also be accessed in a browser at <a href="https://paulgovan.shinyapps.io/RAMAnalysis/" class="external-link">paulgovan.shinyapps.io/RAMAnalysis/</a>, <a href="https://govan.shinyapps.io/ReliabilityBlocks/" class="external-link">govan.shinyapps.io/ReliabilityBlocks/</a> <a href="https://paulgovan.shinyapps.io/LifeDataAnalysis/" class="external-link">paulgovan.shinyapps.io/LifeDataAnalysis/</a> and <a href="https://paulgovan.shinyapps.io/ReliabilityTesting/" class="external-link">paulgovan.shinyapps.io/ReliabilityTesting/</a>, <a href="https://govan.shinyapps.io/RepairableSystems/" class="external-link">govan.shinyapps.io/RepairableSystems/</a></p>
-<p><img src="https://github.com/paulgovan/ReliaLearnR/blob/master/inst/paper/ReliaLearnR.png?raw=true"><!-- --></p>
-<p>The package also includes several helper functions for common RAM calculations. These functions can be used independently of the learning modules:</p>
-<ul>
-<li>
-<code><a href="reference/rel.html">rel()</a></code> - reliability function</li>
-<li>
-<code><a href="reference/avail.html">avail()</a></code> - availability function</li>
-<li>
-<code><a href="reference/mttf.html">mttf()</a></code> - mean time to failure</li>
-<li>
-<code><a href="reference/mtbf.html">mtbf()</a></code> - mean time between failure</li>
-<li>
-<code><a href="reference/fr.html">fr()</a></code> - failure rate</li>
-</ul>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>If you want to…</th>
+<th>Go to</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+<strong>Learn</strong> reliability analysis step by step</td>
+<td>The <a href="#tutorials">interactive tutorials</a> below</td>
+</tr>
+<tr>
+<td>
+<strong>Compute</strong> a RAM metric such as availability or MTBF</td>
+<td>The <a href="https://paulgovan.github.io/ReliaLearnR/articles/helpers.html">helper functions article</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Look up</strong> a function and its arguments</td>
+<td>The <a href="https://paulgovan.github.io/ReliaLearnR/reference/">function reference</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Understand</strong> the theory behind the methods</td>
+<td>The <a href="https://paulgovan.github.io/ReliaLearnR/book/">companion book</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="tutorials">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials"></a>
+</h2>
+<p>The package includes five interactive tutorials. Each one was originally taught as a 1–2 hour workshop and can be worked through at your own pace. They are listed in the recommended order. Launch one from R, or open it in a browser without installing anything:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Tutorial</th>
+<th>Launch in R</th>
+<th>Open in a browser</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Reliability, Availability, and Maintainability (RAM)</td>
+<td><code><a href="reference/ram.html">ram()</a></code></td>
+<td><a href="https://paulgovan.shinyapps.io/RAMAnalysis/" class="external-link">RAMAnalysis</a></td>
+</tr>
+<tr>
+<td>Reliability Block Diagrams</td>
+<td><code><a href="reference/rbd.html">rbd()</a></code></td>
+<td><a href="https://govan.shinyapps.io/ReliabilityBlocks/" class="external-link">ReliabilityBlocks</a></td>
+</tr>
+<tr>
+<td>Life Data Analysis</td>
+<td><code><a href="reference/lda.html">lda()</a></code></td>
+<td><a href="https://paulgovan.shinyapps.io/LifeDataAnalysis/" class="external-link">LifeDataAnalysis</a></td>
+</tr>
+<tr>
+<td>Reliability Testing</td>
+<td><code><a href="reference/rt.html">rt()</a></code></td>
+<td><a href="https://paulgovan.shinyapps.io/ReliabilityTesting/" class="external-link">ReliabilityTesting</a></td>
+</tr>
+<tr>
+<td>Repairable Systems Analysis</td>
+<td><code><a href="reference/rs.html">rs()</a></code></td>
+<td><a href="https://govan.shinyapps.io/RepairableSystems/" class="external-link">RepairableSystems</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://paulgovan.github.io/ReliaLearnR/">ReliaLearnR</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/ram.html">ram</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="https://github.com/paulgovan/ReliaLearnR/blob/master/inst/paper/ReliaLearnR.png?raw=true" alt="Screenshot of the Life Data Analysis tutorial showing its topic list and learning objectives"><!-- --></p>
+</div>
+<div class="section level2">
+<h2 id="helper-functions">Helper Functions<a class="anchor" aria-label="anchor" href="#helper-functions"></a>
+</h2>
+<p>The package also exports five functions for common RAM calculations, which can be used independently of the tutorials:</p>
+<table class="table">
+<thead><tr>
+<th>Function</th>
+<th>Computes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code><a href="reference/rel.html">rel()</a></code></td>
+<td>Reliability: 1 − outage time / total time</td>
+</tr>
+<tr>
+<td><code><a href="reference/avail.html">avail()</a></code></td>
+<td>Availability: 1 − unavailable time / total time</td>
+</tr>
+<tr>
+<td><code><a href="reference/mttf.html">mttf()</a></code></td>
+<td>Mean time to failure: total time / failures</td>
+</tr>
+<tr>
+<td><code><a href="reference/mtbf.html">mtbf()</a></code></td>
+<td>Mean time between failures: total time / failures</td>
+</tr>
+<tr>
+<td><code><a href="reference/fr.html">fr()</a></code></td>
+<td>Failure rate: failures / total time</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://paulgovan.github.io/ReliaLearnR/reference/">function reference</a> for arguments and return values.</p>
 </div>
 <div class="section level2">
 <h2 id="companion-book">Companion Book<a class="anchor" aria-label="anchor" href="#companion-book"></a>
 </h2>
-<p>A static companion reference book is available alongside the interactive tutorials. It covers the same material in a readable, searchable, and printable format, with additional chapters on interactive visualization with <a href="https://CRAN.R-project.org/package=ReliaPlotR" class="external-link">ReliaPlotR</a> and the web-based app <a href="https://CRAN.R-project.org/package=ReliaShiny" class="external-link">ReliaShiny</a>.</p>
-<p>📖 <strong><a href="https://paulgovan.github.io/ReliaLearnR/book/">Read the Companion Book</a></strong></p>
-<p>The book source lives in the <code>book/</code> directory of this repository and is rendered automatically on every push to <code>main</code>.</p>
+<p><em><a href="https://paulgovan.github.io/ReliaLearnR/book/">Reliability Analysis with R: A Companion Guide</a></em> explains the concepts behind each tutorial in a readable, searchable, and printable format. It also has chapters on interactive plots with <a href="https://CRAN.R-project.org/package=ReliaPlotR" class="external-link">ReliaPlotR</a>, point-and-click analysis with <a href="https://CRAN.R-project.org/package=ReliaShiny" class="external-link">ReliaShiny</a>, reproducible reports with Quarto, and AI-assisted analysis with MCP.</p>
+<p>The book source lives in the <code>book/</code> directory of this repository and is rendered automatically on every push to <code>master</code>.</p>
 </div>
 <div class="section level2">
-<h2 id="design">Design<a class="anchor" aria-label="anchor" href="#design"></a>
+<h2 id="about">About<a class="anchor" aria-label="anchor" href="#about"></a>
 </h2>
-<p>The learning modules are designed to be interactive and engaging, with a focus on practical applications. Each module includes a mix of instructional content, code examples, and exercises to reinforce learning. The modules are self-paced, allowing learners to progress at their own speed.</p>
-<p>The original learning modules were provided in a series of workshops, where each workshop covered a specific module over a 1-2 hour period. These workshops were designed to be completed in a classroom setting with an instructor. The current version of the modules has been adapted for self-paced learning, but they can still be used in a classroom setting with an instructor.</p>
-<p>To adopt the modules for classroom use, instructors can either access them via the project website or install the package and use the functions directly. Instructors can also modify the modules to fit their specific needs, as the source code is available on the project repository.</p>
-</div>
-<div class="section level2">
-<h2 id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a>
-</h2>
-<p>This project began as an effort to build upon a reliability program developed at a major technology company. The original program proved to provide a strong foundation, providing a structured learning opportunity that helped many early-career professionals understand and apply the fundamental concepts of reliability engineering. Over time, however, the proprietary nature of the program limited accessibility and adaptability.</p>
-<p>Recognizing the importance of keeping reliability learning both relevant and accessible, this project was initiated to create an open-source framework for teaching reliability analysis. By leveraging this framework, this project aims to reach a broader audience, encourage collaboration, and ensure that learning resources can evolve as needs and priorities change.</p>
+<p>To learn how the tutorials are designed, how to use them in a classroom, and why the project was started, see <a href="https://paulgovan.github.io/ReliaLearnR/articles/about.html">About ReliaLearnR</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>

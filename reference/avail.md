@@ -1,8 +1,9 @@
-# Availability (1 - unavailability / total)
+# Availability from unavailable time
 
-Availability is the proportion of time a system is in a functioning
-condition. This function computes availability given unavailable times
-and total times.
+Computes availability as one minus the fraction of total time the item
+was unavailable: `1 - sum(unavailTime) / sum(totalTime)`, clamped to the
+range 0 to 1. Unavailable time includes both forced outages and planned
+maintenance.
 
 ## Usage
 
@@ -23,7 +24,22 @@ avail(unavailTime, totalTime)
 
 ## Value
 
-Numeric scalar: availability for the period (between 0 and 1).
+Numeric scalar between 0 and 1.
+
+## Details
+
+Vector inputs are summed before dividing, so the result is the
+availability of the combined period. Inputs must be non-negative and
+contain no `NA` values, and vectors must have the same length unless one
+is a scalar. An error is raised if `sum(totalTime)` is zero.
+
+## See also
+
+Other ram-helpers:
+[`fr()`](https://paulgovan.github.io/ReliaLearnR/reference/fr.md),
+[`mtbf()`](https://paulgovan.github.io/ReliaLearnR/reference/mtbf.md),
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md),
+[`rel()`](https://paulgovan.github.io/ReliaLearnR/reference/rel.md)
 
 ## Examples
 

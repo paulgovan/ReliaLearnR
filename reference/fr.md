@@ -1,8 +1,7 @@
 # Failure rate (lambda)
 
-Failure rate is the frequency with which an engineered system or
-component fails, expressed in failures per unit of time. This function
-computes failure rate given failure counts and total operating times.
+Computes the failure rate as the number of failures per unit of
+operating time: `sum(failures) / sum(totalTime)`.
 
 ## Usage
 
@@ -22,7 +21,21 @@ fr(failures, totalTime)
 
 ## Value
 
-Numeric scalar: failures per unit time (failures / totalTime).
+Numeric scalar: failures per unit of `totalTime`.
+
+## Details
+
+Inputs must be non-negative and contain no `NA` values, and vectors must
+have the same length unless one is a scalar. An error is raised if
+`sum(totalTime)` is zero. Zero failures gives a rate of 0.
+
+## See also
+
+Other ram-helpers:
+[`avail()`](https://paulgovan.github.io/ReliaLearnR/reference/avail.md),
+[`mtbf()`](https://paulgovan.github.io/ReliaLearnR/reference/mtbf.md),
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md),
+[`rel()`](https://paulgovan.github.io/ReliaLearnR/reference/rel.md)
 
 ## Examples
 

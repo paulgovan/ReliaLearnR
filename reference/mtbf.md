@@ -1,9 +1,8 @@
-# Mean Time Between Failures (MTBF) for repairable items.
+# Mean time between failures (MTBF)
 
-MTBF = total operating time / number of failures. The MTBF is the
-expected time between consecutive failures. It is commonly used for
-repairable items. The behavior is the same as mttf here; keep separate
-name for semantic clarity.
+Computes the mean time between failures of a repairable item as total
+operating time divided by the number of failures:
+`sum(totalTime) / sum(failures)`.
 
 ## Usage
 
@@ -23,8 +22,26 @@ mtbf(failures, totalTime)
 
 ## Value
 
-Numeric scalar: MTBF. If number of failures is zero, returns Inf (with a
-warning).
+Numeric scalar: MTBF, in the units of `totalTime`. If there are no
+failures, returns `Inf` with a warning.
+
+## Details
+
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md)
+uses the same calculation. Use `mtbf()` for repairable items, which are
+restored to service after each failure, and
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md)
+for non-repairable items. Inputs must be non-negative and contain no
+`NA` values, and vectors must have the same length unless one is a
+scalar. An error is raised if `sum(totalTime)` is zero.
+
+## See also
+
+Other ram-helpers:
+[`avail()`](https://paulgovan.github.io/ReliaLearnR/reference/avail.md),
+[`fr()`](https://paulgovan.github.io/ReliaLearnR/reference/fr.md),
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md),
+[`rel()`](https://paulgovan.github.io/ReliaLearnR/reference/rel.md)
 
 ## Examples
 

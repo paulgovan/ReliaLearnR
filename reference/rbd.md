@@ -1,9 +1,8 @@
 # Launch the Reliability Block Diagram Tutorial
 
-This function launches an interactive tutorial on Reliability Block
-Diagrams and system reliability, covering series, parallel, mixed, and
-k-out-of-n configurations as well as an introduction to Fault Tree
-Analysis.
+Starts the interactive tutorial on Reliability Block Diagrams and system
+reliability with
+[`learnr::run_tutorial()`](https://pkgs.rstudio.com/learnr/reference/run_tutorial.html).
 
 ## Usage
 
@@ -15,9 +14,29 @@ rbd()
 
 This function does not return a value.
 
+## Details
+
+**Covers:** series, parallel, mixed, and k-out-of-n systems, system
+MTTF, an introduction to Fault Tree Analysis, and a worked case study.
+
+**Assumes:** basic R and the component reliability concepts from
+[`ram()`](https://paulgovan.github.io/ReliaLearnR/reference/ram.md).
+
+**Length:** about 1-2 hours.
+
+The tutorial can also be opened in a browser without installing R:
+<https://govan.shinyapps.io/ReliabilityBlocks/>.
+
 ## See also
 
-<https://paulgovan.github.io/ReliaLearnR/>
+The companion book chapter:
+<https://paulgovan.github.io/ReliaLearnR/book/02-rbd.html>
+
+Other tutorials:
+[`lda()`](https://paulgovan.github.io/ReliaLearnR/reference/lda.md),
+[`ram()`](https://paulgovan.github.io/ReliaLearnR/reference/ram.md),
+[`rs()`](https://paulgovan.github.io/ReliaLearnR/reference/rs.md),
+[`rt()`](https://paulgovan.github.io/ReliaLearnR/reference/rt.md)
 
 ## Examples
 

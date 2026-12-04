@@ -1,9 +1,8 @@
-# Reliability (1 - outage / total)
+# Reliability from outage time
 
-Reliability is the probability that an item will perform its intended
-function without failure over a specified period under stated
-conditions. This function computes reliability given outage times and
-total times.
+Computes reliability as one minus the fraction of total time spent in
+forced outage: `1 - sum(outageTime) / sum(totalTime)`, clamped to the
+range 0 to 1.
 
 ## Usage
 
@@ -24,7 +23,22 @@ rel(outageTime, totalTime)
 
 ## Value
 
-Numeric scalar: reliability for the period (between 0 and 1).
+Numeric scalar between 0 and 1.
+
+## Details
+
+Vector inputs are summed before dividing, so the result is the
+reliability of the combined period. Inputs must be non-negative and
+contain no `NA` values, and vectors must have the same length unless one
+is a scalar. An error is raised if `sum(totalTime)` is zero.
+
+## See also
+
+Other ram-helpers:
+[`avail()`](https://paulgovan.github.io/ReliaLearnR/reference/avail.md),
+[`fr()`](https://paulgovan.github.io/ReliaLearnR/reference/fr.md),
+[`mtbf()`](https://paulgovan.github.io/ReliaLearnR/reference/mtbf.md),
+[`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.md)
 
 ## Examples
 
