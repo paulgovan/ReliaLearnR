@@ -7,7 +7,7 @@ prefer-html: true
 if (!knitr::is_html_output(excludes = "epub")) knitr::opts_chunk$set(eval = FALSE)
 ```
 
-# Interactive Plots with ReliaPlotR {#sec-reliaplotr}
+# How to Create Interactive Plots with ReliaPlotR {#sec-reliaplotr}
 
 ::: {.content-visible unless-format="html"}
 ::: {.callout-note}
@@ -16,11 +16,9 @@ This chapter produces interactive **plotly** charts that require a web browser. 
 :::
 :::
 
-## Introduction
+This guide shows how to turn a fitted reliability model into an [interactive plot]{.idx} with hover tooltips, zoom and pan controls, and a download button, using [ReliaPlotR]{.idx} [@ReliaPlotR]. It assumes you can already fit the models in @sec-lda, @sec-rt, @sec-alt, and @sec-rs. For when to use interactive rather than static plots, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
-The previous chapters produce static base-R plots. **ReliaPlotR** [@ReliaPlotR] is a companion package that turns those same fitted model objects into *interactive* plotly charts, with hover tooltips, zoom/pan controls, and built-in download buttons, without requiring you to change how you fit your models.
-
-The API follows a single convention: pass the fitted object from `WeibullR`, `ReliaGrowR`, or `WeibullR.ALT` directly to the corresponding `plotly_*` function. The complete function map:
+Every ReliaPlotR function follows the same pattern: fit the model with `WeibullR`, `ReliaGrowR`, or `WeibullR.ALT` as usual, then pass the fitted object to the matching `plotly_*` function. Each function returns a standard [plotly]{.idx} object.
 
 | Function | Input object | Source package | Chapter |
 |---|---|---|:---:|
@@ -34,7 +32,7 @@ The API follows a single convention: pass the fitted object from `WeibullR`, `Re
 | `plotly_mcf()` | `mcf` | ReliaGrowR | @sec-rs |
 | `plotly_exposure()` | `exposure` | ReliaGrowR | @sec-rs |
 
-## Installation
+## Install and Load the Packages {#sec-reliaplotr-install}
 
 ```{r}
 #| eval: false
@@ -51,13 +49,13 @@ library(WeibullR.ALT)
 
 ReliaPlotR is available on CRAN: <https://CRAN.R-project.org/package=ReliaPlotR>
 
-## Life Data Analysis Plots
+## Plot Life Data Analysis Results {#sec-reliaplotr-lda}
 
 These functions accept the `wblr` objects produced by `WeibullR`, exactly as shown in @sec-lda. No reformatting needed.
 
 ### Weibull Probability Plot: `plotly_wblr()`
 
-Pass any fitted `wblr` object (or a list of objects for overlays):
+To plot a [Weibull probability plot]{.idx}, pass any fitted `wblr` object, or a list of objects for overlays, to [`plotly_wblr()`]{.idx}:
 
 ```{r}
 #| label: fig-wblr-single
@@ -70,7 +68,7 @@ plotly_wblr(obj, fitCol = "blue", confCol = "blue",
 
 Hover over any point to read off its exact time and cumulative probability. The results table (β, η, Anderson-Darling) appears in the lower right.
 
-Including suspensions:
+To show [suspensions]{.idx} on the plot, pass them with `susp`:
 
 ```{r}
 #| label: fig-wblr-susp
@@ -96,7 +94,7 @@ plotly_wblr(list(obj1, obj2),
 
 ### Contour Plot: `plotly_contour()`
 
-Pass a `wblr` object fitted with likelihood-ratio bounds (`method.conf = "lrb"`):
+To plot the [contour plot]{.idx} of the joint confidence region for $\beta$ and $\eta$, pass a `wblr` object fitted with likelihood-ratio bounds (`method.conf = "lrb"`) to [`plotly_contour()`]{.idx}:
 
 ```{r}
 #| label: fig-contour
@@ -108,7 +106,7 @@ plotly_contour(obj_lrb,
                xlab = "Eta (η)", ylab = "Beta (β)")
 ```
 
-Hover to read off any (η, β) combination inside the confidence region. Overlaying multiple contours:
+Hover to read off any (η, β) combination inside the confidence region. To compare [competing failure modes]{.idx}, overlay their contours by passing a list:
 
 ```{r}
 #| label: fig-contour-multi
@@ -134,11 +132,13 @@ plotly_contour(list(c1, c2, c3),
                main = "Contour Comparison: Three Failure Modes")
 ```
 
-## Reliability Growth Plots
+## Plot Reliability Growth Results {#sec-reliaplotr-rga}
 
 These functions accept fitted objects from `ReliaGrowR`, the same objects plotted in @sec-rt.
 
 ### Duane Plot: `plotly_duane()`
+
+Pass a fitted [Duane model]{.idx} to [`plotly_duane()`]{.idx}:
 
 ```{r}
 #| label: fig-duane
@@ -155,6 +155,8 @@ plotly_duane(fit_duane,
 
 ### Crow-AMSAA Plot: `plotly_rga()`
 
+Pass a fitted [Crow-AMSAA model]{.idx} to [`plotly_rga()`]{.idx}:
+
 ```{r}
 #| label: fig-rga
 #| fig-cap: "Interactive Crow-AMSAA cumulative failures plot"
@@ -167,11 +169,13 @@ plotly_rga(fit_rga,
 
 Hover over any data point to read the exact cumulative time and failure count. The fitted curve and confidence bounds can be toggled via the legend.
 
-## Accelerated Life Testing Plots
+## Plot Accelerated Life Testing Results {#sec-reliaplotr-alt}
 
-These functions accept `alt.make()` and `alt.fit()` objects from `WeibullR.ALT`; see @sec-alt.
+These functions accept `alt.parallel()` and `alt.fit()` objects from `WeibullR.ALT`; see @sec-alt.
 
 ### ALT Probability Plot: `plotly_alt()`
+
+Parallelize the [accelerated life testing]{.idx} model with `alt.parallel()`, then pass it to [`plotly_alt()`]{.idx}. This example uses the [Arrhenius model]{.idx} for temperature stress:
 
 ```{r}
 #| label: fig-alt
@@ -196,6 +200,8 @@ Each color represents a different temperature level. Hover to inspect unreliabil
 
 ### Life-Stress Relationship Plot: `plotly_rel()`
 
+To plot the [life-stress relationship]{.idx}, fit the parallelized object with `alt.fit()` and pass the result to [`plotly_rel()`]{.idx}:
+
 ```{r}
 #| label: fig-rel
 #| fig-cap: "Interactive life-stress relationship plot (Arrhenius-Lognormal)"
@@ -210,7 +216,7 @@ Each line represents a percentile of the failure distribution (P10, P63.2, P90, 
 
 ### Power Law–Weibull ALT Plots
 
-The Power Law model applies to non-thermal stress (voltage, load, pressure). Here, electrical insulating fluids are tested at seven voltage levels (Nelson Table 3.1; see @sec-alt):
+For non-thermal stress such as voltage, load, or pressure, use the [Power Law model]{.idx} in the same way. Here, electrical insulating fluids are tested at seven voltage levels (Nelson Table 3.1; see @sec-alt):
 
 ```{r}
 #| label: fig-alt-weibull
@@ -244,11 +250,13 @@ plotly_rel(pwrrobj,
            ylab = "Time to Failure")
 ```
 
-## Repairable Systems Plots
+## Plot Repairable Systems Results {#sec-reliaplotr-rs}
 
-These functions accept the fitted objects from `ReliaGrowR`, the same objects produced in @sec-rs. The section introduces the `pump_data` fleet dataset first via the non-parametric tools, then uses the same data for the parametric NHPP fit.
+These functions accept the fitted objects from `ReliaGrowR`, the same objects produced in @sec-rs. All three examples use the same `pump_data` fleet dataset.
 
 ### Exposure Plot: `plotly_exposure()`
+
+Compute the fleet [exposure]{.idx} with `exposure()` and pass the result to [`plotly_exposure()`]{.idx}:
 
 ```{r}
 #| label: fig-exposure
@@ -270,6 +278,8 @@ plotly_exposure(exp_result,
 
 ### MCF Plot: `plotly_mcf()`
 
+Estimate the [Mean Cumulative Function]{.idx} with `mcf()`, giving each system's end-of-observation time, and pass the result to [`plotly_mcf()`]{.idx}:
+
 ```{r}
 #| label: fig-mcf
 #| fig-cap: "Interactive Mean Cumulative Function plot with confidence bounds"
@@ -285,7 +295,7 @@ plotly_mcf(mcf_result,
 
 ### NHPP Plot: `plotly_nhpp()`
 
-The parametric Crow-AMSAA fit uses the same `pump_data` fleet; individual failure times are extracted and sorted across all systems:
+To plot a parametric [NHPP]{.idx} fit, pool and sort the failure times across all systems, fit them with `nhpp()`, and pass the result to [`plotly_nhpp()`]{.idx}:
 
 ```{r}
 #| label: fig-nhpp
@@ -299,11 +309,11 @@ plotly_nhpp(fit_nhpp,
             ylab = "Cumulative Failures")
 ```
 
-## Embedding in Reports and Dashboards
+## Embed Plots in Reports and Dashboards {#sec-reliaplotr-embed}
 
-ReliaPlotR outputs are standard `plotly` objects and embed natively in:
+ReliaPlotR outputs are standard `plotly` objects, so they embed directly in documents and apps.
 
-**Quarto / R Markdown**: interactive widgets in HTML output, static fallback in PDF:
+**In a [Quarto]{.idx} or R Markdown document**, call the function in a code chunk. HTML output gets the interactive widget; see @sec-quarto for building the report itself:
 
 ````markdown
 ```{{r}}
@@ -315,7 +325,7 @@ plotly_wblr(obj)
 ```
 ````
 
-**Shiny**: use `plotlyOutput()` / `renderPlotly()`:
+**In a [Shiny]{.idx} app**, use `plotlyOutput()` in the UI and `renderPlotly()` in the server:
 
 ```{r}
 #| eval: false
@@ -336,16 +346,9 @@ server <- function(input, output) {
 shinyApp(ui, server)
 ```
 
-## When to Use ReliaPlotR
-
-| Use ReliaPlotR when... | Use base WeibullR / ReliaGrowR plots when... |
-|---|---|
-| Delivering results to non-R stakeholders | Running quick exploratory analysis in a script |
-| Embedding in an HTML report or dashboard | Generating PDF / print output directly |
-| Stakeholders need to hover and inspect points | Batch-processing many analyses |
-| Presenting in a web browser or Shiny app | Working in a non-HTML environment |
-
 ## Getting Help
+
+All nine functions accept the same customization arguments for titles, axis labels, colors, and grid lines.
 
 ```{r}
 #| eval: false
@@ -353,7 +356,3 @@ help(package = "ReliaPlotR")
 ```
 
 - CRAN page: <https://CRAN.R-project.org/package=ReliaPlotR>
-
-## Summary
-
-ReliaPlotR wraps every major fitted object in the ReliaLearnR ecosystem, including `wblr`, `duane`, `rga`, `nhpp`, `mcf`, `exposure`, `alt.make`, and `alt.fit`, in an interactive plotly chart. The pattern is consistent: fit your model with WeibullR, ReliaGrowR, or WeibullR.ALT as usual, then pass the result to the corresponding `plotly_*` function. All nine functions support the same customization arguments (titles, axis labels, colors, grid control) and return standard plotly objects compatible with Quarto, R Markdown, and Shiny.

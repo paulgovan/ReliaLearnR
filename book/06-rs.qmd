@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of non-repairable components, **Repairable Systems Analysis** [@Ascher1984; @Meeker1998] models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the `ReliaGrowR` tools for fitting models, computing fleet-level exposure, and estimating the Mean Cumulative Function.
+Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of non-repairable components, **[Repairable Systems Analysis]{.idx key="repairable systems"}** [@Ascher1984; @Meeker1998] models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the `ReliaGrowR` tools for fitting models, computing fleet-level exposure, and estimating the Mean Cumulative Function.
 
 ## Learning Objectives
 
@@ -55,7 +55,7 @@ The HPP is appropriate when failures occur at random with no trend.
 
 ### Non-Homogeneous Poisson Process (NHPP)
 
-The **NHPP** allows the intensity function to change with time:
+The **[NHPP]{.idx}** allows the intensity function to change with time:
 
 $$\rho(t) = \frac{d\Lambda(t)}{dt}$$
 
@@ -121,7 +121,7 @@ A repairable system is observed to have an increasing failure rate over time. Wh
 
 ## Exposure Analysis
 
-When analyzing a *fleet*, individual units enter and leave observation at different times. **Exposure** is the total operating time accumulated across all units currently at risk.
+When analyzing a *fleet*, individual units enter and leave observation at different times. **[Exposure]{.idx key="exposure"}** is the total operating time accumulated across all units currently at risk.
 
 The `exposure()` function computes:
 - **Cumulative exposure**: total system-time at risk up to each event time.
@@ -154,7 +154,7 @@ Without normalizing by exposure, a system observed for twice as long will appear
 
 ## Mean Cumulative Function
 
-The **Mean Cumulative Function (MCF)** is a non-parametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.
+The **[Mean Cumulative Function (MCF)]{.idx key="Mean Cumulative Function"}** is a non-parametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.
 
 The **Nelson-Aalen estimator** is a non-parametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):
 

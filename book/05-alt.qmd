@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**Accelerated Life Testing (ALT)** [@Meeker1998; @Nelson1990] subjects products to elevated stress levels: temperature, voltage, mechanical load, humidity; to induce failures more quickly than would occur under normal operating conditions. The acceleration relationship is then used to translate accelerated-test results into normal-use life predictions.
+**[Accelerated Life Testing (ALT)]{.idx key="accelerated life testing"}** [@Meeker1998; @Nelson1990] subjects products to elevated stress levels: temperature, voltage, mechanical load, humidity; to induce failures more quickly than would occur under normal operating conditions. The acceleration relationship is then used to translate accelerated-test results into normal-use life predictions.
 
 This approach is essential when products are designed for long service lives (years or decades), making it impractical to wait for failures at use conditions. ALT compresses that time by running tests at higher stress, then mathematically projecting back to the use environment.
 
@@ -45,7 +45,7 @@ An AF of 5 means the product fails five times faster under test stress: a 10,000
 
 ## The Arrhenius Model
 
-The **Arrhenius Model** describes the relationship between temperature and reaction rate, which maps directly to material degradation and failure:
+The **[Arrhenius Model]{.idx key="Arrhenius model"}** describes the relationship between temperature and reaction rate, which maps directly to material degradation and failure:
 
 $$AF = \exp\left(\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right)$$
 
@@ -129,7 +129,7 @@ cat("Acceleration Factor:", round(AF, 1), "\n")
 
 ## The Power Law Model
 
-The **Power Law Model** describes how a product's life is affected by non-thermal stresses (voltage, mechanical load, pressure):
+The **[Power Law Model]{.idx key="Power Law model"}** describes how a product's life is affected by non-thermal stresses (voltage, mechanical load, pressure):
 
 $$AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}$$
 
@@ -177,7 +177,7 @@ With parallel slopes, the relationship between stress and life can be characteri
 
 ## Relationship Plots
 
-The **relationship plot** shows how life changes as stress increases (log-linear, stress on x-axis, log-life on y-axis). The slope characterizes the sensitivity of life to stress:
+The **[relationship plot]{.idx key="life-stress relationship"}** shows how life changes as stress increases (log-linear, stress on x-axis, log-life on y-axis). The slope characterizes the sensitivity of life to stress:
 
 - **Negative slope**: higher stress → shorter life (typical).
 - **Flat slope**: stress has little effect.

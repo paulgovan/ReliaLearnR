@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**Reliability Growth Analysis (RGA)** monitors and improves reliability over time by analyzing failure data collected during testing. It identifies trends in the failure rate, confirming whether corrective actions are having the intended effect.
+**[Reliability Growth Analysis (RGA)]{.idx key="reliability growth"}** monitors and improves reliability over time by analyzing failure data collected during testing. It identifies trends in the failure rate, confirming whether corrective actions are having the intended effect.
 
 ## Learning Objectives
 
@@ -78,7 +78,7 @@ More test units means shorter required test time per unit, but total test effort
 
 ## The Duane Model
 
-The **Duane Model** [@Duane1964] is one of the earliest and most widely used models for reliability growth. It is a log-log plot of cumulative MTBF vs cumulative time, where the MTBF is the total operating time divided by the number of failures up to that time.
+The **[Duane Model]{.idx key="Duane model"}** [@Duane1964] is one of the earliest and most widely used models for reliability growth. It is a log-log plot of cumulative MTBF vs cumulative time, where the MTBF is the total operating time divided by the number of failures up to that time.
 
 $$\text{CMTBF}(t) = K \cdot t^{\beta - 1}$$
 
@@ -153,7 +153,7 @@ The system's reliability is **improving**: the failure rate is decreasing over t
 
 ## The Crow-AMSAA Model
 
-The **Crow-AMSAA Model** [@Crow1975] models cumulative failures vs cumulative time using a Non-Homogeneous Poisson Process (NHPP):
+The **[Crow-AMSAA Model]{.idx key="Crow-AMSAA model"}** [@Crow1975] models cumulative failures vs cumulative time using a Non-Homogeneous Poisson Process (NHPP):
 
 $$N(t) = \lambda_0 \cdot t^{\beta}$$
 
