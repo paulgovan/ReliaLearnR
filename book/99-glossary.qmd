@@ -20,7 +20,7 @@ A quick-reference guide to the key symbols and formulas used throughout this boo
 | $k$ | Boltzmann constant | $8.617 \times 10^{-5}$ eV/K | @sec-alt |
 | $n$ | Stress exponent | Sensitivity of life to non-thermal stress (Power Law) | @sec-alt |
 | $t_0$ | Failure-free period | Minimum time before any failure can occur (3-parameter Weibull) | @sec-lda |
-| AD | Anderson-Darling statistic | Goodness-of-fit measure; lower values indicate a better fit | @sec-lda |
+| $r^2$ | Coefficient of determination | Goodness of fit for rank regression (MRR); closer to 1 indicates a better fit | @sec-lda |
 | MCF | Mean Cumulative Function | Expected cumulative failures per system over time (non-parametric) | @sec-rs |
 | $\beta_{\text{CCF}}$ | CCF beta-factor | Fraction of total failure rate attributable to common cause failures | @sec-rbd |
 

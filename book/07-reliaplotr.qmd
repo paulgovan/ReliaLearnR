@@ -66,7 +66,7 @@ plotly_wblr(obj, fitCol = "blue", confCol = "blue",
             main = "Weibull Probability Plot")
 ```
 
-Hover over any point to read off its exact time and cumulative probability. The results table (β, η, Anderson-Darling) appears in the lower right.
+Hover over any point to read off its exact time and cumulative probability. The results table (β, η, and a goodness-of-fit value: $r^2$ for rank regression, log-likelihood for MLE) appears in the lower right.
 
 To show [suspensions]{.idx} on the plot, pass them with `susp`:
 

@@ -1,6 +1,6 @@
 ---
 title: "An Introduction to Life Data Analysis"
-output: 
+output:
   learnr::tutorial:
     progressive: true
     allow_skip: true
@@ -14,39 +14,23 @@ library(WeibullR)
 
 ## Introduction
 
-Welcome to the tutorial on **Life Data Analysis**! In this tutorial, you will learn about the basics of life data analysis and how it applies to various fields, such as engineering, manufacturing, and many others. 
+Welcome to the tutorial on **Life Data Analysis**! Life data analysis uses the times at which units fail, or survive, to predict how long the rest will last.
 
-## Learning Objectives
+In this tutorial, you are the reliability engineer for a factory's fleet of pumps. Using the pumps' failure records and the WeibullR package, you will:
 
-By the end of this module, learners will be able to:
+* get a feel for the Weibull distribution and its two parameters,
+* fit a Weibull model to pump failure times and read the probability plot,
+* add pumps that have not failed yet (suspensions) and inspection data to the analysis,
+* compare two fitting methods (MRR and MLE) and check how well a model fits,
+* separate pump failures that have different causes, and compare fits with contour plots.
 
-* Describe the purpose of Weibull analysis in reliability engineering.
-* Differentiate between types of data censoring, including right-censored and interval-censored data.
-* Differentiate between different Weibull models (2-parameter Weibull, 3-parameter Weibull, and Weibayes).
-* Apply Median Rank Regression (MRR) and Maximum Likelihood Estimation (MLE) estimation methods to sample datasets.
-* Interpret results using plotting methods, including probability plots and contour plots.
+Each topic ends with a quiz or an exercise. The tutorial takes about 1 to 2 hours.
 
-## What is Life Data Analysis?
+This tutorial focuses on doing the analysis. For the theory behind each step, see the [Life Data Analysis chapter](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html) of the companion book.
 
-Life data analysis is the study of how systems function over time. Life data helps explain how long a system will last, when it will likely fail, and how often it will need maintenance. For example, in the manufacturing industry, life data analysis can be used to understand the lifespan of machines and equipment, helping to optimize maintenance schedules and reduce downtime.
+## The Weibull Distribution
 
-## Why is Life Data Analysis Important?
-
-Understanding life data analysis helps in predicting the lifespan and maintenance needs of various systems, thereby improving reliability and efficiency. By collecting and modeling life data, we can make predictions about how long machines will last or how long before they will need to be repaired or replaced. 
-
-## Life Distributions
-
-### The Weibull Distribution
-
-The Weibull distribution is a continuous probability distribution used in life data analysis and many other fields. Life data analysis is often referred to as Weibull analysis because the Weibull distribution is commonly used to model life data. While other distributions can be used to model life data, this tutorial focuses on the Weibull distribution because of its wide application.
-
-### Why the Weibull Distribution?
-
-The Weibull is a **flexible** distribution that can fit many different types of data. By adjusting the distribution parameters, the Weibull can mimic other distributions such as the normal, exponential, and log-normal distributions.
-
-### Mimicking Other Distributions
-
-To illustrate, take the following normal distribution. The normal distribution is another common distribution used in statistics. The normal is symmetric and characterized by its mean and standard deviation.
+Life data analysis is often called Weibull analysis, because the Weibull distribution is the model most often fitted to life data. It is flexible: by adjusting its parameters, it can take the shape of other distributions, such as the normal distribution below.
 
 ```{r echo=FALSE}
 x <- seq(0, 10, by = .1) # Create a sequence of x values
@@ -54,7 +38,7 @@ y <- dnorm(x, mean = 5, sd = 1.5) # Calculate the normal density function
 plot(x,y, type = "l", col = "blue", xlab = "Variable", ylab = "Probability") # Plot the normal distribution
 ```
 
-The Weibull can *mimic* the normal distribution by adjusting the shape and scale parameters. Adjust the scale parameter in the slider until the Weibull below looks similar to the Normal above.
+Adjust the scale parameter with the slider until the Weibull below looks like the normal distribution above.
 
 ```{r, echo=FALSE}
 sliderInput("eta", "Scale:", min = 1, max = 10, value = 1, step = 0.5) # Slider for eta
@@ -71,32 +55,22 @@ output$distPlot <- renderPlot({
 ```
 
 <div id="filter-hint">
-**Hint:** Set Eta equal to 5 as a starting point.
+**Hint:** Set the scale to 5 as a starting point.
 </div>
-
-By adjusting the scale parameter, the Weibull can closely resemble the normal distribution.
 
 ### The Cumulative Distribution Function
 
-In life data analysis, the cumulative distribution function (CDF) describes the probability of survival (or failure) prior to a certain time *t*. In other words, the CDF gives the probability that a unit will survive (or fail) up to time *t*.
-
-
-
-For the Weibull distribution, the CDF is given by:
+The Weibull cumulative distribution function (CDF), $F(t)$, gives the probability that a unit fails by time *t*. Its complement, the reliability $R(t)$, is the probability that the unit survives past time *t*:
 
 $$ R(t) = 1 - F(t) = e^{-(t/\eta)^\beta} $$
 
-Where *R(t)* is the cumulative probability of *survival* prior to  time *t*,  *F(t)* is the cumulative probability of *failure* prior to time *t*, $\beta$ is the shape parameter and $\eta$ is the scale parameter.
+where $\beta$ is the **shape** parameter and $\eta$ is the **scale** parameter. For example, if the probability of failure by time *t* is 30%, the probability of surviving past time *t* is 70%.
 
-Notice how *R(t)* and *F(t)* are complementary probabilities, meaning that they add up to 1. For example, if the probability of failure prior to time *t* is 30%, then the probability of survival prior to time *t* is 70%.
+The shape parameter tells you how the failure rate changes over time:
 
-For the Weibull distribution, $\beta$ has a physical interpretation related to the failure rate, or the rate at which failures occur over time.
-
--   $\beta$ \< 1 - the failure rate is decreasing
--   $\beta$ = 1 - the failure rate is constant
--   $\beta$ \> 1 - the failure rate is increasing
-
-By estimating $\beta$ from life data, we can gain insights into the failure behavior of the system being analyzed.
+-   $\beta$ \< 1: the failure rate is decreasing
+-   $\beta$ = 1: the failure rate is constant
+-   $\beta$ \> 1: the failure rate is increasing
 
 ```{r quiz1, echo=FALSE}
 quiz(caption = "Quiz: The Weibull Parameters",
@@ -105,7 +79,7 @@ quiz(caption = "Quiz: The Weibull Parameters",
     answer("0.5", message = "Beta less than 1 indicates a decreasing failure rate."),
     answer("2", correct = TRUE, message = "Correct! Beta greater than 1 indicates an increasing failure rate."),
     answer("0", message = "Beta cannot be 0."),
-    random_answer_order = TRUE, 
+    random_answer_order = TRUE,
     allow_retry = TRUE
   ),
   question("What does the parameter eta represent?",
@@ -116,7 +90,7 @@ quiz(caption = "Quiz: The Weibull Parameters",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("What is the cumulative probability when t = eta?",
+  question("What is the cumulative probability of failure when t = eta?",
     answer("0%", message = "At t = eta, the cumulative probability is not 0%."),
     answer("50%", message = "At t = eta, the cumulative probability is not 50%."),
     answer("63.2%", correct = TRUE, message = "Correct! At t = eta, the cumulative probability is 63.2%."),
@@ -124,7 +98,7 @@ quiz(caption = "Quiz: The Weibull Parameters",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("What is the cumulative probability when t = 0?",
+  question("What is the cumulative probability of failure when t = 0?",
     answer("0%", correct = TRUE, message = "Correct! At t = 0, the cumulative probability is 0%."),
     answer("50%", message = "At t = 0, the cumulative probability is not 50%."),
     answer("63.2%", message = "At t = 0, the cumulative probability is not 63.2%."),
@@ -135,13 +109,9 @@ quiz(caption = "Quiz: The Weibull Parameters",
 )
 ```
 
-## The Weibull Parameters
-
 ### Beta
- 
-Beta is the **shape** parameter of the Weibull distribution. Changing Beta changes 
-the **shape** of the cumulative distribution function. To illustrate, use the slider 
-below to adjust the shape of the Weibull. 
+
+Use the slider to change Beta, the **shape** parameter, and watch the CDF.
 
 ```{r, echo=FALSE}
 sliderInput("beta", "Beta:", min = 0.5, max = 5, value = 1, step = 0.5) # Slider for beta
@@ -152,20 +122,16 @@ plotOutput("cumPlot") # Plot output
 # Plot the cumulative distribution function
 output$cumPlot <- renderPlot({
   x <- seq(0, 50, by = .1) # Create a sequence of x values
-  plot(pweibull(x, shape = input$beta, scale = 10), col = "blue", type = "l", 
+  plot(pweibull(x, shape = input$beta, scale = 10), col = "blue", type = "l",
        xlab = "Variable", ylab = "Cumulative Probability") # Plot the CDF
 })
 ```
 
-As you adjust Beta, notice how the shape of the Weibull changes. Increasing Beta 
-makes the curve steeper, indicating an increasing failure rate. Decreasing Beta 
-makes the curve less steep, indicating a decreasing failure rate.
+As Beta increases, the curve gets steeper. As Beta decreases, it flattens out.
 
 ### Eta
 
-Eta is the **scale** parameter of the Weibull distribution. Changing Eta changes 
-the **scale** of the cumulative distribution function. To illustrate, use the slider 
-below to adjust the scale of the Weibull. 
+Now use the slider to change Eta, the **scale** parameter.
 
 ```{r, echo=FALSE}
 sliderInput("eta2", "Eta:", min = 1, max = 20, value = 1) # Slider for eta
@@ -180,40 +146,36 @@ output$cummPlot2 <- renderPlot({
 })
 ```
 
-As you adjust Eta, notice how the scale of the Weibull changes. Increasing Eta 
-shifts the curve to the right, indicating a longer lifespan. Decreasing Eta shifts the
-curve to the left, indicating a shorter lifespan. 
+As Eta increases, the curve shifts to the right, meaning longer lives. As Eta decreases, it shifts to the left.
 
-## WeibullR
+## Fit a Weibull Model
 
-### Getting Started with WeibullR
+### Install WeibullR
 
-For this tutorial, we will use WeibullR: an R package for Weibull analysis.
-
-First, check if WeibullR is installed in R and install if not.
+You will fit models with WeibullR, an R package for Weibull analysis. If you are working in your own R session rather than in this tutorial, install it first:
 
 ```{r eval=FALSE}
 pak::pkg_install("WeibullR")
 ```
 
-As an example of Weibull analysis, suppose a factory has 5 machines that fail at different times. The factory wants to understand the reliability of the machines over time and predict when future failures may occur. The factory collects the failure data and uses Weibull analysis to model the reliability of the machines. The failure times are 30, 49, 82, 90, and 96 respectively. 
+### Fit the Pump Failures
 
-To run Weibull analysis in R, first create a vector with the failure data, then use the `MLEw2p` function with the failure data to fit a Weibull to the data. The argument `bounds=TRUE` adds confidence bounds to the fit, and `show=TRUE` displays the results.
+Five pumps in the fleet have failed, at 30, 49, 82, 90, and 96 hours. Store the failure times in a vector, then fit a 2-parameter Weibull model to them with `MLEw2p()`. The argument `bounds = TRUE` adds confidence bounds, and `show = TRUE` draws the probability plot.
 
 ```{r echo=TRUE}
-failures<-c(30, 49, 82, 90, 96)
-fit<-MLEw2p(failures, bounds=TRUE, show=TRUE)
+failures <- c(30, 49, 82, 90, 96)
+fit <- MLEw2p(failures, bounds = TRUE, show = TRUE)
 ```
 
-### The Weibull Probability Plot
+You should see the five failures lying close to a straight line, with **beta ≈ 3.2** and **eta ≈ 77.8** in the legend.
 
-The Weibull Probability Plot above shows the time (or equivalent) on the horizontal axis and the cumulative probability of failure or unreliability on the vertical axis. We know from the cumulative distribution function that the complement of the failure probability is the survival probability or reliability. For example, if the unreliability at time 50 is 20%, then the reliability at time 50 is 100%-20% = 80%.
+### Read the Probability Plot
 
-Note that the horizontal axis on a probability plot is log scale, and the vertical axis is log(log(1-p)) scale, where p is the cumulative probability of failure. By using this scale, the resulting plot of the Weibull data appears linear.
+The horizontal axis shows time, and the vertical axis shows the unreliability, the probability of failure by that time. Both axes use special scales that make a Weibull model a straight line. To read the reliability at a time, subtract the unreliability from 100%: if the unreliability at time 50 is 20%, the reliability at time 50 is 80%.
 
 ```{r quiz2, echo=FALSE}
 quiz(caption = "Quiz: Interpreting the Probability Plot",
-  question("In the previous example, what is the approximate unreliability at time 100?",
+  question("In the pump example, what is the approximate unreliability at time 100?",
     answer("20%", message = "20% is too low."),
     answer("80%", message = "80% is slightly too low."),
     answer("10%", message = "10% is the reliability, not the unreliability."),
@@ -221,7 +183,7 @@ quiz(caption = "Quiz: Interpreting the Probability Plot",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate reliability at time 50?",
+  question("In the pump example, what is the approximate reliability at time 50?",
     answer("20%", message = "20% is the unreliability, not the reliability."),
     answer("80%", correct = TRUE, message = "Correct! The unreliability at time 50 is approximately 20%, so the reliability is approximately 100% - 20% = 80%."),
     answer("10%", message = "10% is slightly too low."),
@@ -229,7 +191,7 @@ quiz(caption = "Quiz: Interpreting the Probability Plot",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate beta of the fit?",
+  question("In the pump example, what is the approximate beta of the fit?",
     answer("1.5", message = "1.5 is too low."),
     answer("3.5", message = "3.5 is slightly too high."),
     answer("0.5", message = "0.5 is too low."),
@@ -237,7 +199,7 @@ quiz(caption = "Quiz: Interpreting the Probability Plot",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate eta of the fit?",
+  question("In the pump example, what is the approximate eta of the fit?",
     answer("77.81", correct = TRUE, message = "Correct! The eta of the fit is approximately 77.81."),
     answer("88.84", message = "88.84 is slightly too high."),
     answer("37.89", message = "37.89 is too low."),
@@ -250,7 +212,7 @@ quiz(caption = "Quiz: Interpreting the Probability Plot",
 
 ### Exercise: Fit a Weibull Distribution
 
-A batch of industrial pumps failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use `MLEw2p()` to fit a 2-parameter Weibull distribution and display the probability plot.
+The pumps on the factory's second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use `MLEw2p()` to fit a 2-parameter Weibull model and display the probability plot.
 
 ```{r ex-lda1, exercise=TRUE}
 failures <- c(120, 205, 310, 445, 590, 780)
@@ -267,28 +229,25 @@ failures <- c(120, 205, 310, 445, 590, 780)
 fit <- MLEw2p(failures, show = TRUE)
 ```
 
-## Data Censoring
+When you are done, you should see **beta ≈ 1.9** and **eta ≈ 462**.
 
-In life data analysis, data is often **censored**. Censoring occurs when the exact time to failure is not known for all units. There are several types of censoring, including right censoring and interval censoring.
+## Add Suspensions
 
-### Right Censored Data
+Not every pump fails during the period you are analyzing. A pump that is still running, or that was removed from service before it failed, is a **suspension**. Leaving suspensions out makes the pumps look less reliable than they are. Data like this is called **right censored**: for each suspended pump, you only know that its failure time is later than the time it was removed.
 
-Right censored data includes **suspensions** or units that have operated for a period of time without failure. Suspensions are common in life data analysis because not all units fail during the analysis period.
-
-To illustrate right censored data, suppose that the factory in the previous example has 3 additional machines that did not fail during the analysis period. The machines were suspended (i.e. removed from service) at times 100, 45, and 10 respectively.
-
-To add suspensions to the previous example, create a vector with the suspension data and add it to the `MLEw2p` function.
+Three more pumps in the original fleet have not failed. They were removed from service at 100, 45, and 10 hours. Put the suspension times in a second vector and pass both vectors to `MLEw2p()`:
 
 ```{r echo=TRUE}
-suspensions<-c(100, 45, 10)
-fit<-MLEw2p(failures, suspensions, bounds=TRUE, show=TRUE)
+failures <- c(30, 49, 82, 90, 96)
+suspensions <- c(100, 45, 10)
+fit <- MLEw2p(failures, suspensions, bounds = TRUE, show = TRUE)
 ```
 
-Note how the fit has changed slightly after adding suspensions. The fit now has a lower beta and higher eta.
+You should see **beta ≈ 3.0** and **eta ≈ 87.9**: a slightly lower beta and a higher eta than the fit without suspensions, because the model now knows that three pumps lasted without failing.
 
 ### Exercise: Right-Censored Fit
 
-Four compressors failed at times 50, 85, 130, and 200 hours. Two additional units were removed from service (suspended) at 250 hours each without failing. Fit a Weibull model using `MLEw2p()` with suspensions.
+On the third production line, four pumps failed at 50, 85, 130, and 200 hours. Two more were removed from service at 250 hours each without failing. Fit a Weibull model using `MLEw2p()` with suspensions.
 
 ```{r ex-lda2, exercise=TRUE}
 failures <- c(50, 85, 130, 200)
@@ -307,60 +266,54 @@ suspensions <- c(250, 250)
 fit <- MLEw2p(failures, suspensions, show = TRUE)
 ```
 
-### Interval Censored Data
+When you are done, you should see **beta ≈ 1.5** and **eta ≈ 224**.
 
-Interval censored data is data where the exact failure times are unknown, but are known to have occurred within certain intervals. An example of interval censored data is inspection data, where parts or machines are inspected periodically for failures. If a failure is detected during an inspection, the exact failure time is unknown, but it is known to have occurred between the last inspection time and the current inspection time.
+## Use Inspection Data
 
-To illustrate interval censored data, let's look at an example from Silkworth, 2020. The data consists of part cracks detected during periodic inspections. The left and right columns represent the inspection intervals, and the qty column represents the number of cracks detected in each interval. 
+Some failures are only found at inspections. Then you don't know the exact failure time, only that it happened between the last inspection and the one that found it. Data like this is **interval censored**.
 
-```{r echo=TRUE}
-inspection_data<-data.frame(left=c(0, 6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32),
-                            right=c(6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32, 63.48),
-                            qty=c(5, 16, 12, 18, 18, 2, 6, 17))
-```
-
-A number of units did not fail during the inspection period. These units are considered suspensions and are added to the data set as a single entry with the time equal to the last inspection time, event equal to 0 (suspension), and qty equal to the number of suspensions.
+This example, from Silkworth (2020), records cracks found during periodic inspections. Each row is one inspection interval: `left` and `right` are the start and end of the interval, and `qty` is the number of cracks found at the end of it. Recording several units in one row like this is called **grouped data**.
 
 ```{r echo=TRUE}
-suspensions<-data.frame(time=63.48, event=0, qty=73)
+inspection_data <- data.frame(left  = c(0, 6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32),
+                              right = c(6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32, 63.48),
+                              qty   = c(5, 16, 12, 18, 18, 2, 6, 17))
+knitr::kable(inspection_data)
 ```
 
-To run the interval censored example in WeibullR, use the `wblr` function with the suspension data and the `interval` argument to specify the inspection data. Then use the `wblr.fit` function with the `method.fit="mle"` argument to fit the model using maximum likelihood estimation. Next, use the `wblr.conf` function with the `method.conf="fm"` argument to add confidence bounds using the Fisher matrix method. The `col` and `lty` arguments specify the color and line type of the fit and confidence bounds respectively. Use the `plot` function to create the probability plot.
+73 units had no crack at the last inspection. Record them as one grouped suspension, at the last inspection time, with `event = 0`:
+
+```{r echo=TRUE}
+inspection_suspensions <- data.frame(time = 63.48, event = 0, qty = 73)
+```
+
+To fit interval data, use the more general `wblr()` functions:
+
+1. Create the data object with `wblr()`, passing the intervals with the `interval` argument.
+2. Fit the model with `wblr.fit()`. Here `method.fit = "mle"` uses maximum likelihood.
+3. Add confidence bounds with `wblr.conf()`. Here `method.conf = "fm"` uses Fisher matrix bounds.
+4. Draw the probability plot with `plot()`.
 
 ```{r echo=TRUE, warning=FALSE}
-obj1<-wblr(suspensions, interval = inspection_data)
-obj1<-wblr.fit(obj1, method.fit="mle", col="red") 
-obj1<-wblr.conf(obj1, method.conf="fm", lty=2)
+obj1 <- wblr(inspection_suspensions, interval = inspection_data)
+obj1 <- wblr.fit(obj1, method.fit = "mle", col = "red")
+obj1 <- wblr.conf(obj1, method.conf = "fm", lty = 2)
 plot(obj1)
 ```
 
-Instead of points, the interval censored data is shown as black horizontal lines representing the intervals where failures occurred. The solid red line is the model fit and the red dashed lines are the confidence bounds.
-
-### Grouped Data
-
-Life data is often compiled into groups (i.e. a group of machines failed or survived at a certain time). For example, in the interval censored example above, the inspection data is grouped into intervals with multiple failures in each interval. Likewise, the suspensions are grouped into a single entry with 73 suspensions at the last inspection time.
-
-Let's look at the inspection data again. The knitr::kable function below displays the inspection data in a table format, and the head function shows the first few rows of the data.
-
-``` {r echo=TRUE}
-knitr::kable(
-  head(inspection_data)
-)
-```
-
-The `qty` column indicates how many units failed in each interval. For example, 5 units failed between time 0 and 6.12, 16 units failed between time 6.12 and 19.92, and so on. 
+Instead of points, the intervals are drawn as black horizontal lines. The solid red line is the fitted model, and the dashed red lines are the confidence bounds.
 
 ```{r quiz3, echo=FALSE}
 quiz(caption = "Quiz: Interval Censored Data",
-  question("In the interval censored example above, how many units are in the group of suspensions that did not fail?",
+  question("In the inspection example, how many units are in the group of suspensions that did not fail?",
     answer("73", correct = TRUE, message = "Correct! There are 73 units in the group of suspensions that did not fail."),
     answer("17", message = "17 is the number of failures in the last interval."),
-    answer("94", message = "94 is the total number of units (failures + suspensions)."),
+    answer("94", message = "94 is the total number of failures."),
     answer("63.48", message = "63.48 is the time of the last inspection."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the interval censored example, how many total failures occurred?",
+  question("In the inspection example, how many total failures occurred?",
     answer("73", message = "73 is the number of suspensions that did not fail."),
     answer("17", message = "17 is the number of failures in the last interval."),
     answer("94", correct = TRUE, message = "Correct! There are a total of 94 failures."),
@@ -368,7 +321,7 @@ quiz(caption = "Quiz: Interval Censored Data",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the interval censored example, how many total units are in the data set?",
+  question("In the inspection example, how many total units are in the data set?",
     answer("73", message = "73 is the number of suspensions that did not fail."),
     answer("17", message = "17 is the number of failures in the last interval."),
     answer("94", message = "94 is the total number of failures."),
@@ -376,39 +329,37 @@ quiz(caption = "Quiz: Interval Censored Data",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the interval censored example, how many failures occurred between time 19.92 and 35.4?",
-    answer("12", message = "12 is the number of failures between time 6.12 and 19.92."),
-    answer("18", correct = TRUE, message = "Correct! There are 18 failures between time 19.92 and 35.4."),
-    answer("16", message = "16 is the number of failures between time 0 and 6.12."),
-    answer("2", message = "2 is the number of failures between time 39.72 and 45.32."),
+  question("In the inspection example, how many failures occurred between time 19.92 and 35.4?",
+    answer("12", message = "12 is the number of failures between time 19.92 and 29.64 only."),
+    answer("30", correct = TRUE, message = "Correct! 12 failures between 19.92 and 29.64, plus 18 between 29.64 and 35.4, makes 30."),
+    answer("18", message = "18 is the number of failures between time 29.64 and 35.4 only."),
+    answer("16", message = "16 is the number of failures between time 6.12 and 19.92."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
-## Parameter Estimation Methods
+## Compare MRR and MLE
 
-Parameter estimation methods are used to estimate the parameters of a probability distribution (e.g. Beta and Eta for the Weibull distribution) based on the observed data. The two most common methods are Maximum Likelihood Estimation (MLE) and Median Rank Regression (MRR).
+WeibullR offers two common ways to estimate beta and eta from data:
 
-### Maximum Likelihood vs Rank Regression
+-   **Median Rank Regression (MRR)** fits a straight line through the plotted points by least squares.
+-   **Maximum Likelihood Estimation (MLE)** finds the parameters that make the observed data most likely.
 
--   **Median Rank Regression (MRR)** is based on estimating the parameters of the distribution by minimizing the sum of squared errors between the observed and predicted values. The MRR method is also known as the least squares method. 
+For when to prefer each one, see [Parameter Estimation Methods](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html#sec-lda-estimation) in the book.
 
--   **Maximum Likelihood Estimation (MLE)** is based on estimating the parameters of the distribution by maximizing the likelihood function. The MLE method finds the parameters that make the observed data most probable.
-
-This tutorial does not go into the mathematical details of MRR and MLE, but both methods are widely used in life data analysis. WeibullR includes functions for both methods, such as the `MRRw2p`, `MRRw3p` functions for MRR and the `MLEw2p`, `MLEw3p` functions for MLE.
-
-Let's rerun the right censored example and compare the MRR and MLE methods using the `wblr` function. In the first step, fit the MRR and model using the `wblr.fit` function with the `method.fit` argument set to "rr" for MRR. In the second step, fit the MLE model using the `method.fit` argument set to "mle" for MLE. Finally, use the `plot.wblr` function to create a multi-plot comparing both models.
+Fit the pump data, with suspensions, both ways. With `wblr.fit()`, `method.fit = "rr"` selects MRR and `method.fit = "mle"` selects MLE. Then pass both fits to `plot.wblr()` in a list to draw them on one plot:
 
 ```{r echo=TRUE}
-MRRfit <- wblr.fit(wblr(failures, suspensions, col="blue"), method.fit="rr")
-MLEfit <- wblr.fit(wblr(failures, suspensions, col="red"), method.fit="mle")
+failures <- c(30, 49, 82, 90, 96)
+suspensions <- c(100, 45, 10)
+MRRfit <- wblr.fit(wblr(failures, suspensions, col = "blue"), method.fit = "rr")
+MLEfit <- wblr.fit(wblr(failures, suspensions, col = "red"), method.fit = "mle")
 plot.wblr(list(MRRfit, MLEfit))
 ```
 
-The blue model is the MRR fit and the red model is the MLE fit. While both models fit the data well,
-there are some slight differences in the parameters and unreliability.
+You should see the blue MRR fit with **beta ≈ 2.0** and the red MLE fit with **beta ≈ 3.0**. Both fit the data, but they give different predictions.
 
 ```{r quiz4, echo=FALSE}
 quiz(caption = "Quiz: MRR vs MLE",
@@ -431,48 +382,58 @@ quiz(caption = "Quiz: MRR vs MLE",
 )
 ```
 
-## Goodness of Fit
+## Check the Goodness of Fit
 
-After fitting a Weibull model, it is important to assess how well the distribution fits the data. The **Anderson-Darling (AD) statistic** is a widely used goodness-of-fit metric in life data analysis.
+After fitting a model, check how well it fits the data. For an MRR fit, WeibullR puts two goodness-of-fit measures in the plot legend:
 
-The AD statistic measures the distance between the fitted cumulative distribution function (CDF) and the empirical distribution of the data. A **lower AD value** indicates a closer fit between the model and the data. WeibullR automatically computes and displays the AD statistic in the legend of every probability plot.
+-   **r^2**: how close the points lie to the fitted line. Closer to 1 is better.
+-   **prr**: the percentile of the observed r^2 among the r^2 values you would expect if the data really came from the fitted distribution. Higher is better; below about 10% suggests the distribution doesn't fit.
 
-As an informal rule of thumb:
+For an MLE fit, the legend shows the **loglik** (log-likelihood) instead. A higher log-likelihood is better, but only when comparing MLE fits of the same data. You can't compare an r^2 with a loglik.
 
-| AD Value | Interpretation |
-|----------|---------------|
-| < 0.3    | Good fit       |
-| 0.3 – 0.6 | Acceptable fit |
-| > 0.6    | Poor fit       |
+One use of these measures is to choose between distributions. Fit the pump data with MRR as a Weibull and as a lognormal distribution, using `dist = "lognormal"`, and compare the r^2 values:
 
-The AD statistic is also useful for **comparing fitting methods**. For example, fitting the same data with both MRR and MLE allows you to select the method that produces a lower AD — that is, the better-fitting model for your data.
+```{r echo=TRUE}
+obj_wb <- wblr.fit(wblr(failures, suspensions, col = "blue"), method.fit = "rr")
+obj_ln <- wblr.fit(wblr(failures, suspensions, col = "red"), method.fit = "rr", dist = "lognormal")
+plot.wblr(list(obj_wb, obj_ln))
+```
+
+You should see **r^2 ≈ 0.953** for the Weibull fit and **r^2 ≈ 0.915** for the lognormal fit.
 
 ```{r quiz-gof, echo=FALSE}
 quiz(caption = "Quiz: Goodness of Fit",
-  question("What does a lower Anderson-Darling statistic indicate?",
-    answer("The fitted distribution more closely matches the data", correct = TRUE,
-           message = "Correct! AD measures the distance between the fitted CDF and the empirical data — lower is better."),
-    answer("The fitted distribution has a higher beta", message = "Beta is a shape parameter and is unrelated to the AD statistic."),
-    answer("The data has fewer censored observations", message = "Censoring affects the dataset, not the goodness-of-fit metric directly."),
-    answer("The sample size is larger", message = "Sample size affects statistical power, not the AD value itself."),
+  question("For an MRR fit, what does an r^2 closer to 1 indicate?",
+    answer("The points lie closer to the fitted line", correct = TRUE,
+           message = "Correct! r^2 measures how closely the plotted points follow the fitted line."),
+    answer("The fitted distribution has a higher beta", message = "Beta is a shape parameter and is unrelated to r^2."),
+    answer("The data has fewer censored observations", message = "Censoring affects the dataset, not the goodness-of-fit measure directly."),
+    answer("The sample size is larger", message = "r^2 does not measure sample size."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("You fit the same failure dataset with both MRR and MLE. The MRR fit has AD = 0.42 and the MLE fit has AD = 0.18. Which fit is preferred?",
-    answer("MLE, because it has a lower AD statistic", correct = TRUE,
-           message = "Correct! The lower AD for MLE means it more closely follows the empirical distribution of the data."),
-    answer("MRR, because it has a higher AD statistic", message = "A higher AD means a worse fit, not a better one."),
-    answer("They are equivalent — both are below 0.6", message = "Although both may be acceptable, the MLE fit with AD = 0.18 is meaningfully closer to the data."),
-    answer("Cannot be determined without knowing beta and eta", message = "The AD statistic directly summarizes fit quality; no additional parameters are needed to compare."),
+  question("In the pump example, which distribution fits the data better?",
+    answer("Weibull, because it has the higher r^2", correct = TRUE,
+           message = "Correct! The Weibull fit has r^2 = 0.953, compared with 0.915 for the lognormal fit."),
+    answer("Lognormal, because it has the lower r^2", message = "A lower r^2 means the points lie further from the line, so the fit is worse."),
+    answer("They are equivalent", message = "The Weibull fit has a noticeably higher r^2."),
+    answer("Cannot be determined from r^2", message = "r^2 can be compared across distributions fitted by MRR to the same data."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("Can you compare the r^2 of an MRR fit with the loglik of an MLE fit?",
+    answer("No, they measure different things", correct = TRUE,
+           message = "Correct! Compare r^2 with r^2, and loglik with loglik, for fits of the same data."),
+    answer("Yes, the larger value is the better fit", message = "r^2 and loglik are on different scales and measure different things."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
-### Exercise: Compare MRR and MLE Goodness of Fit
+### Exercise: Compare Two Distributions
 
-Fit the following failure data using both MRR and MLE methods and compare their Anderson-Darling statistics on a combined probability plot.
+Seven pump seals failed at the following times (hours): 15, 28, 44, 61, 83, 110, 145. Fit them with MRR as both a Weibull and a lognormal distribution, plot both fits together, and compare the r^2 values in the legend. Which distribution fits better?
 
 ```{r ex-lda-gof, exercise=TRUE}
 failures <- c(15, 28, 44, 61, 83, 110, 145)
@@ -480,57 +441,52 @@ failures <- c(15, 28, 44, 61, 83, 110, 145)
 ```
 
 ```{r ex-lda-gof-hint}
-# Create two wblr objects with different fitting methods, then plot them together
-# obj_mrr <- wblr.conf(wblr.fit(wblr(failures, col = "blue"), method.fit = "rr"), method.conf = "fm", lty = 2)
-# obj_mle <- wblr.conf(wblr.fit(wblr(failures, col = "red"),  method.fit = "mle"), method.conf = "fm", lty = 2)
-# plot.wblr(list(obj_mrr, obj_mle))
+# Fit the same data twice, adding dist = "lognormal" to the second fit, then plot them together
+# obj_wb <- wblr.fit(wblr(failures, col = "blue"), method.fit = "rr")
+# obj_ln <- wblr.fit(wblr(failures, col = "red"),  method.fit = "rr", dist = "lognormal")
+# plot.wblr(list(obj_wb, obj_ln))
 ```
 
 ```{r ex-lda-gof-solution}
 failures <- c(15, 28, 44, 61, 83, 110, 145)
-obj_mrr <- wblr.conf(wblr.fit(wblr(failures, col = "blue"), method.fit = "rr"),  method.conf = "fm", lty = 2)
-obj_mle <- wblr.conf(wblr.fit(wblr(failures, col = "red"),  method.fit = "mle"), method.conf = "fm", lty = 2)
-plot.wblr(list(obj_mrr, obj_mle))
+obj_wb <- wblr.fit(wblr(failures, col = "blue"), method.fit = "rr")
+obj_ln <- wblr.fit(wblr(failures, col = "red"),  method.fit = "rr", dist = "lognormal")
+plot.wblr(list(obj_wb, obj_ln))
 ```
+
+When you are done, you should see **r^2 ≈ 0.998** for the Weibull fit and **r^2 ≈ 0.977** for the lognormal fit, so the Weibull fits better.
 
 ## Other Weibull Models
 
-### The WeiBayes Model
+### The Weibayes Model
 
-A WeiBayes or one parameter (1P) Weibull has a fixed $\beta$ or shape parameter based on *prior* knowledge or experience. Weibayes is a Bayesian approach to Weibull analysis, where prior knowledge is combined with observed data to estimate the parameters of the Weibull distribution. Weibayes is useful when there is limited failure data or when the data does not fit a standard Weibull model well.
+A **Weibayes** model fixes beta at a value you already know from experience with similar parts, and estimates only eta from the data. It is useful when you have very few failures.
 
-As an example, let's rerun the right censored example of a machine that failed at times 30, 49, 82, 90, and 96. In this case, the data is limited, so a WeiBayes model may be appropriate. First, recreate the failure and suspension data. Then fit the WeiBayes model while assuming a Beta of 2 and plot the results. In the code below, the `method.fit` argument specifies the WeiBayes model, and the `weibayes.beta` argument specifies the fixed Beta value.
+Fit the pump data with suspensions as a Weibayes model, assuming a beta of 2. The `method.fit = "weibayes"` argument selects the model, and `weibayes.beta` sets the fixed beta:
 
 ```{r echo=TRUE, warning=FALSE}
-failures<-c(30, 49, 82, 90, 96)
-suspensions<-c(100, 45, 10)
-obj <- wblr.fit(wblr(failures, suspensions, col="blue"), method.fit="weibayes", weibayes.beta=2)
+obj <- wblr.fit(wblr(failures, suspensions, col = "blue"), method.fit = "weibayes", weibayes.beta = 2)
 plot(obj)
 ```
 
-Note that confidence bounds are not shown for the WeiBayes model. Confidence bounds for the WeiBayes model are not well defined because the shape parameter is fixed.
+The plot has no confidence bounds, because beta is fixed rather than estimated.
 
 ### The 3-Parameter Weibull Model
 
-The 3P Weibull has an additional parameter *t~0~* to represent a failure free period. The failure free period is the time before which no failures can occur. Often parts or machines must age, wear, fatigue, etc. before they can actually fail, and the 3P Weibull can model this behavior. The cumulative distribution function for the 3P Weibull is given below:
+A **3-parameter (3P) Weibull** adds a failure-free period, *t~0~*: a time before which no failures can occur, for example because parts must wear before they can fail.
 
-$$ R(t) = 1 - F(t) = e^-((t-t~0~)/\eta)^\beta $$
-Where *t~0~* is the failure free period, $\beta$ is the shape parameter, and $\eta$ is the scale parameter.
-
-Here is an example from "The New Weibull Handbook" by Robert Abernethy (2004). This example consists of 25 failure times from a machine that has a failure free period. Let's run this example as a 3P Weibull. First, create a vector of failure data. Then fit the 3P Weibull model and plot the results. The `dist="weibull3p"` argument specifies the 3P Weibull model.
+This example, from *The New Weibull Handbook* (Abernethy, 2004), has 25 failure times. Fit it as a 3P Weibull with `dist = "weibull3p"`:
 
 ```{r echo=TRUE}
-failures<-c(3.46623, 3.732711, 4.052996, 4.628703, 4.8157, 5.84517, 5.888313, 5.892967,
-            8.168362, 10.02799, 10.06062, 10.49785, 11.11493, 11.87369, 12.21122, 12.51854, 
-            12.91357, 18.04246, 18.20712, 19.57305, 21.20873, 30.03917, 34.88001, 36.87355,
-            53.91168)
-fit<- wblr.conf(wblr.fit(wblr(failures), dist="weibull3p"), col="darkgreen")
+failures_3p <- c(3.46623, 3.732711, 4.052996, 4.628703, 4.8157, 5.84517, 5.888313, 5.892967,
+                 8.168362, 10.02799, 10.06062, 10.49785, 11.11493, 11.87369, 12.21122, 12.51854,
+                 12.91357, 18.04246, 18.20712, 19.57305, 21.20873, 30.03917, 34.88001, 36.87355,
+                 53.91168)
+fit <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "weibull3p"), col = "darkgreen")
 plot(fit)
 ```
 
-Note that the 3P Weibull model has a failure free period of approximately 3.3 time units.
-The model appears curved at lower probabilities, which is typical of a 3P Weibull.
-The curvature is due to the failure free period, which shifts the distribution to the right.
+You should see a failure-free period of about 3.3 time units. The fitted line curves at low probabilities, which is typical of a 3P Weibull.
 
 ```{r quiz5, echo=FALSE}
 quiz(caption = "Quiz: Other Weibull Models",
@@ -547,7 +503,8 @@ quiz(caption = "Quiz: Other Weibull Models",
     answer("0.85", message = "0.85 is the beta parameter, not the failure free period."),
     answer("11.16", message = "11.16 is the eta parameter, not the failure free period."),
     answer("0", message = "The failure free period is greater than 0."),
-    random_answer_order = TRUE
+    random_answer_order = TRUE,
+    allow_retry = TRUE
   ),
   question("In the 3P Weibull example, what is beta?",
     answer("0.85", correct = TRUE, message = "Correct! Beta is approximately 0.85."),
@@ -568,35 +525,19 @@ quiz(caption = "Quiz: Other Weibull Models",
 )
 ```
 
-## Multi-Plots
+## Compare Fits on One Plot
 
-### Multi-Plots
+A **multi-plot** draws several fits on one chart so you can compare them. Create a `wblr` object for each fit, put them in a list, and pass the list to `plot.wblr()`.
 
-Multi-plots are useful for comparing multiple Weibull models on the same plot. In this way, you can easily see the differences between the models and how they fit the data. To build a multi-plot in WeibullR, create multiple `wblr` objects and add them to a list. Then use the `plot.wblr` function to create the multi-plot.
-
-First, recreate the failure data from the first example of a machine that failed at times 30, 49, 82, 90, and 96.
+Compare the pump fleet's fit without suspensions (red) to its fit with suspensions (purple):
 
 ```{r echo=TRUE}
-failures<-c(30, 49, 82, 90, 96)
-obj1<-wblr.fit(wblr(failures), col="red")
-```
-
-Next, recreate the failure and suspension data from the right censored example of a machine that failed at times 30, 49, 82, 90, and 96 with suspensions at times 100, 45, and 10.
-
-```{r echo=TRUE}
-failures<-c(30, 49, 82, 90, 96)
-suspensions<-c(100, 45, 10)
-obj2<-wblr.fit(wblr(failures, suspensions, col="purple"))
-```
-
-Finally, add the 2 `wblr` objects to a list and plot both objects in a single chart.
-
-```{r echo=TRUE}
+obj1 <- wblr.fit(wblr(failures), col = "red")
+obj2 <- wblr.fit(wblr(failures, suspensions, col = "purple"))
 plot.wblr(list(obj1, obj2))
 ```
 
-The red model is the fit without suspensions and the purple model is the fit with suspensions. 
-Note how the fit with suspensions has a slightly lower beta and higher eta.
+You should see that the fit with suspensions has a slightly lower beta (about 2.0, against 2.2) and a higher eta (about 95, against 80).
 
 ```{r quiz6, echo=FALSE}
 quiz(caption = "Quiz: Multi-Plots",
@@ -619,13 +560,38 @@ quiz(caption = "Quiz: Multi-Plots",
 )
 ```
 
-## Competing Failure Modes
+### Exercise: Build a Multi-Plot
 
-A part or a system may fail in different ways. A failure mode is a specific way in which a part or machine can fail. For example, a machine may fail due to corrosion, fatigue, or overload. Each failure mode may have a different distribution of time to failure. Competing failure modes occur when multiple failure modes are present in the same data set. 
+Use the third production line's data: failures at 50, 85, 130, and 200 hours, and two suspensions at 250 hours. Plot the fit without suspensions in red and the fit with suspensions in purple on one multi-plot.
 
-When competing failure modes are present, a basic Weibull model tends to fit the data poorly. This is because the basic Weibull assumes that all failures are due to a single failure mode. 
+```{r ex-lda-multi, exercise=TRUE}
+failures <- c(50, 85, 130, 200)
+suspensions <- c(250, 250)
 
-To illustrate, let's simulate some data with 3 different failure modes, where each failure mode has a different beta and eta. The data.frame below contains 120 observations, where 20 observations are failures and 100 observations are suspensions. The failure_mode column indicates the failure mode for each observation.
+```
+
+```{r ex-lda-multi-hint}
+# Fit the failures alone, then the failures with suspensions, and plot both in a list
+# obj1 <- wblr.fit(wblr(failures), col = "red")
+# obj2 <- wblr.fit(wblr(failures, suspensions, col = "purple"))
+# plot.wblr(list(obj1, obj2))
+```
+
+```{r ex-lda-multi-solution}
+failures <- c(50, 85, 130, 200)
+suspensions <- c(250, 250)
+obj1 <- wblr.fit(wblr(failures), col = "red")
+obj2 <- wblr.fit(wblr(failures, suspensions, col = "purple"))
+plot.wblr(list(obj1, obj2))
+```
+
+When you are done, you should see **beta ≈ 1.7, eta ≈ 136** without suspensions and **beta ≈ 1.5, eta ≈ 205** with them.
+
+## Separate Failure Modes
+
+Pumps can fail in different ways, such as seal leaks, bearing wear, or impeller cracks. Each of these **failure modes** can have its own distribution. When several modes are mixed in one dataset, they are called **competing failure modes**, and a single Weibull fitted to all of them fits poorly.
+
+Suppose your pump records show 20 failures from three modes, labeled A, B, and C, plus 100 pumps that have not failed. The code below simulates data like this:
 
 ```{r echo=TRUE}
 set.seed(123)
@@ -648,16 +614,16 @@ data <- data.frame(
   )
 ```
 
-Next, fit a basic Weibull model to the combined data and plot the results.
+First, fit one Weibull model to all the failures together:
 
 ```{r echo=TRUE}
 obj <- wblr.conf(wblr.fit(wblr(data)))
-plot(obj, col="darkgreen", is.plot.legend = FALSE)
+plot(obj, col = "darkgreen", is.plot.legend = FALSE)
 ```
 
-When the data is combined, the overall fit has a beta of approximately 1, which indicates random failures. However, we know that the data actually contains 3 different failure modes.
+The combined fit has a beta of about 0.9, which hides the three different modes.
 
-Now let's create a separate data set for each failure mode. The code below creates 3 copies of the original data set and sets the event column to 0 for all observations that do not belong to the respective failure mode.
+To analyze one mode at a time, make a copy of the data for each mode, and mark the failures from the *other* modes as suspensions (`event = 0`). A pump that failed from another cause is still a pump that had not failed from this one at that time.
 
 ```{r echo=TRUE}
 dat1 <- data
@@ -668,53 +634,83 @@ dat2$event[dat2$failure_mode != "B"] <- 0
 dat3$event[dat3$failure_mode != "C"] <- 0
 ```
 
-Finally, fit a `wblr` object for each failure mode and create a multi-plot. The `is.plot.legend=FALSE` argument removes the legend from the plot.
+Now fit each mode and draw them on a multi-plot. The `is.plot.legend = FALSE` argument hides the legend:
 
 ```{r echo=TRUE}
-obj1 <- wblr.fit(wblr(dat1, col="blue"))
-obj2 <- wblr.fit(wblr(dat2, col="red"))
-obj3 <- wblr.fit(wblr(dat3, col="orange"))
+obj1 <- wblr.fit(wblr(dat1, col = "blue"))
+obj2 <- wblr.fit(wblr(dat2, col = "red"))
+obj3 <- wblr.fit(wblr(dat3, col = "orange"))
 plot.wblr(list(obj1, obj2, obj3), is.plot.legend = FALSE)
 ```
 
-Note how each failure mode has a different beta and eta. Failure mode A (blue) has a beta less than 1, which means the failure rate is decreasing. Failure mode B (red) has a beta greater than 1, which means that the failure rate is increasing. Failure mode C (orange) has a beta close to 1, which means that the failure rate is approximately constant.
+You should see a different line for each mode. Mode A (blue) has a beta below 1 (about 0.8), so its failure rate is decreasing. Mode B (red) has a beta above 1 (about 1.2), so its failure rate is increasing. Mode C (orange) has a beta close to 1, so its failure rate is roughly constant.
+
+### Exercise: Fit One Failure Mode
+
+The pump data from this section, `data`, is already loaded. Make a copy in which only failure mode B counts as a failure, fit a Weibull model to it, and plot the result.
+
+```{r ex-lda-modes-setup}
+set.seed(123)
+data <- data.frame(
+  time = c(rweibull(5, 0.5, 20), rweibull(10, 1, 10), rweibull(5, 2, 5), rweibull(100, 2, 10)),
+  event = c(rep(1, 20), rep(0, 100)),
+  failure_mode = c(rep("A", 5), rep("B", 10), rep("C", 5), rep("", 100))
+)
+```
+
+```{r ex-lda-modes, exercise=TRUE}
+mode_b <- data
+
+```
+
+```{r ex-lda-modes-hint}
+# Set event to 0 for every row whose failure_mode is not "B", then fit and plot
+# mode_b$event[mode_b$failure_mode != "B"] <- 0
+# plot(wblr.fit(wblr(mode_b)))
+```
+
+```{r ex-lda-modes-solution}
+mode_b <- data
+mode_b$event[mode_b$failure_mode != "B"] <- 0
+fit_b <- wblr.fit(wblr(mode_b))
+plot(fit_b)
+```
+
+When you are done, you should see **beta ≈ 1.2** and **eta ≈ 62**.
 
 ## Contour Plots
 
-Another way to compare Weibull models is with contour plots. A contour plot is a graphical representation of the relationship between the Weibull parameters Beta and Eta. 
- 
-Once again, let's look at the first example of a machine that failed at times 30, 49, 82, 90, and 96. First, recreate the failure data. Then fit the Weibull model and build the contour plot at a probability level of 90%. The `wblr.conf` function with the `method="lrb"` argument computes the likelihood ratio bounds for the contour plot, and the `plot_contour` function creates the contour plot. The `CL=0.9` argument specifies a probability level of 90%.
+A **contour plot** shows the confidence region for beta and eta together: the combinations of the two parameters that are consistent with the data. Eta is on the horizontal axis and beta on the vertical axis.
+
+To draw one, fit the model with MLE, compute likelihood ratio bounds with `wblr.conf(..., method.conf = "lrb")`, and pass the result to `plot_contour()`. The `CL = 0.9` argument sets a 90% confidence level. Here is the contour for the five pump failures:
 
 ```{r echo=TRUE, results='hide'}
-failures<-c(30, 49, 82, 90, 96)
-obj <- wblr.conf(wblr.fit(wblr(failures, col="blue"), method="mle"), method="lrb")
-plot_contour(obj, CL=0.9)
+failures <- c(30, 49, 82, 90, 96)
+obj <- wblr.conf(wblr.fit(wblr(failures, col = "blue"), method.fit = "mle"), method.conf = "lrb")
+plot_contour(obj, CL = 0.9)
 ```
 
-The Weibull contour plot shows the confidence region for the Weibull parameters Beta and Eta at a probability level of 90%. The x-axis represents Eta, the y-axis represents Beta, and the contour lines represent the confidence levels. 
+### Compare Contour Plots
 
-### Comparing Contour Plots
+To compare models, overlay their contours. If two contours overlap, the data can't tell the two models apart at that confidence level. If they don't overlap, the models are significantly different.
 
-To compare multiple Weibull models, we can build contour plots for each model and overlay them on the same chart. If the models are similar, then the contours will overlap. If the models are different, then the contours will not overlap.
-
-To visualize this concept, let's revisit the previous competing failure mode example. First, recreate the failure data with 3 different failure modes. Then create a separate `wblr` object for each failure mode and build the contour plot for each model at a probability level of 90%. The contours are then overlaid on the same chart. Note the use of the `xlim` argument to set the x-axis limits for better visualization.
-
+Overlay the contours for the three failure modes. The `xlim` argument sets the horizontal axis limits so that all three contours fit:
 
 ```{r echo=TRUE, results='hide'}
-obj1 <- wblr.conf(wblr.fit(wblr(dat1, col="blue"), method="mle"), method="lrb")
-obj2 <- wblr.conf(wblr.fit(wblr(dat2, col="red"), method="mle"), method="lrb")
-obj3 <- wblr.conf(wblr.fit(wblr(dat3, col="orange"), method="mle"), method="lrb")
-plot_contour(list(obj1, obj2, obj3), CL=0.9, xlim = c(1, 1500))
+obj1 <- wblr.conf(wblr.fit(wblr(dat1, col = "blue"), method.fit = "mle"), method.conf = "lrb")
+obj2 <- wblr.conf(wblr.fit(wblr(dat2, col = "red"), method.fit = "mle"), method.conf = "lrb")
+obj3 <- wblr.conf(wblr.fit(wblr(dat3, col = "orange"), method.fit = "mle"), method.conf = "lrb")
+plot_contour(list(obj1, obj2, obj3), CL = 0.9, xlim = c(1, 1500))
 ```
 
-The blue, red, and orange contours represent the 3 different failure modes. Note how the contours overlap, which indicates that the failure modes are not significantly different. If the contours did not overlap, then the failure modes would be significantly different.
+You should see that all three contours overlap. Even though the three modes were simulated from different distributions, there are too few failures of each to tell them apart at 90% confidence.
 
 ```{r quiz7, echo=FALSE}
 quiz(caption = "Quiz: Contour Plots",
   question("In the single contour plot example, what is the approximate beta at the center of the contour?",
-    answer("Between 2 and 3", message = "3 is slightly too low."),
-    answer("Between 75 and 80", message = "The approximate eta is between 75 and 80."),
-    answer("Between 4 and 4.5", message = "4 is slightly too high."),
+    answer("Between 2 and 3", message = "That is slightly too low."),
+    answer("Between 75 and 80", message = "The approximate eta, not beta, is between 75 and 80."),
+    answer("Between 4 and 4.5", message = "That is slightly too high."),
     answer("Between 3 and 3.5", correct = TRUE, message = "Correct! The approximate beta at the center of the contour is between 3 and 3.5."),
     random_answer_order = TRUE,
     allow_retry = TRUE
@@ -730,21 +726,54 @@ quiz(caption = "Quiz: Contour Plots",
 )
 ```
 
+### Exercise: Draw a Contour Plot
+
+Draw a 90% contour plot for the third production line: failures at 50, 85, 130, and 200 hours, and two suspensions at 250 hours.
+
+```{r ex-lda-contour, exercise=TRUE}
+failures <- c(50, 85, 130, 200)
+suspensions <- c(250, 250)
+
+```
+
+```{r ex-lda-contour-hint}
+# Fit with MLE, add likelihood ratio bounds, then call plot_contour()
+# obj <- wblr.conf(wblr.fit(wblr(failures, suspensions), method.fit = "mle"), method.conf = "lrb")
+# plot_contour(obj, CL = 0.9)
+```
+
+```{r ex-lda-contour-solution}
+failures <- c(50, 85, 130, 200)
+suspensions <- c(250, 250)
+obj <- wblr.conf(wblr.fit(wblr(failures, suspensions), method.fit = "mle"), method.conf = "lrb")
+plot_contour(obj, CL = 0.9)
+```
+
+When you are done, you should see a contour centered near **beta ≈ 1.5** and **eta ≈ 224**: the same values as your MLE fit of this data earlier. The region is much larger than the one for the original fleet's five failures, because there are only four failures here and two of them are suspensions.
+
 ## Summary
 
 Congratulations on completing the tutorial on life data analysis!
 
-In this tutorial, we've introduced the concepts of life data analysis and reliability. You have learned to calculate reliability using the Weibull distribution and visualize life data.
+In this tutorial, you analyzed a pump fleet's failure records. You:
+
+* fitted 2-parameter Weibull models with `MLEw2p()` and read beta, eta, and reliability off the probability plot,
+* included suspensions and inspection (interval) data,
+* compared MRR and MLE fits, and used r^2 to choose between a Weibull and a lognormal distribution,
+* fitted Weibayes and 3-parameter Weibull models,
+* separated competing failure modes and compared fits with multi-plots and contour plots.
+
+To understand the theory behind these steps, such as when to prefer MLE over MRR, or how many failures you need for a reliable fit, read the [Life Data Analysis chapter](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html) of the companion book.
 
 ### To Get Help
 
 To get help with a specific function in WeibullR, type a question mark before the function name.
 
 ```{r echo=TRUE, eval=FALSE}
-?MRRw2p
+?MLEw2p
 ```
 
-For more help with the WeibullR package.
+For more help with the WeibullR package:
 
 ```{r echo=TRUE, eval=FALSE}
 help(package="WeibullR")

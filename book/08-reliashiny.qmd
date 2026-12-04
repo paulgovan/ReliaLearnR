@@ -43,7 +43,7 @@ The [life data analysis]{.idx} module fits Weibull models and produces probabili
 1. Select the *Life Data Analysis* tab in the sidebar.
 2. Open the **Data** sub-menu. The preloaded *Time-to-Failure* dataset is already loaded. To use your own data, upload a CSV with columns `time` and `event` (1 = failure, 0 = suspension), as shown below.
 3. Open the **Model** sub-menu. Select the distribution (2-parameter Weibull by default) and the estimation method ([MRR]{.idx key="parameter estimation!MRR"} or [MLE]{.idx key="parameter estimation!MLE"}).
-4. Click **Fit Model**. The [Weibull probability plot]{.idx} appears in the main panel, with $\hat{\beta}$, $\hat{\eta}$, and the [Anderson-Darling statistic]{.idx}.
+4. Click **Fit Model**. The [Weibull probability plot]{.idx} appears in the main panel, with $\hat{\beta}$, $\hat{\eta}$, and a [goodness of fit]{.idx} value: $r^2$ for MRR, the log-likelihood for MLE.
 5. For the joint confidence region of $\hat{\beta}$ and $\hat{\eta}$, switch to the **Contour Plot** tab to see the likelihood ratio [contour plot]{.idx}.
 6. Click **Download Plot** to save the current chart as a PNG.
 
