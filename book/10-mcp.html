@@ -8,7 +8,7 @@
 
 <meta name="description" content="A companion reference guide to the ReliaLearnR interactive tutorials, covering RAM analysis, life data analysis, reliability testing, repairable systems, and reliability block diagrams, with additional chapters on interactive visualization with ReliaPlotR, web-based analysis with ReliaShiny, reproducible reports with Quarto, and AI-assisted analysis with MCP.">
 
-<title>10&nbsp; AI-Assisted Reliability Analysis with MCP – Reliability Analysis with R: A Companion Guide</title>
+<title>10&nbsp; How to Run Reliability Analyses with an AI Assistant (MCP) – Reliability Analysis with R: A Companion Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -318,7 +318,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-mcp.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AI-Assisted Reliability Analysis with MCP</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-reliaplotr.html">How-To Guides</a></li><li class="breadcrumb-item"><a href="./10-mcp.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">How to Run Reliability Analyses with an AI Assistant (MCP)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -376,78 +376,114 @@ div.csl-indent {
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Understanding Reliability Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-ram.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Reliability, Availability, and Maintainability (RAM)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-rbd.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Reliability Block Diagrams</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-lda.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Life Data Analysis</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-rt.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reliability Growth Analysis</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-alt.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Accelerated Life Testing</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-rs.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Repairable Systems Analysis</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">How-To Guides</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-reliaplotr.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Interactive Plots with ReliaPlotR</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">How to Create Interactive Plots with ReliaPlotR</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-reliashiny.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Web-Based Analysis with ReliaShiny</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">How to Run an Analysis in ReliaShiny</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reproducible Reliability Analysis with Quarto</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">How to Produce Reproducible Reliability Reports with Quarto</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-mcp.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AI-Assisted Reliability Analysis with MCP</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">How to Run Reliability Analyses with an AI Assistant (MCP)</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./98-appendix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Appendix: R Quick Reference</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./99-glossary.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Glossary and Formula Reference</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -458,17 +494,14 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">10.1</span> Introduction</a></li>
-  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites"><span class="header-section-number">10.2</span> Prerequisites</a></li>
-  <li><a href="#mcp-tools-for-reliagrowr" id="toc-mcp-tools-for-reliagrowr" class="nav-link" data-scroll-target="#mcp-tools-for-reliagrowr"><span class="header-section-number">10.3</span> MCP Tools for ReliaGrowR</a></li>
-  <li><a href="#mcp-tools-for-reliaplotr" id="toc-mcp-tools-for-reliaplotr" class="nav-link" data-scroll-target="#mcp-tools-for-reliaplotr"><span class="header-section-number">10.4</span> MCP Tools for ReliaPlotR</a></li>
-  <li><a href="#launching-the-mcp-server" id="toc-launching-the-mcp-server" class="nav-link" data-scroll-target="#launching-the-mcp-server"><span class="header-section-number">10.5</span> Launching the MCP Server</a></li>
-  <li><a href="#connecting-to-claude-desktop" id="toc-connecting-to-claude-desktop" class="nav-link" data-scroll-target="#connecting-to-claude-desktop"><span class="header-section-number">10.6</span> Connecting to Claude Desktop</a></li>
-  <li><a href="#connecting-to-claude-code" id="toc-connecting-to-claude-code" class="nav-link" data-scroll-target="#connecting-to-claude-code"><span class="header-section-number">10.7</span> Connecting to Claude Code</a></li>
-  <li><a href="#example-ai-conversations" id="toc-example-ai-conversations" class="nav-link" data-scroll-target="#example-ai-conversations"><span class="header-section-number">10.8</span> Example AI Conversations</a></li>
-  <li><a href="#when-to-use-ai-vs-scripted-r" id="toc-when-to-use-ai-vs-scripted-r" class="nav-link" data-scroll-target="#when-to-use-ai-vs-scripted-r"><span class="header-section-number">10.9</span> When to Use AI vs Scripted R</a></li>
-  <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help"><span class="header-section-number">10.10</span> Getting Help</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.11</span> Summary</a></li>
+  <li><a href="#sec-mcp-install" id="toc-sec-mcp-install" class="nav-link active" data-scroll-target="#sec-mcp-install"><span class="header-section-number">10.1</span> Install the Packages</a></li>
+  <li><a href="#sec-mcp-analysis-tools" id="toc-sec-mcp-analysis-tools" class="nav-link" data-scroll-target="#sec-mcp-analysis-tools"><span class="header-section-number">10.2</span> Define the Analysis Tools</a></li>
+  <li><a href="#sec-mcp-plot-tools" id="toc-sec-mcp-plot-tools" class="nav-link" data-scroll-target="#sec-mcp-plot-tools"><span class="header-section-number">10.3</span> Define the Plotting Tools</a></li>
+  <li><a href="#sec-mcp-server" id="toc-sec-mcp-server" class="nav-link" data-scroll-target="#sec-mcp-server"><span class="header-section-number">10.4</span> Start the MCP Server</a></li>
+  <li><a href="#sec-mcp-desktop" id="toc-sec-mcp-desktop" class="nav-link" data-scroll-target="#sec-mcp-desktop"><span class="header-section-number">10.5</span> Connect Claude Desktop</a></li>
+  <li><a href="#sec-mcp-code" id="toc-sec-mcp-code" class="nav-link" data-scroll-target="#sec-mcp-code"><span class="header-section-number">10.6</span> Connect Claude Code</a></li>
+  <li><a href="#sec-mcp-examples" id="toc-sec-mcp-examples" class="nav-link" data-scroll-target="#sec-mcp-examples"><span class="header-section-number">10.7</span> Ask for an Analysis</a></li>
+  <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help"><span class="header-section-number">10.8</span> Getting Help</a></li>
   </ul>
 </nav>
     </div>
@@ -476,9 +509,9 @@ div.csl-indent {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-reliaplotr.html">How-To Guides</a></li><li class="breadcrumb-item"><a href="./10-mcp.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">How to Run Reliability Analyses with an AI Assistant (MCP)</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-mcp" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AI-Assisted Reliability Analysis with MCP</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-mcp" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">How to Run Reliability Analyses with an AI Assistant (MCP)</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -495,15 +528,11 @@ div.csl-indent {
 </header>
 
 
-<section id="introduction" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">10.1</span> Introduction</h2>
-<p>All of the analyses in this book require writing R code or navigating a Shiny app. <strong>Model Context Protocol (MCP)</strong> opens a third path: letting an AI assistant call your R functions directly during a conversation, so you can describe what you want in plain language and the AI runs the analysis, interprets the results, and generates the plots.</p>
-<p>MCP is an open standard that defines how an AI assistant discovers and calls external tools in the same way a web browser calls REST APIs. Reliability workflows are a natural fit: fitting a growth model, predicting future failures, computing a fleet MCF, and saving an interactive plot are all discrete, well-defined operations that map cleanly to MCP tools.</p>
-<p>This chapter shows how to expose <code>ReliaGrowR</code> <span class="citation" data-cites="ReliaGrowR">(<a href="#ref-ReliaGrowR" role="doc-biblioref">Govan 2024</a>)</span> and <code>ReliaPlotR</code> <span class="citation" data-cites="ReliaPlotR">(<a href="#ref-ReliaPlotR" role="doc-biblioref">Govan 2023</a>)</span> as an MCP server so that Claude Desktop, Claude Code, or any other MCP-compatible client can run reliability analyses on demand.</p>
-</section>
-<section id="prerequisites" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="prerequisites"><span class="header-section-number">10.2</span> Prerequisites</h2>
-<p>Install the MCP infrastructure packages. <code>ellmer</code> <span class="citation" data-cites="ellmer">(<a href="#ref-ellmer" role="doc-biblioref">Wickham and Cheng 2025</a>)</span> provides the <code>tool()</code> constructor; <code>mcptools</code> <span class="citation" data-cites="mcptools">(<a href="#ref-mcptools" role="doc-biblioref">Posit PBC 2025</a>)</span> provides the server transport:</p>
+<p>This guide shows how to let an AI assistant run reliability analyses for you: you describe the analysis in plain language, and the assistant calls your R functions, reports the results, and saves the plots. It does this by exposing <code>ReliaGrowR</code> <span class="citation" data-cites="ReliaGrowR">(<a href="references.html#ref-ReliaGrowR" role="doc-biblioref">Govan 2024</a>)</span> and <code>ReliaPlotR</code> <span class="citation" data-cites="ReliaPlotR">(<a href="references.html#ref-ReliaPlotR" role="doc-biblioref">Govan 2023</a>)</span> as a Model Context Protocol (MCP) server that Claude Desktop, Claude Code, or any other MCP-compatible client can connect to. MCP is an open standard for how an AI assistant discovers and calls external tools.</p>
+<p>It assumes you are familiar with the reliability growth and repairable systems analyses in <a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a> and <a href="06-rs.html" class="quarto-xref"><span>Chapter 6</span></a>. For when to use an AI assistant rather than scripted R, see <a href="./index.html#sec-choosing-tool">Choosing a Tool</a>.</p>
+<section id="sec-mcp-install" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-mcp-install"><span class="header-section-number">10.1</span> Install the Packages</h2>
+<p>Install the MCP infrastructure packages. <code>ellmer</code> <span class="citation" data-cites="ellmer">(<a href="references.html#ref-ellmer" role="doc-biblioref">Wickham and Cheng 2025</a>)</span> provides the <code>tool()</code> constructor; <code>mcptools</code> <span class="citation" data-cites="mcptools">(<a href="references.html#ref-mcptools" role="doc-biblioref">Posit PBC 2025</a>)</span> provides the server transport:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ellmer"</span>, <span class="st">"mcptools"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -512,9 +541,9 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ReliaGrowR"</span>, <span class="st">"ReliaPlotR"</span>, <span class="st">"htmlwidgets"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="mcp-tools-for-reliagrowr" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="mcp-tools-for-reliagrowr"><span class="header-section-number">10.3</span> MCP Tools for ReliaGrowR</h2>
-<p>The <code>reliagrow_mcp_tools()</code> function below returns a named list of <code>ellmer::tool()</code> objects. Each tool is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying <code>ReliaGrowR</code> function, extracts the key scalar results, and returns a plain list that the AI receives as JSON.</p>
+<section id="sec-mcp-analysis-tools" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-mcp-analysis-tools"><span class="header-section-number">10.2</span> Define the Analysis Tools</h2>
+<p>Define a function that returns the analysis tools as a named list of <code>ellmer::tool()</code> objects. Each MCP tool is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying ReliaGrowR function, extracts the key scalar results, and returns a plain list that the AI receives as JSON. The seven tools below fit a Duane model, a Crow-AMSAA model, and a piecewise NHPP; forecast growth; fit an NHPP to repairable system data; compute an MCF; and plan a reliability demonstration test.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
@@ -691,9 +720,9 @@ div.csl-indent {
 </div>
 </div>
 </section>
-<section id="mcp-tools-for-reliaplotr" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="mcp-tools-for-reliaplotr"><span class="header-section-number">10.4</span> MCP Tools for ReliaPlotR</h2>
-<p>The <code>reliaplotr_mcp_tools()</code> function wraps the four main <code>ReliaGrowR</code>-backed plot functions. Because <code>plotly</code> widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.</p>
+<section id="sec-mcp-plot-tools" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-mcp-plot-tools"><span class="header-section-number">10.3</span> Define the Plotting Tools</h2>
+<p>Define a second function that wraps four ReliaPlotR plot functions. Because <code>plotly</code> widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
@@ -792,8 +821,8 @@ div.csl-indent {
 <span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="launching-the-mcp-server" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="launching-the-mcp-server"><span class="header-section-number">10.5</span> Launching the MCP Server</h2>
+<section id="sec-mcp-server" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-mcp-server"><span class="header-section-number">10.4</span> Start the MCP Server</h2>
 <p>Save the two tool-list functions and the launch call in a single script, for example <code>mcp-server.R</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mcp-server.R</span></span>
@@ -811,8 +840,8 @@ div.csl-indent {
 </div>
 <p>Running this script starts an MCP server on the standard-IO transport, ready to accept tool calls from any connected client.</p>
 </section>
-<section id="connecting-to-claude-desktop" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="connecting-to-claude-desktop"><span class="header-section-number">10.6</span> Connecting to Claude Desktop</h2>
+<section id="sec-mcp-desktop" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-mcp-desktop"><span class="header-section-number">10.5</span> Connect Claude Desktop</h2>
 <p>Claude Desktop reads its MCP server list from a JSON config file. On macOS, open or create <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> and add an entry for the reliability server:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"mcpServers"</span><span class="fu">:</span> <span class="fu">{</span></span>
@@ -824,17 +853,17 @@ div.csl-indent {
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.</p>
 </section>
-<section id="connecting-to-claude-code" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="connecting-to-claude-code"><span class="header-section-number">10.7</span> Connecting to Claude Code</h2>
+<section id="sec-mcp-code" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-mcp-code"><span class="header-section-number">10.6</span> Connect Claude Code</h2>
 <p>From the terminal, register the server with Claude Code using the <code>claude mcp add</code> command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">-s</span> user reliagrow <span class="at">--</span> Rscript /absolute/path/to/mcp-server.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Verify the server is registered:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>From that point, any Claude Code session will have access to the reliability tools.</p>
 </section>
-<section id="example-ai-conversations" class="level2" data-number="10.8">
-<h2 data-number="10.8" class="anchored" data-anchor-id="example-ai-conversations"><span class="header-section-number">10.8</span> Example AI Conversations</h2>
-<p>Once connected, you can have conversations like the following.</p>
+<section id="sec-mcp-examples" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-mcp-examples"><span class="header-section-number">10.7</span> Ask for an Analysis</h2>
+<p>Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.</p>
 <p><strong>Example 1 — Crow-AMSAA fit and interpretation:</strong></p>
 <blockquote class="blockquote">
 <p><strong>You:</strong> I ran a reliability growth test. The cumulative times were 100, 200, 300, 400, 500 hours with 1, 2, 1, 3, 2 failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</p>
@@ -851,63 +880,8 @@ div.csl-indent {
 <p><strong>Claude:</strong> <em>(calls <code>plot_mcf</code>)</em> Done. The interactive MCF plot has been saved to <code>/var/folders/.../mcf_abc123.html</code>. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF is concave upward across the fleet, indicating that failure rate is increasing with age; a preventive maintenance interval may be warranted.</p>
 </blockquote>
 </section>
-<section id="when-to-use-ai-vs-scripted-r" class="level2" data-number="10.9">
-<h2 data-number="10.9" class="anchored" data-anchor-id="when-to-use-ai-vs-scripted-r"><span class="header-section-number">10.9</span> When to Use AI vs Scripted R</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Situation</th>
-<th style="text-align: center;">AI + MCP</th>
-<th style="text-align: center;">Scripted R</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Quick one-off fit during a conversation</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td>Explaining results to non-R stakeholders</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="odd">
-<td>Iterating on model choice interactively</td>
-<td style="text-align: center;">✅</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td>Automating repeated batch analyses</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">✅</td>
-</tr>
-<tr class="odd">
-<td>Reproducible research / version control</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">✅</td>
-</tr>
-<tr class="even">
-<td>Full custom plot formatting</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">✅</td>
-</tr>
-<tr class="odd">
-<td>Embedding results in a Quarto report</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">✅</td>
-</tr>
-<tr class="even">
-<td>Large datasets or performance-sensitive work</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">✅</td>
-</tr>
-</tbody>
-</table>
-<p>The AI + MCP path excels at conversational exploration, where you want to ask a question, get an answer in plain language, and then ask a follow-up. Scripted R remains the right choice for production pipelines and fully reproducible analyses.</p>
-</section>
-<section id="getting-help" class="level2" data-number="10.10">
-<h2 data-number="10.10" class="anchored" data-anchor-id="getting-help"><span class="header-section-number">10.10</span> Getting Help</h2>
+<section id="getting-help" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="getting-help"><span class="header-section-number">10.8</span> Getting Help</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaGrowR"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaPlotR"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -917,15 +891,11 @@ div.csl-indent {
 <li><code>ellmer</code> GitHub: <a href="https://github.com/tidyverse/ellmer" class="uri">https://github.com/tidyverse/ellmer</a></li>
 <li>MCP specification: <a href="https://modelcontextprotocol.io" class="uri">https://modelcontextprotocol.io</a></li>
 </ul>
-</section>
-<section id="summary" class="level2" data-number="10.11">
-<h2 data-number="10.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.11</span> Summary</h2>
-<p>MCP lets an AI assistant call ReliaGrowR and ReliaPlotR functions directly during a conversation. The <code>reliagrow_mcp_tools()</code> function defines seven tools, Duane fit, Crow-AMSAA fit, piecewise NHPP, growth forecast, NHPP for repairable systems, MCF, and RDT planning, that each return plain JSON results. The <code>reliaplotr_mcp_tools()</code> function adds four plot tools that save self-contained interactive HTML files. Register the server with Claude Desktop via <code>claude_desktop_config.json</code> or with Claude Code via <code>claude mcp add</code>, then describe your data in plain language and let the AI run the analysis.</p>
 
 
 <!-- -->
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-ReliaPlotR" class="csl-entry" role="listitem">
 Govan, Paul. 2023. <em>ReliaPlotR: Interactive Reliability Analysis Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaPlotR">https://doi.org/10.32614/CRAN.package.ReliaPlotR</a>.
 </div>
@@ -1519,8 +1489,8 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./09-quarto.html" class="pagination-link" aria-label="Reproducible Reliability Analysis with Quarto">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reproducible Reliability Analysis with Quarto</span></span>
+      <a href="./09-quarto.html" class="pagination-link" aria-label="How to Produce Reproducible Reliability Reports with Quarto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">How to Produce Reproducible Reliability Reports with Quarto</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1529,416 +1499,393 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># AI-Assisted Reliability Analysis with MCP {#sec-mcp}</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to Run Reliability Analyses with an AI Assistant (MCP) {#sec-mcp}</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>This guide shows how to let an <span class="co">[</span><span class="ot">AI assistant</span><span class="co">]</span>{.idx} run reliability analyses for you: you describe the analysis in plain language, and the assistant calls your R functions, reports the results, and saves the plots. It does this by exposing <span class="in">`ReliaGrowR`</span> <span class="co">[</span><span class="ot">@ReliaGrowR</span><span class="co">]</span> and <span class="in">`ReliaPlotR`</span> <span class="co">[</span><span class="ot">@ReliaPlotR</span><span class="co">]</span> as a <span class="co">[</span><span class="ot">Model Context Protocol (MCP)</span><span class="co">]</span>{.idx key="MCP (Model Context Protocol)"} server that Claude Desktop, Claude Code, or any other MCP-compatible client can connect to. MCP is an open standard for how an AI assistant discovers and calls external tools.</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>All of the analyses in this book require writing R code or navigating a Shiny app. **Model Context Protocol (MCP)** opens a third path: letting an AI assistant call your R functions directly during a conversation, so you can describe what you want in plain language and the AI runs the analysis, interprets the results, and generates the plots.</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>It assumes you are familiar with the reliability growth and repairable systems analyses in @sec-rt and @sec-rs. For when to use an AI assistant rather than scripted R, see <span class="co">[</span><span class="ot">Choosing a Tool</span><span class="co">](index.qmd#sec-choosing-tool)</span>.</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>MCP is an open standard that defines how an AI assistant discovers and calls external tools in the same way a web browser calls REST APIs. Reliability workflows are a natural fit: fitting a growth model, predicting future failures, computing a fleet MCF, and saving an interactive plot are all discrete, well-defined operations that map cleanly to MCP tools.</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install the Packages {#sec-mcp-install}</span></span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>This chapter shows how to expose <span class="in">`ReliaGrowR`</span> <span class="co">[</span><span class="ot">@ReliaGrowR</span><span class="co">]</span> and <span class="in">`ReliaPlotR`</span> <span class="co">[</span><span class="ot">@ReliaPlotR</span><span class="co">]</span> as an MCP server so that Claude Desktop, Claude Code, or any other MCP-compatible client can run reliability analyses on demand.</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>Install the MCP infrastructure packages. <span class="co">[</span><span class="ot">`ellmer`</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@ellmer</span><span class="co">]</span> provides the <span class="in">`tool()`</span> constructor; <span class="co">[</span><span class="ot">`mcptools`</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@mcptools</span><span class="co">]</span> provides the server transport:</span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Prerequisites</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>Install the MCP infrastructure packages. <span class="in">`ellmer`</span> <span class="co">[</span><span class="ot">@ellmer</span><span class="co">]</span> provides the <span class="in">`tool()`</span> constructor; <span class="in">`mcptools`</span> <span class="co">[</span><span class="ot">@mcptools</span><span class="co">]</span> provides the server transport:</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ellmer"</span>, <span class="st">"mcptools"</span>))</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>Ensure the reliability packages are also installed:</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ReliaGrowR"</span>, <span class="st">"ReliaPlotR"</span>, <span class="st">"htmlwidgets"</span>))</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ellmer"</span>, <span class="st">"mcptools"</span>))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>Ensure the reliability packages are also installed:</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ReliaGrowR"</span>, <span class="st">"ReliaPlotR"</span>, <span class="st">"htmlwidgets"</span>))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Define the Analysis Tools {#sec-mcp-analysis-tools}</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>Define a function that returns the analysis tools as a named list of <span class="in">`ellmer::tool()`</span> objects. Each <span class="co">[</span><span class="ot">MCP tool</span><span class="co">]</span>{.idx key="MCP (Model Context Protocol)!tools"} is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying <span class="co">[</span><span class="ot">ReliaGrowR</span><span class="co">]</span>{.idx} function, extracts the key scalar results, and returns a plain list that the AI receives as JSON. The seven tools below fit a Duane model, a Crow-AMSAA model, and a piecewise NHPP; forecast growth; fit an NHPP to repairable system data; compute an MCF; and plan a reliability demonstration test.</span>
 <span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## MCP Tools for ReliaGrowR</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>The <span class="in">`reliagrow_mcp_tools()`</span> function below returns a named list of <span class="in">`ellmer::tool()`</span> objects. Each tool is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying <span class="in">`ReliaGrowR`</span> function, extracts the key scalar results, and returns a plain list that the AI receives as JSON.</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>reliagrow_mcp_tools <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  parse_vec <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">strsplit</span>(<span class="fu">trimws</span>(x), <span class="st">"</span><span class="sc">\\</span><span class="st">s*,</span><span class="sc">\\</span><span class="st">s*"</span>)[[<span class="dv">1</span>]])</span>
 <span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>reliagrow_mcp_tools <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
 <span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>  parse_vec <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">strsplit</span>(<span class="fu">trimws</span>(x), <span class="st">"</span><span class="sc">\\</span><span class="st">s*,</span><span class="sc">\\</span><span class="st">s*"</span>)[[<span class="dv">1</span>]])</span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
-<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_duane =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_duane"</span>,</span>
-<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Duane reliability growth model to cumulative failure data.</span></span>
-<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns the growth slope (beta), scale parameter (K), and</span></span>
-<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="st">                      cumulative MTBF at the last observation."</span>,</span>
-<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times (e.g. '100,200,300')"</span>),</span>
-<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts (e.g. '1,2,1')"</span>),</span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures) {</span>
-<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>        t <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(t, f)</span>
-<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
-<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta  =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
-<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>          <span class="at">K     =</span> <span class="fu">round</span>(fit<span class="sc">$</span>K, <span class="dv">4</span>),</span>
-<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>          <span class="at">cmtbf =</span> <span class="fu">round</span>(fit<span class="sc">$</span>K <span class="sc">*</span> <span class="fu">max</span>(t)<span class="sc">^</span>(fit<span class="sc">$</span>beta <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">2</span>)</span>
-<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_crow_amsaa =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_crow_amsaa"</span>,</span>
-<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA (NHPP Power Law) reliability growth model.</span></span>
-<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns beta (shape) and lambda (scale). Beta &lt; 1 means</span></span>
-<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a><span class="st">                      reliability is improving; beta &gt; 1 means worsening."</span>,</span>
-<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
-<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
-<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures) {</span>
-<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>        t <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Crow-AMSAA"</span>)</span>
-<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
-<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta   =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
-<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>)</span>
-<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_piecewise_nhpp =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_piecewise_nhpp"</span>,</span>
-<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a piecewise Crow-AMSAA model with an optional known breakpoint.</span></span>
-<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a><span class="st">                      If no breakpoint is supplied, the change point is detected automatically.</span></span>
-<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns per-segment beta and lambda values."</span>,</span>
-<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>      <span class="at">times     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
-<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures  =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
-<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>      <span class="at">breakpoint =</span> <span class="fu">type_string</span>(<span class="st">"Optional breakpoint time, or empty string for auto-detection"</span>),</span>
-<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">breakpoint =</span> <span class="st">""</span>) {</span>
-<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>        t  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>        f  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a>        bp <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">nchar</span>(<span class="fu">trimws</span>(breakpoint)) <span class="sc">==</span> <span class="dv">0</span>) <span class="cn">NULL</span> <span class="cf">else</span> <span class="fu">as.numeric</span>(breakpoint)</span>
-<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.null</span>(bp)) {</span>
-<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>)</span>
-<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
-<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>, <span class="at">breaks =</span> bp)</span>
-<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
-<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>          <span class="at">segments   =</span> <span class="fu">length</span>(fit<span class="sc">$</span>beta),</span>
-<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta       =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
-<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda     =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>),</span>
-<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>          <span class="at">breakpoints =</span> fit<span class="sc">$</span>breaks</span>
-<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">predict_growth =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"predict_growth"</span>,</span>
-<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Predict cumulative failures at future times from a fitted Crow-AMSAA model."</span>,</span>
-<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>      <span class="at">times      =</span> <span class="fu">type_string</span>(<span class="st">"Historical cumulative times used to fit the model"</span>),</span>
-<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures   =</span> <span class="fu">type_string</span>(<span class="st">"Historical cumulative failure counts"</span>),</span>
-<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>      <span class="at">pred_times =</span> <span class="fu">type_string</span>(<span class="st">"Future times to predict at (comma-separated)"</span>),</span>
-<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, pred_times) {</span>
-<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>        t  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>        f  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>        pt <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(pred_times)</span>
-<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>        fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f)</span>
-<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a>        pred <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> pt)</span>
-<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>        <span class="fu">data.frame</span>(</span>
-<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a>          <span class="at">time               =</span> pt,</span>
-<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>          <span class="at">predicted_failures =</span> <span class="fu">round</span>(pred<span class="sc">$</span>predicted, <span class="dv">2</span>),</span>
-<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>          <span class="at">lower_95           =</span> <span class="fu">round</span>(pred<span class="sc">$</span>lower, <span class="dv">2</span>),</span>
-<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a>          <span class="at">upper_95           =</span> <span class="fu">round</span>(pred<span class="sc">$</span>upper, <span class="dv">2</span>)</span>
-<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_nhpp =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_nhpp"</span>,</span>
-<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA Non-Homogeneous Poisson Process (NHPP) to</span></span>
-<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a><span class="st">                      repairable systems fleet failure times. Returns beta and lambda."</span>,</span>
-<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a>      <span class="at">failure_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated failure times across all systems (pooled)"</span>),</span>
-<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(failure_times) {</span>
-<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>        ft  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failure_times)</span>
-<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> ft, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>L, <span class="fu">length</span>(ft)))</span>
-<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
-<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta   =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
-<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>)</span>
-<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a>    <span class="at">compute_mcf =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"compute_mcf"</span>,</span>
-<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Compute the non-parametric Mean Cumulative Function (MCF) for a fleet.</span></span>
-<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="st">                      Provide system IDs, event times, event indicators (1=failure, 0=censored),</span></span>
-<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a><span class="st">                      and end times. Returns the MCF table."</span>,</span>
-<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a>      <span class="at">ids        =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated system IDs (e.g. '1,1,1,2,2,2')"</span>),</span>
-<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>      <span class="at">times      =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event times"</span>),</span>
-<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a>      <span class="at">events     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event indicators (1=failure, 0=censored)"</span>),</span>
-<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a>      <span class="at">end_times  =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated end-of-observation times, one per unique system"</span>),</span>
-<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(ids, times, events, end_times) {</span>
-<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>        id  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(ids)</span>
-<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a>        ev  <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">parse_vec</span>(events))</span>
-<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a>        et  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(end_times)</span>
-<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a>        uid <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(id))</span>
-<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a>        end <span class="ot">&lt;-</span> <span class="fu">setNames</span>(et, <span class="fu">as.character</span>(uid))</span>
-<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev, <span class="at">end_time =</span> end)</span>
-<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a>        df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(result)</span>
-<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a>        df[, <span class="fu">sapply</span>(df, is.numeric)] <span class="ot">&lt;-</span> <span class="fu">round</span>(df[, <span class="fu">sapply</span>(df, is.numeric)], <span class="dv">4</span>)</span>
-<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a>        df</span>
-<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a>    <span class="at">plan_rdt =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plan_rdt"</span>,</span>
-<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Plan a Reliability Demonstration Test (RDT). Calculates the required</span></span>
-<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a><span class="st">                      test time to demonstrate a reliability target at a given confidence level."</span>,</span>
-<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a>      <span class="at">target       =</span> <span class="fu">type_number</span>(<span class="st">"Target reliability (e.g. 0.90 for 90%)"</span>),</span>
-<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>      <span class="at">mission_time =</span> <span class="fu">type_number</span>(<span class="st">"Mission time in hours (or any consistent unit)"</span>),</span>
-<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf_level   =</span> <span class="fu">type_number</span>(<span class="st">"Confidence level (e.g. 0.80 for 80%)"</span>),</span>
-<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>      <span class="at">beta         =</span> <span class="fu">type_number</span>(<span class="st">"Assumed Weibull shape parameter"</span>),</span>
-<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>      <span class="at">n            =</span> <span class="fu">type_integer</span>(<span class="st">"Number of test units"</span>),</span>
-<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(target, mission_time, conf_level, beta, n) {</span>
-<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>        plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(</span>
-<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>          <span class="at">target       =</span> target,</span>
-<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>          <span class="at">mission_time =</span> mission_time,</span>
-<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a>          <span class="at">conf_level   =</span> conf_level,</span>
-<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta         =</span> beta,</span>
-<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a>          <span class="at">n            =</span> n</span>
-<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
-<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a>          <span class="at">required_test_time =</span> <span class="fu">round</span>(plan<span class="sc">$</span>test_time, <span class="dv">1</span>),</span>
-<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a>          <span class="at">target_reliability =</span> target,</span>
-<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a>          <span class="at">mission_time       =</span> mission_time,</span>
-<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>          <span class="at">confidence_level   =</span> conf_level,</span>
-<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a>          <span class="at">sample_size        =</span> n</span>
-<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_duane =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_duane"</span>,</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Duane reliability growth model to cumulative failure data.</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns the growth slope (beta), scale parameter (K), and</span></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a><span class="st">                      cumulative MTBF at the last observation."</span>,</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times (e.g. '100,200,300')"</span>),</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts (e.g. '1,2,1')"</span>),</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures) {</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>        t <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(t, f)</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta  =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>          <span class="at">K     =</span> <span class="fu">round</span>(fit<span class="sc">$</span>K, <span class="dv">4</span>),</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>          <span class="at">cmtbf =</span> <span class="fu">round</span>(fit<span class="sc">$</span>K <span class="sc">*</span> <span class="fu">max</span>(t)<span class="sc">^</span>(fit<span class="sc">$</span>beta <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">2</span>)</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_crow_amsaa =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_crow_amsaa"</span>,</span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA (NHPP Power Law) reliability growth model.</span></span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns beta (shape) and lambda (scale). Beta &lt; 1 means</span></span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a><span class="st">                      reliability is improving; beta &gt; 1 means worsening."</span>,</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures) {</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>        t <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Crow-AMSAA"</span>)</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta   =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>)</span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_piecewise_nhpp =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_piecewise_nhpp"</span>,</span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a piecewise Crow-AMSAA model with an optional known breakpoint.</span></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a><span class="st">                      If no breakpoint is supplied, the change point is detected automatically.</span></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a><span class="st">                      Returns per-segment beta and lambda values."</span>,</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a>      <span class="at">times     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures  =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a>      <span class="at">breakpoint =</span> <span class="fu">type_string</span>(<span class="st">"Optional breakpoint time, or empty string for auto-detection"</span>),</span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">breakpoint =</span> <span class="st">""</span>) {</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>        t  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>        f  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>        bp <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">nchar</span>(<span class="fu">trimws</span>(breakpoint)) <span class="sc">==</span> <span class="dv">0</span>) <span class="cn">NULL</span> <span class="cf">else</span> <span class="fu">as.numeric</span>(breakpoint)</span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.null</span>(bp)) {</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>)</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rga</span>(t, f, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>, <span class="at">breaks =</span> bp)</span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a>          <span class="at">segments   =</span> <span class="fu">length</span>(fit<span class="sc">$</span>beta),</span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta       =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda     =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>),</span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a>          <span class="at">breakpoints =</span> fit<span class="sc">$</span>breaks</span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">predict_growth =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"predict_growth"</span>,</span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Predict cumulative failures at future times from a fitted Crow-AMSAA model."</span>,</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>      <span class="at">times      =</span> <span class="fu">type_string</span>(<span class="st">"Historical cumulative times used to fit the model"</span>),</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures   =</span> <span class="fu">type_string</span>(<span class="st">"Historical cumulative failure counts"</span>),</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>      <span class="at">pred_times =</span> <span class="fu">type_string</span>(<span class="st">"Future times to predict at (comma-separated)"</span>),</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, pred_times) {</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>        t  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a>        f  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>        pt <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(pred_times)</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>        fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f)</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>        pred <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> pt)</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>        <span class="fu">data.frame</span>(</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>          <span class="at">time               =</span> pt,</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>          <span class="at">predicted_failures =</span> <span class="fu">round</span>(pred<span class="sc">$</span>predicted, <span class="dv">2</span>),</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a>          <span class="at">lower_95           =</span> <span class="fu">round</span>(pred<span class="sc">$</span>lower, <span class="dv">2</span>),</span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>          <span class="at">upper_95           =</span> <span class="fu">round</span>(pred<span class="sc">$</span>upper, <span class="dv">2</span>)</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit_nhpp =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"fit_nhpp"</span>,</span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA Non-Homogeneous Poisson Process (NHPP) to</span></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a><span class="st">                      repairable systems fleet failure times. Returns beta and lambda."</span>,</span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a>      <span class="at">failure_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated failure times across all systems (pooled)"</span>),</span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(failure_times) {</span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a>        ft  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failure_times)</span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> ft, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>L, <span class="fu">length</span>(ft)))</span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta   =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta, <span class="dv">4</span>),</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>          <span class="at">lambda =</span> <span class="fu">round</span>(fit<span class="sc">$</span>lambda, <span class="dv">6</span>)</span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a>    <span class="at">compute_mcf =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"compute_mcf"</span>,</span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Compute the non-parametric Mean Cumulative Function (MCF) for a fleet.</span></span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a><span class="st">                      Provide system IDs, event times, event indicators (1=failure, 0=censored),</span></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a><span class="st">                      and end times. Returns the MCF table."</span>,</span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a>      <span class="at">ids        =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated system IDs (e.g. '1,1,1,2,2,2')"</span>),</span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a>      <span class="at">times      =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event times"</span>),</span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a>      <span class="at">events     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event indicators (1=failure, 0=censored)"</span>),</span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a>      <span class="at">end_times  =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated end-of-observation times, one per unique system"</span>),</span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(ids, times, events, end_times) {</span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>        id  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(ids)</span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a>        ev  <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">parse_vec</span>(events))</span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a>        et  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(end_times)</span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>        uid <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(id))</span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a>        end <span class="ot">&lt;-</span> <span class="fu">setNames</span>(et, <span class="fu">as.character</span>(uid))</span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev, <span class="at">end_time =</span> end)</span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a>        df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(result)</span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a>        df[, <span class="fu">sapply</span>(df, is.numeric)] <span class="ot">&lt;-</span> <span class="fu">round</span>(df[, <span class="fu">sapply</span>(df, is.numeric)], <span class="dv">4</span>)</span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a>        df</span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a>    <span class="at">plan_rdt =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plan_rdt"</span>,</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Plan a Reliability Demonstration Test (RDT). Calculates the required</span></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="st">                      test time to demonstrate a reliability target at a given confidence level."</span>,</span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a>      <span class="at">target       =</span> <span class="fu">type_number</span>(<span class="st">"Target reliability (e.g. 0.90 for 90%)"</span>),</span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>      <span class="at">mission_time =</span> <span class="fu">type_number</span>(<span class="st">"Mission time in hours (or any consistent unit)"</span>),</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf_level   =</span> <span class="fu">type_number</span>(<span class="st">"Confidence level (e.g. 0.80 for 80%)"</span>),</span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a>      <span class="at">beta         =</span> <span class="fu">type_number</span>(<span class="st">"Assumed Weibull shape parameter"</span>),</span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a>      <span class="at">n            =</span> <span class="fu">type_integer</span>(<span class="st">"Number of test units"</span>),</span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(target, mission_time, conf_level, beta, n) {</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a>        plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(</span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>          <span class="at">target       =</span> target,</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>          <span class="at">mission_time =</span> mission_time,</span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>          <span class="at">conf_level   =</span> conf_level,</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>          <span class="at">beta         =</span> beta,</span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>          <span class="at">n            =</span> n</span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a>          <span class="at">required_test_time =</span> <span class="fu">round</span>(plan<span class="sc">$</span>test_time, <span class="dv">1</span>),</span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a>          <span class="at">target_reliability =</span> target,</span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a>          <span class="at">mission_time       =</span> mission_time,</span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>          <span class="at">confidence_level   =</span> conf_level,</span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a>          <span class="at">sample_size        =</span> n</span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a><span class="fu">## What happens inside each tool</span></span>
-<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a>Each <span class="in">`tool()`</span> call takes a <span class="in">`.name`</span>, a <span class="in">`.description`</span> that the AI reads to decide when to call the tool, named argument descriptors (<span class="in">`type_string()`</span>, <span class="in">`type_number()`</span>, etc.), and a handler function. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON.</span>
-<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a><span class="fu">## What happens inside each tool</span></span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a>Each <span class="in">`tool()`</span> call takes a <span class="in">`.name`</span>, a <span class="in">`.description`</span> that the AI reads to decide when to call the tool, named argument descriptors (<span class="in">`type_string()`</span>, <span class="in">`type_number()`</span>, etc.), and a handler function. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON.</span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a><span class="fu">## Define the Plotting Tools {#sec-mcp-plot-tools}</span></span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>Define a second function that wraps four <span class="co">[</span><span class="ot">ReliaPlotR</span><span class="co">]</span>{.idx} plot functions. Because <span class="in">`plotly`</span> widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.</span>
 <span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a><span class="fu">## MCP Tools for ReliaPlotR</span></span>
-<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a>The <span class="in">`reliaplotr_mcp_tools()`</span> function wraps the four main <span class="in">`ReliaGrowR`</span>-backed plot functions. Because <span class="in">`plotly`</span> widgets cannot be sent through a text protocol, each tool saves a self-contained HTML file and returns its path. The AI then reports the path to the user.</span>
-<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
-<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
-<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
-<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmlwidgets)</span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmlwidgets)</span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a>reliaplotr_mcp_tools <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a>  parse_vec <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">strsplit</span>(<span class="fu">trimws</span>(x), <span class="st">"</span><span class="sc">\\</span><span class="st">s*,</span><span class="sc">\\</span><span class="st">s*"</span>)[[<span class="dv">1</span>]])</span>
 <span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a>reliaplotr_mcp_tools <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a>  parse_vec <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">strsplit</span>(<span class="fu">trimws</span>(x), <span class="st">"</span><span class="sc">\\</span><span class="st">s*,</span><span class="sc">\\</span><span class="st">s*"</span>)[[<span class="dv">1</span>]])</span>
-<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>  save_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(widget, prefix) {</span>
-<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>    outpath <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">pattern =</span> prefix, <span class="at">fileext =</span> <span class="st">".html"</span>)</span>
-<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a>    htmlwidgets<span class="sc">::</span><span class="fu">saveWidget</span>(widget, <span class="at">file =</span> outpath, <span class="at">selfcontained =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">path =</span> outpath)</span>
-<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
-<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_duane =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_duane"</span>,</span>
-<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Duane model and save an interactive Duane plot as a</span></span>
-<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a><span class="st">                      self-contained HTML file. Returns the file path."</span>,</span>
-<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
-<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
-<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a>      <span class="at">title    =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
-<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">title =</span> <span class="st">"Duane Reliability Growth"</span>) {</span>
-<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(t, f)</span>
-<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_duane</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
-<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a>                            <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
-<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"duane_"</span>)</span>
-<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_crow_amsaa =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_crow_amsaa"</span>,</span>
-<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA model and save an interactive cumulative</span></span>
-<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a><span class="st">                      failures plot as a self-contained HTML file. Returns the file path."</span>,</span>
-<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
-<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
-<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a>      <span class="at">title    =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
-<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">title =</span> <span class="st">"Crow-AMSAA Reliability Growth"</span>) {</span>
-<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
-<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f)</span>
-<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_rga</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
-<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a>                          <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
-<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"rga_"</span>)</span>
-<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_nhpp =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_nhpp"</span>,</span>
-<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA NHPP to repairable system failure times and</span></span>
-<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a><span class="st">                      save an interactive plot as a self-contained HTML file."</span>,</span>
-<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>      <span class="at">failure_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated pooled failure times"</span>),</span>
-<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a>      <span class="at">title         =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
-<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(failure_times, <span class="at">title =</span> <span class="st">"Crow-AMSAA NHPP"</span>) {</span>
-<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a>        ft  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failure_times)</span>
-<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> ft, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>L, <span class="fu">length</span>(ft)))</span>
-<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_nhpp</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
-<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a>                           <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
-<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"nhpp_"</span>)</span>
-<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_mcf =</span> <span class="fu">tool</span>(</span>
-<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_mcf"</span>,</span>
-<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Compute the non-parametric MCF for a fleet and save an interactive</span></span>
-<span id="cb10-287"><a href="#cb10-287" aria-hidden="true" tabindex="-1"></a><span class="st">                      plot as a self-contained HTML file."</span>,</span>
-<span id="cb10-288"><a href="#cb10-288" aria-hidden="true" tabindex="-1"></a>      <span class="at">ids       =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated system IDs"</span>),</span>
-<span id="cb10-289"><a href="#cb10-289" aria-hidden="true" tabindex="-1"></a>      <span class="at">times     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event times"</span>),</span>
-<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a>      <span class="at">events    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event indicators (1=failure, 0=censored)"</span>),</span>
-<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a>      <span class="at">end_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated end-of-observation times, one per system"</span>),</span>
-<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a>      <span class="at">title     =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
-<span id="cb10-293"><a href="#cb10-293" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(ids, times, events, end_times, <span class="at">title =</span> <span class="st">"Mean Cumulative Function"</span>) {</span>
-<span id="cb10-294"><a href="#cb10-294" aria-hidden="true" tabindex="-1"></a>        id  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(ids)</span>
-<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
-<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a>        ev  <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">parse_vec</span>(events))</span>
-<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a>        et  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(end_times)</span>
-<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a>        uid <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(id))</span>
-<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a>        end <span class="ot">&lt;-</span> <span class="fu">setNames</span>(et, <span class="fu">as.character</span>(uid))</span>
-<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev, <span class="at">end_time =</span> end)</span>
-<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a>        p <span class="ot">&lt;-</span> <span class="fu">plotly_mcf</span>(result, <span class="at">main =</span> title,</span>
-<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
-<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>)</span>
-<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"mcf_"</span>)</span>
-<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a>  save_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(widget, prefix) {</span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a>    outpath <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">pattern =</span> prefix, <span class="at">fileext =</span> <span class="st">".html"</span>)</span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a>    htmlwidgets<span class="sc">::</span><span class="fu">saveWidget</span>(widget, <span class="at">file =</span> outpath, <span class="at">selfcontained =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">path =</span> outpath)</span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_duane =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_duane"</span>,</span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Duane model and save an interactive Duane plot as a</span></span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a><span class="st">                      self-contained HTML file. Returns the file path."</span>,</span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a>      <span class="at">title    =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">title =</span> <span class="st">"Duane Reliability Growth"</span>) {</span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(t, f)</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_duane</span>(fit, <span class="at">main =</span> title,</span>
+<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a>                            <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"duane_"</span>)</span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_crow_amsaa =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_crow_amsaa"</span>,</span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA model and save an interactive cumulative</span></span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a><span class="st">                      failures plot as a self-contained HTML file. Returns the file path."</span>,</span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a>      <span class="at">times    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative times"</span>),</span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a>      <span class="at">failures =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated cumulative failure counts"</span>),</span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a>      <span class="at">title    =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(times, failures, <span class="at">title =</span> <span class="st">"Crow-AMSAA Reliability Growth"</span>) {</span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f)</span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_rga</span>(fit, <span class="at">main =</span> title,</span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>                          <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"rga_"</span>)</span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_nhpp =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_nhpp"</span>,</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Fit a Crow-AMSAA NHPP to repairable system failure times and</span></span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a><span class="st">                      save an interactive plot as a self-contained HTML file."</span>,</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a>      <span class="at">failure_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated pooled failure times"</span>),</span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a>      <span class="at">title         =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(failure_times, <span class="at">title =</span> <span class="st">"Crow-AMSAA NHPP"</span>) {</span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a>        ft  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failure_times)</span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> ft, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>L, <span class="fu">length</span>(ft)))</span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_nhpp</span>(fit, <span class="at">main =</span> title,</span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a>                           <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"nhpp_"</span>)</span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_mcf =</span> <span class="fu">tool</span>(</span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a>      <span class="at">.name        =</span> <span class="st">"plot_mcf"</span>,</span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a>      <span class="at">.description =</span> <span class="st">"Compute the non-parametric MCF for a fleet and save an interactive</span></span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a><span class="st">                      plot as a self-contained HTML file."</span>,</span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a>      <span class="at">ids       =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated system IDs"</span>),</span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a>      <span class="at">times     =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event times"</span>),</span>
+<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a>      <span class="at">events    =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated event indicators (1=failure, 0=censored)"</span>),</span>
+<span id="cb10-287"><a href="#cb10-287" aria-hidden="true" tabindex="-1"></a>      <span class="at">end_times =</span> <span class="fu">type_string</span>(<span class="st">"Comma-separated end-of-observation times, one per system"</span>),</span>
+<span id="cb10-288"><a href="#cb10-288" aria-hidden="true" tabindex="-1"></a>      <span class="at">title     =</span> <span class="fu">type_string</span>(<span class="st">"Optional plot title"</span>),</span>
+<span id="cb10-289"><a href="#cb10-289" aria-hidden="true" tabindex="-1"></a>      <span class="cf">function</span>(ids, times, events, end_times, <span class="at">title =</span> <span class="st">"Mean Cumulative Function"</span>) {</span>
+<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a>        id  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(ids)</span>
+<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a>        t   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(times)</span>
+<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a>        ev  <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">parse_vec</span>(events))</span>
+<span id="cb10-293"><a href="#cb10-293" aria-hidden="true" tabindex="-1"></a>        et  <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(end_times)</span>
+<span id="cb10-294"><a href="#cb10-294" aria-hidden="true" tabindex="-1"></a>        uid <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(id))</span>
+<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a>        end <span class="ot">&lt;-</span> <span class="fu">setNames</span>(et, <span class="fu">as.character</span>(uid))</span>
+<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev, <span class="at">end_time =</span> end)</span>
+<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a>        p <span class="ot">&lt;-</span> <span class="fu">plotly_mcf</span>(result, <span class="at">main =</span> title,</span>
+<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>)</span>
+<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"mcf_"</span>)</span>
+<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a><span class="fu">## Start the MCP Server {#sec-mcp-server}</span></span>
+<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a>Save the two tool-list functions and the launch call in a single script, for example <span class="in">`mcp-server.R`</span>:</span>
 <span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a><span class="fu">## Launching the MCP Server</span></span>
-<span id="cb10-313"><a href="#cb10-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a>Save the two tool-list functions and the launch call in a single script, for example <span class="in">`mcp-server.R`</span>:</span>
-<span id="cb10-315"><a href="#cb10-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-318"><a href="#cb10-318" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-319"><a href="#cb10-319" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-320"><a href="#cb10-320" aria-hidden="true" tabindex="-1"></a><span class="co"># mcp-server.R</span></span>
-<span id="cb10-321"><a href="#cb10-321" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
-<span id="cb10-322"><a href="#cb10-322" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
-<span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
-<span id="cb10-324"><a href="#cb10-324" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mcptools)</span>
-<span id="cb10-325"><a href="#cb10-325" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmlwidgets)</span>
-<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a><span class="co"># --- paste reliagrow_mcp_tools() and reliaplotr_mcp_tools() here, or source() them ---</span></span>
-<span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-329"><a href="#cb10-329" aria-hidden="true" tabindex="-1"></a>mcptools<span class="sc">::</span><span class="fu">mcp_server</span>(</span>
-<span id="cb10-330"><a href="#cb10-330" aria-hidden="true" tabindex="-1"></a>  <span class="at">tools =</span> <span class="fu">c</span>(<span class="fu">reliagrow_mcp_tools</span>(), <span class="fu">reliaplotr_mcp_tools</span>())</span>
-<span id="cb10-331"><a href="#cb10-331" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-332"><a href="#cb10-332" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-315"><a href="#cb10-315" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-316"><a href="#cb10-316" aria-hidden="true" tabindex="-1"></a><span class="co"># mcp-server.R</span></span>
+<span id="cb10-317"><a href="#cb10-317" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
+<span id="cb10-318"><a href="#cb10-318" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
+<span id="cb10-319"><a href="#cb10-319" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb10-320"><a href="#cb10-320" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mcptools)</span>
+<span id="cb10-321"><a href="#cb10-321" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmlwidgets)</span>
+<span id="cb10-322"><a href="#cb10-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a><span class="co"># --- paste reliagrow_mcp_tools() and reliaplotr_mcp_tools() here, or source() them ---</span></span>
+<span id="cb10-324"><a href="#cb10-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-325"><a href="#cb10-325" aria-hidden="true" tabindex="-1"></a>mcptools<span class="sc">::</span><span class="fu">mcp_server</span>(</span>
+<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a>  <span class="at">tools =</span> <span class="fu">c</span>(<span class="fu">reliagrow_mcp_tools</span>(), <span class="fu">reliaplotr_mcp_tools</span>())</span>
+<span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-329"><a href="#cb10-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-330"><a href="#cb10-330" aria-hidden="true" tabindex="-1"></a>Running this script starts an MCP server on the standard-IO transport, ready to accept tool calls from any connected client.</span>
+<span id="cb10-331"><a href="#cb10-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-332"><a href="#cb10-332" aria-hidden="true" tabindex="-1"></a><span class="fu">## Connect Claude Desktop {#sec-mcp-desktop}</span></span>
 <span id="cb10-333"><a href="#cb10-333" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-334"><a href="#cb10-334" aria-hidden="true" tabindex="-1"></a>Running this script starts an MCP server on the standard-IO transport, ready to accept tool calls from any connected client.</span>
+<span id="cb10-334"><a href="#cb10-334" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Claude Desktop</span><span class="co">]</span>{.idx} reads its MCP server list from a JSON config file. On macOS, open or create <span class="in">`~/Library/Application Support/Claude/claude_desktop_config.json`</span> and add an entry for the reliability server:</span>
 <span id="cb10-335"><a href="#cb10-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a><span class="fu">## Connecting to Claude Desktop</span></span>
-<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-338"><a href="#cb10-338" aria-hidden="true" tabindex="-1"></a>Claude Desktop reads its MCP server list from a JSON config file. On macOS, open or create <span class="in">`~/Library/Application Support/Claude/claude_desktop_config.json`</span> and add an entry for the reliability server:</span>
-<span id="cb10-339"><a href="#cb10-339" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-340"><a href="#cb10-340" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
-<span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a>{</span>
-<span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mcpServers"</span><span class="op">:</span> {</span>
-<span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reliagrow"</span><span class="op">:</span> {</span>
-<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>      <span class="st">"command"</span><span class="op">:</span> <span class="st">"Rscript"</span><span class="op">,</span></span>
-<span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a>      <span class="st">"args"</span><span class="op">:</span> [<span class="st">"/absolute/path/to/mcp-server.R"</span>]</span>
-<span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb10-348"><a href="#cb10-348" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-349"><a href="#cb10-349" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
+<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-338"><a href="#cb10-338" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mcpServers"</span><span class="op">:</span> {</span>
+<span id="cb10-339"><a href="#cb10-339" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reliagrow"</span><span class="op">:</span> {</span>
+<span id="cb10-340"><a href="#cb10-340" aria-hidden="true" tabindex="-1"></a>      <span class="st">"command"</span><span class="op">:</span> <span class="st">"Rscript"</span><span class="op">,</span></span>
+<span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a>      <span class="st">"args"</span><span class="op">:</span> [<span class="st">"/absolute/path/to/mcp-server.R"</span>]</span>
+<span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.</span>
+<span id="cb10-348"><a href="#cb10-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-349"><a href="#cb10-349" aria-hidden="true" tabindex="-1"></a><span class="fu">## Connect Claude Code {#sec-mcp-code}</span></span>
 <span id="cb10-350"><a href="#cb10-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-351"><a href="#cb10-351" aria-hidden="true" tabindex="-1"></a>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.</span>
+<span id="cb10-351"><a href="#cb10-351" aria-hidden="true" tabindex="-1"></a>From the terminal, register the server with <span class="co">[</span><span class="ot">Claude Code</span><span class="co">]</span>{.idx} using the <span class="in">`claude mcp add`</span> command:</span>
 <span id="cb10-352"><a href="#cb10-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-353"><a href="#cb10-353" aria-hidden="true" tabindex="-1"></a><span class="fu">## Connecting to Claude Code</span></span>
-<span id="cb10-354"><a href="#cb10-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-355"><a href="#cb10-355" aria-hidden="true" tabindex="-1"></a>From the terminal, register the server with Claude Code using the <span class="in">`claude mcp add`</span> command:</span>
+<span id="cb10-353"><a href="#cb10-353" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb10-354"><a href="#cb10-354" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">-s</span> user reliagrow <span class="at">--</span> Rscript /absolute/path/to/mcp-server.R</span>
+<span id="cb10-355"><a href="#cb10-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-356"><a href="#cb10-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-357"><a href="#cb10-357" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
-<span id="cb10-358"><a href="#cb10-358" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">-s</span> user reliagrow <span class="at">--</span> Rscript /absolute/path/to/mcp-server.R</span>
-<span id="cb10-359"><a href="#cb10-359" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a>Verify the server is registered:</span>
+<span id="cb10-357"><a href="#cb10-357" aria-hidden="true" tabindex="-1"></a>Verify the server is registered:</span>
+<span id="cb10-358"><a href="#cb10-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-359"><a href="#cb10-359" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp list</span>
+<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-362"><a href="#cb10-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
-<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp list</span>
-<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a>From that point, any Claude Code session will have access to the reliability tools.</span>
+<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ask for an Analysis {#sec-mcp-examples}</span></span>
 <span id="cb10-366"><a href="#cb10-366" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>From that point, any Claude Code session will have access to the reliability tools.</span>
+<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.</span>
 <span id="cb10-368"><a href="#cb10-368" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a><span class="fu">## Example AI Conversations</span></span>
+<span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a>**Example 1 — Crow-AMSAA fit and interpretation:**</span>
 <span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-371"><a href="#cb10-371" aria-hidden="true" tabindex="-1"></a>Once connected, you can have conversations like the following.</span>
-<span id="cb10-372"><a href="#cb10-372" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-373"><a href="#cb10-373" aria-hidden="true" tabindex="-1"></a>**Example 1 — Crow-AMSAA fit and interpretation:**</span>
+<span id="cb10-371"><a href="#cb10-371" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I ran a reliability growth test. The cumulative times were 100, 200, 300, 400, 500 hours with 1, 2, 1, 3, 2 failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</span></span>
+<span id="cb10-372"><a href="#cb10-372" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb10-373"><a href="#cb10-373" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.87** and **λ = 0.023**. Because β &lt; 1, cumulative failures are growing more slowly than linearly — reliability is **improving**. The system is responding well to corrective actions during test.</span></span>
 <span id="cb10-374"><a href="#cb10-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-375"><a href="#cb10-375" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I ran a reliability growth test. The cumulative times were 100, 200, 300, 400, 500 hours with 1, 2, 1, 3, 2 failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</span></span>
-<span id="cb10-376"><a href="#cb10-376" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
-<span id="cb10-377"><a href="#cb10-377" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.87** and **λ = 0.023**. Because β &lt; 1, cumulative failures are growing more slowly than linearly — reliability is **improving**. The system is responding well to corrective actions during test.</span></span>
-<span id="cb10-378"><a href="#cb10-378" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-379"><a href="#cb10-379" aria-hidden="true" tabindex="-1"></a>**Example 2 — Forecasting and test-continuation decision:**</span>
+<span id="cb10-375"><a href="#cb10-375" aria-hidden="true" tabindex="-1"></a>**Example 2 — Forecasting and test-continuation decision:**</span>
+<span id="cb10-376"><a href="#cb10-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-377"><a href="#cb10-377" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.</span></span>
+<span id="cb10-378"><a href="#cb10-378" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb10-379"><a href="#cb10-379" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `predict_growth`)* At 600 hours: **10.2 failures** (95% CI: 8.1–12.7). At 800 hours: **12.9** (CI: 10.1–16.5). At 1000 hours: **15.4** (CI: 11.8–20.1). The growth trend is still active (β &lt; 1). If your target is fewer than 15 cumulative failures at 1000 hours, you are on track — but the upper confidence bound exceeds 15, so additional test time would tighten that uncertainty.</span></span>
 <span id="cb10-380"><a href="#cb10-380" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-381"><a href="#cb10-381" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.</span></span>
-<span id="cb10-382"><a href="#cb10-382" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
-<span id="cb10-383"><a href="#cb10-383" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `predict_growth`)* At 600 hours: **10.2 failures** (95% CI: 8.1–12.7). At 800 hours: **12.9** (CI: 10.1–16.5). At 1000 hours: **15.4** (CI: 11.8–20.1). The growth trend is still active (β &lt; 1). If your target is fewer than 15 cumulative failures at 1000 hours, you are on track — but the upper confidence bound exceeds 15, so additional test time would tighten that uncertainty.</span></span>
-<span id="cb10-384"><a href="#cb10-384" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-385"><a href="#cb10-385" aria-hidden="true" tabindex="-1"></a>**Example 3 — Interactive MCF plot for stakeholders:**</span>
+<span id="cb10-381"><a href="#cb10-381" aria-hidden="true" tabindex="-1"></a>**Example 3 — Interactive MCF plot for stakeholders:**</span>
+<span id="cb10-382"><a href="#cb10-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-383"><a href="#cb10-383" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</span></span>
+<span id="cb10-384"><a href="#cb10-384" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb10-385"><a href="#cb10-385" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to </span><span class="in">`/var/folders/.../mcf_abc123.html`</span><span class="at">. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF is concave upward across the fleet, indicating that failure rate is increasing with age; a preventive maintenance interval may be warranted.</span></span>
 <span id="cb10-386"><a href="#cb10-386" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-387"><a href="#cb10-387" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</span></span>
-<span id="cb10-388"><a href="#cb10-388" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
-<span id="cb10-389"><a href="#cb10-389" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to </span><span class="in">`/var/folders/.../mcf_abc123.html`</span><span class="at">. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF is concave upward across the fleet, indicating that failure rate is increasing with age; a preventive maintenance interval may be warranted.</span></span>
-<span id="cb10-390"><a href="#cb10-390" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-391"><a href="#cb10-391" aria-hidden="true" tabindex="-1"></a><span class="fu">## When to Use AI vs Scripted R</span></span>
-<span id="cb10-392"><a href="#cb10-392" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-393"><a href="#cb10-393" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Situation <span class="pp">|</span> AI + MCP <span class="pp">|</span> Scripted R <span class="pp">|</span></span>
-<span id="cb10-394"><a href="#cb10-394" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|:---:|:---:|</span></span>
-<span id="cb10-395"><a href="#cb10-395" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quick one-off fit during a conversation <span class="pp">|</span> ✅ <span class="pp">|</span> <span class="pp">|</span></span>
-<span id="cb10-396"><a href="#cb10-396" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Explaining results to non-R stakeholders <span class="pp">|</span> ✅ <span class="pp">|</span> <span class="pp">|</span></span>
-<span id="cb10-397"><a href="#cb10-397" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Iterating on model choice interactively <span class="pp">|</span> ✅ <span class="pp">|</span> <span class="pp">|</span></span>
-<span id="cb10-398"><a href="#cb10-398" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Automating repeated batch analyses <span class="pp">|</span> <span class="pp">|</span> ✅ <span class="pp">|</span></span>
-<span id="cb10-399"><a href="#cb10-399" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Reproducible research / version control <span class="pp">|</span> <span class="pp">|</span> ✅ <span class="pp">|</span></span>
-<span id="cb10-400"><a href="#cb10-400" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Full custom plot formatting <span class="pp">|</span> <span class="pp">|</span> ✅ <span class="pp">|</span></span>
-<span id="cb10-401"><a href="#cb10-401" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Embedding results in a Quarto report <span class="pp">|</span> <span class="pp">|</span> ✅ <span class="pp">|</span></span>
-<span id="cb10-402"><a href="#cb10-402" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Large datasets or performance-sensitive work <span class="pp">|</span> <span class="pp">|</span> ✅ <span class="pp">|</span></span>
-<span id="cb10-403"><a href="#cb10-403" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-404"><a href="#cb10-404" aria-hidden="true" tabindex="-1"></a>The AI + MCP path excels at conversational exploration, where you want to ask a question, get an answer in plain language, and then ask a follow-up. Scripted R remains the right choice for production pipelines and fully reproducible analyses.</span>
-<span id="cb10-405"><a href="#cb10-405" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-406"><a href="#cb10-406" aria-hidden="true" tabindex="-1"></a><span class="fu">## Getting Help</span></span>
-<span id="cb10-407"><a href="#cb10-407" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-410"><a href="#cb10-410" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb10-411"><a href="#cb10-411" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb10-412"><a href="#cb10-412" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaGrowR"</span>)</span>
-<span id="cb10-413"><a href="#cb10-413" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaPlotR"</span>)</span>
-<span id="cb10-414"><a href="#cb10-414" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-415"><a href="#cb10-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-416"><a href="#cb10-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mcptools`</span> GitHub: <span class="ot">&lt;https://github.com/posit-dev/mcptools&gt;</span></span>
-<span id="cb10-417"><a href="#cb10-417" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ellmer`</span> GitHub: <span class="ot">&lt;https://github.com/tidyverse/ellmer&gt;</span></span>
-<span id="cb10-418"><a href="#cb10-418" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MCP specification: <span class="ot">&lt;https://modelcontextprotocol.io&gt;</span></span>
-<span id="cb10-419"><a href="#cb10-419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-420"><a href="#cb10-420" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb10-421"><a href="#cb10-421" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-422"><a href="#cb10-422" aria-hidden="true" tabindex="-1"></a>MCP lets an AI assistant call ReliaGrowR and ReliaPlotR functions directly during a conversation. The <span class="in">`reliagrow_mcp_tools()`</span> function defines seven tools, Duane fit, Crow-AMSAA fit, piecewise NHPP, growth forecast, NHPP for repairable systems, MCF, and RDT planning,  that each return plain JSON results. The <span class="in">`reliaplotr_mcp_tools()`</span> function adds four plot tools that save self-contained interactive HTML files. Register the server with Claude Desktop via <span class="in">`claude_desktop_config.json`</span> or with Claude Code via <span class="in">`claude mcp add`</span>, then describe your data in plain language and let the AI run the analysis.</span>
+<span id="cb10-387"><a href="#cb10-387" aria-hidden="true" tabindex="-1"></a><span class="fu">## Getting Help</span></span>
+<span id="cb10-388"><a href="#cb10-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-391"><a href="#cb10-391" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-392"><a href="#cb10-392" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-393"><a href="#cb10-393" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaGrowR"</span>)</span>
+<span id="cb10-394"><a href="#cb10-394" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaPlotR"</span>)</span>
+<span id="cb10-395"><a href="#cb10-395" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-396"><a href="#cb10-396" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-397"><a href="#cb10-397" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mcptools`</span> GitHub: <span class="ot">&lt;https://github.com/posit-dev/mcptools&gt;</span></span>
+<span id="cb10-398"><a href="#cb10-398" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ellmer`</span> GitHub: <span class="ot">&lt;https://github.com/tidyverse/ellmer&gt;</span></span>
+<span id="cb10-399"><a href="#cb10-399" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MCP specification: <span class="ot">&lt;https://modelcontextprotocol.io&gt;</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
