@@ -16,10 +16,10 @@ This function does not return a value.
 ## Details
 
 **Covers:** reliability growth analysis with ReliaGrowR (the Duane and
-Crow-AMSAA models, piecewise NHPP, and change point detection) and
-accelerated life testing with WeibullR.ALT (acceleration factors, the
-Arrhenius and Power Law models, multiple stress factors, and
-relationship plots).
+Crow-AMSAA models, piecewise NHPP and change point detection,
+forecasting, and demonstration test planning) and accelerated life
+testing with WeibullR.ALT (acceleration factors, the Arrhenius and Power
+Law models, estimating the activation energy, and relationship plots).
 
 **Assumes:** basic R and Weibull fitting from
 [`lda()`](https://paulgovan.github.io/ReliaLearnR/reference/lda.md).
