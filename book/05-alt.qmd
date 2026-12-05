@@ -2,117 +2,117 @@
 
 ## Introduction
 
-**[Accelerated Life Testing (ALT)]{.idx key="accelerated life testing"}** [@Meeker1998; @Nelson1990] subjects products to elevated stress levels: temperature, voltage, mechanical load, humidity; to induce failures more quickly than would occur under normal operating conditions. The acceleration relationship is then used to translate accelerated-test results into normal-use life predictions.
+**[Accelerated Life Testing (ALT)]{.idx key="accelerated life testing"}** [@Meeker1998; @Nelson1990] tests products at higher stress than they see in use (higher temperature, voltage, mechanical load, or humidity) so that they fail sooner. A model of how life depends on stress then translates the test results back to use conditions.
 
-This approach is essential when products are designed for long service lives (years or decades), making it impractical to wait for failures at use conditions. ALT compresses that time by running tests at higher stress, then mathematically projecting back to the use environment.
+ALT is essential when products are designed to last for years or decades: waiting for failures at use conditions is impractical, and a design flaw found after years in the field is far more expensive than one found in a test. ALT compresses that time, but only as far as its model can be trusted, so most of this chapter is about where the acceleration comes from and how to check it.
 
-## Learning Objectives
+The examples in this chapter test parts of a new pump controller (its resistors, motor insulation, and transformer fluid), the same scenario as the interactive tutorial.
 
-By the end of this chapter, you will be able to:
+::: {.callout-note}
+## Interactive Tutorial
 
-- Explain the purpose of accelerated life testing and the role of the Acceleration Factor.
-- Apply the Arrhenius model for temperature-accelerated tests.
-- Apply the Power Law model for non-thermal stress acceleration.
-- Fit ALT models using the `WeibullR.ALT` package.
-- Interpret probability plots and relationship plots from ALT analyses.
-- Use parallelization to constrain the shape parameter across stress levels.
+To work through these analyses step by step with instant feedback, run `ReliaLearnR::rt()` in R, or open the [Reliability Testing tutorial](https://paulgovan.shinyapps.io/ReliabilityTesting/) in a browser. The tutorial also covers reliability growth (@sec-rt).
+:::
 
-## The Acceleration Factor
-
-The **Acceleration Factor (AF)** quantifies how much faster a product fails under elevated stress compared to use conditions:
-
-$$\text{Life at use conditions} = AF \times \text{Life at stress conditions}$$
-
-The impact of AF on expected test life:
+The `WeibullR.ALT` package [@WeibullRalt] extends WeibullR with ALT models.
 
 ```{r}
 #| message: false
 library(WeibullR.ALT)
 ```
 
+## The Acceleration Factor {#sec-alt-af}
+
+The **[acceleration factor (AF)]{.idx key="acceleration factor"}** says how much faster a part fails at the test stress than in use:
+
+$$\text{Life at use conditions} = AF \times \text{Life at test conditions}$$
+
 ```{r}
 AF_vals <- seq(1, 10, by = 0.1)
-life_normal <- 10000  # assumed normal-use life
+life_use <- 10000  # life at use conditions (hours)
 
-plot(AF_vals, life_normal / AF_vals, type = "l", col = "blue", lwd = 2,
+plot(AF_vals, life_use / AF_vals, type = "l", col = "blue", lwd = 2,
      xlab = "Acceleration Factor (AF)",
-     ylab = "Expected Life at Stress Conditions",
-     main = "Effect of Acceleration Factor on Test Life")
-abline(h = life_normal / c(2, 5, 10), col = "gray70", lty = 2)
+     ylab = "Life at Test Conditions (hours)",
+     main = "Effect of the Acceleration Factor on Test Life")
+abline(h = life_use / c(2, 5, 10), col = "gray70", lty = 2)
 ```
 
-An AF of 5 means the product fails five times faster under test stress: a 10,000-hour life in the field becomes a 2,000-hour test.
+An AF of 5 means the part fails five times faster at the test stress: a 10,000-hour life in use becomes a 2000-hour test. The AF is not measured directly; it comes from a **[life-stress relationship]{.idx}**, a model of how life changes with stress. The two most common are the Arrhenius model for temperature and the Power Law model for other stresses.
 
-## The Arrhenius Model
+## The Arrhenius Model {#sec-alt-arrhenius}
 
-The **[Arrhenius Model]{.idx key="Arrhenius model"}** describes the relationship between temperature and reaction rate, which maps directly to material degradation and failure:
+Many failure mechanisms, such as corrosion, diffusion, and the breakdown of insulation, are chemical reactions, and reactions run faster when they are hot. The **[Arrhenius Model]{.idx key="Arrhenius model"}** describes how a reaction rate grows with temperature. Since life is inversely proportional to the rate, the acceleration factor between a use temperature and a test temperature is:
 
 $$AF = \exp\left(\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right)$$
 
 Where:
-- $E_a$ = activation energy in eV (electron volts)
-- $k$ = Boltzmann constant ($8.617 \times 10^{-5}$ eV/K)
-- $T_{\text{use}}$, $T_{\text{stress}}$ = temperatures in Kelvin
 
-Higher activation energies mean the failure mechanism is more sensitive to temperature; a small temperature increase produces a large change in failure rate.
+- $E_a$ is the [activation energy]{.idx} in electron volts (eV): the energy barrier the reaction must overcome,
+- $k$ is the Boltzmann constant ($8.617 \times 10^{-5}$ eV/K),
+- $T_{\text{use}}$ and $T_{\text{stress}}$ are the temperatures in kelvin (°C + 273.15).
+
+The higher the activation energy, the more sensitive the mechanism is to temperature: a small increase in temperature produces a large increase in AF.
 
 ::: {.callout-note}
-## Choosing Activation Energy
+## Choosing an Activation Energy
 
-$E_a$ is typically drawn from published literature values for the specific failure mechanism, or estimated from pilot tests at multiple temperatures. Representative ranges:
+$E_a$ can be taken from published values for the failure mechanism, or estimated from tests at two or more temperatures (@sec-alt-activation-energy). Representative published ranges:
 
 | Failure mechanism | Typical $E_a$ (eV) |
 |---|:---:|
 | Corrosion / electromigration | 0.5 – 1.0 |
 | Electrical insulation degradation | 0.4 – 1.5 |
 | Semiconductor oxide breakdown | 0.3 – 0.7 |
-| Thermal fatigue (solder) | 0.2 – 0.5 |
 
-If $E_a$ is unknown, use a sensitivity analysis across a plausible range before drawing conclusions.
+The ranges are wide, and the AF depends exponentially on $E_a$, so a published value is a starting point, not a substitute for data. If $E_a$ is uncertain, compute the AF across the plausible range before drawing conclusions.
 :::
 
-### WeibullR.ALT: Arrhenius-Lognormal Example
+### Example: Carbon-Film Resistors
 
-The `WeibullR.ALT` package [@WeibullRalt] extends WeibullR with ALT models. Data: Class B insulation tested at three oven temperatures (170, 190, 220°C), from Nelson (1990) Table 4.1.
+The controller uses carbon-film resistors. `MeekerData("table10")` holds a temperature test of these resistors [@Meeker1998]: 30 resistors at 10 °C, 100 at 40 °C, 20 at 60 °C, and 15 at 80 °C. None failed at 10 °C.
 
 ```{r}
-t41    <- NelsonData("table4.1")
-set170 <- alt.data(t41$C170f, s = t41$C170s, stress = 170)
-set190 <- alt.data(t41$C190f, s = t41$C190s, stress = 190)
-set220 <- alt.data(t41$C220f, s = t41$C220s, stress = 220)
+data <- MeekerData("table10")
 
-arrobj <- alt.make(list(set170, set190, set220),
-                   dist = "lognormal", alt.model = "arrhenius",
-                   method.fit = "mle", view_dist_fits = FALSE)
+data10C <- alt.data(data[data$TempC == 10, 1:3], stress = 10)
+data40C <- alt.data(data[data$TempC == 40, 1:3], stress = 40)
+data60C <- alt.data(data[data$TempC == 60, 1:3], stress = 60)
+data80C <- alt.data(data[data$TempC == 80, 1:3], stress = 80)
+
+arrobj <- alt.make(list(data10C, data40C, data60C, data80C),
+                   dist = "weibull", alt.model = "arrhenius", method.fit = "mle")
 ```
 
-The fitted curves shift left as temperature increases; higher temperature leads to shorter life.
+Each line is a Weibull fit at one temperature; there is none for 10 °C, where nothing failed. The lines shift left as temperature rises: hotter resistors fail sooner.
 
-Calculating the AF at 220°C vs 170°C with $E_a = 1.0$ eV:
+With a handbook activation energy of 0.7 eV, the acceleration factor at 80 °C compared with 10 °C is:
 
 ```{r}
-E_a      <- 1.0
+E_a      <- 0.7
 k        <- 8.617e-5
-T_use    <- 170 + 273  # 443 K
-T_stress <- 220 + 273  # 493 K
+T_use    <- 10 + 273.15
+T_stress <- 80 + 273.15
 
 AF <- exp(E_a / k * (1 / T_use - 1 / T_stress))
-cat("Acceleration Factor at 220°C vs 170°C:", round(AF, 1), "\n")
+AF
 ```
 
-As printed above, the insulation degrades approximately 14 times faster at 220°C than at 170°C, a substantial acceleration that compresses a multi-year test into a much shorter duration.
+About 295: each hour at 80 °C would be worth almost 300 hours at 10 °C. The next section checks that assumption against the data.
 
 ::: {.callout-note}
 ## Try It
 
-A component is tested at 85°C to accelerate failures. The use temperature is 25°C. The activation energy is 0.65 eV. Compute the AF.
+Another part of the controller will be tested at 85 °C. In use, it runs at 25 °C. The activation energy for its failure mechanism is 0.65 eV. Compute the AF.
+
+You can also try this interactively in the *Arrhenius Model* topic of the `rt()` tutorial.
 
 ```{r}
 E_a      <- 0.65
 k        <- 8.617e-5
 T_use    <- 25 + 273.15
 T_stress <- 85 + 273.15
-# AF = exp((E_a / k) * (1/T_use - 1/T_stress))
+# AF <- exp((E_a / k) * (1 / T_use - 1 / T_stress))
 ```
 
 <details><summary>Solution</summary>
@@ -122,22 +122,87 @@ k        <- 8.617e-5
 T_use    <- 25 + 273.15
 T_stress <- 85 + 273.15
 AF <- exp((E_a / k) * (1 / T_use - 1 / T_stress))
-cat("Acceleration Factor:", round(AF, 1), "\n")
+AF
 ```
+
+$AF \approx 69$: one hour at 85 °C is worth about 69 hours in use.
 </details>
 :::
 
-## The Power Law Model
+## Estimating the Activation Energy {#sec-alt-activation-energy}
 
-The **[Power Law Model]{.idx key="Power Law model"}** describes how a product's life is affected by non-thermal stresses (voltage, mechanical load, pressure):
+Taking logs of the Arrhenius model shows that log life is a straight line in $1/(kT)$, with slope $E_a$:
+
+$$\ln(\text{life}) = a + E_a \cdot \frac{1}{kT}$$
+
+So with failures at two or more temperatures, you can estimate $E_a$ from the data: fit the life at each temperature, then fit a line through the log lives.
+
+### Parallelization
+
+First, refit the data with one Weibull shape for all temperatures. This **[parallelization]{.idx}** encodes the central assumption of ALT: the same failure mechanism operates at every stress level, so stress changes only the time scale (the scale parameter), not the shape of the distribution. Clearly different slopes at different stress levels are a warning that the mechanism may have changed (see @sec-alt-limitations).
+
+```{r}
+prlobj <- alt.parallel(arrobj)
+prlobj$parallel_par
+```
+
+`P1` is the scale parameter at each temperature, `P2` the shared shape, and `wt` the number of failures, which is used to weight each temperature in the fit.
+
+### Fitting the Arrhenius Line
+
+```{r}
+pp <- prlobj$parallel_par[prlobj$parallel_par$wt > 0, ]  # temperatures with failures
+x  <- 1 / (k * (pp$stress + 273.15))
+arrhenius_fit <- lm(log(pp$P1) ~ x, weights = pp$wt)
+E_a_est <- unname(coef(arrhenius_fit)[2])
+E_a_est
+
+exp(E_a_est / k * (1 / (10 + 273.15) - 1 / (80 + 273.15)))  # AF at 80 vs 10 °C
+```
+
+The resistor data give $\hat E_a \approx 0.50$ eV, and an AF of about 58, not 295. Using the handbook value would have overstated the resistors' life in use about fivefold. With only three temperatures, the estimate is itself uncertain, but it is evidence about *these* parts, which a handbook value is not.
+
+::: {.callout-note}
+## Try It
+
+The controller's motor uses Class B insulation. `NelsonData("table4.1")` holds a test of this insulation at 170, 190, and 220 °C [@Nelson1990]. Its life follows a lognormal distribution; for a lognormal fit, `P1` is the log of the median life, so use `P1` itself in place of `log(P1)`. Estimate the activation energy.
+
+You can also try this interactively in the *Estimate the Activation Energy* topic of the `rt()` tutorial.
+
+```{r}
+t41    <- NelsonData("table4.1")
+set170 <- alt.data(t41$C170f, s = t41$C170s, stress = 170)
+set190 <- alt.data(t41$C190f, s = t41$C190s, stress = 190)
+set220 <- alt.data(t41$C220f, s = t41$C220s, stress = 220)
+# obj <- alt.make(list(set170, set190, set220), dist = "lognormal",
+#                 alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)
+```
+
+<details><summary>Solution</summary>
+```{r}
+obj <- alt.make(list(set170, set190, set220), dist = "lognormal",
+                alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)
+prl <- alt.parallel(obj, view_parallel_fits = FALSE)
+pp  <- prl$parallel_par[prl$parallel_par$wt > 0, ]
+x   <- 1 / (k * (pp$stress + 273.15))
+coef(lm(pp$P1 ~ x, weights = pp$wt))[2]
+```
+
+$\hat E_a \approx 0.79$ eV. An assumed value of 1.0 eV would give an AF of about 14 between 170 °C and 220 °C; the estimate gives about 8.
+</details>
+:::
+
+## The Power Law Model {#sec-alt-power}
+
+For stresses other than temperature, such as voltage, mechanical load, or pressure, the **[Power Law Model]{.idx key="Power Law model"}** is common:
 
 $$AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}$$
 
-Where $n$ is the **stress exponent**, the sensitivity of the failure mechanism to the applied stress. Typical values range from 1–3 for low-sensitivity mechanisms to 4–8 for voltage-driven dielectric breakdown. $n$ is estimated from the ALT data by fitting the model at multiple stress levels.
+where $n$ is the **[stress exponent]{.idx}**: the larger it is, the more sensitive life is to the stress. Taking logs, log life is a straight line in log stress with slope $-n$, so $n$ is estimated from tests at several stress levels, in the same way as $E_a$. Stress exponents vary widely between failure mechanisms, from about 1 to well above 10, so an assumed value is even riskier than an assumed activation energy.
 
-### WeibullR.ALT: Power Law Example
+### Example: Insulating Fluid
 
-Data: electrical insulating fluids tested at 7 voltage levels (26–38 kV).
+The controller's transformer is filled with an insulating fluid. `NelsonData("table3.1")` holds times to breakdown (in minutes) for this kind of fluid at seven voltages from 26 to 38 kV [@Nelson1990]:
 
 ```{r}
 data_nelson <- NelsonData("table3.1")
@@ -154,82 +219,101 @@ pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38),
                    dist = "weibull", alt.model = "power")
 ```
 
-Curves shift left as voltage increases; higher voltage stress leads to shorter life.
+The fits shift left as voltage rises. The 26 kV fit is shallower than the rest, but it rests on only 3 failures, so its slope is very uncertain; parallelization pools the evidence from all seven levels.
 
-## Multiple Stress Factors
+## Relationship Plots {#sec-alt-relationship}
 
-The **Eyring Model** extends the Arrhenius approach to account for multiple stress factors (temperature, voltage, humidity):
-
-$$\text{Life}(S) = A \cdot \exp\left(\frac{B}{S} + C \cdot S\right)$$
-
-The formula above assumes a single primary stress $S$. For truly multiple independent stresses (e.g., temperature *and* humidity *and* voltage), additional terms are added to the exponent. The `WeibullR.ALT` package supports the Eyring model via `alt.make(..., alt.model = "eyring")`. See the package documentation for examples.
-
-## Parallelization
-
-**Parallelization** constrains the shape parameter (slope) to be equal across all stress levels, simplifying the analysis:
-
-```{r}
-prlobj <- alt.parallel(arrobj)
-expobj <- alt.parallel(pwrobj)
-```
-
-With parallel slopes, the relationship between stress and life can be characterized by a single line (the relationship plot).
-
-## Relationship Plots
-
-The **[relationship plot]{.idx key="life-stress relationship"}** shows how life changes as stress increases (log-linear, stress on x-axis, log-life on y-axis). The slope characterizes the sensitivity of life to stress:
-
-- **Negative slope**: higher stress → shorter life (typical).
-- **Flat slope**: stress has little effect.
-- **Positive slope**: higher stress → longer life (rare).
+A **[relationship plot]{.idx key="life-stress relationship!relationship plot"}** shows the fitted life-stress relationship: life (log scale) on the y-axis against stress on the x-axis. `alt.fit()` fits the line through the parallel fits, weighting each stress level by its number of failures:
 
 ```{r}
 lnrobj <- alt.fit(prlobj)
 plot(lnrobj, suppress.dev.new = TRUE)
 ```
 
-Each line corresponds to a different probability of failure (e.g., P10 = 10% failure probability, P63.2 = 63.2% failure probability = characteristic life).
+Each line is a percentile of the failure distribution: P10 is the time by which 10% fail, and P63.2 is the characteristic life. Because the shape is the same at every stress, the lines are parallel. A downward slope (higher stress, shorter life) is the usual result; a flat line means stress has little effect.
+
+::: {.callout-warning}
+## How WeibullR.ALT Draws the Line
+
+`alt.fit()` fits log life as a straight line in the stress value you supply: here, the temperature in °C, not $1/(kT)$. Within the tested range, the two lines are close: at 50 °C, both give a characteristic life of about 9000 hours. But they drift apart when you extrapolate. At 10 °C, the line on this plot gives about 76,000 hours, while the Arrhenius line fitted in @sec-alt-activation-energy gives about 113,000. For predictions far below the test temperatures, use the Arrhenius fit.
+:::
+
+For the Power Law model, `alt.fit()` fits log life against log stress, which is exactly the Power Law, so its slope is $-n$:
 
 ```{r}
+expobj  <- alt.parallel(pwrobj)
 lnrobj2 <- alt.fit(expobj)
 plot(lnrobj2, suppress.dev.new = TRUE)
+
+-lnrobj2$alt_coef[2]  # stress exponent n
 ```
 
-Both relationship plots confirm a negative slope; higher stress leads to shorter life in both datasets.
+$\hat n \approx 17$: a small increase in voltage shortens the fluid's life a great deal.
+
+::: {.callout-note}
+## Try It
+
+The transformer fluid runs at 26 kV in use. Using the fitted stress exponent, compute the AF of a test at 38 kV.
+
+You can also try this interactively in the *Relationship Plots* topic of the `rt()` tutorial.
+
+```{r}
+n <- -lnrobj2$alt_coef[2]
+# AF <- (38 / 26)^n
+```
+
+<details><summary>Solution</summary>
+```{r}
+n <- -lnrobj2$alt_coef[2]
+(38 / 26)^n
+```
+
+$AF \approx 750$. Because $n$ is in the exponent, its uncertainty matters a lot: an $n$ of 15 instead of 17.4 would give an AF of about 300.
+</details>
+:::
 
 ::: {.callout-tip}
 ## Review
 
-What does a negative slope in a relationship plot indicate?
+In the resistor relationship plot, what does the downward slope indicate, and why should you be careful reading the plot at 10 °C?
 
 <details><summary>Answer</summary>
-Higher stress leads to **shorter life**. This is the typical finding in ALT; stress accelerates the failure mechanism.
+Higher temperature leads to **shorter life**. At 10 °C the plot is an extrapolation well below the tested temperatures, and WeibullR.ALT's line in °C differs from the Arrhenius line there; use the Arrhenius fit for that prediction.
 </details>
 :::
 
-## Important Limitations of ALT
+## Multiple Stresses {#sec-alt-multiple-stresses}
+
+Some parts face more than one stress at once. Combined-stress models extend the Arrhenius model with extra terms. The **Peck model** for temperature and relative humidity $RH$ is
+
+$$\text{Life} = A \cdot RH^{-n} \cdot \exp\left(\frac{E_a}{kT}\right),$$
+
+and the **generalized Eyring model** adds a term for a second, non-thermal stress, such as voltage. WeibullR.ALT fits one stress at a time (`alt.model` is `"arrhenius"` or `"power"`), so these models are not covered here. A common approach is to accelerate one stress at a time and hold the others at their use levels.
+
+## Limitations of ALT {#sec-alt-limitations}
 
 ::: {.callout-important}
 ## When ALT Predictions May Be Invalid
 
-ALT is a powerful tool, but it rests on a critical assumption: **the same failure mechanism operates at elevated stress as at use conditions**. If high stress activates a different failure mode, one that would not appear during normal operation, the accelerated results will not transfer to real-world life predictions.
+ALT rests on a critical assumption: **the same failure mechanism operates at elevated stress as at use conditions**. If high stress activates a different failure mode, one that would not appear in normal operation, the accelerated results will not transfer to real-world life predictions.
 
 Common pitfalls:
 
 - **New failure modes at high stress**, e.g., thermal cracking from extreme temperature that would never occur at use temperature.
-- **Mechanism change**, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply.
-- **Unknown activation energy or stress exponent**: small errors in $E_a$ or $n$ produce large errors in predicted AF; always perform a sensitivity analysis.
+- **Mechanism change**, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply. Clearly different slopes at different stress levels are a warning sign.
+- **Assumed activation energy or stress exponent**: small errors in $E_a$ or $n$ produce large errors in the AF. Estimate them from the data where you can, and always check how sensitive the conclusions are.
+- **Extrapolation**: the further the use condition is from the tested stresses, the more the prediction depends on the form of the life-stress relationship.
 
-When in doubt: run tests at the *lowest* stress level possible that still produces observable failures in a reasonable time, and verify that failures look the same as field failures.
+When in doubt, test at the *lowest* stresses that still produce failures in a reasonable time, and check that the failures look the same as failures in the field.
 :::
 
 ## Summary
 
 **Key takeaways:**
 
-- **Acceleration Factor**: $\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{stress}}$.
-- **Arrhenius**: temperature-based acceleration; $AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))$.
-- **Power Law**: non-thermal stress acceleration; $AF = (S_{\text{stress}}/S_{\text{use}})^n$.
-- **Parallelization**: constrains slope to be equal across stress levels; required before fitting the relationship.
-- **Relationship plots**: visualize life vs stress; negative slope = higher stress → shorter life.
-- Use `alt.data()` → `alt.make()` → `alt.parallel()` → `alt.fit()` for the full workflow.
+- **Acceleration factor**: $\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{test}}$; it comes from a life-stress relationship.
+- **Arrhenius**: temperature acceleration, $AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))$. Estimate $E_a$ from the slope of log life against $1/(kT)$ when you have failures at two or more temperatures.
+- **Power Law**: non-thermal stress acceleration, $AF = (S_{\text{stress}}/S_{\text{use}})^n$; $n$ is minus the slope of log life against log stress.
+- **Parallelization**: one shape at every stress level, the assumption that the failure mechanism is the same; required before fitting the relationship.
+- **Relationship plots**: life against stress; WeibullR.ALT draws a line in the stress as supplied, so be careful extrapolating a temperature plot.
+- The workflow is `alt.data()` → `alt.make()` → `alt.parallel()` → `alt.fit()`.

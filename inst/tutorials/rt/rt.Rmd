@@ -1,6 +1,6 @@
 ---
 title: "Reliability Testing"
-output: 
+output:
   learnr::tutorial:
     progressive: true
     allow_skip: true
@@ -15,166 +15,140 @@ library(WeibullR.ALT)
 
 ## Introduction
 
-Welcome to the tutorial on **Reliability Testing**! In this tutorial, we will explore key concepts and models used in reliability testing, including the Crow-AMSAA model, Duane model, and Accelerated Life Testing (ALT) methods such as the Arrhenius and Power Law models. These models help engineers and reliability professionals assess and improve the reliability of products and systems over time. 
+Welcome to the tutorial on **Reliability Testing**! Reliability testing produces the data that tells you whether a design is reliable enough, and how long it will last in service.
 
-## Learning Objectives
+In this tutorial, your team is developing a new controller for a fleet of pumps. Prototypes go through a test-analyze-fix program, and the controller's parts are tested at high stress to predict their life in service. Using ReliaGrowR and WeibullR.ALT, you will:
 
-By the end of this tutorial, learners will be able to:
+* track reliability growth during development with the Duane and Crow-AMSAA models,
+* find the point where a design change took effect,
+* forecast future failures, and plan a test that demonstrates a reliability target,
+* compute acceleration factors with the Arrhenius and Power Law models,
+* fit accelerated life test data, estimate the activation energy, and read a life-stress relationship plot.
 
-* Define key reliability growth concepts, including the Crow-AMSAA and Duane models.
-* Explain fundamental principles of accelerated life testing, including the Arrhenius and Power Law models.
-* Fit reliability growth models to real-world datasets using R.
-* Apply the Crow-AMSAA model to assess reliability growth.
-* Conduct accelerated life tests with real-world datasets, utilizing R for analysis.
-* Interpret accelerated life testing plots to identify trends.
-* Analyze the impact of stress factors on product reliability using Arrhenius and Power Law models.
+Each topic ends with a quiz or an exercise. The tutorial takes about 1 to 2 hours, and assumes you can fit a Weibull model (see the life data analysis tutorial, `ReliaLearnR::lda()`).
 
-## What is Reliability Testing?
+This tutorial focuses on doing the analysis. For the theory behind each step, see the [Reliability Growth Analysis](https://paulgovan.github.io/ReliaLearnR/book/04-rt.html) and [Accelerated Life Testing](https://paulgovan.github.io/ReliaLearnR/book/05-alt.html) chapters of the companion book.
 
-Reliability testing is a process to ensure that a product or system performs its intended functions under specified conditions over a defined period. For example, in the manufacturing industry, we may want to design a machine that runs without breaking down for 5 to 10 years.
+## Track Reliability Growth
 
-## Why is Reliability Testing important?
+During development, prototypes are tested until something fails, the cause is fixed, and testing resumes. If the fixes work, failures become less frequent: reliability *grows*. **Reliability growth analysis** measures that trend, so you can tell whether the program is working and when the design will meet its target.
 
-Reliability testing is important for several reasons: 
+### Install ReliaGrowR
 
-* Helps identify potential failure modes and weaknesses in a product or system.
-* Ensures that products meet quality and safety standards.
-* Enhances customer satisfaction by delivering reliable products.
-* Reduces costs associated with warranty claims, repairs, and downtime.
-
-## Reliability Growth Analysis
-
-**Reliability Growth Analysis (RGA)** is a method used to monitor and improve the reliability of a product or system over time. It involves analyzing failure data collected during testing phases to identify trends and patterns in reliability performance. 
-
-## The Duane Model
-
-**The Duane Model**, developed by Duane in 1964, is one of the earliest and most widely used models for reliability growth analysis. The model is particularly useful due to its simplicity and ease of interpretation. The Duane plot is a graphical representation that helps visualize whether failure rates are improving, stable, or worsening over time.
-
-Specifically, the Duane Model is a log-log plot of the cumulative Mean Time Between Failures (MTBF) vs cumulative time, where the MTBF is calculated as the total operating time divided by the number of failures observed up to that time.
-
-The slope of the line on the plot indicates the rate of reliability growth:
-
-* A positive slope means that the system is improving (reliability is growing, the failure rate is decreasing).
-* A zero slope means there is no change in reliability (the system is stable).
-* A negative slope indicates that reliability is worsening (the failure rate is increasing).
-
-### The Duane Model: Reliability Growth vs Deterioration
-
-To illustrate the Duane Model, take the following example. Adjust the Beta value 
-input to see the failure rate both decreasing and increasing.
-
-```{r echo=FALSE}
-numericInput("beta", label = h3("Beta Value:"), value = 1, min = 0, max = 5, step = 0.1, width = '50%') # Numeric input for beta value
-plotOutput("duanePlot") # Plot output for the Duane plot
-```
-
-```{r, context="server"}
-# Plotting the Duane Model based on user input for beta value
-output$duanePlot <- renderPlot({
-  x <- seq(1, 100, by = .1)
-  y <- 0.1 * x ^ (input$beta - 1)
-  log_x <- log(x)
-  log_y <- log(y)
-  mainTitle <- if (input$beta == 1) {
-    "Duane Plot with Stable Failure Rate"
-  } else if (input$beta < 1) {
-    "Duane Plot with Increasing Failure Rate"
-  } else {
-    "Duane Plot with Decreasing Failure Rate"
-  }
-  plot(log_x, log_y, type = "l", col = "blue", xlab = "Time", ylab = "Cumulative MTBF", main = mainTitle)
-})
-```
-
-As you adjust the Beta value, observe how the slope of the line changes. When
-Beta is greater than 1, the slope is positive, indicating that the system is improving. 
-When Beta is less than 1, the slope is negative, indicating that the system is worsening. 
-When Beta equals 1, the slope is zero, indicating that the system is stable.
-
-### The Duane Model Equation
-
-The cumulative MTBF at any time \( t \) can be expressed as:
-
-\[
-CMBTF(t) = K \cdot t^{\beta - 1}
-\]
-
-Where:
-
-- \( CMBTF(t) \) is the cumulative MTBF at time \( t \),
-- \( K \) is a constant related to the initial failure rate,
-- \( t \) is the cumulative operating time,
-- \( \beta \) is the reliability growth parameter (slope of the line on the log-log plot).
-
-  - If \( \beta > 1 \), the system reliability is improving (the failure rate decreases over time).
-  - If \( \beta = 1 \), the system reliability is constant (no improvement or degradation).
-  - If \( \beta < 1 \), the system reliability is deteriorating (the failure rate increases over time).
-
-## ReliaGrowR
-
-### Getting Started with ReliaGrowR
-
-For this tutorial, we will use **ReliaGrowR**: an R package for Reliability Growth Analysis.
-
-First, check if ReliaGrowR is installed in R and install if not.
+This part of the tutorial uses **ReliaGrowR**, an R package for reliability growth analysis. To install it:
 
 ```{r eval=FALSE}
 pak::pkg_install("ReliaGrowR")
 ```
 
-As an example, suppose a manufacturer wants to analyze the reliability growth of a new product. The product has been tested over a period of time, and the manufacturer has collected data on the cumulative operating time and the number of failures that occurred during that time. The cumulative time and failure data are as follows: 
+### The Controller Test Data
+
+The prototype controllers were tested in five periods. For each period, the team recorded the test hours and the number of failures:
 
 ```{r echo=TRUE}
 times <- c(100, 200, 300, 400, 500)
 failures <- c(1, 2, 1, 3, 2)
 ```
 
-We can use the `duane` function with the cumulative time and failure data to fit a Duane model. Then we can use the `plot` function to visualize the results. The `main`, `xlab`, and `ylab` parameters are used to customize the plot title and axis labels.
+ReliaGrowR adds the test hours up for you, so the cumulative test time at the end of each period is 100, 300, 600, 1000, and 1500 hours. (If your data already holds cumulative times, pass `times_type = "cumulative_failure_times"`.)
+
+## The Duane Model
+
+**The Duane Model** [Duane, 1964] is the oldest and simplest reliability growth model. At each point in the test, divide the cumulative test time by the cumulative number of failures. That ratio is the **cumulative MTBF**. Duane noticed that on a log-log plot, cumulative MTBF against cumulative time is close to a straight line:
+
+\[
+\text{CMTBF}(t) = K \cdot t^{\alpha}
+\]
+
+Where:
+
+- \( K \) is a constant set by the early failure rate,
+- \( t \) is the cumulative test time,
+- \( \alpha \) is the **growth rate**: the slope of the line on the log-log plot.
+
+The slope tells you which way reliability is heading:
+
+* A positive slope (\( \alpha > 0 \)) means MTBF is rising: reliability is improving.
+* A zero slope (\( \alpha = 0 \)) means there is no change.
+* A negative slope (\( \alpha < 0 \)) means MTBF is falling: reliability is getting worse.
+
+In practice, growth rates between about 0.2 and 0.6 are common in development programs.
+
+### See the Slope Change
+
+Adjust the growth rate to see how the slope of the Duane plot changes.
+
+```{r echo=FALSE}
+sliderInput("duane_alpha", label = "Growth rate (alpha):", value = 0.3, min = -0.5, max = 0.8, step = 0.1, width = '50%') # Slider for the Duane growth rate
+plotOutput("duanePlot") # Plot output for the Duane plot
+```
+
+```{r, context="server"}
+# Plot the Duane model for the chosen growth rate
+output$duanePlot <- renderPlot({
+  t <- seq(1, 100, by = .1)
+  cmtbf <- 10 * t ^ input$duane_alpha
+  mainTitle <- if (input$duane_alpha == 0) {
+    "No Change in Reliability"
+  } else if (input$duane_alpha > 0) {
+    "Reliability Improving"
+  } else {
+    "Reliability Getting Worse"
+  }
+  plot(t, cmtbf, log = "xy", type = "l", col = "blue", lwd = 2,
+       xlab = "Cumulative Time (log scale)", ylab = "Cumulative MTBF (log scale)", main = mainTitle)
+})
+```
+
+### Fit the Controller Data
+
+Use `duane()` to fit a Duane model, and `plot()` to see the result:
 
 ```{r echo=TRUE}
 fit <- duane(times, failures)
-plot(fit, main = "Duane Model Example", xlab = "Cumulative Time", ylab = "Cumulative MTBF")
+fit
+plot(fit, main = "Duane Plot: Controller Growth Test", xlab = "Cumulative Time", ylab = "Cumulative MTBF")
 ```
 
-The plot shows a Duane Model fit to the data. The slope of the line indicates whether the system is improving, stable, or worsening. In this case, the slope is greater than 1, indicating that the system is improving over time.
+The slope is the `log_cum_times` coefficient: **alpha ≈ 0.20**. It is positive, so the controller's reliability is improving.
 
-```{r quiz1, echo=FALSE}
+```{r quiz-duane, echo=FALSE}
 quiz(caption = "Quiz: Duane Model",
-  question("What does a Duane Plot with a slope greater than 1 indicate?",
-    answer("The system's reliability is improving", correct = TRUE, 
-           message = "A slope greater than 1 indicates improvement."),
-    answer("The system's reliability is deteriorating", 
-           message = "A slope less than 1 indicates deterioration."),
-    answer("The system has no change in reliability", 
-           message = "A slope of 1 indicates no change in reliability."),
+  question("What does a Duane plot with a positive slope indicate?",
+    answer("The system's reliability is improving", correct = TRUE,
+           message = "A positive slope means cumulative MTBF is rising."),
+    answer("The system's reliability is getting worse",
+           message = "A negative slope would mean reliability is getting worse."),
+    answer("The system has no change in reliability",
+           message = "A slope of zero would mean no change."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("What does a Duane Plot with a slope less than 1 indicate?",
+  question("What does a Duane plot with a negative slope indicate?",
     answer("The system's reliability is improving",
-           message = "A slope greater than 1 indicates improvement."),
-    answer("The system's reliability is deteriorating", correct = TRUE, 
-           message = "A slope less than 1 indicates deterioration."),
-    answer("The system has no change in reliability", 
-           message = "A slope of 1 indicates no change in reliability."),
+           message = "A positive slope would mean reliability is improving."),
+    answer("The system's reliability is getting worse", correct = TRUE,
+           message = "A negative slope means cumulative MTBF is falling."),
+    answer("The system has no change in reliability",
+           message = "A slope of zero would mean no change."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate cumulative MTBF at time 1000?",
+  question("In the controller example, what is the approximate fitted cumulative MTBF at a cumulative time of 1000 hours?",
     answer("200", message = "200 is too high, try again."),
     answer("100", message = "100 is too low, try again."),
     answer("120", message = "120 is slightly too low, try again."),
-    answer("150", correct = TRUE, message = "The cumulative MTBF at time 1000 is approximately 150."),
+    answer("150", correct = TRUE, message = "The fitted cumulative MTBF at 1000 hours is about 150 hours."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, how would you describe the reliability of the system?",
-    answer("The system reliability is improving", correct = TRUE, 
-           message = "The slope is greater than 1, so the system is improving."),
-    answer("The system reliability is worsening", 
-           message = "The slope is not less than 1, so the system is not worsening."),
-    answer("The system reliability is stable", 
-           message = "The slope is not close to 1, so the system is not stable."),
+  question("In the controller example, how would you describe the reliability of the controller?",
+    answer("Improving", correct = TRUE,
+           message = "The growth rate is about 0.20, which is positive."),
+    answer("Getting worse",
+           message = "The slope is positive, so reliability is not getting worse."),
+    answer("No change",
+           message = "The slope is clearly above zero."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
@@ -183,144 +157,116 @@ quiz(caption = "Quiz: Duane Model",
 
 ### Exercise: Fit a Duane Model
 
-A new system was tested and the following cumulative failure counts were recorded at each cumulative test time. Fit a Duane model using `duane()` and plot the result.
+A second batch of prototypes was tested in six periods. Fit a Duane model to the test hours and failures for each period with `duane()`, print it, and plot the result.
 
-```{r ex-rt1, exercise=TRUE}
+```{r ex-rt-duane, exercise=TRUE}
 times    <- c(200, 450, 750, 1100, 1500, 2000)
 failures <- c(3, 2, 2, 1, 1, 1)
 
 ```
 
-```{r ex-rt1-hint}
-# Use duane() with cumulative times and per-interval failure counts, then plot
-# fit <- duane(time = times, event = failures)
+```{r ex-rt-duane-hint}
+# fit <- duane(times, failures)
+# print(fit)
 # plot(fit)
 ```
 
-```{r ex-rt1-solution}
+```{r ex-rt-duane-solution}
 times    <- c(200, 450, 750, 1100, 1500, 2000)
 failures <- c(3, 2, 2, 1, 1, 1)
-fit <- duane(time = times, event = failures)
-plot(fit, main = "Duane Reliability Growth Plot",
-     xlab = "Cumulative Test Time", ylab = "Cumulative Failures")
+fit <- duane(times, failures)
+print(fit)
+plot(fit, main = "Duane Plot: Second Batch",
+     xlab = "Cumulative Time", ylab = "Cumulative MTBF")
 ```
+
+When you are done, you should see a growth rate of **alpha ≈ 0.65**: much faster growth than the first batch.
 
 ## The Crow-AMSAA Model
 
-The **Crow-AMSAA Model** is another widely used model for reliability growth analysis, developed by Larry Crow and the  Army Materiel Systems Analysis Activity (AMSAA) organization in the 1970s. This model is particularly useful for systems that undergo continuous improvements and modifications during their development and testing phases. The Crow-AMSAA model is based on the concept of a Non-Homogeneous Poisson Process (NHPP), which allows for the modeling of failure behavior that changes over time.
+The **Crow-AMSAA Model** [Crow, 1975], developed by Larry Crow at the U.S. Army Materiel Systems Analysis Activity (AMSAA), models the cumulative number of failures instead of the MTBF. It treats failures as a non-homogeneous Poisson process (NHPP): a process whose failure rate changes over time.
 
-Specifically, the Crow-AMSAA Model is a model of the cumulative number of failures vs cumulative time. 
+\[N(t) = \lambda \cdot t^{\beta}\]
 
-Similar to the Duane Model, the shape of the model indicates the rate of reliability growth:
+Where:
 
-* A model fit with downward curvature means that the system is improving (reliability is growing, the failure rate is decreasing).
-* A linear model means there is no change in reliability (the system is stable).
-* A model fit with upward curvature indicates that reliability is worsening (the failure rate is increasing).
+* \( N(t) \) is the expected cumulative number of failures by time \( t \),
+* \( \lambda \) is the scale parameter,
+* \( \beta \) is the shape parameter.
 
-### The Crow-AMSAA Model: Reliability Growth vs Deterioration
+The shape parameter tells you which way reliability is heading:
 
-To illustrate the Crow-AMSAA model, take the following example. Adjust the Beta 
-value input to see the failure rate both decreasing and increasing.
+* \( \beta < 1 \): failures arrive more slowly over time, so reliability is improving.
+* \( \beta = 1 \): failures arrive at a constant rate.
+* \( \beta > 1 \): failures arrive faster over time, so reliability is getting worse.
+
+The Duane and Crow-AMSAA models describe the same trend. Since cumulative MTBF is \( t / N(t) \), the Duane growth rate is \( \alpha = 1 - \beta \). A Duane slope of 0.20 is the same as a Crow-AMSAA \( \beta \) of 0.80.
+
+### See the Curve Change
+
+Adjust beta to see how the curve of cumulative failures changes.
 
 ```{r echo=FALSE}
-numericInput("beta", label = h3("Beta Value:"), value = 1, min = 0, max = 5, step = 0.1, width = '50%') # Numeric input for beta value
+sliderInput("ca_beta", label = "Shape (beta):", value = 1, min = 0.2, max = 2, step = 0.1, width = '50%') # Slider for the Crow-AMSAA beta
 plotOutput("crowPlot") # Plot output for the Crow-AMSAA plot
 ```
 
 ```{r, context="server"}
-# Plotting the Crow-AMSAA Model based on user input for beta value
+# Plot the Crow-AMSAA model for the chosen beta
 output$crowPlot <- renderPlot({
-  x <- seq(1, 100, by = .1)
-  y <- 0.5 * x ^ input$beta
-  mainTitle <- if (input$beta == 1) {
-    "Crow-AMSAA Model with Stable Failure Rate"
-  } else if (input$beta < 1) {
-    "Crow-AMSAA Model with Decreasing Failure Rate"
+  t <- seq(1, 100, by = .1)
+  n <- 0.5 * t ^ input$ca_beta
+  mainTitle <- if (input$ca_beta == 1) {
+    "Constant Failure Rate"
+  } else if (input$ca_beta < 1) {
+    "Reliability Improving"
   } else {
-    "Crow-AMSAA Model with Increasing Failure Rate"
+    "Reliability Getting Worse"
   }
-  plot(x, y, type = "l", col = "darkgreen", xlab = "Time", ylab = "Cumulative Failures", main = mainTitle)
+  plot(t, n, type = "l", col = "darkgreen", lwd = 2, xlab = "Cumulative Time", ylab = "Cumulative Failures", main = mainTitle)
 })
 ```
 
-As you adjust the Beta value, observe how the curvature of the line changes. When
-Beta is greater than 1, the line curves upward, indicating that the system is worsening. 
-When Beta is less than 1, the line curves downward, indicating that the system is improving. 
-When Beta equals 1, the line is linear, indicating that the system is stable.
+When beta is less than 1, the curve bends downward: each new failure takes longer to arrive. When beta is greater than 1, it bends upward.
 
-### The Crow-AMSAA Model Equation:
+### Fit the Controller Data
 
-The cumulative number of failures up to time \( t \) is given by:
-
-\[N(t) = \lambda_0 \cdot t^{\beta}\]
-
-Where:
-
-* \( N(t) \) is the cumulative number of failures,
-* \( \lambda_0 \) is the scale parameter.
-
-* The Shape Parameter (\( \beta \)) indicates whether the system is improving or deteriorating:
-
-  * If \( \beta \) > 1, failures are increasing over time, indicating that reliability is worsening.
-  * If \( \beta \) < 1, failures are decreasing, indicating that reliability is improving over time.
-  * \( \beta \) = 1 implies a constant failure rate (no growth or degradation).
-
-### Crow-AMSAA with ReliaGrowR
-
-As an example, suppose the same manufacturer from the Duane Model example also wants to analyze the reliability growth of a new product using the Crow-AMSAA model. The cumulative time and failure data are as follows:
-
-```{r}
-times <- c(100, 200, 300, 400, 500)
-failures <- c(1, 2, 1, 3, 2)
-```
-
-To run a Crow-AMSAA model with ReliaGrowR, use the `rga` function to fit the model and the `plot` function to plot the results:
+Use `rga()` to fit a Crow-AMSAA model to the same controller data:
 
 ```{r}
 result <- rga(times, failures)
-plot(result, main = "Crow-AMSAA Model Example", xlab = "Cumulative Time", ylab = "Cumulative Failures")
+result
+plot(result, main = "Crow-AMSAA: Controller Growth Test", xlab = "Cumulative Time", ylab = "Cumulative Failures")
 ```
 
-The plot shows a Crow-AMSAA Model fit to the data. The curvature of the line indicates whether the system is improving, stable, or worsening. In this case, the slope is curving downward, indicating that the system is improving over time.
+The fit gives **beta ≈ 0.80**, and the growth rate it reports, 0.20, matches the Duane slope.
 
-```{r quiz2, echo=FALSE}
+```{r quiz-crow, echo=FALSE}
 quiz(caption = "Quiz: Crow-AMSAA Model",
-  question("What does a Crow-AMSAA Model with a Beta greater than 1 indicate?",
-    answer("The system's reliability is improving", 
-           message = "A Beta less than 1 indicates improvement."),
-    answer("The system's reliability is deteriorating", correct = TRUE, 
-           message = "A Beta greater than 1 indicates deterioration."),
-    answer("The system has no change in reliability", 
-           message = "A Beta of 1 indicates no change in reliability."),
+  question("What does a Crow-AMSAA beta greater than 1 indicate?",
+    answer("The system's reliability is improving",
+           message = "A beta less than 1 would mean improvement."),
+    answer("The system's reliability is getting worse", correct = TRUE,
+           message = "With beta greater than 1, failures arrive faster over time."),
+    answer("The system has no change in reliability",
+           message = "A beta of 1 would mean no change."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("What does a Crow-AMSAA Model with a Beta less than 1 indicate?",
-    answer("The system's reliability is improving", correct = TRUE, 
-           message = "A Beta less than 1 indicates improvement."),
-    answer("The system's reliability is deteriorating", 
-           message = "A Beta greater than 1 indicates deterioration."),
-    answer("The system has no change in reliability", 
-           message = "A Beta of 1 indicates no change in reliability."),
+  question("A Duane plot has a slope of 0.4. What is the Crow-AMSAA beta for the same data?",
+    answer("0.6", correct = TRUE, message = "beta = 1 - alpha = 1 - 0.4 = 0.6."),
+    answer("0.4", message = "Remember that beta = 1 - alpha."),
+    answer("1.4", message = "Remember that beta = 1 - alpha, not 1 + alpha."),
+    answer("2.5", message = "Remember that beta = 1 - alpha."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the cumulative number of failures at time 1000?",
+  question("In the controller example, what is the expected cumulative number of failures at a cumulative time of 1000 hours?",
     answer("4", message = "4 is too low, try again."),
-    answer("8", message = "8 is slightly too high, try again."),
-    answer("6", message = "6 is slightly too low, try again."),
-    answer("7", correct = TRUE, 
-           message = "The cumulative number of failures at time 1000 is approximately 7."),
-    random_answer_order = TRUE,
-    allow_retry = TRUE
-  ),
-  question("In the previous example, how would you describe the reliability of this system?",
-    answer("The reliability of the system is improving", correct = TRUE, 
-           message = "The slope is curving downward, so the reliability is improving."),
-    answer("The reliability of the system is worsening", 
-           message = "The slope is not curving upward, so the reliability is not worsening."),
-    answer("The reliability of the system is stable", 
-           message = "The slope is not linear, so the reliability is not stable."),
+    answer("9", message = "9 failures had occurred by 1500 hours, not 1000."),
+    answer("5", message = "5 is too low, try again."),
+    answer("7", correct = TRUE,
+           message = "The fitted model gives about 6.7 failures by 1000 hours."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
@@ -329,43 +275,46 @@ quiz(caption = "Quiz: Crow-AMSAA Model",
 
 ### Exercise: Fit a Crow-AMSAA Model
 
-A development test recorded the following cumulative failure counts at cumulative test times. Use `rga()` with `model_type = "Crow-AMSAA"` to fit the model and plot the result.
+Fit a Crow-AMSAA model to a development test of a third controller design, and plot the result.
 
-```{r ex-rt2, exercise=TRUE}
+```{r ex-rt-crow, exercise=TRUE}
 times    <- c(50, 120, 220, 360, 530, 740, 1000)
 failures <- c(4, 3, 3, 2, 2, 1, 1)
 
 ```
 
-```{r ex-rt2-hint}
-# Use rga() with model_type = "Crow-AMSAA", then plot
-# fit <- rga(time = times, event = failures, model_type = "Crow-AMSAA")
+```{r ex-rt-crow-hint}
+# fit <- rga(times, failures)
+# print(fit)
 # plot(fit)
 ```
 
-```{r ex-rt2-solution}
+```{r ex-rt-crow-solution}
 times    <- c(50, 120, 220, 360, 530, 740, 1000)
 failures <- c(4, 3, 3, 2, 2, 1, 1)
-fit <- rga(time = times, event = failures, model_type = "Crow-AMSAA")
-plot(fit, main = "Crow-AMSAA Reliability Growth",
-     xlab = "Cumulative Test Time", ylab = "Cumulative Failures")
+fit <- rga(times, failures)
+print(fit)
+plot(fit, main = "Crow-AMSAA: Third Design",
+     xlab = "Cumulative Time", ylab = "Cumulative Failures")
 ```
 
-### The Piecewise NHPP Model
+When you are done, you should see **beta ≈ 0.34** and a growth rate of about 0.66: strong growth.
 
-**The Piecewise NHPP model** is another extension of the Crow-AMSAA model that allows for different phases of reliability growth or deterioration. This model is particularly useful when a system undergoes significant changes in its failure behavior over time, such as during different stages of development or after major design changes.
+## Find a Design Change
 
-For a Piecewise NHPP model, the cumulative number of failures is modeled as a piecewise function, where each segment has its own parameters. Formally, for time t within phase i, the relationship between the cumulative number of failures and cumulative time is given by:
+A single Crow-AMSAA curve assumes that the growth rate is the same for the whole test. A major design change can break that assumption: failures before and after the change follow different curves.
+
+The **piecewise NHPP model** fits a separate Crow-AMSAA curve to each phase of the test:
 
 \[
 N_i(t) = N(t_{i-1}) + \lambda_i (t - t_{i-1})^{\beta_i}, \, \text{for } t_{i-1} < t \leq t_i
 \]
 
-where \(N_i(t)\) is the cumulative number of failures by time \(t\) in phase \(i\), \(\lambda_i\) is the scale parameter for phase \(i\), and \(\beta_i\) is the shape parameter for phase \(i\).
+where \(\lambda_i\) and \(\beta_i\) are the scale and shape for phase \(i\), and \(t_{i-1}\) is the time at which phase \(i\) starts.
 
-### Example
+### Fit a Known Change
 
-To illustrate the Piecewise NHPP model, take the following example. Suppose a manufacturer has tested a product over a period of time and collected data on the cumulative operating time and the number of failures that occurred during that time. At about time 500, a significant design change was made to the product, which is expected to impact its reliability. The cumulative time, failure data, and breakpoint are as follows:
+A longer test of the controller ran in 15 periods. After about 500 cumulative hours, the team redesigned the power supply.
 
 ```{r}
 times <- c(25, 55, 97, 146, 201, 268, 341, 423, 513, 609, 710, 820, 940, 1072, 1217)
@@ -373,181 +322,265 @@ failures <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
 breaks <- 500
 ```
 
-To run a Piecewise NHPP model with ReliaGrowR, use the `rga` function with `model_type` set to "Piecewise NHPP" and `breaks` set to the breakpoint.
+Set `model_type = "Piecewise NHPP"` and give the breakpoint in cumulative hours:
 
 ```{r}
 result <- rga(times, failures, model_type = "Piecewise NHPP", breaks = breaks)
-plot(result, main = "Piecewise NHPP Model Example", xlab = "Cumulative Time", ylab = "Cumulative Failures")
+result
+plot(result, main = "Piecewise NHPP: Known Design Change", xlab = "Cumulative Time", ylab = "Cumulative Failures")
 ```
 
-The plot shows a Piecewise NHPP Model fit to the data, with a breakpoint at time 500. The two segments of the model have different slopes, indicating that the failure behavior changed after the design change. The first segment has a higher slope, than the second segment, indicating that the failure rate decreased after the design change. 
+Beta drops from **about 0.82** before the change to **about 0.39** after it: the redesign sped up reliability growth.
 
-### The Piecewise NHPP with Change Point Detection
+### Detect the Change
 
-The **Piecewise NHPP with Change Point Detection** is an advanced model that identifies change points in the failure data to automatically segment the data into different phases of reliability growth or deterioration. This approach is particularly useful when the exact timing of changes in failure behavior is unknown or when multiple changes may occur over times. 
-
-### Example
-
-To illustrate the Piecewise NHPP with Change Point Detection, take the previous example but without specifying a breakpoint. The cumulative time and failure data are as follows:
-
-```{r}
-times <- c(25, 55, 97, 146, 201, 268, 341, 423, 513, 609, 710, 820, 940, 1072, 1217)
-failures <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
-```
-
-To run a Piecewise NHPP model with Change Point Detection using ReliaGrowR, use the `rga` function with `model_type` set to "Piecewise NHPP" without specifying `breaks`.
+If you don't know when the behavior changed, leave out `breaks` and `rga()` searches for the change point:
 
 ```{r}
 result <- rga(times, failures, model_type = "Piecewise NHPP")
-plot(result, main = "Piecewise NHPP with Change Point Detection", xlab = "Cumulative Time", ylab = "Cumulative Failures")
+result
+plot(result, main = "Piecewise NHPP: Detected Change Point", xlab = "Cumulative Time", ylab = "Cumulative Failures")
 ```
 
-The plot shows a Piecewise NHPP Model fit to the data, with change points automatically detected. The change point is close to time 500, which is consistent with the design change made to the product. 
+The detected change point is at about **524 cumulative hours**, the end of the period in which the redesign was made.
 
-## Accelerated Life Testing
+```{r quiz-piecewise, echo=FALSE}
+quiz(caption = "Quiz: Piecewise NHPP",
+  question("When should you use a piecewise NHPP model instead of a single Crow-AMSAA curve?",
+    answer("When the growth rate changes partway through the test, for example after a design change", correct = TRUE),
+    answer("When there are fewer than five failures", message = "Fewer failures make a piecewise model harder to fit, not easier."),
+    answer("Whenever beta is greater than 1", message = "Beta greater than 1 means reliability is getting worse; it does not call for a piecewise model."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("In the controller example, beta was about 0.82 before the redesign and about 0.39 after it. What does this tell you?",
+    answer("Reliability grew faster after the redesign", correct = TRUE,
+           message = "A lower beta means failures are arriving more slowly."),
+    answer("Reliability got worse after the redesign", message = "Both betas are below 1, and the second is lower."),
+    answer("The redesign had no effect", message = "The two betas are very different."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  )
+)
+```
 
-**Accelerated Life Testing (ALT)** is a method used to estimate the life of a product or system under normal operating conditions by subjecting it to elevated stress levels in a controlled environment. The goal is to identify potential failure modes and predict how long the product will last under normal conditions without having to wait for failures to occur naturally over a longer time period.
+## Forecast Failures
 
-### Acceleration Factor
+Once you have a fitted Crow-AMSAA model, `predict_rga()` projects the cumulative number of failures beyond the end of the test. Forecasts help you decide whether to keep testing, or whether a target will be met by a deadline.
 
-Suppose you are testing a product that is expected to last a long time under normal conditions. Waiting for it to fail naturally could take months or even years. Instead, you can use ALT to accelerate the testing process by applying higher stress levels, such as increased temperature, voltage, or pressure, to induce failures more quickly.
+The controller growth test ended at 1500 cumulative hours, with 9 failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:
 
-The relationship between stress and life is often modeled using an exponential function, where the life of the product decreases as the stress level increases. The rate of this decrease is determined by the Acceleration Factor (AF), which quantifies how much faster the product fails under elevated stress compared to normal conditions. 
+```{r}
+times <- c(100, 200, 300, 400, 500)
+failures <- c(1, 2, 1, 3, 2)
+fit <- rga(times, failures)
+pred <- predict_rga(fit, times = c(2000, 2500, 3000))
+pred
+plot(pred, main = "Crow-AMSAA Forecast", xlab = "Cumulative Time", ylab = "Cumulative Failures")
+```
 
-The plot below illustrates this concept. Adjust the Acceleration Factor (AF) to see how it impacts the expected life of the product.
+The model expects about **16 failures by 3000 hours**, with 95% bounds of roughly 11 to 23. The bounds widen the further you forecast past the data.
+
+Only forecast past the end of the test: `predict_rga()` warns you if you ask for times inside the test.
+
+### Exercise: Forecast the Third Design
+
+The third design's test ended at 3020 cumulative hours with 16 failures. Fit a Crow-AMSAA model and forecast the cumulative failures at 4000, 5000, and 6000 hours.
+
+```{r ex-rt-forecast, exercise=TRUE}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+
+```
+
+```{r ex-rt-forecast-hint}
+# fit <- rga(times, failures)
+# pred <- predict_rga(fit, times = c(4000, 5000, 6000))
+```
+
+```{r ex-rt-forecast-solution}
+times    <- c(50, 120, 220, 360, 530, 740, 1000)
+failures <- c(4, 3, 3, 2, 2, 1, 1)
+fit <- rga(times, failures)
+pred <- predict_rga(fit, times = c(4000, 5000, 6000))
+pred
+plot(pred)
+```
+
+When you are done, you should see about **20, 21, and 23** cumulative failures. With beta ≈ 0.34, only about 7 more failures are expected in the next 3000 hours.
+
+## Plan a Demonstration Test
+
+When development ends, the customer may ask you to *demonstrate* the reliability target. A **reliability demonstration test (RDT)** runs a set of units for a fixed time: if none fail, the target is demonstrated at the chosen confidence level.
+
+`rdt()` works out how long each unit must run. Suppose the target is 90% reliability at 1000 hours, demonstrated with 80% confidence, using 10 controllers. From past data, the controllers' life follows a Weibull distribution with a shape of about 2.
+
+```{r}
+plan <- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80, beta = 2, n = 10)
+plan
+```
+
+Each of the 10 controllers must run for about **1236 hours** with no failures.
+
+### Exercise: Trade Units for Time
+
+Compare the required test time for 5, 10, and 20 controllers, keeping the other settings the same. Then work out the total unit-hours (number of units times test time) for each plan.
+
+```{r ex-rt-rdt, exercise=TRUE}
+for (n in c(5, 10, 20)) {
+
+}
+```
+
+```{r ex-rt-rdt-hint}
+# Inside the loop:
+# plan <- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80, beta = 2, n = n)
+# print(plan)
+```
+
+```{r ex-rt-rdt-solution}
+for (n in c(5, 10, 20)) {
+  plan <- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80, beta = 2, n = n)
+  print(plan)
+}
+```
+
+When you are done, you should see test times of about **1748, 1236, and 874 hours**. More units shorten the test, but the total unit-hours rise, from about 8700 to 17,500: with a Weibull shape above 1, a longer test on fewer units is more efficient.
+
+## Acceleration Factors
+
+The controller is meant to last for years. You can't wait that long for failures, so its parts are tested at higher stress (higher temperature, voltage, or load) to make them fail sooner. This is **accelerated life testing (ALT)**. The results are then translated back to normal use.
+
+The **acceleration factor (AF)** says how much faster a part fails at the test stress than in normal use:
+
+\[
+\text{Life at use conditions} = AF \times \text{Life at test conditions}
+\]
+
+Adjust the acceleration factor to see how it shortens the test for a part that lasts 10,000 hours in use.
 
 ```{r echo=FALSE}
-sliderInput("af", label = h3("Acceleration Factor:"), value = 1, min = 1, max = 10, step = 0.1, width = '50%') # Slider input for acceleration factor
+sliderInput("af", label = "Acceleration factor:", value = 1, min = 1, max = 20, step = 1, width = '50%') # Slider for the acceleration factor
 plotOutput("altPlot") # Plot output for the ALT plot
 ```
 
 ```{r, context="server"}
-# Plotting the Accelerated Life Testing model based on user input for acceleration factor
+# Plot test life against acceleration factor
 output$altPlot <- renderPlot({
-  y <- seq(1, 10, by = .1)
-  x <- 3678.79 * exp(1 / y)
-  life <- 3678.79 * exp(1 / input$af)
-  plot(x, y, type = "l", col = "blue", xlab = "Life", ylab = "Stress Factor", main = "Stress Factor vs Life")
-  abline(v = life, col = "red", lty = 2)
-  legend("topright", legend = c("Expected Life = ", ceiling(life)))
+  af <- seq(1, 20, by = .1)
+  use_life <- 10000
+  plot(af, use_life / af, type = "l", col = "blue", lwd = 2,
+       xlab = "Acceleration Factor", ylab = "Life at Test Conditions (hours)",
+       main = "Higher Acceleration, Shorter Test")
+  points(input$af, use_life / input$af, col = "red", pch = 19, cex = 1.5)
+  legend("topright", legend = paste("Life at test conditions:", round(use_life / input$af), "hours"), bty = "n")
 })
 ```
 
-In this plot, the blue curve represents the relationship between the stress and the expected life. The red dashed line indicates the expected life for the selected acceleration factor. As you increase the acceleration factor, the expected life decreases, demonstrating how elevated stress levels can significantly reduce the lifespan of a product.
+With an acceleration factor of 10, the part's 10,000-hour life shrinks to a 1000-hour test.
 
 ## The Arrhenius Model
 
-The **Arrhenius Model** is one of the most commonly used models in ALT. It describes the relationship between temperature and the rate of chemical reactions, which can be directly related to the degradation or failure rate of materials. The model is based on the Arrhenius equation, which states that the rate of a chemical reaction increases exponentially with an increase in temperature.
-
-The Acceleration Factor (AF) for the Arrhenius model is given by:
+The **Arrhenius Model** relates temperature to the rate of a chemical reaction, such as corrosion or the breakdown of a material. The hotter the part, the faster it degrades. The acceleration factor between a use temperature and a test temperature is:
 
 $$ AF = \exp\left(\frac{E_a}{k} \left( \frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}} \right) \right) $$
 
 Where:
 
-- \( E_a \) = Activation energy in electron volts (eV). The activation energy is a measure of the energy barrier that must be overcome for a chemical reaction to occur. Higher activation energies indicate that the reaction is more sensitive to temperature changes.
-- \( k \) = Boltzmann constant (\( 8.617 \times 10^{-5} \, \text{eV/K} \)). The Boltzmann constant relates the average kinetic energy of particles in a gas with the temperature of the gas.
-- \( T_{\text{use}} \) = Temperature at normal use condition in Kelvin
-- \( T_{\text{stress}} \) = Temperature at accelerated stress condition in Kelvin
+- \( E_a \) is the activation energy, in electron volts (eV): the energy barrier the reaction must overcome. The higher it is, the more sensitive the failure mechanism is to temperature.
+- \( k \) is the Boltzmann constant, \( 8.617 \times 10^{-5} \) eV/K.
+- \( T_{\text{use}} \) and \( T_{\text{stress}} \) are the use and test temperatures, in kelvin (°C + 273.15).
 
-By using the Arrhenius model, you can determine how much faster a product will fail at an elevated temperature compared to its normal operating temperature. 
+### Install WeibullR.ALT
 
-## WeibullR.ALT
-
-For this tutorial, we will use **WeibullR.ALT**, an extension of the WeibullR package for Accelerated Life Testing.
-
-First, check if WeibullR.ALT is installed in R and install if not.
+The rest of the tutorial uses **WeibullR.ALT**, an extension of WeibullR for accelerated life testing. To install it:
 
 ```{r eval=FALSE}
 pak::pkg_install("WeibullR.ALT")
 ```
 
-To illustrate the Arrhenius Model, we will use the data set `MeekerData` that comes prepackaged with `WeibullR.ALT`. This data set contains time to failure data for carbon-film resistors tested at different temperature levels. The testing was conducted at 4 increasing temperature levels to accelerate the failure process. The temperature levels were 10, 40, 60, and 80 degrees Celsius.
+### The Resistor Test Data
 
-First, load the data set and use the `head` function to view the first few rows.
+The controller uses carbon-film resistors. The data set `MeekerData("table10")` that comes with WeibullR.ALT holds the results of a temperature test of these resistors [Meeker and Escobar, 1998]: 30 resistors at 10 °C, 100 at 40 °C, 20 at 60 °C, and 15 at 80 °C.
 
 ```{r}
 data <- MeekerData("table10")
 head(data)
 ```
 
-The data set contains columns for the time to failure (time), event type (event) (1 = failure, 0 = suspension), quantity of samples (qty) and temperature as the acceleration factor (TempC). 
+The columns are the time (`time`), the event (`event`: 1 = failure, 0 = suspension), the number of resistors (`qty`), and the temperature (`TempC`). None of the resistors at 10 °C failed.
 
-Next, use the `alt.data` function to create a separate object for the data at each temperature level. Each data set is created by subsetting the original data set for each temperature level and selecting only the relevant columns (time, event, qty). The `stress` parameter is set to the corresponding temperature level. The `which` function is used to filter the rows based on the temperature level.
+### Fit the Test Data
+
+First, use `alt.data()` to make a data set for each temperature, with `stress` set to that temperature:
 
 ```{r}
-data10C <- alt.data(data[which(data$TempC==10), 1:3], 
-                    stress = data[which(data$TempC==10), 4][1])
-data40C <- alt.data(data[which(data$TempC==40), 1:3], 
-                    stress = data[which(data$TempC==40), 4][1])
-data60C <- alt.data(data[which(data$TempC==60), 1:3], 
-                    stress = data[which(data$TempC==60), 4][1])
-data80C <- alt.data(data[which(data$TempC==80), 1:3], 
-                    stress = data[which(data$TempC==80), 4][1])
+data10C <- alt.data(data[data$TempC == 10, 1:3], stress = 10)
+data40C <- alt.data(data[data$TempC == 40, 1:3], stress = 40)
+data60C <- alt.data(data[data$TempC == 60, 1:3], stress = 60)
+data80C <- alt.data(data[data$TempC == 80, 1:3], stress = 80)
 ```
 
-Then, use the `alt.make` function to fit an Arrhenius-Weibull model to the data. Each data set is passed as a list to the `alt.make` function, along with the distribution type (`dist = "weibull"`), the acceleration model (`alt.model = "arrhenius"`), and the fitting method (`method.fit = "mle"`). The resulting object `arrobj` contains the fitted model.
+Then, use `alt.make()` to fit a Weibull distribution at each temperature, with the Arrhenius model (`alt.model = "arrhenius"`) and maximum likelihood estimation (`method.fit = "mle"`):
 
 ```{r}
 arrobj <- alt.make(list(data10C, data40C, data60C, data80C), dist = "weibull",
-                alt.model = "arrhenius", method.fit = "mle")
+                   alt.model = "arrhenius", method.fit = "mle")
 ```
 
-The plot shows an Arrhenius-Weibull model fit to the data. The different colors represent the different temperature levels. Starting with a temperature level of 40 degrees C on the right, the curves shift to the left as the temperature increases, indicating that higher temperatures lead to shorter life.
+Each line is the Weibull fit at one temperature. There is no line for 10 °C, because no resistors failed there. The lines shift left as the temperature rises: hotter resistors fail sooner.
 
-Finally, calculate the AF at 80 degrees C using the Arrhenius Model. Assume that the Activation Energy is 0.7 eV. The code below calculates the AF using the formula provided earlier, with \( T_{\text{use}} \) set to 10 degrees C (283K) and \( T_{\text{stress}} \) set to 80 degrees C (353K).
+### Compute an Acceleration Factor
 
-```{r, results='asis'}
+Suppose a handbook gives an activation energy of 0.7 eV for this failure mechanism. The acceleration factor at 80 °C, compared with 10 °C, is:
+
+```{r}
 E_a <- 0.7
-k <- 8.617E-5
-T_use <- 10 + 273
-T_stress <- 80 + 273
+k <- 8.617e-5
+T_use <- 10 + 273.15
+T_stress <- 80 + 273.15
 AF <- exp(E_a / k * (1 / T_use - 1 / T_stress))
-cat(paste0("The Acceleration Factor at 80 degrees C is ", round(AF, 2)))
+AF
 ```
 
-The AF at 80 degrees C is approximately 300. This means that the resistors tested at 80 degrees C are expected to fail 300 times faster than those tested at 10 degrees C.
+With this activation energy, resistors at 80 °C fail about **295 times faster** than at 10 °C. In the next topic, you will check that assumption against the data.
 
-```{r quiz3, echo=FALSE}
+```{r quiz-arrhenius, echo=FALSE}
 quiz(caption = "Quiz: Arrhenius Model",
-  question("What does the Arrhenius-Weibull model indicate about the relationship between temperature and life?",
-    answer("Higher temperatures lead to longer life", 
-           message = "Higher temperatures actually lead to shorter life."),
-    answer("Higher temperatures lead to shorter life", correct = TRUE, 
-           message = "Higher temperatures lead to shorter life, as indicated by the leftward shift of the curves."),
-    answer("Temperature has no impact on life", 
-           message = "Temperature does have an impact on life, as shown by the different curves."),
+  question("What does the resistor test show about the relationship between temperature and life?",
+    answer("Higher temperatures lead to longer life",
+           message = "The fits move left, to shorter times, as temperature rises."),
+    answer("Higher temperatures lead to shorter life", correct = TRUE,
+           message = "The fits move left, to shorter times, as temperature rises."),
+    answer("Temperature has no impact on life",
+           message = "The fits at each temperature are clearly different."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the Arrhenius Model, what does the Activation Energy (E_a) represent?",
-    answer("The energy required to initiate a chemical reaction", correct = TRUE, 
-           message = "Activation Energy is the energy required to initiate a chemical reaction."),
-    answer("The temperature at which a material fails", 
-           message = "Activation Energy is not the temperature at which a material fails."),
-    answer("The rate of degradation of a material", 
-           message = "Activation Energy is not the rate of degradation of a material."),
+  question("In the Arrhenius model, what does the activation energy represent?",
+    answer("The energy barrier that the failure reaction must overcome", correct = TRUE,
+           message = "The higher the barrier, the more sensitive the mechanism is to temperature."),
+    answer("The temperature at which a material fails",
+           message = "Activation energy is measured in eV, not degrees."),
+    answer("The rate of degradation of a material",
+           message = "Activation energy controls how the rate changes with temperature, not the rate itself."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate unreliability for 
-           a duration of 3000 and an operating temperature of 60 (the green curve)?",
-    answer("90%", message = "90% is the approximate unreliability for a duration of 
-           3000 and an operating temperature of 80 (the purple curve)."),
+  question("From the plot, what is the approximate unreliability (fraction failed) at 3000 hours for the resistors at 60 °C?",
+    answer("90%", message = "About 90% is the unreliability at 3000 hours for 80 °C, not 60 °C."),
     answer("10%", message = "10% is too low, try again."),
-    answer("70%", message = "70% is the reliability at these levels, not the unreliability"),
-    answer("30%", correct = TRUE, 
-           message = "The approximate unreliability for a duration of 3000 and 
-           an operating temperature of 60 is 30%."),
+    answer("70%", message = "About 70% is the reliability at 3000 hours, not the unreliability."),
+    answer("30%", correct = TRUE,
+           message = "About 28% of the resistors at 60 °C are expected to fail by 3000 hours."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the previous example, what is the approximate reliability for a duration of 1000 and an operating stress of 80 (the purple curve)?",
+  question("From the plot, what is the approximate reliability at 1000 hours for the resistors at 80 °C?",
     answer("70%", message = "70% is too high, try again."),
     answer("30%", message = "30% is too low, try again."),
-    answer("40%", message = "40% is the unreliability at these levels, not the reliability"),
-    answer("60%", correct = TRUE, message = "The approximate reliability for a duration of 1000 and 
-           an operating temperature of 80 is 60%."),
+    answer("40%", message = "About 40% is the unreliability at 1000 hours, not the reliability."),
+    answer("60%", correct = TRUE, message = "About 62% of the resistors at 80 °C survive 1000 hours."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
@@ -556,54 +589,129 @@ quiz(caption = "Quiz: Arrhenius Model",
 
 ### Exercise: Compute an Arrhenius Acceleration Factor
 
-A component is tested at 85°C to accelerate failures. The use temperature is 25°C. The activation energy for the failure mechanism is 0.65 eV. Compute the Acceleration Factor using the Arrhenius model.
+Another part of the controller will be tested at 85 °C. In use, it runs at 25 °C. The activation energy for its failure mechanism is 0.65 eV. Compute the acceleration factor.
 
-```{r ex-rt3, exercise=TRUE}
+```{r ex-rt-af, exercise=TRUE}
 E_a      <- 0.65        # activation energy (eV)
-k        <- 8.617e-5    # Boltzmann's constant (eV/K)
-T_use    <- 25 + 273.15 # use temperature in Kelvin
-T_stress <- 85 + 273.15 # stress temperature in Kelvin
+k        <- 8.617e-5    # Boltzmann constant (eV/K)
+T_use    <- 25 + 273.15 # use temperature in kelvin
+T_stress <- 85 + 273.15 # test temperature in kelvin
 
 ```
 
-```{r ex-rt3-hint}
+```{r ex-rt-af-hint}
 # AF = exp((E_a / k) * (1/T_use - 1/T_stress))
 ```
 
-```{r ex-rt3-solution}
+```{r ex-rt-af-solution}
 E_a      <- 0.65
 k        <- 8.617e-5
 T_use    <- 25 + 273.15
 T_stress <- 85 + 273.15
 AF <- exp((E_a / k) * (1 / T_use - 1 / T_stress))
-cat("Acceleration Factor:", round(AF, 1), "\n")
+AF
 ```
+
+When you are done, you should see an acceleration factor of about **69**: one hour at 85 °C is worth about 69 hours in use.
+
+## Estimate the Activation Energy
+
+The acceleration factor depends strongly on the activation energy, and handbook values are only a guide. When you have failures at two or more temperatures, you can estimate the activation energy from the data instead.
+
+### Fit Parallel Lines
+
+First, use `alt.parallel()` to refit the data with one Weibull shape for all temperatures. This assumes that the same failure mechanism operates at every temperature, so only the scale changes:
+
+```{r}
+prlobj <- alt.parallel(arrobj)
+```
+
+The fitted lines are now parallel. Their scale parameters (`P1`) and the shared shape (`P2`) are in `prlobj$parallel_par`:
+
+```{r}
+prlobj$parallel_par
+```
+
+### Fit the Arrhenius Line
+
+Under the Arrhenius model, the log of the scale parameter is a straight line in \( 1/(kT) \), and the slope of that line is the activation energy. Fit the line with `lm()`, weighting each temperature by its number of failures (`wt`):
+
+```{r}
+pp <- prlobj$parallel_par[prlobj$parallel_par$wt > 0, ]  # temperatures with failures
+k <- 8.617e-5
+x <- 1 / (k * (pp$stress + 273.15))
+arrhenius_fit <- lm(log(pp$P1) ~ x, weights = pp$wt)
+E_a_est <- unname(coef(arrhenius_fit)[2])
+E_a_est
+```
+
+The data give an activation energy of about **0.50 eV**, not the 0.7 eV from the handbook. Recompute the acceleration factor at 80 °C compared with 10 °C:
+
+```{r}
+exp(E_a_est / k * (1 / (10 + 273.15) - 1 / (80 + 273.15)))
+```
+
+The acceleration factor is about **58**, not 295. Using the handbook value would have overstated the resistors' life in use about fivefold.
+
+### Exercise: Estimate an Activation Energy
+
+The controller's motor uses Class B insulation. `NelsonData("table4.1")` holds a test of this insulation at 170, 190, and 220 °C [Nelson, 1990], with failures and suspensions in separate columns. Its life follows a lognormal distribution. For a lognormal fit, `P1` is the log of the median life, so use `P1` itself in place of `log(P1)`.
+
+Estimate the activation energy.
+
+```{r ex-rt-ea, exercise=TRUE}
+t41 <- NelsonData("table4.1")
+set170 <- alt.data(t41$C170f, s = t41$C170s, stress = 170)
+set190 <- alt.data(t41$C190f, s = t41$C190s, stress = 190)
+set220 <- alt.data(t41$C220f, s = t41$C220s, stress = 220)
+
+```
+
+```{r ex-rt-ea-hint}
+# obj <- alt.make(list(set170, set190, set220), dist = "lognormal",
+#                 alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)
+# prl <- alt.parallel(obj)
+# pp  <- prl$parallel_par[prl$parallel_par$wt > 0, ]
+# x   <- 1 / (8.617e-5 * (pp$stress + 273.15))
+# lm(pp$P1 ~ x, weights = pp$wt)
+```
+
+```{r ex-rt-ea-solution}
+t41 <- NelsonData("table4.1")
+set170 <- alt.data(t41$C170f, s = t41$C170s, stress = 170)
+set190 <- alt.data(t41$C190f, s = t41$C190s, stress = 190)
+set220 <- alt.data(t41$C220f, s = t41$C220s, stress = 220)
+obj <- alt.make(list(set170, set190, set220), dist = "lognormal",
+                alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)
+prl <- alt.parallel(obj)
+pp  <- prl$parallel_par[prl$parallel_par$wt > 0, ]
+x   <- 1 / (8.617e-5 * (pp$stress + 273.15))
+coef(lm(pp$P1 ~ x, weights = pp$wt))[2]
+```
+
+When you are done, you should see an activation energy of about **0.79 eV**.
 
 ## The Power Law Model
 
-The **Power Law Model** is another commonly used model in ALT, particularly for mechanical systems and components. This model describes how a product's life is affected by a certain stress factor (such as temperature, voltage, or pressure). Unlike the Arrhenius model, which is primarily used for temperature-based stresses, the Power Law Model can be applied to a wide variety of stress factors.
-
-The AF for the Power Law model is given by:
+The **Power Law Model** is used for stresses other than temperature, such as voltage, load, or pressure. The acceleration factor is:
 
 $$ AF = \left( \frac{S_{\text{stress}}}{S_{\text{use}}} \right)^{n} $$
 
 Where:
 
-- \( S_{\text{stress}} \) = Stress level during accelerated testing (e.g., voltage, load)
-- \( S_{\text{use}} \) = Stress level during normal use conditions
-- \( n \) = Stress exponent, indicating the sensitivity of the failure mechanism to the applied stress
+- \( S_{\text{stress}} \) is the stress level during the test, such as a voltage,
+- \( S_{\text{use}} \) is the stress level in normal use,
+- \( n \) is the stress exponent: the larger it is, the more sensitive life is to the stress.
 
-To illustrate the Power Law Model, we will use the data set `NelsonData` that comes prepackaged with `WeibullR.ALT`. This data set contains time to failure data for electrical insulating fluids tested at different voltage stress levels. The testing was conducted at 7 increasing voltage levels to accelerate the failure process. 
+### The Insulating Fluid Data
 
-First, load the data set..
+The controller's transformer is filled with an insulating fluid. The data set `NelsonData("table3.1")` holds times to breakdown for this kind of fluid, tested at seven voltages from 26 to 38 kilovolts (kV) [Nelson, 1990]:
 
-```{r results='asis'}
+```{r}
 data <- NelsonData("table3.1")
 ```
 
-The data is a list of time to failure data at 7 different voltage stress levels, 26 kilovolts (KV), 28kV, 30kV, 32kV, 34kV, 36kV, and 38kV.
-
-Next, use the `alt.data` function to create a separate object for the data at each stess level. The `stress` parameter is set to the corresponding voltage level.
+Make a data set for each voltage, with `stress` set to the voltage:
 
 ```{r}
 data26 <- alt.data(data$kV26, stress = 26)
@@ -615,147 +723,156 @@ data36 <- alt.data(data$kV36, stress = 36)
 data38 <- alt.data(data$kV38, stress = 38)
 ```
 
-Then, use the `alt.make` function to fit a Power-Weibull model to the data and plot the results. Similar to the previous example, each data set is passed as a list to the `alt.make` function, along with the distribution type (`dist = "weibull"`) and the acceleration model (`alt.model = "power"`). The resulting object `pwrobj` contains the fitted model.
+Then fit a Weibull distribution at each voltage with the Power Law model (`alt.model = "power"`):
 
 ```{r}
-pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38), 
+pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38),
                    dist = "weibull", alt.model = "power")
 ```
 
-The plot shows a Power-Weibull model fit to the data. The different colors represent the different voltage stress levels. Starting with a stress level of 28kV on the right (dark green curve), the curves shift to the left as the stress increases, indicating that higher stress leads to shorter life.
+As with temperature, the fits shift left as the voltage rises: higher voltage means shorter life.
 
-```{r quiz4, echo=FALSE}
+```{r quiz-power, echo=FALSE}
 quiz(caption = "Quiz: Power Law Model",
-  question("In the previous example, which subset of data does not seem to follow the Power Law model?",
-              answer("The data with a stress level of 38kV", 
-                     message = "The data with a stress level of 38kV seems to follow the same shape as the other subsets."),
-              answer("The data with a stress level of 28kV", 
-                     message = "The data with a stress level of 28kV seems to follow the same shape as the other subsets."),
-              answer("The data with a stress level of 36kV", 
-                     message = "The data with a stress level of 36kV seems to follow the same shape as the other subsets."),
-              answer("The data with a stress level of 26kV", correct = TRUE, 
-                     message = "The data with a stress level of 26kV has a different shape than the other subsets. Although this may be due to limited data at this stress level (only 3 failures)."),
-              random_answer_order = TRUE,
-              allow_retry = TRUE
-     ),
-   question("In the previous example, what is the relationship between the data with a stress level of 26kV (the dark green curve) and the data with a stress level of 30kV (the red curve)?",
-            answer("The plot to the right (dark green) has a lower unreliability than the one to the left (red)", correct = TRUE),
-            answer("The plot to the right (dark green) a higher unreliability than the one to the left (red)"),
-            answer("The plot to the right (dark green) has a lower reliability than the one to the left (red)"),
-            answer("The plot to the right (dark green) has a higher reliability than the one to the left (red)", correct = TRUE),
-            random_answer_order = TRUE,
-            allow_retry = TRUE
-   )
-)
-```
-
-## Multiple Stress Factors
-
-The **Eyring Model** is an extension of the Arrhenius model and is commonly used in ALT to account for the combined effects of multiple stressors such as temperature, voltage, and humidity on the failure mechanisms of a product. This model is particularly useful when the product is exposed to environmental factors beyond just temperature.
-
-The general form of the Eyring Model is:
-
-\[\text{Life}(S) = A \cdot \exp\left(\frac{B}{S} + C \cdot S\right)\]
-
-Where:
-
-* \( \text{Life}(S) \) is the expected life under stress level \( S \),
-* \( A \) is a constant,
-* \( B \) and \( C \) are model parameters,
-* \( S \) is the applied stress factor (e.g., temperature, voltage, humidity).
-
-This module does not include an example of the Eyring Model, but the `WeibullR.ALT` package does support it. See the package documentation for more information.
-
-## Parallelization
-
-Parallelization is a technique used in ALT to simplify the analysis of data collected at multiple stress levels. By assuming that the shape factor (slope) of the life distribution is the same across all stress levels, the analysis can be streamlined, making it easier to interpret the results and draw conclusions about the relationship between stress and life.
-
-To fit a parallel model to the Meeker data, use the `alt.parallel` function.
-```{r}
-prlobj <- alt.parallel(arrobj)
-```
-
-The plot shows a Parallel model fit to the data. All curves have the same slope, indicating that all subsets have the same shape factor.
-
-Similarly, to fit a parallel model to the Nelson data, use the `alt.parallel` function.
-```{r}
-expobj <- alt.parallel(pwrobj)
-```
-
-## Relationship Plots
-
-Another useful tool in ALT is the relationship plot. The relationship plot provides a visual representation of how the life of a product changes as the stress factor increases. A relationship plot is a log-linear plot with the stress factor on the x-axis and the log of the unreliability (failure probability) on the y-axis. 
-
-A linear model is fit to the data, which shows patterns indicating how life changes as stress increases. The slope of the line provides insights into the relationship between stress and life:
-
-* A **negative slope** (decreasing life with increasing stress) indicates that higher stress leads to shorter life. 
-* A **positive slope** (increasing life with increasing stress) is less common but indicates that life improves with higher stress.
-* A **flat slope** indicates that higher stress does not have an impact on life. 
-
-To fit a relationship plot to the Meeker data, first fit a linear model to the data using the `alt.fit` function and then plot the results using the `plot` function.
-
-```{r}
-lnrobj <- alt.fit(prlobj)
-plot(lnrobj, suppress.dev.new = TRUE)
-```
-
-The relationship plot shows a negative slope, indicating that higher temperature stress tends to lead to shorter life. Each line indicates a different probability of failure. For example, the P63.2 line indicates the stress vs life relationship for a 63.2% probability of failure. The P90 line indicates the stress vs life relationship for a 90% probability of failure. 
-
-Similarly, to fit a relationship plot to the Nelson data, first fit a linear model to the data and then plot the results.
-
-```{r}
-lnrobj2 <- alt.fit(expobj)
-plot(lnrobj2, suppress.dev.new = TRUE)
-```
-
-Similarly, the relationship plot shows a negative slope, indicating that higher voltage stress tends to lead to shorter life. 
-
-```{r quiz5, echo=FALSE}
-quiz(caption = "Quiz: Relationship Plots",
-  question("In the Arrhenius Weibull example, what is the approximate P63.2 time to failure at a stress level of 50?",
-    answer("1000", message = "1000 is too low, try again."),
-    answer("5,000", correct = TRUE, 
-           message = "The approximate P63.2 time to failure at a stress level of 50 is 5,000."),
-    answer("50,000", message = "50,000 is too high, try again."),
-    answer("100,000", message = "100,000 is way too high, try again."),
+  question("Which voltage's fit has a clearly different slope from the others?",
+    answer("38 kV", message = "The 38 kV fit has about the same slope as most of the others."),
+    answer("28 kV", message = "The 28 kV fit has about the same slope as most of the others."),
+    answer("36 kV", message = "The 36 kV fit has about the same slope as most of the others."),
+    answer("26 kV", correct = TRUE,
+           message = "The 26 kV fit is shallower than the rest, but it is based on only 3 failures, so its slope is very uncertain."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("In the Arrhenius Weibull example, what does the slope of the relationship plot indicate about the relationship between stress and life?",
-    answer("Higher stress does not seem to have an impact on life", 
-           message = "A flat slope would indicate that higher stress does not have an impact on life."),
-    answer("Higher stress tends to lead to longer life", message = "A positive slope would indicate that higher stress leads to longer life."),
-    answer("Higher stress tends to lead to shorter life", correct = TRUE, 
-           message = "The negative slope indicates that higher stress tends to lead to shorter life."),
-    random_answer_order = TRUE,
-    allow_retry = TRUE
-  ),
-  question("In the Power Weibull example, what does the slope of the relationship plot indicate about the relationship between stress and life?",
-    answer("Higher stress does not seem to have an impact on life", 
-           message = "A flat slope would indicate that higher stress does not have an impact on life."),
-    answer("Higher stress tends to lead to longer life", message = "A positive slope would indicate that higher stress leads to longer life."),
-    answer("Higher stress tends to lead to shorter life", correct = TRUE, 
-           message = "The negative slope indicates that higher stress tends to lead to shorter life."),
-    random_answer_order = TRUE,
-    allow_retry = TRUE
-  ),
-  question("In the Power Weibull example, what is the approximate P90 time to failure at a stress level of 30?",
-    answer("100", correct = TRUE, 
-           message = "The approximate P90 time to failure at a stress level of 30 is 100."),
-    answer("10", message = "10 is too low, try again."),
-    answer("1000", message = "1000 is too high, try again."),
-    answer("100,000", message = "100,000 is way too high, try again."),
+  question("The 26 kV fit lies to the right of the 30 kV fit. Which statements are true? (Select all that apply.)",
+    answer("At any time, the fluid at 26 kV has a lower unreliability than at 30 kV", correct = TRUE),
+    answer("At any time, the fluid at 26 kV has a higher unreliability than at 30 kV"),
+    answer("At any time, the fluid at 26 kV has a lower reliability than at 30 kV"),
+    answer("At any time, the fluid at 26 kV has a higher reliability than at 30 kV", correct = TRUE),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
+## Relationship Plots
+
+A **relationship plot** (or life-stress plot) shows how life changes with stress. Fit the parallel model, then use `alt.fit()` to fit the line of life against stress, and plot it:
+
+```{r}
+lnrobj <- alt.fit(prlobj)
+plot(lnrobj, suppress.dev.new = TRUE)
+```
+
+Life is on the y-axis (log scale) and stress on the x-axis. Each line shows the life by which a given fraction of the resistors fail: the P63.2 line is the characteristic life (63.2% failed), and the P90 line is the time by which 90% fail.
+
+The slope tells you how life depends on stress:
+
+* A **downward slope** means higher stress leads to shorter life. This is the usual result.
+* A **flat line** means stress has little effect on life.
+* An **upward slope** means life improves with stress, which is rare.
+
+::: {.alert .alert-warning}
+WeibullR.ALT draws log life as a straight line in the stress value you supply: here, the temperature in °C. That is close to the Arrhenius line within the tested range, but the two lines drift apart when you extrapolate. At 10 °C, this plot gives a characteristic life of about 76,000 hours, while the Arrhenius line fitted in the last topic gives about 113,000 hours. For predictions far below the test temperatures, use the Arrhenius fit.
+:::
+
+Now fit the relationship for the insulating fluid:
+
+```{r}
+expobj <- alt.parallel(pwrobj)
+lnrobj2 <- alt.fit(expobj)
+plot(lnrobj2, suppress.dev.new = TRUE)
+```
+
+For the Power Law model, WeibullR.ALT fits a straight line in log stress, which is exactly the Power Law. The slope of that line is minus the stress exponent:
+
+```{r}
+-lnrobj2$alt_coef[2]
+```
+
+The stress exponent is about **17**: a small increase in voltage shortens the fluid's life a great deal.
+
+```{r quiz-relationship, echo=FALSE}
+quiz(caption = "Quiz: Relationship Plots",
+  question("In the resistor relationship plot, what is the approximate P63.2 life at 50 °C?",
+    answer("1000 hours", message = "1000 hours is too low, try again."),
+    answer("9000 hours", correct = TRUE,
+           message = "The P63.2 line gives about 9300 hours at 50 °C."),
+    answer("50,000 hours", message = "50,000 hours is too high, try again."),
+    answer("100,000 hours", message = "100,000 hours is far too high, try again."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("What does the slope of the resistor relationship plot tell you?",
+    answer("Higher stress does not seem to have an impact on life",
+           message = "A flat line would mean stress has little effect."),
+    answer("Higher stress tends to lead to longer life", message = "An upward slope would mean life improves with stress."),
+    answer("Higher stress tends to lead to shorter life", correct = TRUE,
+           message = "The lines slope downward: hotter resistors fail sooner."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("In the insulating fluid relationship plot, what is the approximate P90 life at 30 kV?",
+    answer("225 minutes", correct = TRUE,
+           message = "The P90 line gives about 225 minutes at 30 kV."),
+    answer("25 minutes", message = "25 minutes is too low, try again."),
+    answer("2250 minutes", message = "2250 minutes is too high, try again."),
+    answer("22,500 minutes", message = "22,500 minutes is far too high, try again."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  )
+)
+```
+
+### Exercise: Use the Stress Exponent
+
+The transformer's insulating fluid runs at 26 kV in use. Using the fitted stress exponent, compute the acceleration factor of a test at 38 kV.
+
+```{r ex-rt-power-setup}
+data <- NelsonData("table3.1")
+stresses <- c(26, 28, 30, 32, 34, 36, 38)
+sets <- lapply(stresses, function(s) alt.data(data[[paste0("kV", s)]], stress = s))
+pwrobj <- alt.make(sets, dist = "weibull", alt.model = "power", view_dist_fits = FALSE)
+lnrobj2 <- alt.fit(alt.parallel(pwrobj, view_parallel_fits = FALSE))
+```
+
+```{r ex-rt-power, exercise=TRUE}
+n <- -lnrobj2$alt_coef[2]   # the fitted stress exponent
+
+```
+
+```{r ex-rt-power-hint}
+# AF = (S_stress / S_use)^n
+```
+
+```{r ex-rt-power-solution}
+n <- -lnrobj2$alt_coef[2]
+(38 / 26)^n
+```
+
+When you are done, you should see an acceleration factor of about **750**: one minute at 38 kV is worth about 750 minutes at 26 kV.
+
+## Multiple Stresses
+
+Some parts face more than one stress at once, such as temperature and humidity, or temperature and voltage. Models for combined stresses extend the Arrhenius model with extra terms. Two common ones are:
+
+* the **Peck model** for temperature and humidity, which multiplies the Arrhenius term by a power of the relative humidity, and
+* the **generalized Eyring model**, which adds a term for a second, non-thermal stress.
+
+WeibullR.ALT fits one stress at a time (`alt.model` is `"arrhenius"` or `"power"`), so this tutorial does not fit a combined-stress model. When parts face several stresses, a common approach is to test one stress at a time and hold the others at their use levels.
+
 ## Summary
 
 Congratulations on completing the Reliability Testing tutorial!
 
-In this tutorial, we've introduced the concepts of Reliability Growth Analysis and Accelerated Life Testing. You have learned to calculate and visualize reliability using different types of models.
+In this tutorial, you analyzed the test data for a new pump controller. You:
+
+* tracked reliability growth with the Duane model (growth rate \( \alpha \)) and the Crow-AMSAA model (shape \( \beta = 1 - \alpha \)),
+* found a design change with the piecewise NHPP model, with a known and a detected change point,
+* forecast future failures with `predict_rga()`, and planned a demonstration test with `rdt()`,
+* computed acceleration factors with the Arrhenius and Power Law models,
+* fitted accelerated life test data, estimated an activation energy and a stress exponent, and read relationship plots.
+
+To understand the theory behind these steps, such as why the same failure mechanism must operate at every stress level, read the [Reliability Growth Analysis](https://paulgovan.github.io/ReliaLearnR/book/04-rt.html) and [Accelerated Life Testing](https://paulgovan.github.io/ReliaLearnR/book/05-alt.html) chapters of the companion book.
 
 ### To Get Help
 
@@ -803,7 +920,7 @@ help(package="WeibullR.ALT")
 <https://cran.r-project.org/package=ReliaGrowR>.
 
 - Guo, H., Mettas, A., Sarakakis, G. and Niu, P., (2010). Piecewise NHPP models with maximum likelihood estimation for repairable systems. 2010 Proceedings - Annual Reliability and Maintainability Symposium (RAMS), 1-7. <https://doi.org/10.1109/RAMS.2010.5448029>.
-  
+
 - Duane J. T. (1964). Learning Curve Approach to Reliability Monitoring. IEEE Transactions on Aerospace, 2, 563-566, <https://doi.org/10.1109/TA.1964.4319640>.
 
 - Meeker W. Q., Escobar L. A., (1998). Statistical Methods for Reliability Data, Wiley-Interscience, New York.

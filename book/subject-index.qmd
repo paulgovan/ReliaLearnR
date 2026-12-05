@@ -13,14 +13,17 @@ Each term links to the chapters and sections where it is discussed.
 ## A {.unnumbered .unlisted}
 
 - **accelerated life testing**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **acceleration factor**: @sec-alt-af
+- **activation energy**: @sec-alt-arrhenius
 - **AI assistant**: @sec-mcp
-- **Arrhenius model**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **Arrhenius model**: @sec-alt-arrhenius, @sec-reliaplotr-alt, @sec-reliashiny-alt
 
 ## C {.unnumbered .unlisted}
 
 - **censoring**: @sec-lda-censoring
     - interval: @sec-lda-censoring
     - right: @sec-lda-censoring
+- **change point**: @sec-rt-piecewise
 - **characteristic life**: @sec-lda-distributions
 - **chunk options**: @sec-quarto-basic
 - **Claude Code**: @sec-mcp-code
@@ -28,12 +31,14 @@ Each term links to the chapters and sections where it is discussed.
 - **code chunk**: @sec-quarto-basic
 - **competing failure modes**: @sec-lda-competing-modes, @sec-reliaplotr-lda
 - **contour plot**: @sec-lda-contours, @sec-reliaplotr-lda, @sec-reliashiny-lda
-- **Crow-AMSAA model**: @sec-rt, @sec-reliaplotr-rga, @sec-reliashiny-rga, @sec-quarto-packages
+- **Crow-AMSAA model**: @sec-rt-crow-amsaa, @sec-reliaplotr-rga, @sec-reliashiny-rga, @sec-quarto-packages
 - **cumulative distribution function (CDF)**: @sec-lda-distributions
+- **cumulative MTBF**: @sec-rt-duane
+- **cumulative time**: @sec-rt
 
 ## D {.unnumbered .unlisted}
 
-- **Duane model**: @sec-rt, @sec-reliaplotr-rga, @sec-reliashiny-rga
+- **Duane model**: @sec-rt-duane, @sec-reliaplotr-rga, @sec-reliashiny-rga
 
 ## E {.unnumbered .unlisted}
 
@@ -48,6 +53,7 @@ Each term links to the chapters and sections where it is discussed.
 
 - **goodness of fit**: @sec-lda-gof, @sec-reliashiny-lda
 - **grouped data**: @sec-lda-censoring
+- **growth rate**: @sec-rt-duane
 
 ## I {.unnumbered .unlisted}
 
@@ -58,7 +64,8 @@ Each term links to the chapters and sections where it is discussed.
 ## L {.unnumbered .unlisted}
 
 - **life data analysis**: @sec-lda, @sec-reliashiny-lda
-- **life-stress relationship**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **life-stress relationship**: @sec-alt-af, @sec-reliaplotr-alt, @sec-reliashiny-alt
+    - relationship plot: @sec-alt-relationship
 - **likelihood ratio bounds**: @sec-lda-contours
 - **log-likelihood**: @sec-lda-gof
 - **lognormal distribution**: @sec-lda-choosing-distribution
@@ -75,13 +82,16 @@ Each term links to the chapters and sections where it is discussed.
 ## N {.unnumbered .unlisted}
 
 - **NHPP**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
+- **non-homogeneous Poisson process**: @sec-rt-crow-amsaa
 
 ## P {.unnumbered .unlisted}
 
+- **parallelization**: @sec-alt-activation-energy
 - **parameter estimation**
     - MLE: @sec-lda-estimation, @sec-reliashiny-lda
     - MRR: @sec-lda-estimation, @sec-reliashiny-lda
 - **parameterized report**: @sec-quarto-params
+- **piecewise NHPP**: @sec-rt-piecewise
 - **plotly**: @sec-reliaplotr
 - `plotly_alt()`: @sec-reliaplotr-alt
 - `plotly_contour()`: @sec-reliaplotr-lda
@@ -92,7 +102,8 @@ Each term links to the chapters and sections where it is discussed.
 - `plotly_rel()`: @sec-reliaplotr-alt
 - `plotly_rga()`: @sec-reliaplotr-rga
 - `plotly_wblr()`: @sec-reliaplotr-lda
-- **Power Law model**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **Power Law model**: @sec-alt-power, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- `predict_rga()`: @sec-rt-forecast
 - **prr**: @sec-lda-gof
 
 ## Q {.unnumbered .unlisted}
@@ -106,8 +117,11 @@ Each term links to the chapters and sections where it is discussed.
 ## R {.unnumbered .unlisted}
 
 - **r squared**: @sec-lda-gof
+- `rdt()`: @sec-rt-demonstration
+- **reliability demonstration test**: @sec-rt-demonstration
 - **reliability function**: @sec-lda-distributions
 - **reliability growth**: @sec-rt, @sec-reliashiny-rga
+    - forecasting: @sec-rt-forecast
 - **ReliaGrowR**: @sec-mcp-analysis-tools
 - **ReliaPlotR**: @sec-reliaplotr, @sec-quarto-packages, @sec-mcp-plot-tools
 - **ReliaShiny**: @sec-reliashiny
@@ -120,6 +134,7 @@ Each term links to the chapters and sections where it is discussed.
 - **scale parameter**: @sec-lda-distributions
 - **shape parameter**: @sec-lda-distributions
 - **Shiny**: @sec-reliaplotr-embed, @sec-reliashiny
+- **stress exponent**: @sec-alt-power
 - **suspensions**: @sec-lda-censoring, @sec-reliaplotr-lda, @sec-reliashiny-lda
 
 ## W {.unnumbered .unlisted}

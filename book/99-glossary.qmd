@@ -15,6 +15,7 @@ A quick-reference guide to the key symbols and formulas used throughout this boo
 | MTTF | Mean Time To Failure | Expected life for non-repairable items | @sec-ram |
 | MTBF | Mean Time Between Failures | Expected time between failures for repairable systems | @sec-ram |
 | MTTR | Mean Time To Repair | Expected time to restore a failed system | @sec-ram |
+| $\alpha$ | Growth rate | Slope of the Duane plot; $\alpha > 0$ means reliability is improving, and $\alpha = 1 - \beta$ for the Crow-AMSAA $\beta$ | @sec-rt |
 | $AF$ | Acceleration Factor | Ratio of life at use conditions to life at elevated stress | @sec-alt |
 | $E_a$ | Activation energy | Energy barrier for thermally activated failure (eV) | @sec-alt |
 | $k$ | Boltzmann constant | $8.617 \times 10^{-5}$ eV/K | @sec-alt |
@@ -82,13 +83,13 @@ $$\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{stress}}$$
 
 ### Reliability Growth Analysis (@sec-rt)
 
-Duane cumulative MTBF ($K$ = scale parameter estimated from data):
+Duane cumulative MTBF ($K$ = constant estimated from data; $\alpha$ = growth rate):
 
-$$\text{CMTBF}(t) = K \cdot t^{\beta - 1}$$
+$$\text{CMTBF}(t) = K \cdot t^{\alpha}$$
 
-Crow-AMSAA cumulative failures ($\lambda_0$ = scale parameter; $\beta$ = shape parameter):
+Crow-AMSAA cumulative failures ($\lambda$ = scale parameter; $\beta$ = shape parameter):
 
-$$N(t) = \lambda_0 \cdot t^{\beta}$$
+$$N(t) = \lambda \cdot t^{\beta}$$
 
 | $\beta$ (Crow-AMSAA) | Meaning |
 |:---:|---|
@@ -97,7 +98,7 @@ $$N(t) = \lambda_0 \cdot t^{\beta}$$
 | $> 1$ | Failures increasing, reliability worsening |
 
 ::: {.callout-warning}
-**Note**: Crow-AMSAA $\beta$ and Duane $\beta$ have **opposite** interpretations: Duane $\beta > 1$ means *improving*, Crow-AMSAA $\beta > 1$ means *worsening*. See @sec-rt for details.
+**Note**: the two models describe the same trend, linked by $\alpha = 1 - \beta$ and $K = 1/\lambda$. Improvement shows up as $\alpha > 0$ on a Duane plot and as $\beta < 1$ for Crow-AMSAA. See @sec-rt-crow-amsaa.
 :::
 
 ---
