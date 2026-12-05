@@ -15,63 +15,60 @@ library(ReliaLearnR)
 
 ## Introduction
 
-Welcome to the tutorial on **Reliability, Availability, and Maintainability (RAM)**! In this tutorial, you will learn about these fundamental concepts and their applications.
+Welcome to the tutorial on **Reliability, Availability, and Maintainability (RAM)**! RAM metrics are the basic numbers of reliability engineering: how often an item fails, how much of the time it can be used, and how quickly it can be repaired.
 
-## Learning Objectives
+In this tutorial, you are the reliability engineer for a factory's fleet of pumps. Using the pumps' operating records and the helper functions in ReliaLearnR, you will:
 
-By the end of this module, learners will be able to:
+* measure how much of the time a pump was working and available,
+* compute MTTR, MTTF, MTBF, and the failure rate,
+* calculate the probability that a pump survives to a given time, and its B10 life,
+* see when a constant failure rate stops being a good model,
+* compute the reliability of pumps arranged in series and in parallel.
 
-* Define key reliability metrics, including reliability, availability, and failure rate.
-* Describe the significance of MTTR, MTTF, and MTBF in reliability engineering.
-* Calculate probability of failure using given reliability data.
-* Interpret $B_n$ or $L_n$ life values in the context of product reliability.
-* Differentiate between different reliability measures.
-* Compute system reliability for series and parallel configurations.
+Each topic ends with a quiz or an exercise. The tutorial takes about 1 to 2 hours, and assumes only basic R.
+
+This tutorial focuses on doing the calculations. For the theory behind them, see the [RAM chapter](https://paulgovan.github.io/ReliaLearnR/book/01-ram.html) of the companion book.
 
 ## What is RAM?
 
-The terms Reliability, Availability, and Maintainability are related but distinct concepts.
+Reliability, availability, and maintainability are related but distinct ideas:
 
-**Reliability**: The ability of an item to perform its intended function without failure over a specified period.
+**Reliability**: the ability of an item to perform its function without failure, under stated conditions, for a stated period.
 
-**Availability**: The proportion of time an item is in a functioning condition.
+**Availability**: the proportion of time an item is able to perform its function.
 
-**Maintainability**: The ease and speed with which an item can be restored to operational status after a failure.
+**Maintainability**: the ease and speed with which an item can be restored to service after a failure.
 
-These concepts are interrelated in the sense that a highly reliable item is likely to be available more often, and an item that is easy to maintain can be restored to service quickly, thus improving availability.
+The three are linked. A pump that rarely fails, and is quick to repair when it does, is available most of the time.
 
-## Reliability
+## Time-Based Reliability
 
-Reliability is the probability that an item will not fail under defined conditions for a specified period. Specifically, reliability is defined as:
+Operations teams often report reliability as the fraction of time an item was *not* in a forced outage (out of service because it failed):
 
-$$ Reliability = (1 - (Failed Time/Total Time))*100 $$
-Where Failed Time is the time that the item was not functioning, and Total Time is the total time that the item was in operation.
+$$ \text{Reliability} = 1 - \frac{\text{Forced outage time}}{\text{Total time}} $$
 
-For example, suppose a motor ran for 5 years total and was failed for 10 of those days. The reliability of the motor is:
+For example, pump P-101 has been in service for 2 years (730 days), and was out of service after failures for 15 days in total. ReliaLearnR's `rel()` function computes its time-based reliability:
 
-$$ Reliability = (1 - (10/(5*365)))*100 = 94.5% $$
-So, the motor has a reliability of 94.5% over the 5-year period.
+```{r echo=TRUE}
+rel(outageTime = 15, totalTime = 730)
+```
 
-Unreliability is the opposite of reliability, that is, the probability that an item _will_ fail under defined conditions for a specified period. Unreliability is defined as:
+The pump was working **97.9%** of the time. The rest, 2.1%, is its *unreliability*: the fraction of time lost to failures.
 
-$$ Unreliability = 1 - Reliability = (Failed Time/Total Time)*100 $$
-Take the previous example, the unreliability of the motor is:
+This time-based measure describes the past. Later in this tutorial you will meet the other meaning of reliability, \( R(t) \): the probability that an item survives to time \( t \) without failing. That is the meaning used in the rest of the tutorials.
 
-$$ Unreliability = 1 - 0.945 = 0.055 = (10/(5*365))*100 = 5.5% $$
-The motor has an unreliability of 5.5% over the 5-year period.
-
-```{r quiz1, echo=FALSE}
-quiz(caption = "Exercise: Reliability",
-  question("A machine has run for 3 years total and was failed for 5 of those days. What is the reliability of the machine?",
-    answer("90%", message = "Not quite, try again."),
+```{r quiz-rel, echo=FALSE}
+quiz(caption = "Quiz: Time-Based Reliability",
+  question("A pump has been in service for 3 years and was in forced outage for 5 of those days. What is its time-based reliability?",
+    answer("90%", message = "Not quite: 5 days out of 3 × 365 = 1095 days is a small fraction."),
     answer("0.5%", message = "0.5% is the unreliability, not the reliability."),
-    answer("99.5%", correct = TRUE),
+    answer("99.5%", correct = TRUE, message = "1 - 5/1095 = 0.995."),
     answer("75%", message = "Not quite, try again."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("What is the unreliability of the machine?",
-    answer("0.5%", correct = TRUE),
+  question("What is the unreliability of the same pump?",
+    answer("0.5%", correct = TRUE, message = "5/1095 = 0.005."),
     answer("90%", message = "Not quite, try again."),
     answer("99.5%", message = "99.5% is the reliability, not the unreliability."),
     answer("75%", message = "Not quite, try again."),
@@ -83,52 +80,84 @@ quiz(caption = "Exercise: Reliability",
 
 ## Availability
 
-Availability is the probability that an item will be available for service. Unavailable time includes failed time and scheduled maintenance. Specifically, availability is defined as:
+Availability counts *all* the time an item was out of service: forced outages after failures, and planned maintenance.
 
-$$ Availability = (1 - (Unavailable Time/Total Time))*100 $$
-Where Unavailable Time is the time that the item was not available for service, and Total Time is the total time that the item was in operation.
+$$ \text{Availability} = 1 - \frac{\text{Unavailable time}}{\text{Total time}} $$
 
-Unavailable time is different than standby time, where standby time is when the item is available for service, but is not being used.
+Standby time, when the item could run but isn't needed, does not count as unavailable.
 
-Suppose a motor ran for 5 years total, was failed for 10 days, and had scheduled maintenance for 15 days. The availability of the motor is:
+Pump P-101 also spent 20 days in planned maintenance over its 2 years, so it was unavailable for 15 + 20 = 35 days. Use `avail()`:
 
-$$ Availability = (1 - ((10+15)/(5*365)))*100 = 93.2% $$
-So the motor has an availability of 93.2% over the 5-year period.
+```{r echo=TRUE}
+avail(unavailTime = 35, totalTime = 730)
+```
 
-```{r availability, echo=FALSE}
-quiz(caption = "Exercise: Availability",
-     question("What is the difference between reliability and availability?",
-       answer("Reliability includes scheduled maintenance, availability does not.", message = "Not quite, try again."),
-       answer("Availability includes scheduled maintenance, reliability does not.", correct = TRUE),
-       answer("There is no difference, they are the same.", message = "There is a slight difference, try again."),
-       answer("Reliability is always larger than availability.", message = "Not always, try again."),
-       random_answer_order = TRUE,
-       allow_retry = TRUE
-     ),
-  question("A machine has run for 3 years total, was failed for 5 days, and had scheduled maintenance for 14 days. What is the availability of the machine?",
-    answer("95%", message = "Not quite, try again."),
-    answer("1.7%", message = "1.7% is too low, try again."),
-    answer("98.3%", correct = TRUE),
+The pump was available **95.2%** of the time. Its availability is lower than its time-based reliability, because maintenance takes it out of service even when nothing has failed. By these definitions, availability can never be higher than time-based reliability.
+
+```{r quiz-avail, echo=FALSE}
+quiz(caption = "Quiz: Availability",
+  question("What is the difference between time-based reliability and availability?",
+    answer("Reliability includes planned maintenance, availability does not.", message = "It is the other way around."),
+    answer("Availability includes planned maintenance, reliability does not.", correct = TRUE),
+    answer("There is no difference, they are the same.", message = "They differ when an item has planned maintenance."),
+    answer("Availability can be higher than reliability.", message = "Unavailable time includes all forced outage time, so availability can't be higher."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("A pump has been in service for 3 years, was in forced outage for 5 days, and had planned maintenance for 14 days. What is its availability?",
+    answer("95%", message = "Not quite: it was unavailable for 19 of 1095 days."),
+    answer("1.7%", message = "1.7% is the fraction of time it was unavailable."),
+    answer("98.3%", correct = TRUE, message = "1 - 19/1095 = 0.983."),
     answer("50%", message = "50% is too low, try again."),
     random_answer_order = TRUE,
-  allow_retry = TRUE
+    allow_retry = TRUE
   )
 )
 ```
 
+### Exercise: Reliability and Availability
+
+Pump P-102 has been in service for 3 years (1095 days). It was in forced outage for 6 days and in planned maintenance for 12 days. Use `rel()` and `avail()` to compute its time-based reliability and availability.
+
+```{r ex-avail, exercise=TRUE}
+total_days       <- 3 * 365
+outage_days      <- 6
+maintenance_days <- 12
+
+```
+
+```{r ex-avail-hint}
+# rel(outageTime = outage_days, totalTime = total_days)
+# avail(unavailTime = outage_days + maintenance_days, totalTime = total_days)
+```
+
+```{r ex-avail-solution}
+total_days       <- 3 * 365
+outage_days      <- 6
+maintenance_days <- 12
+rel(outageTime = outage_days, totalTime = total_days)
+avail(unavailTime = outage_days + maintenance_days, totalTime = total_days)
+```
+
+When you are done, you should see a time-based reliability of about **0.995** and an availability of about **0.984**.
+
 ## Mean Time to Repair
 
-The Mean Time to Repair (MTTR) is a measure of maintainability and is defined as the average time required to repair a failed item. The MTTR is the ratio of total repair time by the number of repairs for a given item.
+The **Mean Time to Repair (MTTR)** measures maintainability: the average time it takes to restore a failed item to service.
 
-$$ MTTR = \sum_{i=1}^n RepairTime_i/RepairCount $$
-Where $RepairTime_i$ is the time to repair for the *i*th repair, and $RepairCount$ is the total number of repairs.
+$$ \text{MTTR} = \frac{\sum_{i=1}^n \text{Repair time}_i}{\text{Number of repairs}} $$
 
-Suppose 100 motors run for 5 years total. During that time, 5 failures occur with repair times in days of 5, 10, 15, 8, and 12. The MTTR is:
+Pump P-101's last five repairs took 5, 10, 15, 8, and 12 hours:
 
-$$ MTTR = (5+10+15+8+12)/5 = 10 days $$
+```{r echo=TRUE}
+repair_hours <- c(5, 10, 15, 8, 12)
+mean(repair_hours)
+```
 
-```{r quiz3, echo=FALSE}
-quiz(caption = "Exercise: MTTR",
+The MTTR is **10 hours**.
+
+```{r quiz-mttr, echo=FALSE}
+quiz(caption = "Quiz: MTTR",
   question("What does MTTR stand for?",
     answer("Mean Time to Recovery", message = "Not quite, try again."),
     answer("Mean Time to Repair", correct = TRUE),
@@ -137,75 +166,93 @@ quiz(caption = "Exercise: MTTR",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("1000 motors run for 3 years total. During that time, 5 failures occur with repair times in days of 5, 10, 15, 8, and 12. What is the MTTR?",
-    answer("15 days", message = "15 days is too high, try again."),
-    answer("5 days", message = "5 days is too low, try again."),
-    answer("10 days", correct = TRUE),
-    answer("8 days", message = "8 days is too low, try again."),
+  question("A pump's last four repairs took 6, 9, 4, and 13 hours. What is its MTTR?",
+    answer("8 hours", correct = TRUE, message = "(6 + 9 + 4 + 13) / 4 = 8."),
+    answer("32 hours", message = "32 hours is the total repair time, not the mean."),
+    answer("13 hours", message = "13 hours is the longest repair, not the mean."),
+    answer("4 hours", message = "4 hours is the shortest repair, not the mean."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
-## Mean Time to Failure
+## MTTF and MTBF
 
-The Mean Time to Failure (MTTF) is a measure of the reliability for *non-repairable* items, meaning that once the item fails, it is not repaired, but replaced. The MTTF is the ratio of total time by the number of failures for a given item.
+### Mean Time to Failure
 
-$$ MTTF = Total Time/FailureCount $$
-Where *Total Time* is the total time that the item was in operation, and *FailureCount* is the total number of failures.
+The **Mean Time to Failure (MTTF)** measures the reliability of *non-repairable* items, which are replaced rather than repaired when they fail.
 
-For example, suppose 100 motors run for 5 years total. During that time, 5 failures occur. The MTTF is:
+$$ \text{MTTF} = \frac{\text{Total operating time}}{\text{Number of failures}} $$
 
-$$ MTTF = (5*100)/5 = 100 years $$
-An MTTF of 100 years means that, on average, a single motor is expected to run for 100 years before failing. This may seem high, but remember that this is an average across all motors, and some motors may fail much sooner while others may last much longer.
+The total operating time adds up the hours run by every item, including the ones that failed (up to the time they failed). For example, the fleet's 40 pump seals have run a combined 12,000 hours, and 8 of them have failed. Use `mttf()`:
 
-## Mean Time Between Failures
+```{r echo=TRUE}
+mttf(failures = 8, totalTime = 12000)
+```
 
-Mean Time Between Failures (MTBF) is a measure of the reliability for *repairable systems*, meaning that once the item fails, it is repaired and put back into service. In this way, the item can fail multiple times. The MTBF is the ratio of total time by the number of failures for a given item.
+The MTTF is **1500 hours**. This simple estimate assumes that the seals fail at a constant rate, whatever their age. If they wear out, their mean life can be very different, and the Weibull model (later in this tutorial) is a better choice.
 
-The calculation is similar to the MTTF, just with a slightly different interpretation.
+### Mean Time Between Failures
 
-Take an example where a motor fails 5 times during a total time of 10,000 hours. The MTBF is:
+The **Mean Time Between Failures (MTBF)** measures the reliability of *repairable* items, which are repaired and returned to service after each failure, so they can fail many times. The formula is the same as for MTTF; only the interpretation differs.
 
-$$ MTBF = 10000/5 = 2000 hours $$
-An MTBF of 2000 hours means that, on average, the motor is expected to run for 2000 hours between failures.
+Pump P-101 failed 5 times in 10,000 operating hours. Use `mtbf()`:
 
-```{r quiz4, echo=FALSE}
-quiz(caption = "Exercise: MTTF and MTBF",
+```{r echo=TRUE}
+mtbf(failures = 5, totalTime = 10000)
+```
+
+The MTBF is **2000 hours**: on average, the pump runs 2000 hours between failures.
+
+### Connecting MTBF, MTTR, and Availability
+
+If failures and repairs were the only reasons for downtime, a pump would run for an MTBF, then be down for an MTTR, again and again. The fraction of time it is available, its **inherent availability**, is then:
+
+$$ A_i = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} $$
+
+For pump P-101, with an MTBF of 2000 hours and an MTTR of 10 hours:
+
+```{r echo=TRUE}
+2000 / (2000 + 10)
+```
+
+The inherent availability is **99.5%**. Availability can be improved in two ways: fail less often (raise MTBF) or repair faster (cut MTTR).
+
+```{r quiz-mttf-mtbf, echo=FALSE}
+quiz(caption = "Quiz: MTTF and MTBF",
   question("What is the difference between MTTF and MTBF?",
-    answer("MTTF is for repairable systems, MTBF is for non-repairable systems.", message = "Not quite, try again."),
-    answer("MTTF is for non-repairable items, MTBF is for repairable systems.", correct = TRUE),
-    answer("There is no difference, they are the same.", message = "There is a slight difference, try again."),
-    answer("MTTF is always larger than MTBF.", message = "Not always, try again."),
+    answer("MTTF is for repairable items, MTBF is for non-repairable items.", message = "It is the other way around."),
+    answer("MTTF is for non-repairable items, MTBF is for repairable items.", correct = TRUE),
+    answer("There is no difference, they are the same.", message = "They use the same formula, but describe different kinds of items."),
+    answer("MTTF is always larger than MTBF.", message = "One is not always larger than the other."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("1000 motors run for 3 years total. During that time, 5 failures occur. What is the MTTF?",
-    answer("200 years", message = "200 years is too low, try again."),
-    answer("0.6 years", message = "0.6 years is too low, try again."),
-    answer("600 years", correct = TRUE),
-    answer("500 years", message = "500 years is slightly too low, try again."),
+  question("The fleet's 25 bearings have run a combined 50,000 hours, and 4 have failed. What is their MTTF?",
+    answer("2000 hours", message = "2000 hours is the average hours per bearing, not the MTTF."),
+    answer("12,500 hours", correct = TRUE, message = "50,000 / 4 = 12,500 hours."),
+    answer("200,000 hours", message = "200,000 hours is too high: divide, don't multiply."),
+    answer("0.00008", message = "0.00008 is the failure rate (failures per hour), not the MTTF."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("A machine fails 5 times during a total time of 45,000 hours. What is the MTBF of the machine?",
-    answer("0.0001 hours", message = "0.0001 hours is the failure rate, not the MTBF."),
-    answer("10000 hours", message = "10000 hours is too low, try again."),
-    answer("9000 hours", correct = TRUE),
-    answer("225,000 hours", message = "225,000 hours is too high, try again."),
+  question("A pump fails 5 times in 45,000 operating hours. What is its MTBF?",
+    answer("0.00011 hours", message = "0.00011 is the failure rate, in failures per hour, not the MTBF."),
+    answer("10,000 hours", message = "10,000 hours is too high, try again."),
+    answer("9000 hours", correct = TRUE, message = "45,000 / 5 = 9000 hours."),
+    answer("225,000 hours", message = "225,000 hours is too high: divide, don't multiply."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
-Calculate the MTBF for the following scenario.
+### Exercise: Calculate the MTBF
+
+The factory's 50 pumps have each run for 8 years, and there have been 20 failures in that time. Use `mtbf()` to calculate the MTBF in years.
 
 ```{r ex-mtbf, exercise=TRUE}
-# A fleet of 50 generators runs for 8 years total.
-# During that time, 20 failures occur.
-# Calculate the MTBF in years.
 fleet_size <- 50
 years      <- 8
 failures   <- 20
@@ -213,59 +260,56 @@ failures   <- 20
 ```
 
 ```{r ex-mtbf-hint}
-# MTBF = Total Time / Failure Count
-# Total time = fleet_size * years
+# The total operating time is fleet_size * years
+# mtbf(failures = failures, totalTime = fleet_size * years)
 ```
 
 ```{r ex-mtbf-solution}
 fleet_size <- 50
 years      <- 8
 failures   <- 20
-MTBF <- (fleet_size * years) / failures
-MTBF  # 20 years
+mtbf(failures = failures, totalTime = fleet_size * years)
 ```
+
+When you are done, you should see an MTBF of **20 years**: across the fleet, a pump runs 20 years between failures on average.
 
 ## Failure Rate
 
-The failure rate is the ratio of the number of failures by the total operational time for a given item and a specified period. Since the MTBF is the ratio of total time by the number of failures, the failure rate is the inverse of the MTBF. Specifically, the failure rate is defined as:
+The **failure rate** \( \lambda \) is the number of failures per unit of operating time. It is the inverse of the MTBF:
 
-$$ \lambda = 1/MTBF $$
-Where $\lambda$ is the failure rate.
+$$ \lambda = \frac{\text{Number of failures}}{\text{Total operating time}} = \frac{1}{\text{MTBF}} $$
 
-The failure rate can also be calculated directly as the number of failures divided by the total operational time.
+For example, 100 pumps each ran for 10 years, and there were 20 failures. Use `fr()`:
 
-$$ \lambda = FailureCount/Total Time $$
-Where *Total Time* is the total time that the item was in operation, and *FailureCount* is the total number of failures.
+```{r echo=TRUE}
+fr(failures = 20, totalTime = 100 * 10)
+```
 
-A key assumption of MTBF is that the failure rate is constant, meaning that the item has the same probability of failing at any time during its operation. In practice, this is not always true, as items may have higher failure rates at the beginning or end of their life. However, for many items, the constant failure rate assumption is a reasonable approximation.
+The failure rate is **0.02 failures per pump per year**: the MTBF is 1 / 0.02 = 50 years.
 
-To illustrate, suppose 100 motors run for 10 years total. During that time, 20 failures occur. The failure rate is:
+Treating a single number as *the* failure rate assumes that the rate is constant: a pump is as likely to fail in its first year as in its tenth. That is a reasonable model for items that fail at random, but not for items that wear out, as you will see later in this tutorial.
 
-$$ \lambda = 20/(10*100) = 0.0055 \text{ failures per year} $$
-A failure rate of 0.0055 failures per year means that, on average, there are 0.0055 failures for every motor per year of operation.
+## Probability of Survival
 
-## Probability of Failure
+If the failure rate is constant, the time to failure follows an **exponential distribution**. The probability that an item fails before time \( t \) is its cumulative distribution function (CDF):
 
-Failures do not often occur at predictable times and often occur randomly according to a probability distribution. A common assumption is that failures occur according to a Poisson process, meaning that the number of failures in a given time period follows a Poisson distribution. When failures follow a Poisson process, the time between failures follows an Exponential distribution.
+$$ F(t) = 1 - e^{-\lambda t} $$
 
-For an exponential distribution, the probability of failure prior to time *t* can be calculated using the cumulative distribution function (CDF) of the exponential distribution. Specifically, the cumulative probability of *failure* prior to time *t*, ***F(t)***, is given by:
+and the probability that it survives to time \( t \), its **reliability function**, is:
 
-$$ F(t) = 1 - e^{-t\lambda} $$
-Where $\lambda$ is the failure rate.
+$$ R(t) = 1 - F(t) = e^{-\lambda t} $$
 
-The cumulative probability of *survival* prior to time *t*, ***R(t)***, is the opposite of ***F(t)***, that is
+For example, a pump has a failure rate of 0.1 failures per year. The probability that it survives 10 years is:
 
-$$ R(t) = 1 - F(t) $$
-$$ R(t) = e^{-t\lambda} $$
+```{r echo=TRUE}
+exp(-0.1 * 10)
+```
 
-For example, suppose a motor has a failure rate of 0.1 failures per year. The probability of survival at time 10 is:
+There is a **36.8%** chance that it survives 10 years without failing, and a 63.2% chance that it fails before then.
 
-$$ R(10) = e^{-10*0.1} = 0.3679 = 36.79% $$
-So, there is a 36.79% chance that the motor will survive for 10 years without failing or a 63.21% chance that it will fail before 10 years.
+### Explore the Reliability Function
 
-## Exploring the Reliability Function
-
-The shape of the reliability curve $R(t) = e^{-\lambda t}$ depends entirely on the failure rate $\lambda$. Use the slider below to explore how different failure rates affect reliability over time.
+Use the slider to see how the failure rate changes the reliability curve.
 
 ```{r echo=FALSE}
 sliderInput("lambda_slider", "Failure Rate (λ):", min = 0.01, max = 1.0, value = 0.1, step = 0.01)
@@ -289,13 +333,13 @@ output$reliabilityPlot <- renderPlot({
 })
 ```
 
-As you increase $\lambda$, the curve drops more steeply. Note that at $t = MTBF = 1/\lambda$, the reliability is always exactly $e^{-1} \approx 36.8\%$, regardless of the failure rate. This is a universal property of the exponential distribution.
+As the failure rate rises, the curve drops more steeply. At \( t = \text{MTBF} = 1/\lambda \), the reliability is always \( e^{-1} \approx 36.8\% \), whatever the failure rate: most items fail *before* the MTBF.
 
-Calculate the probability of survival in this exercise.
+### Exercise: Probability of Survival
+
+A pump has a failure rate of 0.05 failures per year. Calculate the probability that it survives 10 years.
 
 ```{r ex-reliability, exercise=TRUE}
-# A pump has a failure rate of 0.05 failures per year.
-# Calculate the probability of survival at t = 10 years.
 lambda <- 0.05
 t      <- 10
 
@@ -308,65 +352,69 @@ t      <- 10
 ```{r ex-reliability-solution}
 lambda <- 0.05
 t      <- 10
-R <- exp(-lambda * t)
-R  # ~0.607 (60.7% survival probability)
+exp(-lambda * t)
 ```
 
-## $B_n$ or $L_n$ Life
+When you are done, you should see a probability of survival of about **0.607** (60.7%).
 
-The $B_n$ life is defined as the time at which *n* % of a population are expected to fail (or 1-*n* % are expected to survive). For example, the B10 life is the time at which 10% of a population are expected to fail, B90 is when 90% are expected to fail, and so on. Some industries use the term $L_n$ life instead of $B_n$ life, but they are the same concept.
+## B10 Life
 
-To calculate the $B_n$ life, we can solve for time *t* in the cumulative distribution function (CDF) of the exponential distribution. Specifically, we set ***F(t)*** equal to *n* % and solve for *t*.
+The \( B_n \) **life** is the time by which *n*% of a population is expected to have failed. For example, the B10 life is the time by which 10% have failed (and 90% survive). Some industries call it the \( L_n \) life.
 
+To find it, set \( F(t) = n/100 \) and solve for \( t \):
 
-$$ t = -ln(1-F(t))/\lambda $$
+$$ B_n = -\frac{\ln(1 - n/100)}{\lambda} $$
 
-For example, suppose a factor motor has a failure rate of 0.2 failures per year. The B10 life is:
+For example, a pump motor has a failure rate of 0.2 failures per year. Its B10 life is:
 
-$$ B10 = -ln(1-0.1)/0.2 = 0.526 years $$
-So at the B10 life of 0.526 years, 10% of the motors are expected to have failed.
+```{r echo=TRUE}
+-log(1 - 0.10) / 0.2
+```
 
-```{r quiz5, echo=FALSE}
-quiz(caption = "Exercise: Failure Rate, Probability of Failure, and Bn Life",
-  question("What is the relationship between failure rate and MTBF?",
-    answer("Failure rate is the square of MTBF.", message = "Not quite, try again."),
-    answer("Failure rate is the inverse of MTBF.", correct = TRUE),
-    answer("Failure rate is the same as MTBF.", message = "Not quite, try again."),
-    answer("Failure rate is the logarithm of MTBF.", message = "Not quite, try again."),
+By about **0.527 years** (a little over 6 months), 10% of the motors are expected to have failed. B10 lives are often used to schedule replacements before many items fail.
+
+```{r quiz-rate-life, echo=FALSE}
+quiz(caption = "Quiz: Failure Rate, Probability of Survival, and B10 Life",
+  question("What is the relationship between the failure rate and the MTBF?",
+    answer("The failure rate is the square of the MTBF.", message = "Not quite, try again."),
+    answer("The failure rate is the inverse of the MTBF.", correct = TRUE),
+    answer("The failure rate is the same as the MTBF.", message = "Not quite, try again."),
+    answer("The failure rate is the logarithm of the MTBF.", message = "Not quite, try again."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("100 motors run for a total time of 5000 hours in a year. Out of these motors, 75 have failures. What is the failure rate in hours?",
-    answer("0.75", message = "0.75 is too high, try again."),
-    answer("6667", message = "6667 is too high, try again."),
-    answer("0.00015", correct = TRUE),
-    answer("0.015", message = "0.015 is too high, try again."),
+  question("Each of 100 pumps runs for 5000 hours, and there are 75 failures in total. What is the failure rate, in failures per hour?",
+    answer("0.75", message = "0.75 is the number of failures per pump, not per hour."),
+    answer("6667", message = "6667 hours is the MTBF, not the failure rate."),
+    answer("0.00015", correct = TRUE, message = "75 / (100 × 5000) = 0.00015 failures per hour."),
+    answer("0.015", message = "0.015 divides by one pump's hours; the total time is 100 × 5000 hours."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("A machine has a failure probability that follows the exponential distribution with a failure rate of 0.1. What is the probability of survival at time 5?",
-    answer("39.3%", message = "39.3% is the failure probability, not the survival probability."),
-    answer("60.7%", correct = TRUE),
+  question("A pump has a constant failure rate of 0.1 failures per year. What is the probability that it survives 5 years?",
+    answer("39.3%", message = "39.3% is the probability of failure, not survival."),
+    answer("60.7%", correct = TRUE, message = "exp(-0.1 × 5) = 0.607."),
     answer("6.1%", message = "6.1% is too low, try again."),
     answer("93.9%", message = "93.9% is too high, try again."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("A machine has a failure probability that follows the exponential distribution with a failure rate of 0.1. What is the B10?",
-    answer("0.105", message = "0.105 is too low, try again."),
-    answer("1.05", correct = TRUE),
+  question("For the same pump, what is the B10 life?",
+    answer("0.105 years", message = "0.105 years is too low: divide by the failure rate."),
+    answer("1.05 years", correct = TRUE, message = "-ln(0.9) / 0.1 = 1.05 years."),
     answer("60.7%", message = "60.7% is a probability, not a time."),
     answer("39.3%", message = "39.3% is a probability, not a time."),
-    random_answer_order = TRUE
+    random_answer_order = TRUE,
+    allow_retry = TRUE
   )
 )
 ```
 
-Now calculate the B10 life in R.
+### Exercise: Calculate the B10 Life
+
+A pump bearing has a failure rate of 0.05 failures per year. Calculate its B10 life.
 
 ```{r ex-bn-life, exercise=TRUE}
-# A component has a failure rate of 0.05 failures per year.
-# Calculate the B10 life (time at which 10% of components have failed).
 lambda <- 0.05
 
 ```
@@ -377,69 +425,98 @@ lambda <- 0.05
 
 ```{r ex-bn-life-solution}
 lambda <- 0.05
-B10 <- -log(1 - 0.10) / lambda
-B10  # ~2.1 years
+-log(1 - 0.10) / lambda
 ```
 
-## From Exponential to Weibull
+When you are done, you should see a B10 life of about **2.1 years**.
 
-The exponential model assumes a **constant** failure rate throughout an item's life. This is appropriate for electronic components that fail at random, but many mechanical components have failure rates that change over time, increasing as they wear out, or decreasing as early defects are screened out.
+## Beyond a Constant Failure Rate
 
-The **Weibull distribution** generalizes the exponential by adding a shape parameter $\beta$:
+The exponential model assumes a **constant** failure rate. That suits items that fail at random, such as many electronic parts. But mechanical parts often wear out, so their failure rate rises with age. Others have early defects, so their failure rate falls once the weak units have failed.
+
+### The Weibull Distribution
+
+The **Weibull distribution** generalizes the exponential by adding a shape parameter \( \beta \):
 
 $$ R(t) = e^{-(t/\eta)^\beta} $$
 
-When $\beta = 1$, the Weibull reduces exactly to the exponential with $\lambda = 1/\eta$. Everything covered in this tutorial applies as a special case.
+where \( \eta \) is the scale parameter, or characteristic life. When \( \beta = 1 \), the Weibull is exactly the exponential with \( \lambda = 1/\eta \).
 
-| $\beta$ | Failure rate | Typical cause |
+| \( \beta \) | Failure rate | Typical cause |
 |:---:|---|---|
-| $< 1$ | Decreasing | Infant mortality (early defects eliminated) |
-| $= 1$ | Constant | Random failures — exponential model applies |
-| $> 1$ | Increasing | Wear-out (fatigue, corrosion, aging) |
+| \( < 1 \) | Decreasing | Infant mortality (early defects) |
+| \( = 1 \) | Constant | Random failures: the exponential model applies |
+| \( > 1 \) | Increasing | Wear-out (fatigue, corrosion, aging) |
 
-The `WeibullR` package fits Weibull models to failure data. Here the same motor failure scenario is fit with a 2-parameter Weibull:
+Five pumps in the fleet have failed, at 30, 49, 82, 90, and 96 hours. Fit a Weibull model with `MLEw2p()` from the WeibullR package:
 
 ```{r echo=TRUE}
-failures <- c(500, 820, 1100, 1350, 1590)
+failures <- c(30, 49, 82, 90, 96)
 fit <- MLEw2p(failures, show = TRUE)
 ```
 
-A $\beta$ close to 1 is consistent with the exponential (random failures); higher values indicate wear-out. The **Life Data Analysis** module covers Weibull analysis in full depth.
+The fit gives **beta ≈ 3.2**: these pumps are wearing out. A constant failure rate, and the MTBF and B10 life formulas above, would describe them poorly. The life data analysis tutorial (`ReliaLearnR::lda()`) analyzes this data in depth.
+
+### The Bathtub Curve
+
+Over its whole life, a population's failure rate often follows a **bathtub curve**: high at first as early defects show up (\( \beta < 1 \)), low and roughly constant during its useful life (\( \beta \approx 1 \)), and rising again as it wears out (\( \beta > 1 \)). Each region calls for a different strategy:
+
+* **Infant mortality**: screen out weak units before they go into service, for example with burn-in testing.
+* **Useful life**: failures are random, so replacing parts early doesn't help; redundancy does.
+* **Wear-out**: replace parts on a schedule, before they reach their B10 life.
+
+```{r quiz-bathtub, echo=FALSE}
+quiz(caption = "Quiz: Beyond a Constant Failure Rate",
+  question("A pump's failures fit a Weibull distribution with beta = 2.8. Which strategy is most appropriate?",
+    answer("Replace the pump on a schedule, before it reaches its B10 life", correct = TRUE,
+           message = "Beta greater than 1 means wear-out: the failure rate rises with age."),
+    answer("Burn-in testing before installation", message = "Burn-in screens out early defects, which would show up as beta less than 1."),
+    answer("Nothing: failures are random", message = "Random failures would show up as beta close to 1."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  ),
+  question("A new batch of seals fits a Weibull distribution with beta = 0.6. What does this tell you?",
+    answer("The failure rate is falling: early defects are showing up", correct = TRUE),
+    answer("The seals are wearing out", message = "Wear-out would show up as beta greater than 1."),
+    answer("The seals fail at a constant rate", message = "A constant rate would show up as beta = 1."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  )
+)
+```
 
 ## System Reliability
 
-So far we have focused on a single component. Real systems combine many components, and the system reliability depends on how those components are arranged.
+So far you have looked at one item at a time. A system's reliability also depends on how its parts are arranged. These formulas assume that the parts fail independently of each other.
 
 ### Series Systems
 
-In a **series** configuration, every component must function for the system to function. The system reliability is the product of individual component reliabilities:
+In a **series** system, every part must work for the system to work. The system reliability is the product of the parts' reliabilities:
 
 $$ R_{sys} = R_1 \times R_2 \times \cdots \times R_n $$
 
-Three pumps in series, each with 90% reliability:
+Three pumps in series, each with 90% reliability over a year:
 
 ```{r echo=TRUE}
 R_components <- c(0.90, 0.90, 0.90)
-R_series <- prod(R_components)
-R_series  # 72.9%
+prod(R_components)
 ```
 
-The series system is *less* reliable than any individual component. Adding more components in series always reduces system reliability.
+The system reliability is **72.9%**: lower than any single pump. Every part added in series lowers the system's reliability.
 
 ### Parallel Systems
 
-In a **parallel** configuration, only one component needs to function — this is **redundancy**. The system fails only when *all* components fail:
+In a **parallel** system, only one part needs to work: this is **redundancy**. The system fails only if *all* the parts fail:
 
 $$ R_{sys} = 1 - (1-R_1)(1-R_2) \cdots (1-R_n) $$
 
 The same three pumps in parallel:
 
 ```{r echo=TRUE}
-R_parallel <- 1 - prod(1 - R_components)
-R_parallel  # 99.9%
+1 - prod(1 - R_components)
 ```
 
-Redundancy dramatically improves system reliability. Use the slider below to explore how the number of redundant components affects system reliability.
+The system reliability is **99.9%**. Use the slider to see how the number of parallel pumps changes the system reliability.
 
 ```{r echo=FALSE}
 sliderInput("n_parallel", "Number of parallel components:", min = 1, max = 8, value = 2, step = 1)
@@ -468,76 +545,92 @@ output$systemPlot <- renderPlot({
 })
 ```
 
+Each extra parallel pump helps less than the one before. Real redundancy also helps less than the formula suggests when the pumps share a cause of failure, such as a common power supply. The reliability block diagrams tutorial (`ReliaLearnR::rbd()`) covers more complex systems and these common cause failures.
+
 ```{r quiz-system, echo=FALSE}
-quiz(caption = "Exercise: System Reliability",
-  question("Three components each have 80% reliability. What is the reliability of a series system?",
-    answer("80%", message = "That is a single component's reliability."),
+quiz(caption = "Quiz: System Reliability",
+  question("Three parts each have 80% reliability. What is the reliability of a series system?",
+    answer("80%", message = "That is a single part's reliability."),
     answer("51.2%", correct = TRUE,
-           message = "Correct! R_sys = 0.8 × 0.8 × 0.8 = 0.512 = 51.2%."),
-    answer("93.6%", message = "93.6% would be the parallel system reliability."),
-    answer("100%", message = "System reliability is always ≤ the weakest component."),
+           message = "R_sys = 0.8 × 0.8 × 0.8 = 0.512."),
+    answer("99.2%", message = "99.2% would be the parallel system reliability."),
+    answer("100%", message = "A series system can't be more reliable than its weakest part."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("Two identical components each have 70% reliability. What is the reliability of a parallel system?",
+  question("Two identical parts each have 70% reliability. What is the reliability of a parallel system?",
     answer("49%", message = "49% = 0.7 × 0.7 is the series reliability."),
     answer("91%", correct = TRUE,
-           message = "Correct! R_sys = 1 − (1−0.7)² = 1 − 0.09 = 0.91."),
-    answer("70%", message = "That is a single component's reliability."),
-    answer("140%", message = "Reliability cannot exceed 100%."),
+           message = "R_sys = 1 − (1 − 0.7)² = 1 − 0.09 = 0.91."),
+    answer("70%", message = "That is a single part's reliability."),
+    answer("140%", message = "Reliability can't exceed 100%."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("A system has two components in series: component A with R = 0.95 and component B with R = 0.80. What is the system reliability?",
-    answer("0.95", message = "That is only component A's reliability."),
-    answer("0.80", message = "That is only component B's reliability."),
+  question("A system has two parts in series: part A with R = 0.95 and part B with R = 0.80. What is the system reliability?",
+    answer("0.95", message = "That is only part A's reliability."),
+    answer("0.80", message = "That is only part B's reliability."),
     answer("0.76", correct = TRUE,
-           message = "Correct! R_sys = 0.95 × 0.80 = 0.76."),
-    answer("0.99", message = "That would be a parallel configuration."),
+           message = "R_sys = 0.95 × 0.80 = 0.76."),
+    answer("0.99", message = "That would be a parallel arrangement."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
 )
 ```
 
-Calculate series and parallel system reliability in R.
+### Exercise: Series and Parallel
+
+A pumping station has four pumps, each with a reliability of 0.85. Calculate the system reliability if all four are needed (series), and if any one is enough (parallel).
 
 ```{r ex-system, exercise=TRUE}
-# Four components each have reliability R = 0.85.
-# 1. Calculate the reliability of a series system.
-# 2. Calculate the reliability of a parallel system.
-R_comp <- 0.85
+R_comp <- rep(0.85, 4)
 
 ```
 
 ```{r ex-system-hint}
-# Series:   R_sys = prod(R_components)
-# Parallel: R_sys = 1 - prod(1 - R_components)
+# Series:   prod(R_comp)
+# Parallel: 1 - prod(1 - R_comp)
 ```
 
 ```{r ex-system-solution}
 R_comp <- rep(0.85, 4)
-R_series   <- prod(R_comp)
-R_parallel <- 1 - prod(1 - R_comp)
-R_series    # ~0.522 (52.2%)
-R_parallel  # ~0.9995 (99.95%)
+prod(R_comp)          # series
+1 - prod(1 - R_comp)  # parallel
 ```
+
+When you are done, you should see a series reliability of about **0.522** and a parallel reliability of about **0.9995**.
 
 ## Summary
 
 Congratulations on completing the Reliability, Availability, and Maintainability (RAM) tutorial!
 
-In this tutorial, we introduced the concepts of Reliability, Availability, and Maintainability. You learned to calculate key reliability metrics, explored the exponential reliability model interactively, computed series and parallel system reliability, and saw how the Weibull distribution generalizes the exponential model.
+In this tutorial, you analyzed a pump fleet's operating records. You:
 
-**Key takeaways:**
+* measured time-based reliability and availability with `rel()` and `avail()`,
+* computed MTTR, and MTTF, MTBF, and the failure rate with `mttf()`, `mtbf()`, and `fr()`,
+* linked MTBF and MTTR to inherent availability,
+* calculated the probability of survival and the B10 life under a constant failure rate,
+* saw, with a Weibull fit, when a constant failure rate is the wrong model,
+* computed the reliability of series and parallel systems.
 
-* $R(t) = e^{-\lambda t}$ — exponential reliability under a constant failure rate.
-* $MTBF = 1/\lambda$ — at $t = MTBF$, reliability is always 36.8%.
-* Series systems: $R_{sys} = \prod R_i$ — reliability *decreases* with more components.
-* Parallel systems: $R_{sys} = 1 - \prod(1-R_i)$ — redundancy *increases* reliability.
-* When $\beta \neq 1$, use the Weibull distribution (see the Life Data Analysis module).
+To understand the theory behind these steps, such as where the exponential model comes from and why most items fail before the MTBF, read the [RAM chapter](https://paulgovan.github.io/ReliaLearnR/book/01-ram.html) of the companion book. Next, try the life data analysis tutorial with `ReliaLearnR::lda()`.
 
-## References
+### To Get Help
+
+To get help with a specific function in ReliaLearnR, type a question mark before the function name.
+
+```{r echo=TRUE, eval=FALSE}
+?mtbf
+```
+
+For more help with the ReliaLearnR package:
+
+```{r echo=TRUE, eval=FALSE}
+help(package="ReliaLearnR")
+```
+
+### References
 
 - Abernethy, R.B. (2004) The New Weibull Handbook. Fifth Edition.
 

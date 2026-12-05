@@ -15,9 +15,10 @@ Maintainability (RAM) with \code{learnr::run_tutorial()}. This is the first
 tutorial in the series.
 }
 \details{
-\strong{Covers:} reliability, availability, MTTR, MTTF, MTBF, failure rate,
-probability of failure, \eqn{B_n} life, the exponential and Weibull models,
-and series and parallel system reliability.
+\strong{Covers:} time-based reliability and availability, MTTR, MTTF,
+MTBF, inherent availability, failure rate, probability of survival,
+\eqn{B_n} life, the exponential and Weibull models, the bathtub curve, and
+series and parallel system reliability.
 
 \strong{Assumes:} basic R. No prior reliability knowledge is needed.
 

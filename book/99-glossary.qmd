@@ -29,11 +29,15 @@ A quick-reference guide to the key symbols and formulas used throughout this boo
 
 ### RAM (@sec-ram)
 
-$$R = 1 - \frac{\text{failed time}}{\text{total time}}$$
+Time-based reliability and availability:
 
-$$A = 1 - \frac{\text{unavailable time}}{\text{total time}} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$$
+$$R = 1 - \frac{\text{forced outage time}}{\text{total time}}, \qquad A = 1 - \frac{\text{unavailable time}}{\text{total time}}$$
 
-$$\lambda = \frac{\text{failures}}{\text{total time}}, \qquad \text{MTTF} = \frac{1}{\lambda}, \qquad \text{MTBF} = \frac{1}{\lambda}$$
+Inherent availability (failures and repairs only):
+
+$$A_i = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}$$
+
+$$\lambda = \frac{\text{failures}}{\text{total time}}, \qquad \text{MTTF} = \text{MTBF} = \frac{1}{\lambda} \quad \text{(constant failure rate)}$$
 
 $$R(t) = e^{-\lambda t} \qquad \text{(exponential model)}$$
 

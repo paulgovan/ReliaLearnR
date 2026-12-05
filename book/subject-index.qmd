@@ -17,6 +17,13 @@ Each term links to the chapters and sections where it is discussed.
 - **activation energy**: @sec-alt-arrhenius
 - **AI assistant**: @sec-mcp
 - **Arrhenius model**: @sec-alt-arrhenius, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **availability**: @sec-ram-definitions
+    - inherent: @sec-ram-mttf-mtbf
+
+## B {.unnumbered .unlisted}
+
+- **bathtub curve**: @sec-ram-weibull
+- **Bn life**: @sec-ram-bn-life
 
 ## C {.unnumbered .unlisted}
 
@@ -43,10 +50,13 @@ Each term links to the chapters and sections where it is discussed.
 ## E {.unnumbered .unlisted}
 
 - `ellmer`: @sec-mcp-install
+- **exponential distribution**: @sec-ram-probability
 - **exposure**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
 
 ## F {.unnumbered .unlisted}
 
+- **failure rate**: @sec-ram-failure-rate
+    - hazard rate: @sec-ram-weibull
 - **failure-free period**: @sec-lda-other-models
 
 ## G {.unnumbered .unlisted}
@@ -72,11 +82,15 @@ Each term links to the chapters and sections where it is discussed.
 
 ## M {.unnumbered .unlisted}
 
+- **maintainability**: @sec-ram-definitions
 - **MCP (Model Context Protocol)**: @sec-mcp
     - tools: @sec-mcp-analysis-tools
 - `mcptools`: @sec-mcp-install
 - **Mean Cumulative Function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
 - `MLEw2p()`: @sec-lda-weibullr
+- **MTBF**: @sec-ram-mttf-mtbf
+- **MTTF**: @sec-ram-mttf-mtbf
+- **MTTR**: @sec-ram-mttr
 - **multi-plot**: @sec-lda-multiplots
 
 ## N {.unnumbered .unlisted}
@@ -86,6 +100,7 @@ Each term links to the chapters and sections where it is discussed.
 
 ## P {.unnumbered .unlisted}
 
+- **parallel system**: @sec-ram-systems
 - **parallelization**: @sec-alt-activation-energy
 - **parameter estimation**
     - MLE: @sec-lda-estimation, @sec-reliashiny-lda
@@ -117,9 +132,13 @@ Each term links to the chapters and sections where it is discussed.
 ## R {.unnumbered .unlisted}
 
 - **r squared**: @sec-lda-gof
+- **RAM**: @sec-ram
 - `rdt()`: @sec-rt-demonstration
+- **redundancy**: @sec-ram-systems
+- **reliability**: @sec-ram-definitions
+    - time-based: @sec-ram-reliability
 - **reliability demonstration test**: @sec-rt-demonstration
-- **reliability function**: @sec-lda-distributions
+- **reliability function**: @sec-ram-probability, @sec-lda-distributions
 - **reliability growth**: @sec-rt, @sec-reliashiny-rga
     - forecasting: @sec-rt-forecast
 - **ReliaGrowR**: @sec-mcp-analysis-tools
@@ -132,6 +151,7 @@ Each term links to the chapters and sections where it is discussed.
 
 - **sample size**: @sec-lda-sample-size
 - **scale parameter**: @sec-lda-distributions
+- **series system**: @sec-ram-systems
 - **shape parameter**: @sec-lda-distributions
 - **Shiny**: @sec-reliaplotr-embed, @sec-reliashiny
 - **stress exponent**: @sec-alt-power
@@ -141,7 +161,7 @@ Each term links to the chapters and sections where it is discussed.
 
 - **Wear-out**: @sec-lda-distributions
 - **Weibayes model**: @sec-lda-other-models
-- **Weibull distribution**: @sec-lda-distributions
+- **Weibull distribution**: @sec-ram-weibull, @sec-lda-distributions
 - **Weibull probability plot**: @sec-lda-weibullr, @sec-reliaplotr-lda, @sec-reliashiny-lda, @sec-quarto-basic
 - `WeibullR`: @sec-lda-weibullr
 
