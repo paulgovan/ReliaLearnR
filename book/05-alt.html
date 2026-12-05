@@ -524,21 +524,24 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">5.1</span> Introduction</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</a></li>
-  <li><a href="#the-acceleration-factor" id="toc-the-acceleration-factor" class="nav-link" data-scroll-target="#the-acceleration-factor"><span class="header-section-number">5.3</span> The Acceleration Factor</a></li>
-  <li><a href="#the-arrhenius-model" id="toc-the-arrhenius-model" class="nav-link" data-scroll-target="#the-arrhenius-model"><span class="header-section-number">5.4</span> The Arrhenius Model</a>
+  <li><a href="#sec-alt-af" id="toc-sec-alt-af" class="nav-link" data-scroll-target="#sec-alt-af"><span class="header-section-number">5.2</span> The Acceleration Factor</a></li>
+  <li><a href="#sec-alt-arrhenius" id="toc-sec-alt-arrhenius" class="nav-link" data-scroll-target="#sec-alt-arrhenius"><span class="header-section-number">5.3</span> The Arrhenius Model</a>
   <ul class="collapse">
-  <li><a href="#weibullr.alt-arrhenius-lognormal-example" id="toc-weibullr.alt-arrhenius-lognormal-example" class="nav-link" data-scroll-target="#weibullr.alt-arrhenius-lognormal-example">WeibullR.ALT: Arrhenius-Lognormal Example</a></li>
+  <li><a href="#example-carbon-film-resistors" id="toc-example-carbon-film-resistors" class="nav-link" data-scroll-target="#example-carbon-film-resistors">Example: Carbon-Film Resistors</a></li>
   </ul></li>
-  <li><a href="#the-power-law-model" id="toc-the-power-law-model" class="nav-link" data-scroll-target="#the-power-law-model"><span class="header-section-number">5.5</span> The Power Law Model</a>
+  <li><a href="#sec-alt-activation-energy" id="toc-sec-alt-activation-energy" class="nav-link" data-scroll-target="#sec-alt-activation-energy"><span class="header-section-number">5.4</span> Estimating the Activation Energy</a>
   <ul class="collapse">
-  <li><a href="#weibullr.alt-power-law-example" id="toc-weibullr.alt-power-law-example" class="nav-link" data-scroll-target="#weibullr.alt-power-law-example">WeibullR.ALT: Power Law Example</a></li>
+  <li><a href="#parallelization" id="toc-parallelization" class="nav-link" data-scroll-target="#parallelization">Parallelization</a></li>
+  <li><a href="#fitting-the-arrhenius-line" id="toc-fitting-the-arrhenius-line" class="nav-link" data-scroll-target="#fitting-the-arrhenius-line">Fitting the Arrhenius Line</a></li>
   </ul></li>
-  <li><a href="#multiple-stress-factors" id="toc-multiple-stress-factors" class="nav-link" data-scroll-target="#multiple-stress-factors"><span class="header-section-number">5.6</span> Multiple Stress Factors</a></li>
-  <li><a href="#parallelization" id="toc-parallelization" class="nav-link" data-scroll-target="#parallelization"><span class="header-section-number">5.7</span> Parallelization</a></li>
-  <li><a href="#relationship-plots" id="toc-relationship-plots" class="nav-link" data-scroll-target="#relationship-plots"><span class="header-section-number">5.8</span> Relationship Plots</a></li>
-  <li><a href="#important-limitations-of-alt" id="toc-important-limitations-of-alt" class="nav-link" data-scroll-target="#important-limitations-of-alt"><span class="header-section-number">5.9</span> Important Limitations of ALT</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.10</span> Summary</a></li>
+  <li><a href="#sec-alt-power" id="toc-sec-alt-power" class="nav-link" data-scroll-target="#sec-alt-power"><span class="header-section-number">5.5</span> The Power Law Model</a>
+  <ul class="collapse">
+  <li><a href="#example-insulating-fluid" id="toc-example-insulating-fluid" class="nav-link" data-scroll-target="#example-insulating-fluid">Example: Insulating Fluid</a></li>
+  </ul></li>
+  <li><a href="#sec-alt-relationship" id="toc-sec-alt-relationship" class="nav-link" data-scroll-target="#sec-alt-relationship"><span class="header-section-number">5.6</span> Relationship Plots</a></li>
+  <li><a href="#sec-alt-multiple-stresses" id="toc-sec-alt-multiple-stresses" class="nav-link" data-scroll-target="#sec-alt-multiple-stresses"><span class="header-section-number">5.7</span> Multiple Stresses</a></li>
+  <li><a href="#sec-alt-limitations" id="toc-sec-alt-limitations" class="nav-link" data-scroll-target="#sec-alt-limitations"><span class="header-section-number">5.8</span> Limitations of ALT</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.9</span> Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -567,38 +570,40 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">5.1</span> Introduction</h2>
-<p><strong>Accelerated Life Testing (ALT)</strong> <span class="citation" data-cites="Meeker1998 Nelson1990">(<a href="references.html#ref-Meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>; <a href="references.html#ref-Nelson1990" role="doc-biblioref">Nelson 1990</a>)</span> subjects products to elevated stress levels: temperature, voltage, mechanical load, humidity; to induce failures more quickly than would occur under normal operating conditions. The acceleration relationship is then used to translate accelerated-test results into normal-use life predictions.</p>
-<p>This approach is essential when products are designed for long service lives (years or decades), making it impractical to wait for failures at use conditions. ALT compresses that time by running tests at higher stress, then mathematically projecting back to the use environment.</p>
-</section>
-<section id="learning-objectives" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</h2>
-<p>By the end of this chapter, you will be able to:</p>
-<ul>
-<li>Explain the purpose of accelerated life testing and the role of the Acceleration Factor.</li>
-<li>Apply the Arrhenius model for temperature-accelerated tests.</li>
-<li>Apply the Power Law model for non-thermal stress acceleration.</li>
-<li>Fit ALT models using the <code>WeibullR.ALT</code> package.</li>
-<li>Interpret probability plots and relationship plots from ALT analyses.</li>
-<li>Use parallelization to constrain the shape parameter across stress levels.</li>
-</ul>
-</section>
-<section id="the-acceleration-factor" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="the-acceleration-factor"><span class="header-section-number">5.3</span> The Acceleration Factor</h2>
-<p>The <strong>Acceleration Factor (AF)</strong> quantifies how much faster a product fails under elevated stress compared to use conditions:</p>
-<p><span class="math display">\[\text{Life at use conditions} = AF \times \text{Life at stress conditions}\]</span></p>
-<p>The impact of AF on expected test life:</p>
+<p><strong>Accelerated Life Testing (ALT)</strong> <span class="citation" data-cites="Meeker1998 Nelson1990">(<a href="references.html#ref-Meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>; <a href="references.html#ref-Nelson1990" role="doc-biblioref">Nelson 1990</a>)</span> tests products at higher stress than they see in use (higher temperature, voltage, mechanical load, or humidity) so that they fail sooner. A model of how life depends on stress then translates the test results back to use conditions.</p>
+<p>ALT is essential when products are designed to last for years or decades: waiting for failures at use conditions is impractical, and a design flaw found after years in the field is far more expensive than one found in a test. ALT compresses that time, but only as far as its model can be trusted, so most of this chapter is about where the acceleration comes from and how to check it.</p>
+<p>The examples in this chapter test parts of a new pump controller (its resistors, motor insulation, and transformer fluid), the same scenario as the interactive tutorial.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Interactive Tutorial
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>To work through these analyses step by step with instant feedback, run <code>ReliaLearnR::rt()</code> in R, or open the <a href="https://paulgovan.shinyapps.io/ReliabilityTesting/">Reliability Testing tutorial</a> in a browser. The tutorial also covers reliability growth (<a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
+</div>
+</div>
+<p>The <code>WeibullR.ALT</code> package <span class="citation" data-cites="WeibullRalt">(<a href="references.html#ref-WeibullRalt" role="doc-biblioref">Silkworth 2022</a>)</span> extends WeibullR with ALT models.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR.ALT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="sec-alt-af" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-alt-af"><span class="header-section-number">5.2</span> The Acceleration Factor</h2>
+<p>The <strong>acceleration factor (AF)</strong> says how much faster a part fails at the test stress than in use:</p>
+<p><span class="math display">\[\text{Life at use conditions} = AF \times \text{Life at test conditions}\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>AF_vals <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>life_normal <span class="ot">&lt;-</span> <span class="dv">10000</span>  <span class="co"># assumed normal-use life</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>life_use <span class="ot">&lt;-</span> <span class="dv">10000</span>  <span class="co"># life at use conditions (hours)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(AF_vals, life_normal <span class="sc">/</span> AF_vals, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(AF_vals, life_use <span class="sc">/</span> AF_vals, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Acceleration Factor (AF)"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Expected Life at Stress Conditions"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Effect of Acceleration Factor on Test Life"</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> life_normal <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>), <span class="at">col =</span> <span class="st">"gray70"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Life at Test Conditions (hours)"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Effect of the Acceleration Factor on Test Life"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> life_use <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>), <span class="at">col =</span> <span class="st">"gray70"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -607,25 +612,30 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>An AF of 5 means the product fails five times faster under test stress: a 10,000-hour life in the field becomes a 2,000-hour test.</p>
+<p>An AF of 5 means the part fails five times faster at the test stress: a 10,000-hour life in use becomes a 2000-hour test. The AF is not measured directly; it comes from a <strong>life-stress relationship</strong>, a model of how life changes with stress. The two most common are the Arrhenius model for temperature and the Power Law model for other stresses.</p>
 </section>
-<section id="the-arrhenius-model" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="the-arrhenius-model"><span class="header-section-number">5.4</span> The Arrhenius Model</h2>
-<p>The <strong>Arrhenius Model</strong> describes the relationship between temperature and reaction rate, which maps directly to material degradation and failure:</p>
+<section id="sec-alt-arrhenius" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-alt-arrhenius"><span class="header-section-number">5.3</span> The Arrhenius Model</h2>
+<p>Many failure mechanisms, such as corrosion, diffusion, and the breakdown of insulation, are chemical reactions, and reactions run faster when they are hot. The <strong>Arrhenius Model</strong> describes how a reaction rate grows with temperature. Since life is inversely proportional to the rate, the acceleration factor between a use temperature and a test temperature is:</p>
 <p><span class="math display">\[AF = \exp\left(\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right)\]</span></p>
-<p>Where: - <span class="math inline">\(E_a\)</span> = activation energy in eV (electron volts) - <span class="math inline">\(k\)</span> = Boltzmann constant (<span class="math inline">\(8.617 \times 10^{-5}\)</span> eV/K) - <span class="math inline">\(T_{\text{use}}\)</span>, <span class="math inline">\(T_{\text{stress}}\)</span> = temperatures in Kelvin</p>
-<p>Higher activation energies mean the failure mechanism is more sensitive to temperature; a small temperature increase produces a large change in failure rate.</p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(E_a\)</span> is the activation energy in electron volts (eV): the energy barrier the reaction must overcome,</li>
+<li><span class="math inline">\(k\)</span> is the Boltzmann constant (<span class="math inline">\(8.617 \times 10^{-5}\)</span> eV/K),</li>
+<li><span class="math inline">\(T_{\text{use}}\)</span> and <span class="math inline">\(T_{\text{stress}}\)</span> are the temperatures in kelvin (°C + 273.15).</li>
+</ul>
+<p>The higher the activation energy, the more sensitive the mechanism is to temperature: a small increase in temperature produces a large increase in AF.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Choosing Activation Energy
+<span class="screen-reader-only">Note</span>Choosing an Activation Energy
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(E_a\)</span> is typically drawn from published literature values for the specific failure mechanism, or estimated from pilot tests at multiple temperatures. Representative ranges:</p>
+<p><span class="math inline">\(E_a\)</span> can be taken from published values for the failure mechanism, or estimated from tests at two or more temperatures (<a href="#sec-alt-activation-energy" class="quarto-xref"><span>Section 5.4</span></a>). Representative published ranges:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -646,43 +656,47 @@ window.Quarto = {
 <td>Semiconductor oxide breakdown</td>
 <td style="text-align: center;">0.3 – 0.7</td>
 </tr>
-<tr class="even">
-<td>Thermal fatigue (solder)</td>
-<td style="text-align: center;">0.2 – 0.5</td>
-</tr>
 </tbody>
 </table>
-<p>If <span class="math inline">\(E_a\)</span> is unknown, use a sensitivity analysis across a plausible range before drawing conclusions.</p>
+<p>The ranges are wide, and the AF depends exponentially on <span class="math inline">\(E_a\)</span>, so a published value is a starting point, not a substitute for data. If <span class="math inline">\(E_a\)</span> is uncertain, compute the AF across the plausible range before drawing conclusions.</p>
 </div>
 </div>
-<section id="weibullr.alt-arrhenius-lognormal-example" class="level3">
-<h3 class="anchored" data-anchor-id="weibullr.alt-arrhenius-lognormal-example">WeibullR.ALT: Arrhenius-Lognormal Example</h3>
-<p>The <code>WeibullR.ALT</code> package <span class="citation" data-cites="WeibullRalt">(<a href="references.html#ref-WeibullRalt" role="doc-biblioref">Silkworth 2022</a>)</span> extends WeibullR with ALT models. Data: Class B insulation tested at three oven temperatures (170, 190, 220°C), from Nelson (1990) Table 4.1.</p>
+<section id="example-carbon-film-resistors" class="level3">
+<h3 class="anchored" data-anchor-id="example-carbon-film-resistors">Example: Carbon-Film Resistors</h3>
+<p>The controller uses carbon-film resistors. <code>MeekerData("table10")</code> holds a temperature test of these resistors <span class="citation" data-cites="Meeker1998">(<a href="references.html#ref-Meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>)</span>: 30 resistors at 10 °C, 100 at 40 °C, 20 at 60 °C, and 15 at 80 °C. None failed at 10 °C.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>t41    <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table4.1"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>set170 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C170f, <span class="at">s =</span> t41<span class="sc">$</span>C170s, <span class="at">stress =</span> <span class="dv">170</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>set190 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C190f, <span class="at">s =</span> t41<span class="sc">$</span>C190s, <span class="at">stress =</span> <span class="dv">190</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>set220 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C220f, <span class="at">s =</span> t41<span class="sc">$</span>C220s, <span class="at">stress =</span> <span class="dv">220</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>arrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(set170, set190, set220),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"lognormal"</span>, <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">view_dist_fits =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">MeekerData</span>(<span class="st">"table10"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>data10C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">10</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>data40C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">40</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">40</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>data60C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">60</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">60</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>data80C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">80</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">80</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>arrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data10C, data40C, data60C, data80C),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>, <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="05-alt_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
-<p>The fitted curves shift left as temperature increases; higher temperature leads to shorter life.</p>
-<p>Calculating the AF at 220°C vs 170°C with <span class="math inline">\(E_a = 1.0\)</span> eV:</p>
+</div>
+</div>
+<p>Each line is a Weibull fit at one temperature; there is none for 10 °C, where nothing failed. The lines shift left as temperature rises: hotter resistors fail sooner.</p>
+<p>With a handbook activation energy of 0.7 eV, the acceleration factor at 80 °C compared with 10 °C is:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">1.0</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">170</span> <span class="sc">+</span> <span class="dv">273</span>  <span class="co"># 443 K</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">220</span> <span class="sc">+</span> <span class="dv">273</span>  <span class="co"># 493 K</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">80</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>(E_a <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Acceleration Factor at 220°C vs 170°C:"</span>, <span class="fu">round</span>(AF, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>AF</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Acceleration Factor at 220°C vs 170°C: 14.3 </code></pre>
+<pre><code>[1] 294.9338</code></pre>
 </div>
 </div>
-<p>As printed above, the insulation degrades approximately 14 times faster at 220°C than at 170°C, a substantial acceleration that compresses a multi-year test into a much shorter duration.</p>
+<p>About 295: each hour at 80 °C would be worth almost 300 hours at 10 °C. The next section checks that assumption against the data.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -693,13 +707,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A component is tested at 85°C to accelerate failures. The use temperature is 25°C. The activation energy is 0.65 eV. Compute the AF.</p>
+<p>Another part of the controller will be tested at 85 °C. In use, it runs at 25 °C. The activation energy for its failure mechanism is 0.65 eV. Compute the AF.</p>
+<p>You can also try this interactively in the <em>Arrhenius Model</em> topic of the <code>rt()</code> tutorial.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># AF = exp((E_a / k) * (1/T_use - 1/T_stress))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># AF &lt;- exp((E_a / k) * (1 / T_use - 1 / T_stress))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
@@ -711,37 +726,27 @@ Solution
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>((E_a <span class="sc">/</span> k) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Acceleration Factor:"</span>, <span class="fu">round</span>(AF, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>AF</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Acceleration Factor: 69.3 </code></pre>
+<pre><code>[1] 69.30149</code></pre>
 </div>
 </div>
+<span class="math inline">\(AF \approx 69\)</span>: one hour at 85 °C is worth about 69 hours in use.
 </details>
 </div>
 </div>
 </section>
 </section>
-<section id="the-power-law-model" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="the-power-law-model"><span class="header-section-number">5.5</span> The Power Law Model</h2>
-<p>The <strong>Power Law Model</strong> describes how a product’s life is affected by non-thermal stresses (voltage, mechanical load, pressure):</p>
-<p><span class="math display">\[AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}\]</span></p>
-<p>Where <span class="math inline">\(n\)</span> is the <strong>stress exponent</strong>, the sensitivity of the failure mechanism to the applied stress. Typical values range from 1–3 for low-sensitivity mechanisms to 4–8 for voltage-driven dielectric breakdown. <span class="math inline">\(n\)</span> is estimated from the ALT data by fitting the model at multiple stress levels.</p>
-<section id="weibullr.alt-power-law-example" class="level3">
-<h3 class="anchored" data-anchor-id="weibullr.alt-power-law-example">WeibullR.ALT: Power Law Example</h3>
-<p>Data: electrical insulating fluids tested at 7 voltage levels (26–38 kV).</p>
+<section id="sec-alt-activation-energy" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-alt-activation-energy"><span class="header-section-number">5.4</span> Estimating the Activation Energy</h2>
+<p>Taking logs of the Arrhenius model shows that log life is a straight line in <span class="math inline">\(1/(kT)\)</span>, with slope <span class="math inline">\(E_a\)</span>:</p>
+<p><span class="math display">\[\ln(\text{life}) = a + E_a \cdot \frac{1}{kT}\]</span></p>
+<p>So with failures at two or more temperatures, you can estimate <span class="math inline">\(E_a\)</span> from the data: fit the life at each temperature, then fit a line through the log lives.</p>
+<section id="parallelization" class="level3">
+<h3 class="anchored" data-anchor-id="parallelization">Parallelization</h3>
+<p>First, refit the data with one Weibull shape for all temperatures. This <strong>parallelization</strong> encodes the central assumption of ALT: the same failure mechanism operates at every stress level, so stress changes only the time scale (the scale parameter), not the shape of the distribution. Clearly different slopes at different stress levels are a warning that the mechanism may have changed (see <a href="#sec-alt-limitations" class="quarto-xref"><span>Section 5.8</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>data_nelson <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table3.1"</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>data26 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV26, <span class="at">stress =</span> <span class="dv">26</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>data28 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV28, <span class="at">stress =</span> <span class="dv">28</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>data30 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV30, <span class="at">stress =</span> <span class="dv">30</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>data32 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV32, <span class="at">stress =</span> <span class="dv">32</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>data34 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV34, <span class="at">stress =</span> <span class="dv">34</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>data36 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV36, <span class="at">stress =</span> <span class="dv">36</span>)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>data38 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV38, <span class="at">stress =</span> <span class="dv">38</span>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>pwrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data26, data28, data30, data32, data34, data36, data38),</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"power"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>prlobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(arrobj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -749,71 +754,192 @@ Solution
 </figure>
 </div>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>prlobj<span class="sc">$</span>parallel_par</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         P1       P2 stress wt
+2        NA 1.984011     10  0
+3 13721.084 1.984011     40 10
+4  7409.619 1.984011     60  9
+5  1740.121 1.984011     80 14</code></pre>
 </div>
-<p>Curves shift left as voltage increases; higher voltage stress leads to shorter life.</p>
+</div>
+<p><code>P1</code> is the scale parameter at each temperature, <code>P2</code> the shared shape, and <code>wt</code> the number of failures, which is used to weight each temperature in the fit.</p>
 </section>
-</section>
-<section id="multiple-stress-factors" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="multiple-stress-factors"><span class="header-section-number">5.6</span> Multiple Stress Factors</h2>
-<p>The <strong>Eyring Model</strong> extends the Arrhenius approach to account for multiple stress factors (temperature, voltage, humidity):</p>
-<p><span class="math display">\[\text{Life}(S) = A \cdot \exp\left(\frac{B}{S} + C \cdot S\right)\]</span></p>
-<p>The formula above assumes a single primary stress <span class="math inline">\(S\)</span>. For truly multiple independent stresses (e.g., temperature <em>and</em> humidity <em>and</em> voltage), additional terms are added to the exponent. The <code>WeibullR.ALT</code> package supports the Eyring model via <code>alt.make(..., alt.model = "eyring")</code>. See the package documentation for examples.</p>
-</section>
-<section id="parallelization" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="parallelization"><span class="header-section-number">5.7</span> Parallelization</h2>
-<p><strong>Parallelization</strong> constrains the shape parameter (slope) to be equal across all stress levels, simplifying the analysis:</p>
+<section id="fitting-the-arrhenius-line" class="level3">
+<h3 class="anchored" data-anchor-id="fitting-the-arrhenius-line">Fitting the Arrhenius Line</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>prlobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(arrobj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05-alt_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> prlobj<span class="sc">$</span>parallel_par[prlobj<span class="sc">$</span>parallel_par<span class="sc">$</span>wt <span class="sc">&gt;</span> <span class="dv">0</span>, ]  <span class="co"># temperatures with failures</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>x  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (k <span class="sc">*</span> (pp<span class="sc">$</span>stress <span class="sc">+</span> <span class="fl">273.15</span>))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>arrhenius_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(pp<span class="sc">$</span>P1) <span class="sc">~</span> x, <span class="at">weights =</span> pp<span class="sc">$</span>wt)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>E_a_est <span class="ot">&lt;-</span> <span class="fu">unname</span>(<span class="fu">coef</span>(arrhenius_fit)[<span class="dv">2</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>E_a_est</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4987483</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(E_a_est <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">10</span> <span class="sc">+</span> <span class="fl">273.15</span>) <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">80</span> <span class="sc">+</span> <span class="fl">273.15</span>)))  <span class="co"># AF at 80 vs 10 °C</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 57.50063</code></pre>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>expobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(pwrobj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05-alt_files/figure-html/unnamed-chunk-8-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<p>The resistor data give <span class="math inline">\(\hat E_a \approx 0.50\)</span> eV, and an AF of about 58, not 295. Using the handbook value would have overstated the resistors’ life in use about fivefold. With only three temperatures, the estimate is itself uncertain, but it is evidence about <em>these</em> parts, which a handbook value is not.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try It
 </div>
 </div>
+<div class="callout-body-container callout-body">
+<p>The controller’s motor uses Class B insulation. <code>NelsonData("table4.1")</code> holds a test of this insulation at 170, 190, and 220 °C <span class="citation" data-cites="Nelson1990">(<a href="references.html#ref-Nelson1990" role="doc-biblioref">Nelson 1990</a>)</span>. Its life follows a lognormal distribution; for a lognormal fit, <code>P1</code> is the log of the median life, so use <code>P1</code> itself in place of <code>log(P1)</code>. Estimate the activation energy.</p>
+<p>You can also try this interactively in the <em>Estimate the Activation Energy</em> topic of the <code>rt()</code> tutorial.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>t41    <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table4.1"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>set170 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C170f, <span class="at">s =</span> t41<span class="sc">$</span>C170s, <span class="at">stress =</span> <span class="dv">170</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>set190 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C190f, <span class="at">s =</span> t41<span class="sc">$</span>C190s, <span class="at">stress =</span> <span class="dv">190</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>set220 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C220f, <span class="at">s =</span> t41<span class="sc">$</span>C220s, <span class="at">stress =</span> <span class="dv">220</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># obj &lt;- alt.make(list(set170, set190, set220), dist = "lognormal",</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#                 alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>With parallel slopes, the relationship between stress and life can be characterized by a single line (the relationship plot).</p>
+<details>
+<summary>
+Solution
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(set170, set190, set220), <span class="at">dist =</span> <span class="st">"lognormal"</span>,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">view_dist_fits =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>prl <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(obj, <span class="at">view_parallel_fits =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>pp  <span class="ot">&lt;-</span> prl<span class="sc">$</span>parallel_par[prl<span class="sc">$</span>parallel_par<span class="sc">$</span>wt <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>x   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (k <span class="sc">*</span> (pp<span class="sc">$</span>stress <span class="sc">+</span> <span class="fl">273.15</span>))</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(pp<span class="sc">$</span>P1 <span class="sc">~</span> x, <span class="at">weights =</span> pp<span class="sc">$</span>wt))[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        x 
+0.7915221 </code></pre>
+</div>
+</div>
+<span class="math inline">\(\hat E_a \approx 0.79\)</span> eV. An assumed value of 1.0 eV would give an AF of about 14 between 170 °C and 220 °C; the estimate gives about 8.
+</details>
+</div>
+</div>
 </section>
-<section id="relationship-plots" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="relationship-plots"><span class="header-section-number">5.8</span> Relationship Plots</h2>
-<p>The <strong>relationship plot</strong> shows how life changes as stress increases (log-linear, stress on x-axis, log-life on y-axis). The slope characterizes the sensitivity of life to stress:</p>
-<ul>
-<li><strong>Negative slope</strong>: higher stress → shorter life (typical).</li>
-<li><strong>Flat slope</strong>: stress has little effect.</li>
-<li><strong>Positive slope</strong>: higher stress → longer life (rare).</li>
-</ul>
+</section>
+<section id="sec-alt-power" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-alt-power"><span class="header-section-number">5.5</span> The Power Law Model</h2>
+<p>For stresses other than temperature, such as voltage, mechanical load, or pressure, the <strong>Power Law Model</strong> is common:</p>
+<p><span class="math display">\[AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}\]</span></p>
+<p>where <span class="math inline">\(n\)</span> is the <strong>stress exponent</strong>: the larger it is, the more sensitive life is to the stress. Taking logs, log life is a straight line in log stress with slope <span class="math inline">\(-n\)</span>, so <span class="math inline">\(n\)</span> is estimated from tests at several stress levels, in the same way as <span class="math inline">\(E_a\)</span>. Stress exponents vary widely between failure mechanisms, from about 1 to well above 10, so an assumed value is even riskier than an assumed activation energy.</p>
+<section id="example-insulating-fluid" class="level3">
+<h3 class="anchored" data-anchor-id="example-insulating-fluid">Example: Insulating Fluid</h3>
+<p>The controller’s transformer is filled with an insulating fluid. <code>NelsonData("table3.1")</code> holds times to breakdown (in minutes) for this kind of fluid at seven voltages from 26 to 38 kV <span class="citation" data-cites="Nelson1990">(<a href="references.html#ref-Nelson1990" role="doc-biblioref">Nelson 1990</a>)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lnrobj <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(prlobj)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>data_nelson <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table3.1"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>data26 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV26, <span class="at">stress =</span> <span class="dv">26</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>data28 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV28, <span class="at">stress =</span> <span class="dv">28</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>data30 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV30, <span class="at">stress =</span> <span class="dv">30</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>data32 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV32, <span class="at">stress =</span> <span class="dv">32</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>data34 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV34, <span class="at">stress =</span> <span class="dv">34</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>data36 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV36, <span class="at">stress =</span> <span class="dv">36</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>data38 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV38, <span class="at">stress =</span> <span class="dv">38</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>pwrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data26, data28, data30, data32, data34, data36, data38),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"power"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="05-alt_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="05-alt_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Each line corresponds to a different probability of failure (e.g., P10 = 10% failure probability, P63.2 = 63.2% failure probability = characteristic life).</p>
+<p>The fits shift left as voltage rises. The 26 kV fit is shallower than the rest, but it rests on only 3 failures, so its slope is very uncertain; parallelization pools the evidence from all seven levels.</p>
+</section>
+</section>
+<section id="sec-alt-relationship" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-alt-relationship"><span class="header-section-number">5.6</span> Relationship Plots</h2>
+<p>A <strong>relationship plot</strong> shows the fitted life-stress relationship: life (log scale) on the y-axis against stress on the x-axis. <code>alt.fit()</code> fits the line through the parallel fits, weighting each stress level by its number of failures:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>lnrobj2 <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(expobj)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj2, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>lnrobj <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(prlobj)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="05-alt_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="05-alt_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Both relationship plots confirm a negative slope; higher stress leads to shorter life in both datasets.</p>
+<p>Each line is a percentile of the failure distribution: P10 is the time by which 10% fail, and P63.2 is the characteristic life. Because the shape is the same at every stress, the lines are parallel. A downward slope (higher stress, shorter life) is the usual result; a flat line means stress has little effect.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>How WeibullR.ALT Draws the Line
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>alt.fit()</code> fits log life as a straight line in the stress value you supply: here, the temperature in °C, not <span class="math inline">\(1/(kT)\)</span>. Within the tested range, the two lines are close: at 50 °C, both give a characteristic life of about 9000 hours. But they drift apart when you extrapolate. At 10 °C, the line on this plot gives about 76,000 hours, while the Arrhenius line fitted in <a href="#sec-alt-activation-energy" class="quarto-xref"><span>Section 5.4</span></a> gives about 113,000. For predictions far below the test temperatures, use the Arrhenius fit.</p>
+</div>
+</div>
+<p>For the Power Law model, <code>alt.fit()</code> fits log life against log stress, which is exactly the Power Law, so its slope is <span class="math inline">\(-n\)</span>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>expobj  <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(pwrobj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="05-alt_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>lnrobj2 <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(expobj)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj2, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="05-alt_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]  <span class="co"># stress exponent n</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 17.43983</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(\hat n \approx 17\)</span>: a small increase in voltage shortens the fluid’s life a great deal.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try It
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The transformer fluid runs at 26 kV in use. Using the fitted stress exponent, compute the AF of a test at 38 kV.</p>
+<p>You can also try this interactively in the <em>Relationship Plots</em> topic of the <code>rt()</code> tutorial.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># AF &lt;- (38 / 26)^n</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details>
+<summary>
+Solution
+</summary>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>(<span class="dv">38</span> <span class="sc">/</span> <span class="dv">26</span>)<span class="sc">^</span>n</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 748.6223</code></pre>
+</div>
+</div>
+<span class="math inline">\(AF \approx 750\)</span>. Because <span class="math inline">\(n\)</span> is in the exponent, its uncertainty matters a lot: an <span class="math inline">\(n\)</span> of 15 instead of 17.4 would give an AF of about 300.
+</details>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -824,18 +950,24 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>What does a negative slope in a relationship plot indicate?</p>
+<p>In the resistor relationship plot, what does the downward slope indicate, and why should you be careful reading the plot at 10 °C?</p>
 <details>
 <summary>
 Answer
 </summary>
-Higher stress leads to <strong>shorter life</strong>. This is the typical finding in ALT; stress accelerates the failure mechanism.
+Higher temperature leads to <strong>shorter life</strong>. At 10 °C the plot is an extrapolation well below the tested temperatures, and WeibullR.ALT’s line in °C differs from the Arrhenius line there; use the Arrhenius fit for that prediction.
 </details>
 </div>
 </div>
 </section>
-<section id="important-limitations-of-alt" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="important-limitations-of-alt"><span class="header-section-number">5.9</span> Important Limitations of ALT</h2>
+<section id="sec-alt-multiple-stresses" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-alt-multiple-stresses"><span class="header-section-number">5.7</span> Multiple Stresses</h2>
+<p>Some parts face more than one stress at once. Combined-stress models extend the Arrhenius model with extra terms. The <strong>Peck model</strong> for temperature and relative humidity <span class="math inline">\(RH\)</span> is</p>
+<p><span class="math display">\[\text{Life} = A \cdot RH^{-n} \cdot \exp\left(\frac{E_a}{kT}\right),\]</span></p>
+<p>and the <strong>generalized Eyring model</strong> adds a term for a second, non-thermal stress, such as voltage. WeibullR.ALT fits one stress at a time (<code>alt.model</code> is <code>"arrhenius"</code> or <code>"power"</code>), so these models are not covered here. A common approach is to accelerate one stress at a time and hold the others at their use levels.</p>
+</section>
+<section id="sec-alt-limitations" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-alt-limitations"><span class="header-section-number">5.8</span> Limitations of ALT</h2>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -846,27 +978,28 @@ Higher stress leads to <strong>shorter life</strong>. This is the typical findin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>ALT is a powerful tool, but it rests on a critical assumption: <strong>the same failure mechanism operates at elevated stress as at use conditions</strong>. If high stress activates a different failure mode, one that would not appear during normal operation, the accelerated results will not transfer to real-world life predictions.</p>
+<p>ALT rests on a critical assumption: <strong>the same failure mechanism operates at elevated stress as at use conditions</strong>. If high stress activates a different failure mode, one that would not appear in normal operation, the accelerated results will not transfer to real-world life predictions.</p>
 <p>Common pitfalls:</p>
 <ul>
 <li><strong>New failure modes at high stress</strong>, e.g., thermal cracking from extreme temperature that would never occur at use temperature.</li>
-<li><strong>Mechanism change</strong>, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply.</li>
-<li><strong>Unknown activation energy or stress exponent</strong>: small errors in <span class="math inline">\(E_a\)</span> or <span class="math inline">\(n\)</span> produce large errors in predicted AF; always perform a sensitivity analysis.</li>
+<li><strong>Mechanism change</strong>, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply. Clearly different slopes at different stress levels are a warning sign.</li>
+<li><strong>Assumed activation energy or stress exponent</strong>: small errors in <span class="math inline">\(E_a\)</span> or <span class="math inline">\(n\)</span> produce large errors in the AF. Estimate them from the data where you can, and always check how sensitive the conclusions are.</li>
+<li><strong>Extrapolation</strong>: the further the use condition is from the tested stresses, the more the prediction depends on the form of the life-stress relationship.</li>
 </ul>
-<p>When in doubt: run tests at the <em>lowest</em> stress level possible that still produces observable failures in a reasonable time, and verify that failures look the same as field failures.</p>
+<p>When in doubt, test at the <em>lowest</em> stresses that still produce failures in a reasonable time, and check that the failures look the same as failures in the field.</p>
 </div>
 </div>
 </section>
-<section id="summary" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.10</span> Summary</h2>
+<section id="summary" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.9</span> Summary</h2>
 <p><strong>Key takeaways:</strong></p>
 <ul>
-<li><strong>Acceleration Factor</strong>: <span class="math inline">\(\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{stress}}\)</span>.</li>
-<li><strong>Arrhenius</strong>: temperature-based acceleration; <span class="math inline">\(AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))\)</span>.</li>
-<li><strong>Power Law</strong>: non-thermal stress acceleration; <span class="math inline">\(AF = (S_{\text{stress}}/S_{\text{use}})^n\)</span>.</li>
-<li><strong>Parallelization</strong>: constrains slope to be equal across stress levels; required before fitting the relationship.</li>
-<li><strong>Relationship plots</strong>: visualize life vs stress; negative slope = higher stress → shorter life.</li>
-<li>Use <code>alt.data()</code> → <code>alt.make()</code> → <code>alt.parallel()</code> → <code>alt.fit()</code> for the full workflow.</li>
+<li><strong>Acceleration factor</strong>: <span class="math inline">\(\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{test}}\)</span>; it comes from a life-stress relationship.</li>
+<li><strong>Arrhenius</strong>: temperature acceleration, <span class="math inline">\(AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))\)</span>. Estimate <span class="math inline">\(E_a\)</span> from the slope of log life against <span class="math inline">\(1/(kT)\)</span> when you have failures at two or more temperatures.</li>
+<li><strong>Power Law</strong>: non-thermal stress acceleration, <span class="math inline">\(AF = (S_{\text{stress}}/S_{\text{use}})^n\)</span>; <span class="math inline">\(n\)</span> is minus the slope of log life against log stress.</li>
+<li><strong>Parallelization</strong>: one shape at every stress level, the assumption that the failure mechanism is the same; required before fitting the relationship.</li>
+<li><strong>Relationship plots</strong>: life against stress; WeibullR.ALT draws a line in the stress as supplied, so be careful extrapolating a temperature plot.</li>
+<li>The workflow is <code>alt.data()</code> → <code>alt.make()</code> → <code>alt.parallel()</code> → <code>alt.fit()</code>.</li>
 </ul>
 
 
@@ -1473,241 +1606,325 @@ Silkworth, David. 2022. <em>WeibullR.ALT: Accelerated Life Testing Using ’Weib
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Accelerated Life Testing {#sec-alt}</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>**[Accelerated Life Testing (ALT)]{.idx key="accelerated life testing"}** <span class="co">[</span><span class="ot">@Meeker1998; @Nelson1990</span><span class="co">]</span> subjects products to elevated stress levels: temperature, voltage, mechanical load, humidity; to induce failures more quickly than would occur under normal operating conditions. The acceleration relationship is then used to translate accelerated-test results into normal-use life predictions.</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>This approach is essential when products are designed for long service lives (years or decades), making it impractical to wait for failures at use conditions. ALT compresses that time by running tests at higher stress, then mathematically projecting back to the use environment.</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Objectives</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>By the end of this chapter, you will be able to:</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explain the purpose of accelerated life testing and the role of the Acceleration Factor.</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Apply the Arrhenius model for temperature-accelerated tests.</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Apply the Power Law model for non-thermal stress acceleration.</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fit ALT models using the <span class="in">`WeibullR.ALT`</span> package.</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Interpret probability plots and relationship plots from ALT analyses.</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use parallelization to constrain the shape parameter across stress levels.</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Acceleration Factor</span></span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>The **Acceleration Factor (AF)** quantifies how much faster a product fails under elevated stress compared to use conditions:</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>$$\text{Life at use conditions} = AF \times \text{Life at stress conditions}$$</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>The impact of AF on expected test life:</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR.ALT)</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>AF_vals <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>life_normal <span class="ot">&lt;-</span> <span class="dv">10000</span>  <span class="co"># assumed normal-use life</span></span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(AF_vals, life_normal <span class="sc">/</span> AF_vals, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Acceleration Factor (AF)"</span>,</span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Expected Life at Stress Conditions"</span>,</span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Effect of Acceleration Factor on Test Life"</span>)</span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> life_normal <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>), <span class="at">col =</span> <span class="st">"gray70"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>An AF of 5 means the product fails five times faster under test stress: a 10,000-hour life in the field becomes a 2,000-hour test.</span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Arrhenius Model</span></span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>The **[Arrhenius Model]{.idx key="Arrhenius model"}** describes the relationship between temperature and reaction rate, which maps directly to material degradation and failure:</span>
-<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>$$AF = \exp\left(\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right)$$</span>
-<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>Where:</span>
-<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_a$ = activation energy in eV (electron volts)</span>
-<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$k$ = Boltzmann constant ($8.617 \times 10^{-5}$ eV/K)</span>
-<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$T_{\text{use}}$, $T_{\text{stress}}$ = temperatures in Kelvin</span>
-<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>Higher activation energies mean the failure mechanism is more sensitive to temperature; a small temperature increase produces a large change in failure rate.</span>
-<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing Activation Energy</span></span>
-<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>$E_a$ is typically drawn from published literature values for the specific failure mechanism, or estimated from pilot tests at multiple temperatures. Representative ranges:</span>
-<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Failure mechanism <span class="pp">|</span> Typical $E_a$ (eV) <span class="pp">|</span></span>
-<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|:---:|</span></span>
-<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Corrosion / electromigration <span class="pp">|</span> 0.5 – 1.0 <span class="pp">|</span></span>
-<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Electrical insulation degradation <span class="pp">|</span> 0.4 – 1.5 <span class="pp">|</span></span>
-<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Semiconductor oxide breakdown <span class="pp">|</span> 0.3 – 0.7 <span class="pp">|</span></span>
-<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Thermal fatigue (solder) <span class="pp">|</span> 0.2 – 0.5 <span class="pp">|</span></span>
-<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a>If $E_a$ is unknown, use a sensitivity analysis across a plausible range before drawing conclusions.</span>
-<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a><span class="fu">### WeibullR.ALT: Arrhenius-Lognormal Example</span></span>
-<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a>The <span class="in">`WeibullR.ALT`</span> package <span class="co">[</span><span class="ot">@WeibullRalt</span><span class="co">]</span> extends WeibullR with ALT models. Data: Class B insulation tested at three oven temperatures (170, 190, 220°C), from Nelson (1990) Table 4.1.</span>
-<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>t41    <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table4.1"</span>)</span>
-<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>set170 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C170f, <span class="at">s =</span> t41<span class="sc">$</span>C170s, <span class="at">stress =</span> <span class="dv">170</span>)</span>
-<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a>set190 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C190f, <span class="at">s =</span> t41<span class="sc">$</span>C190s, <span class="at">stress =</span> <span class="dv">190</span>)</span>
-<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>set220 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C220f, <span class="at">s =</span> t41<span class="sc">$</span>C220s, <span class="at">stress =</span> <span class="dv">220</span>)</span>
-<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a>arrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(set170, set190, set220),</span>
-<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"lognormal"</span>, <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>,</span>
-<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a>                   <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">view_dist_fits =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a>The fitted curves shift left as temperature increases; higher temperature leads to shorter life.</span>
-<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a>Calculating the AF at 220°C vs 170°C with $E_a = 1.0$ eV:</span>
-<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">1.0</span></span>
-<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
-<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">170</span> <span class="sc">+</span> <span class="dv">273</span>  <span class="co"># 443 K</span></span>
-<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">220</span> <span class="sc">+</span> <span class="dv">273</span>  <span class="co"># 493 K</span></span>
-<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>(E_a <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
-<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Acceleration Factor at 220°C vs 170°C:"</span>, <span class="fu">round</span>(AF, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a>As printed above, the insulation degrades approximately 14 times faster at 220°C than at 170°C, a substantial acceleration that compresses a multi-year test into a much shorter duration.</span>
-<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
-<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a>A component is tested at 85°C to accelerate failures. The use temperature is 25°C. The activation energy is 0.65 eV. Compute the AF.</span>
-<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
-<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
-<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
-<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
-<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="co"># AF = exp((E_a / k) * (1/T_use - 1/T_stress))</span></span>
-<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
-<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
-<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
-<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
-<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>((E_a <span class="sc">/</span> k) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
-<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Acceleration Factor:"</span>, <span class="fu">round</span>(AF, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Power Law Model</span></span>
-<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a>The **[Power Law Model]{.idx key="Power Law model"}** describes how a product's life is affected by non-thermal stresses (voltage, mechanical load, pressure):</span>
-<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a>$$AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}$$</span>
-<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>Where $n$ is the **stress exponent**, the sensitivity of the failure mechanism to the applied stress. Typical values range from 1–3 for low-sensitivity mechanisms to 4–8 for voltage-driven dielectric breakdown. $n$ is estimated from the ALT data by fitting the model at multiple stress levels.</span>
-<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a><span class="fu">### WeibullR.ALT: Power Law Example</span></span>
-<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>Data: electrical insulating fluids tested at 7 voltage levels (26–38 kV).</span>
-<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>data_nelson <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table3.1"</span>)</span>
-<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a>data26 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV26, <span class="at">stress =</span> <span class="dv">26</span>)</span>
-<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a>data28 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV28, <span class="at">stress =</span> <span class="dv">28</span>)</span>
-<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>data30 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV30, <span class="at">stress =</span> <span class="dv">30</span>)</span>
-<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a>data32 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV32, <span class="at">stress =</span> <span class="dv">32</span>)</span>
-<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a>data34 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV34, <span class="at">stress =</span> <span class="dv">34</span>)</span>
-<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a>data36 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV36, <span class="at">stress =</span> <span class="dv">36</span>)</span>
-<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>data38 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV38, <span class="at">stress =</span> <span class="dv">38</span>)</span>
-<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a>pwrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data26, data28, data30, data32, data34, data36, data38),</span>
-<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"power"</span>)</span>
-<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a>Curves shift left as voltage increases; higher voltage stress leads to shorter life.</span>
-<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multiple Stress Factors</span></span>
-<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a>The **Eyring Model** extends the Arrhenius approach to account for multiple stress factors (temperature, voltage, humidity):</span>
-<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a>$$\text{Life}(S) = A \cdot \exp\left(\frac{B}{S} + C \cdot S\right)$$</span>
-<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a>The formula above assumes a single primary stress $S$. For truly multiple independent stresses (e.g., temperature *and* humidity *and* voltage), additional terms are added to the exponent. The <span class="in">`WeibullR.ALT`</span> package supports the Eyring model via <span class="in">`alt.make(..., alt.model = "eyring")`</span>. See the package documentation for examples.</span>
-<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parallelization</span></span>
-<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a>**Parallelization** constrains the shape parameter (slope) to be equal across all stress levels, simplifying the analysis:</span>
-<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a>prlobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(arrobj)</span>
-<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a>expobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(pwrobj)</span>
-<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>With parallel slopes, the relationship between stress and life can be characterized by a single line (the relationship plot).</span>
-<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relationship Plots</span></span>
-<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>The **[relationship plot]{.idx key="life-stress relationship"}** shows how life changes as stress increases (log-linear, stress on x-axis, log-life on y-axis). The slope characterizes the sensitivity of life to stress:</span>
-<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Negative slope**: higher stress → shorter life (typical).</span>
-<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Flat slope**: stress has little effect.</span>
-<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Positive slope**: higher stress → longer life (rare).</span>
-<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a>lnrobj <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(prlobj)</span>
-<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a>Each line corresponds to a different probability of failure (e.g., P10 = 10% failure probability, P63.2 = 63.2% failure probability = characteristic life).</span>
-<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>lnrobj2 <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(expobj)</span>
-<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj2, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>Both relationship plots confirm a negative slope; higher stress leads to shorter life in both datasets.</span>
-<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
-<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a>What does a negative slope in a relationship plot indicate?</span>
-<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a>Higher stress leads to **shorter life**. This is the typical finding in ALT; stress accelerates the failure mechanism.</span>
-<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a><span class="fu">## Important Limitations of ALT</span></span>
-<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a><span class="fu">## When ALT Predictions May Be Invalid</span></span>
-<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a>ALT is a powerful tool, but it rests on a critical assumption: **the same failure mechanism operates at elevated stress as at use conditions**. If high stress activates a different failure mode, one that would not appear during normal operation, the accelerated results will not transfer to real-world life predictions.</span>
-<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>Common pitfalls:</span>
-<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**New failure modes at high stress**, e.g., thermal cracking from extreme temperature that would never occur at use temperature.</span>
-<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mechanism change**, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply.</span>
-<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Unknown activation energy or stress exponent**: small errors in $E_a$ or $n$ produce large errors in predicted AF; always perform a sensitivity analysis.</span>
-<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>When in doubt: run tests at the *lowest* stress level possible that still produces observable failures in a reasonable time, and verify that failures look the same as field failures.</span>
-<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
-<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Acceleration Factor**: $\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{stress}}$.</span>
-<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Arrhenius**: temperature-based acceleration; $AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))$.</span>
-<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Power Law**: non-thermal stress acceleration; $AF = (S_{\text{stress}}/S_{\text{use}})^n$.</span>
-<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Parallelization**: constrains slope to be equal across stress levels; required before fitting the relationship.</span>
-<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Relationship plots**: visualize life vs stress; negative slope = higher stress → shorter life.</span>
-<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`alt.data()`</span> → <span class="in">`alt.make()`</span> → <span class="in">`alt.parallel()`</span> → <span class="in">`alt.fit()`</span> for the full workflow.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Accelerated Life Testing {#sec-alt}</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>**[Accelerated Life Testing (ALT)]{.idx key="accelerated life testing"}** <span class="co">[</span><span class="ot">@Meeker1998; @Nelson1990</span><span class="co">]</span> tests products at higher stress than they see in use (higher temperature, voltage, mechanical load, or humidity) so that they fail sooner. A model of how life depends on stress then translates the test results back to use conditions.</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>ALT is essential when products are designed to last for years or decades: waiting for failures at use conditions is impractical, and a design flaw found after years in the field is far more expensive than one found in a test. ALT compresses that time, but only as far as its model can be trusted, so most of this chapter is about where the acceleration comes from and how to check it.</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>The examples in this chapter test parts of a new pump controller (its resistors, motor insulation, and transformer fluid), the same scenario as the interactive tutorial.</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Interactive Tutorial</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>To work through these analyses step by step with instant feedback, run <span class="in">`ReliaLearnR::rt()`</span> in R, or open the <span class="co">[</span><span class="ot">Reliability Testing tutorial</span><span class="co">](https://paulgovan.shinyapps.io/ReliabilityTesting/)</span> in a browser. The tutorial also covers reliability growth (@sec-rt).</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>The <span class="in">`WeibullR.ALT`</span> package <span class="co">[</span><span class="ot">@WeibullRalt</span><span class="co">]</span> extends WeibullR with ALT models.</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR.ALT)</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Acceleration Factor {#sec-alt-af}</span></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>The **[acceleration factor (AF)]{.idx key="acceleration factor"}** says how much faster a part fails at the test stress than in use:</span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>$$\text{Life at use conditions} = AF \times \text{Life at test conditions}$$</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>AF_vals <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>life_use <span class="ot">&lt;-</span> <span class="dv">10000</span>  <span class="co"># life at use conditions (hours)</span></span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(AF_vals, life_use <span class="sc">/</span> AF_vals, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Acceleration Factor (AF)"</span>,</span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Life at Test Conditions (hours)"</span>,</span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Effect of the Acceleration Factor on Test Life"</span>)</span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> life_use <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>), <span class="at">col =</span> <span class="st">"gray70"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a>An AF of 5 means the part fails five times faster at the test stress: a 10,000-hour life in use becomes a 2000-hour test. The AF is not measured directly; it comes from a **[life-stress relationship]{.idx}**, a model of how life changes with stress. The two most common are the Arrhenius model for temperature and the Power Law model for other stresses.</span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Arrhenius Model {#sec-alt-arrhenius}</span></span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>Many failure mechanisms, such as corrosion, diffusion, and the breakdown of insulation, are chemical reactions, and reactions run faster when they are hot. The **[Arrhenius Model]{.idx key="Arrhenius model"}** describes how a reaction rate grows with temperature. Since life is inversely proportional to the rate, the acceleration factor between a use temperature and a test temperature is:</span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a>$$AF = \exp\left(\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right)$$</span>
+<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1"></a>Where:</span>
+<span id="cb28-54"><a href="#cb28-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-55"><a href="#cb28-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_a$ is the <span class="co">[</span><span class="ot">activation energy</span><span class="co">]</span>{.idx} in electron volts (eV): the energy barrier the reaction must overcome,</span>
+<span id="cb28-56"><a href="#cb28-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$k$ is the Boltzmann constant ($8.617 \times 10^{-5}$ eV/K),</span>
+<span id="cb28-57"><a href="#cb28-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$T_{\text{use}}$ and $T_{\text{stress}}$ are the temperatures in kelvin (°C + 273.15).</span>
+<span id="cb28-58"><a href="#cb28-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-59"><a href="#cb28-59" aria-hidden="true" tabindex="-1"></a>The higher the activation energy, the more sensitive the mechanism is to temperature: a small increase in temperature produces a large increase in AF.</span>
+<span id="cb28-60"><a href="#cb28-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-61"><a href="#cb28-61" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb28-62"><a href="#cb28-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing an Activation Energy</span></span>
+<span id="cb28-63"><a href="#cb28-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-64"><a href="#cb28-64" aria-hidden="true" tabindex="-1"></a>$E_a$ can be taken from published values for the failure mechanism, or estimated from tests at two or more temperatures (@sec-alt-activation-energy). Representative published ranges:</span>
+<span id="cb28-65"><a href="#cb28-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-66"><a href="#cb28-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Failure mechanism <span class="pp">|</span> Typical $E_a$ (eV) <span class="pp">|</span></span>
+<span id="cb28-67"><a href="#cb28-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|:---:|</span></span>
+<span id="cb28-68"><a href="#cb28-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Corrosion / electromigration <span class="pp">|</span> 0.5 – 1.0 <span class="pp">|</span></span>
+<span id="cb28-69"><a href="#cb28-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Electrical insulation degradation <span class="pp">|</span> 0.4 – 1.5 <span class="pp">|</span></span>
+<span id="cb28-70"><a href="#cb28-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Semiconductor oxide breakdown <span class="pp">|</span> 0.3 – 0.7 <span class="pp">|</span></span>
+<span id="cb28-71"><a href="#cb28-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-72"><a href="#cb28-72" aria-hidden="true" tabindex="-1"></a>The ranges are wide, and the AF depends exponentially on $E_a$, so a published value is a starting point, not a substitute for data. If $E_a$ is uncertain, compute the AF across the plausible range before drawing conclusions.</span>
+<span id="cb28-73"><a href="#cb28-73" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-74"><a href="#cb28-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-75"><a href="#cb28-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: Carbon-Film Resistors</span></span>
+<span id="cb28-76"><a href="#cb28-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-77"><a href="#cb28-77" aria-hidden="true" tabindex="-1"></a>The controller uses carbon-film resistors. <span class="in">`MeekerData("table10")`</span> holds a temperature test of these resistors <span class="co">[</span><span class="ot">@Meeker1998</span><span class="co">]</span>: 30 resistors at 10 °C, 100 at 40 °C, 20 at 60 °C, and 15 at 80 °C. None failed at 10 °C.</span>
+<span id="cb28-78"><a href="#cb28-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-81"><a href="#cb28-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-82"><a href="#cb28-82" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">MeekerData</span>(<span class="st">"table10"</span>)</span>
+<span id="cb28-83"><a href="#cb28-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-84"><a href="#cb28-84" aria-hidden="true" tabindex="-1"></a>data10C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">10</span>)</span>
+<span id="cb28-85"><a href="#cb28-85" aria-hidden="true" tabindex="-1"></a>data40C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">40</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">40</span>)</span>
+<span id="cb28-86"><a href="#cb28-86" aria-hidden="true" tabindex="-1"></a>data60C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">60</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">60</span>)</span>
+<span id="cb28-87"><a href="#cb28-87" aria-hidden="true" tabindex="-1"></a>data80C <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data[data<span class="sc">$</span>TempC <span class="sc">==</span> <span class="dv">80</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">stress =</span> <span class="dv">80</span>)</span>
+<span id="cb28-88"><a href="#cb28-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-89"><a href="#cb28-89" aria-hidden="true" tabindex="-1"></a>arrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data10C, data40C, data60C, data80C),</span>
+<span id="cb28-90"><a href="#cb28-90" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>, <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span>
+<span id="cb28-91"><a href="#cb28-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-92"><a href="#cb28-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-93"><a href="#cb28-93" aria-hidden="true" tabindex="-1"></a>Each line is a Weibull fit at one temperature; there is none for 10 °C, where nothing failed. The lines shift left as temperature rises: hotter resistors fail sooner.</span>
+<span id="cb28-94"><a href="#cb28-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-95"><a href="#cb28-95" aria-hidden="true" tabindex="-1"></a>With a handbook activation energy of 0.7 eV, the acceleration factor at 80 °C compared with 10 °C is:</span>
+<span id="cb28-96"><a href="#cb28-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-99"><a href="#cb28-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-100"><a href="#cb28-100" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
+<span id="cb28-101"><a href="#cb28-101" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
+<span id="cb28-102"><a href="#cb28-102" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-103"><a href="#cb28-103" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">80</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-104"><a href="#cb28-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-105"><a href="#cb28-105" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>(E_a <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
+<span id="cb28-106"><a href="#cb28-106" aria-hidden="true" tabindex="-1"></a>AF</span>
+<span id="cb28-107"><a href="#cb28-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-108"><a href="#cb28-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-109"><a href="#cb28-109" aria-hidden="true" tabindex="-1"></a>About 295: each hour at 80 °C would be worth almost 300 hours at 10 °C. The next section checks that assumption against the data.</span>
+<span id="cb28-110"><a href="#cb28-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-111"><a href="#cb28-111" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb28-112"><a href="#cb28-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb28-113"><a href="#cb28-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-114"><a href="#cb28-114" aria-hidden="true" tabindex="-1"></a>Another part of the controller will be tested at 85 °C. In use, it runs at 25 °C. The activation energy for its failure mechanism is 0.65 eV. Compute the AF.</span>
+<span id="cb28-115"><a href="#cb28-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-116"><a href="#cb28-116" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Arrhenius Model* topic of the <span class="in">`rt()`</span> tutorial.</span>
+<span id="cb28-117"><a href="#cb28-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-120"><a href="#cb28-120" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-121"><a href="#cb28-121" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
+<span id="cb28-122"><a href="#cb28-122" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
+<span id="cb28-123"><a href="#cb28-123" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-124"><a href="#cb28-124" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-125"><a href="#cb28-125" aria-hidden="true" tabindex="-1"></a><span class="co"># AF &lt;- exp((E_a / k) * (1 / T_use - 1 / T_stress))</span></span>
+<span id="cb28-126"><a href="#cb28-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-127"><a href="#cb28-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-128"><a href="#cb28-128" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb28-131"><a href="#cb28-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-132"><a href="#cb28-132" aria-hidden="true" tabindex="-1"></a>E_a      <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
+<span id="cb28-133"><a href="#cb28-133" aria-hidden="true" tabindex="-1"></a>k        <span class="ot">&lt;-</span> <span class="fl">8.617e-5</span></span>
+<span id="cb28-134"><a href="#cb28-134" aria-hidden="true" tabindex="-1"></a>T_use    <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-135"><a href="#cb28-135" aria-hidden="true" tabindex="-1"></a>T_stress <span class="ot">&lt;-</span> <span class="dv">85</span> <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb28-136"><a href="#cb28-136" aria-hidden="true" tabindex="-1"></a>AF <span class="ot">&lt;-</span> <span class="fu">exp</span>((E_a <span class="sc">/</span> k) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> T_use <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> T_stress))</span>
+<span id="cb28-137"><a href="#cb28-137" aria-hidden="true" tabindex="-1"></a>AF</span>
+<span id="cb28-138"><a href="#cb28-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-139"><a href="#cb28-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-140"><a href="#cb28-140" aria-hidden="true" tabindex="-1"></a>$AF \approx 69$: one hour at 85 °C is worth about 69 hours in use.</span>
+<span id="cb28-141"><a href="#cb28-141" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb28-142"><a href="#cb28-142" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-143"><a href="#cb28-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-144"><a href="#cb28-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## Estimating the Activation Energy {#sec-alt-activation-energy}</span></span>
+<span id="cb28-145"><a href="#cb28-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-146"><a href="#cb28-146" aria-hidden="true" tabindex="-1"></a>Taking logs of the Arrhenius model shows that log life is a straight line in $1/(kT)$, with slope $E_a$:</span>
+<span id="cb28-147"><a href="#cb28-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-148"><a href="#cb28-148" aria-hidden="true" tabindex="-1"></a>$$\ln(\text{life}) = a + E_a \cdot \frac{1}{kT}$$</span>
+<span id="cb28-149"><a href="#cb28-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-150"><a href="#cb28-150" aria-hidden="true" tabindex="-1"></a>So with failures at two or more temperatures, you can estimate $E_a$ from the data: fit the life at each temperature, then fit a line through the log lives.</span>
+<span id="cb28-151"><a href="#cb28-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-152"><a href="#cb28-152" aria-hidden="true" tabindex="-1"></a><span class="fu">### Parallelization</span></span>
+<span id="cb28-153"><a href="#cb28-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-154"><a href="#cb28-154" aria-hidden="true" tabindex="-1"></a>First, refit the data with one Weibull shape for all temperatures. This **[parallelization]{.idx}** encodes the central assumption of ALT: the same failure mechanism operates at every stress level, so stress changes only the time scale (the scale parameter), not the shape of the distribution. Clearly different slopes at different stress levels are a warning that the mechanism may have changed (see @sec-alt-limitations).</span>
+<span id="cb28-155"><a href="#cb28-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-158"><a href="#cb28-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-159"><a href="#cb28-159" aria-hidden="true" tabindex="-1"></a>prlobj <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(arrobj)</span>
+<span id="cb28-160"><a href="#cb28-160" aria-hidden="true" tabindex="-1"></a>prlobj<span class="sc">$</span>parallel_par</span>
+<span id="cb28-161"><a href="#cb28-161" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-162"><a href="#cb28-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-163"><a href="#cb28-163" aria-hidden="true" tabindex="-1"></a><span class="in">`P1`</span> is the scale parameter at each temperature, <span class="in">`P2`</span> the shared shape, and <span class="in">`wt`</span> the number of failures, which is used to weight each temperature in the fit.</span>
+<span id="cb28-164"><a href="#cb28-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-165"><a href="#cb28-165" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fitting the Arrhenius Line</span></span>
+<span id="cb28-166"><a href="#cb28-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-169"><a href="#cb28-169" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-170"><a href="#cb28-170" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> prlobj<span class="sc">$</span>parallel_par[prlobj<span class="sc">$</span>parallel_par<span class="sc">$</span>wt <span class="sc">&gt;</span> <span class="dv">0</span>, ]  <span class="co"># temperatures with failures</span></span>
+<span id="cb28-171"><a href="#cb28-171" aria-hidden="true" tabindex="-1"></a>x  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (k <span class="sc">*</span> (pp<span class="sc">$</span>stress <span class="sc">+</span> <span class="fl">273.15</span>))</span>
+<span id="cb28-172"><a href="#cb28-172" aria-hidden="true" tabindex="-1"></a>arrhenius_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(pp<span class="sc">$</span>P1) <span class="sc">~</span> x, <span class="at">weights =</span> pp<span class="sc">$</span>wt)</span>
+<span id="cb28-173"><a href="#cb28-173" aria-hidden="true" tabindex="-1"></a>E_a_est <span class="ot">&lt;-</span> <span class="fu">unname</span>(<span class="fu">coef</span>(arrhenius_fit)[<span class="dv">2</span>])</span>
+<span id="cb28-174"><a href="#cb28-174" aria-hidden="true" tabindex="-1"></a>E_a_est</span>
+<span id="cb28-175"><a href="#cb28-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-176"><a href="#cb28-176" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(E_a_est <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">10</span> <span class="sc">+</span> <span class="fl">273.15</span>) <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">80</span> <span class="sc">+</span> <span class="fl">273.15</span>)))  <span class="co"># AF at 80 vs 10 °C</span></span>
+<span id="cb28-177"><a href="#cb28-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-178"><a href="#cb28-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-179"><a href="#cb28-179" aria-hidden="true" tabindex="-1"></a>The resistor data give $\hat E_a \approx 0.50$ eV, and an AF of about 58, not 295. Using the handbook value would have overstated the resistors' life in use about fivefold. With only three temperatures, the estimate is itself uncertain, but it is evidence about *these* parts, which a handbook value is not.</span>
+<span id="cb28-180"><a href="#cb28-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-181"><a href="#cb28-181" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb28-182"><a href="#cb28-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb28-183"><a href="#cb28-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-184"><a href="#cb28-184" aria-hidden="true" tabindex="-1"></a>The controller's motor uses Class B insulation. <span class="in">`NelsonData("table4.1")`</span> holds a test of this insulation at 170, 190, and 220 °C <span class="co">[</span><span class="ot">@Nelson1990</span><span class="co">]</span>. Its life follows a lognormal distribution; for a lognormal fit, <span class="in">`P1`</span> is the log of the median life, so use <span class="in">`P1`</span> itself in place of <span class="in">`log(P1)`</span>. Estimate the activation energy.</span>
+<span id="cb28-185"><a href="#cb28-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-186"><a href="#cb28-186" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Estimate the Activation Energy* topic of the <span class="in">`rt()`</span> tutorial.</span>
+<span id="cb28-187"><a href="#cb28-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-190"><a href="#cb28-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-191"><a href="#cb28-191" aria-hidden="true" tabindex="-1"></a>t41    <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table4.1"</span>)</span>
+<span id="cb28-192"><a href="#cb28-192" aria-hidden="true" tabindex="-1"></a>set170 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C170f, <span class="at">s =</span> t41<span class="sc">$</span>C170s, <span class="at">stress =</span> <span class="dv">170</span>)</span>
+<span id="cb28-193"><a href="#cb28-193" aria-hidden="true" tabindex="-1"></a>set190 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C190f, <span class="at">s =</span> t41<span class="sc">$</span>C190s, <span class="at">stress =</span> <span class="dv">190</span>)</span>
+<span id="cb28-194"><a href="#cb28-194" aria-hidden="true" tabindex="-1"></a>set220 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(t41<span class="sc">$</span>C220f, <span class="at">s =</span> t41<span class="sc">$</span>C220s, <span class="at">stress =</span> <span class="dv">220</span>)</span>
+<span id="cb28-195"><a href="#cb28-195" aria-hidden="true" tabindex="-1"></a><span class="co"># obj &lt;- alt.make(list(set170, set190, set220), dist = "lognormal",</span></span>
+<span id="cb28-196"><a href="#cb28-196" aria-hidden="true" tabindex="-1"></a><span class="co">#                 alt.model = "arrhenius", method.fit = "mle", view_dist_fits = FALSE)</span></span>
+<span id="cb28-197"><a href="#cb28-197" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-198"><a href="#cb28-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-199"><a href="#cb28-199" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb28-202"><a href="#cb28-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-203"><a href="#cb28-203" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(set170, set190, set220), <span class="at">dist =</span> <span class="st">"lognormal"</span>,</span>
+<span id="cb28-204"><a href="#cb28-204" aria-hidden="true" tabindex="-1"></a>                <span class="at">alt.model =</span> <span class="st">"arrhenius"</span>, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">view_dist_fits =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb28-205"><a href="#cb28-205" aria-hidden="true" tabindex="-1"></a>prl <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(obj, <span class="at">view_parallel_fits =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb28-206"><a href="#cb28-206" aria-hidden="true" tabindex="-1"></a>pp  <span class="ot">&lt;-</span> prl<span class="sc">$</span>parallel_par[prl<span class="sc">$</span>parallel_par<span class="sc">$</span>wt <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span id="cb28-207"><a href="#cb28-207" aria-hidden="true" tabindex="-1"></a>x   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (k <span class="sc">*</span> (pp<span class="sc">$</span>stress <span class="sc">+</span> <span class="fl">273.15</span>))</span>
+<span id="cb28-208"><a href="#cb28-208" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(pp<span class="sc">$</span>P1 <span class="sc">~</span> x, <span class="at">weights =</span> pp<span class="sc">$</span>wt))[<span class="dv">2</span>]</span>
+<span id="cb28-209"><a href="#cb28-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-210"><a href="#cb28-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-211"><a href="#cb28-211" aria-hidden="true" tabindex="-1"></a>$\hat E_a \approx 0.79$ eV. An assumed value of 1.0 eV would give an AF of about 14 between 170 °C and 220 °C; the estimate gives about 8.</span>
+<span id="cb28-212"><a href="#cb28-212" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb28-213"><a href="#cb28-213" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-214"><a href="#cb28-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-215"><a href="#cb28-215" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Power Law Model {#sec-alt-power}</span></span>
+<span id="cb28-216"><a href="#cb28-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-217"><a href="#cb28-217" aria-hidden="true" tabindex="-1"></a>For stresses other than temperature, such as voltage, mechanical load, or pressure, the **[Power Law Model]{.idx key="Power Law model"}** is common:</span>
+<span id="cb28-218"><a href="#cb28-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-219"><a href="#cb28-219" aria-hidden="true" tabindex="-1"></a>$$AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}$$</span>
+<span id="cb28-220"><a href="#cb28-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-221"><a href="#cb28-221" aria-hidden="true" tabindex="-1"></a>where $n$ is the **[stress exponent]{.idx}**: the larger it is, the more sensitive life is to the stress. Taking logs, log life is a straight line in log stress with slope $-n$, so $n$ is estimated from tests at several stress levels, in the same way as $E_a$. Stress exponents vary widely between failure mechanisms, from about 1 to well above 10, so an assumed value is even riskier than an assumed activation energy.</span>
+<span id="cb28-222"><a href="#cb28-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-223"><a href="#cb28-223" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: Insulating Fluid</span></span>
+<span id="cb28-224"><a href="#cb28-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-225"><a href="#cb28-225" aria-hidden="true" tabindex="-1"></a>The controller's transformer is filled with an insulating fluid. <span class="in">`NelsonData("table3.1")`</span> holds times to breakdown (in minutes) for this kind of fluid at seven voltages from 26 to 38 kV <span class="co">[</span><span class="ot">@Nelson1990</span><span class="co">]</span>:</span>
+<span id="cb28-226"><a href="#cb28-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-229"><a href="#cb28-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-230"><a href="#cb28-230" aria-hidden="true" tabindex="-1"></a>data_nelson <span class="ot">&lt;-</span> <span class="fu">NelsonData</span>(<span class="st">"table3.1"</span>)</span>
+<span id="cb28-231"><a href="#cb28-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-232"><a href="#cb28-232" aria-hidden="true" tabindex="-1"></a>data26 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV26, <span class="at">stress =</span> <span class="dv">26</span>)</span>
+<span id="cb28-233"><a href="#cb28-233" aria-hidden="true" tabindex="-1"></a>data28 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV28, <span class="at">stress =</span> <span class="dv">28</span>)</span>
+<span id="cb28-234"><a href="#cb28-234" aria-hidden="true" tabindex="-1"></a>data30 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV30, <span class="at">stress =</span> <span class="dv">30</span>)</span>
+<span id="cb28-235"><a href="#cb28-235" aria-hidden="true" tabindex="-1"></a>data32 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV32, <span class="at">stress =</span> <span class="dv">32</span>)</span>
+<span id="cb28-236"><a href="#cb28-236" aria-hidden="true" tabindex="-1"></a>data34 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV34, <span class="at">stress =</span> <span class="dv">34</span>)</span>
+<span id="cb28-237"><a href="#cb28-237" aria-hidden="true" tabindex="-1"></a>data36 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV36, <span class="at">stress =</span> <span class="dv">36</span>)</span>
+<span id="cb28-238"><a href="#cb28-238" aria-hidden="true" tabindex="-1"></a>data38 <span class="ot">&lt;-</span> <span class="fu">alt.data</span>(data_nelson<span class="sc">$</span>kV38, <span class="at">stress =</span> <span class="dv">38</span>)</span>
+<span id="cb28-239"><a href="#cb28-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-240"><a href="#cb28-240" aria-hidden="true" tabindex="-1"></a>pwrobj <span class="ot">&lt;-</span> <span class="fu">alt.make</span>(<span class="fu">list</span>(data26, data28, data30, data32, data34, data36, data38),</span>
+<span id="cb28-241"><a href="#cb28-241" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dist =</span> <span class="st">"weibull"</span>, <span class="at">alt.model =</span> <span class="st">"power"</span>)</span>
+<span id="cb28-242"><a href="#cb28-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-243"><a href="#cb28-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-244"><a href="#cb28-244" aria-hidden="true" tabindex="-1"></a>The fits shift left as voltage rises. The 26 kV fit is shallower than the rest, but it rests on only 3 failures, so its slope is very uncertain; parallelization pools the evidence from all seven levels.</span>
+<span id="cb28-245"><a href="#cb28-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-246"><a href="#cb28-246" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relationship Plots {#sec-alt-relationship}</span></span>
+<span id="cb28-247"><a href="#cb28-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-248"><a href="#cb28-248" aria-hidden="true" tabindex="-1"></a>A **[relationship plot]{.idx key="life-stress relationship!relationship plot"}** shows the fitted life-stress relationship: life (log scale) on the y-axis against stress on the x-axis. <span class="in">`alt.fit()`</span> fits the line through the parallel fits, weighting each stress level by its number of failures:</span>
+<span id="cb28-249"><a href="#cb28-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-252"><a href="#cb28-252" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-253"><a href="#cb28-253" aria-hidden="true" tabindex="-1"></a>lnrobj <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(prlobj)</span>
+<span id="cb28-254"><a href="#cb28-254" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-255"><a href="#cb28-255" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-256"><a href="#cb28-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-257"><a href="#cb28-257" aria-hidden="true" tabindex="-1"></a>Each line is a percentile of the failure distribution: P10 is the time by which 10% fail, and P63.2 is the characteristic life. Because the shape is the same at every stress, the lines are parallel. A downward slope (higher stress, shorter life) is the usual result; a flat line means stress has little effect.</span>
+<span id="cb28-258"><a href="#cb28-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-259"><a href="#cb28-259" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb28-260"><a href="#cb28-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## How WeibullR.ALT Draws the Line</span></span>
+<span id="cb28-261"><a href="#cb28-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-262"><a href="#cb28-262" aria-hidden="true" tabindex="-1"></a><span class="in">`alt.fit()`</span> fits log life as a straight line in the stress value you supply: here, the temperature in °C, not $1/(kT)$. Within the tested range, the two lines are close: at 50 °C, both give a characteristic life of about 9000 hours. But they drift apart when you extrapolate. At 10 °C, the line on this plot gives about 76,000 hours, while the Arrhenius line fitted in @sec-alt-activation-energy gives about 113,000. For predictions far below the test temperatures, use the Arrhenius fit.</span>
+<span id="cb28-263"><a href="#cb28-263" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-264"><a href="#cb28-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-265"><a href="#cb28-265" aria-hidden="true" tabindex="-1"></a>For the Power Law model, <span class="in">`alt.fit()`</span> fits log life against log stress, which is exactly the Power Law, so its slope is $-n$:</span>
+<span id="cb28-266"><a href="#cb28-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-269"><a href="#cb28-269" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-270"><a href="#cb28-270" aria-hidden="true" tabindex="-1"></a>expobj  <span class="ot">&lt;-</span> <span class="fu">alt.parallel</span>(pwrobj)</span>
+<span id="cb28-271"><a href="#cb28-271" aria-hidden="true" tabindex="-1"></a>lnrobj2 <span class="ot">&lt;-</span> <span class="fu">alt.fit</span>(expobj)</span>
+<span id="cb28-272"><a href="#cb28-272" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lnrobj2, <span class="at">suppress.dev.new =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-273"><a href="#cb28-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-274"><a href="#cb28-274" aria-hidden="true" tabindex="-1"></a><span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]  <span class="co"># stress exponent n</span></span>
+<span id="cb28-275"><a href="#cb28-275" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-276"><a href="#cb28-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-277"><a href="#cb28-277" aria-hidden="true" tabindex="-1"></a>$\hat n \approx 17$: a small increase in voltage shortens the fluid's life a great deal.</span>
+<span id="cb28-278"><a href="#cb28-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-279"><a href="#cb28-279" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb28-280"><a href="#cb28-280" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb28-281"><a href="#cb28-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-282"><a href="#cb28-282" aria-hidden="true" tabindex="-1"></a>The transformer fluid runs at 26 kV in use. Using the fitted stress exponent, compute the AF of a test at 38 kV.</span>
+<span id="cb28-283"><a href="#cb28-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-284"><a href="#cb28-284" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Relationship Plots* topic of the <span class="in">`rt()`</span> tutorial.</span>
+<span id="cb28-285"><a href="#cb28-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-288"><a href="#cb28-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-289"><a href="#cb28-289" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]</span>
+<span id="cb28-290"><a href="#cb28-290" aria-hidden="true" tabindex="-1"></a><span class="co"># AF &lt;- (38 / 26)^n</span></span>
+<span id="cb28-291"><a href="#cb28-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-292"><a href="#cb28-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-293"><a href="#cb28-293" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb28-296"><a href="#cb28-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-297"><a href="#cb28-297" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="sc">-</span>lnrobj2<span class="sc">$</span>alt_coef[<span class="dv">2</span>]</span>
+<span id="cb28-298"><a href="#cb28-298" aria-hidden="true" tabindex="-1"></a>(<span class="dv">38</span> <span class="sc">/</span> <span class="dv">26</span>)<span class="sc">^</span>n</span>
+<span id="cb28-299"><a href="#cb28-299" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-300"><a href="#cb28-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-301"><a href="#cb28-301" aria-hidden="true" tabindex="-1"></a>$AF \approx 750$. Because $n$ is in the exponent, its uncertainty matters a lot: an $n$ of 15 instead of 17.4 would give an AF of about 300.</span>
+<span id="cb28-302"><a href="#cb28-302" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb28-303"><a href="#cb28-303" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-304"><a href="#cb28-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-305"><a href="#cb28-305" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb28-306"><a href="#cb28-306" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
+<span id="cb28-307"><a href="#cb28-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-308"><a href="#cb28-308" aria-hidden="true" tabindex="-1"></a>In the resistor relationship plot, what does the downward slope indicate, and why should you be careful reading the plot at 10 °C?</span>
+<span id="cb28-309"><a href="#cb28-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-310"><a href="#cb28-310" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb28-311"><a href="#cb28-311" aria-hidden="true" tabindex="-1"></a>Higher temperature leads to **shorter life**. At 10 °C the plot is an extrapolation well below the tested temperatures, and WeibullR.ALT's line in °C differs from the Arrhenius line there; use the Arrhenius fit for that prediction.</span>
+<span id="cb28-312"><a href="#cb28-312" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb28-313"><a href="#cb28-313" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-314"><a href="#cb28-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-315"><a href="#cb28-315" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multiple Stresses {#sec-alt-multiple-stresses}</span></span>
+<span id="cb28-316"><a href="#cb28-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-317"><a href="#cb28-317" aria-hidden="true" tabindex="-1"></a>Some parts face more than one stress at once. Combined-stress models extend the Arrhenius model with extra terms. The **Peck model** for temperature and relative humidity $RH$ is</span>
+<span id="cb28-318"><a href="#cb28-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-319"><a href="#cb28-319" aria-hidden="true" tabindex="-1"></a>$$\text{Life} = A \cdot RH^{-n} \cdot \exp\left(\frac{E_a}{kT}\right),$$</span>
+<span id="cb28-320"><a href="#cb28-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-321"><a href="#cb28-321" aria-hidden="true" tabindex="-1"></a>and the **generalized Eyring model** adds a term for a second, non-thermal stress, such as voltage. WeibullR.ALT fits one stress at a time (<span class="in">`alt.model`</span> is <span class="in">`"arrhenius"`</span> or <span class="in">`"power"`</span>), so these models are not covered here. A common approach is to accelerate one stress at a time and hold the others at their use levels.</span>
+<span id="cb28-322"><a href="#cb28-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-323"><a href="#cb28-323" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations of ALT {#sec-alt-limitations}</span></span>
+<span id="cb28-324"><a href="#cb28-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-325"><a href="#cb28-325" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb28-326"><a href="#cb28-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## When ALT Predictions May Be Invalid</span></span>
+<span id="cb28-327"><a href="#cb28-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-328"><a href="#cb28-328" aria-hidden="true" tabindex="-1"></a>ALT rests on a critical assumption: **the same failure mechanism operates at elevated stress as at use conditions**. If high stress activates a different failure mode, one that would not appear in normal operation, the accelerated results will not transfer to real-world life predictions.</span>
+<span id="cb28-329"><a href="#cb28-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-330"><a href="#cb28-330" aria-hidden="true" tabindex="-1"></a>Common pitfalls:</span>
+<span id="cb28-331"><a href="#cb28-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-332"><a href="#cb28-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**New failure modes at high stress**, e.g., thermal cracking from extreme temperature that would never occur at use temperature.</span>
+<span id="cb28-333"><a href="#cb28-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mechanism change**, e.g., ductile failure at low stress transitions to brittle fracture at high stress; the Weibull shape and the AF model no longer apply. Clearly different slopes at different stress levels are a warning sign.</span>
+<span id="cb28-334"><a href="#cb28-334" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Assumed activation energy or stress exponent**: small errors in $E_a$ or $n$ produce large errors in the AF. Estimate them from the data where you can, and always check how sensitive the conclusions are.</span>
+<span id="cb28-335"><a href="#cb28-335" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Extrapolation**: the further the use condition is from the tested stresses, the more the prediction depends on the form of the life-stress relationship.</span>
+<span id="cb28-336"><a href="#cb28-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-337"><a href="#cb28-337" aria-hidden="true" tabindex="-1"></a>When in doubt, test at the *lowest* stresses that still produce failures in a reasonable time, and check that the failures look the same as failures in the field.</span>
+<span id="cb28-338"><a href="#cb28-338" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb28-339"><a href="#cb28-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-340"><a href="#cb28-340" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb28-341"><a href="#cb28-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-342"><a href="#cb28-342" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb28-343"><a href="#cb28-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-344"><a href="#cb28-344" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Acceleration factor**: $\text{Life}_{\text{use}} = AF \times \text{Life}_{\text{test}}$; it comes from a life-stress relationship.</span>
+<span id="cb28-345"><a href="#cb28-345" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Arrhenius**: temperature acceleration, $AF = \exp(E_a/k \cdot (1/T_{\text{use}} - 1/T_{\text{stress}}))$. Estimate $E_a$ from the slope of log life against $1/(kT)$ when you have failures at two or more temperatures.</span>
+<span id="cb28-346"><a href="#cb28-346" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Power Law**: non-thermal stress acceleration, $AF = (S_{\text{stress}}/S_{\text{use}})^n$; $n$ is minus the slope of log life against log stress.</span>
+<span id="cb28-347"><a href="#cb28-347" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Parallelization**: one shape at every stress level, the assumption that the failure mechanism is the same; required before fitting the relationship.</span>
+<span id="cb28-348"><a href="#cb28-348" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Relationship plots**: life against stress; WeibullR.ALT draws a line in the stress as supplied, so be careful extrapolating a temperature plot.</span>
+<span id="cb28-349"><a href="#cb28-349" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The workflow is <span class="in">`alt.data()`</span> → <span class="in">`alt.make()`</span> → <span class="in">`alt.parallel()`</span> → <span class="in">`alt.fit()`</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
