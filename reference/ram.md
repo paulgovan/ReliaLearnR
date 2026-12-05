@@ -17,9 +17,10 @@ This function does not return a value.
 
 ## Details
 
-**Covers:** reliability, availability, MTTR, MTTF, MTBF, failure rate,
-probability of failure, \\B_n\\ life, the exponential and Weibull
-models, and series and parallel system reliability.
+**Covers:** time-based reliability and availability, MTTR, MTTF, MTBF,
+inherent availability, failure rate, probability of survival, \\B_n\\
+life, the exponential and Weibull models, the bathtub curve, and series
+and parallel system reliability.
 
 **Assumes:** basic R. No prior reliability knowledge is needed.
 
