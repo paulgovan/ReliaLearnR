@@ -8,6 +8,8 @@ Steps for specific tasks. For the theory, see the companion book.
   Logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.md):
 - [How to Fit a Weibull Model to Failures and Suspensions from a CSV
   File](https://paulgovan.github.io/ReliaLearnR/articles/weibull-suspensions.md):
+- [How to Analyze Interval (Inspection)
+  Data](https://paulgovan.github.io/ReliaLearnR/articles/interval-data.md):
 
 ### About
 
