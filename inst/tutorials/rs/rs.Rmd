@@ -196,9 +196,16 @@ fit <- nhpp(time = mcf_result)
 plot(fit,
      main = "Crow-AMSAA Model: Industrial Pump Fleet",
      xlab = "Operating Hours")
+
+# Estimate of beta with an approximate 95% interval
+beta_hat <- fit$params$beta
+beta_se  <- fit$params_se$beta_se
+round(c(beta = beta_hat,
+        lower = beta_hat - 1.96 * beta_se,
+        upper = beta_hat + 1.96 * beta_se), 2)
 ```
 
-The fitted curve shape directly reveals the failure trend: a concave curve ($\hat{\beta} < 1$) means each successive failure takes longer to arrive — the system is improving.
+Read the trend from $\hat{\beta}$ and its uncertainty, not from the point estimate alone. Here $\hat{\beta}$ is at most a little below 1, and with only 14 failures its interval is wide and contains 1. The curve is close to a straight line, so the data show no clear trend: the fleet's failure rate is roughly constant, and an HPP describes it about as well as the Power Law. A concave curve with an interval entirely below 1 would show an improving system.
 
 ```{r quiz2, echo=FALSE}
 quiz(caption = "Quiz: NHPP Analysis",
@@ -214,11 +221,11 @@ quiz(caption = "Quiz: NHPP Analysis",
   ),
   question("For the pump fleet example, which statement best characterizes the system based on the nhpp() fit?",
     answer("The pumps are deteriorating — failures are becoming more frequent",
-           message = "If the fitted curve bends downward (concave), the rate is actually decreasing, not increasing."),
-    answer("The pumps show a perfectly constant failure rate (HPP)",
-           message = "A straight MCF line would indicate HPP. The concave shape indicates a trend."),
-    answer("The pumps show a decreasing failure rate — the fleet appears to be in a favorable operating regime", correct = TRUE,
-           message = "The concave curve and β < 1 indicate the failure rate is falling, consistent with stable or improving operational conditions."),
+           message = "Deterioration would need β clearly above 1. Here the estimate is not above 1, and the interval contains 1."),
+    answer("The pumps show a decreasing failure rate — the fleet is clearly improving",
+           message = "The estimate of β may sit a little below 1, but with only 14 failures its interval contains 1, so the data do not establish a decreasing rate."),
+    answer("There is no clear trend — β is close to 1 and its interval contains 1, so the failure rate is roughly constant", correct = TRUE,
+           message = "Right. The interval for β contains 1 and the curve is nearly straight, so an HPP (constant rate) fits about as well as the Power Law. More failures would be needed to detect a modest trend."),
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),

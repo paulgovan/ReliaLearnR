@@ -48,6 +48,11 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          # quarto authenticates its GitHub API calls (e.g. the TinyTeX
+          # release lookup) only with GH_TOKEN; unauthenticated calls can
+          # hit the rate limit and fail with 403
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
 
