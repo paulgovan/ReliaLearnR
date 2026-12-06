@@ -6,6 +6,8 @@ Steps for specific tasks. For the theory, see the companion book.
 
 - [How to Compute RAM Metrics from Operating
   Logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.md):
+- [How to Compute k-out-of-n System
+  Reliability](https://paulgovan.github.io/ReliaLearnR/articles/koon.md):
 - [How to Fit a Weibull Model to Failures and Suspensions from a CSV
   File](https://paulgovan.github.io/ReliaLearnR/articles/weibull-suspensions.md):
 - [How to Analyze Interval (Inspection)
