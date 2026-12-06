@@ -24,6 +24,8 @@ install.packages(c("ReliaGrowR", "ReliaPlotR", "htmlwidgets"))
 
 Define a function that returns the analysis tools as a named list of `ellmer::tool()` objects. Each [MCP tool]{.idx key="MCP (Model Context Protocol)!tools"} is a thin wrapper: it accepts plain-text inputs (times and failures as comma-separated strings), calls the underlying [ReliaGrowR]{.idx} function, extracts the key scalar results, and returns a plain list that the AI receives as JSON. The seven tools below fit a Duane model, a Crow-AMSAA model, and a piecewise NHPP; forecast growth; fit an NHPP to repairable system data; compute an MCF; and plan a reliability demonstration test.
 
+The growth tools all take the same two inputs. `times` holds the cumulative test time at which each failure count was recorded, for example `100,200,300` for readings every 100 hours. `failures` holds the failures in each interval since the previous reading, not a running total. Out of the box, `rga()` and `duane()` instead expect the length of each test period and add the times up themselves. So the Crow-AMSAA tools pass `times_type = "cumulative_failure_times"`, and the Duane tool passes the period lengths, `diff(c(0, t))`.
+
 ```{r}
 #| eval: false
 library(ellmer)
@@ -33,139 +35,181 @@ reliagrow_mcp_tools <- function() {
 
   parse_vec <- function(x) as.numeric(strsplit(trimws(x), "\\s*,\\s*")[[1]])
 
+  parse_times <- function(x) {
+    t <- parse_vec(x)
+    if (is.unsorted(t, strictly = TRUE)) {
+      stop("'times' must be cumulative test times in increasing order.")
+    }
+    t
+  }
+
+  times_arg <- type_string(
+    "Comma-separated cumulative test times at which failures were counted,
+     in increasing order (e.g. '100,200,300')"
+  )
+  failures_arg <- type_string(
+    "Comma-separated failure counts for each interval: the failures since the
+     previous time, not a running total (e.g. '3,2,2')"
+  )
+
   list(
 
     fit_duane = tool(
-      .name        = "fit_duane",
-      .description = "Fit a Duane reliability growth model to cumulative failure data.
-                      Returns the growth slope (beta), scale parameter (K), and
-                      cumulative MTBF at the last observation.",
-      times    = type_string("Comma-separated cumulative times (e.g. '100,200,300')"),
-      failures = type_string("Comma-separated cumulative failure counts (e.g. '1,2,1')"),
       function(times, failures) {
-        t <- parse_vec(times)
+        t <- parse_times(times)
         f <- parse_vec(failures)
-        fit <- duane(t, f)
+        fit <- duane(diff(c(0, t)), f)  # duane() sums the period lengths itself
+        b <- unname(coef(fit$model))    # log(CMTBF) = log(K) + alpha * log(t)
+        alpha <- b[2]
+        K     <- exp(b[1])
         list(
-          beta  = round(fit$beta, 4),
-          K     = round(fit$K, 4),
-          cmtbf = round(fit$K * max(t)^(fit$beta - 1), 2)
+          growth_rate_alpha = round(alpha, 4),
+          K                 = round(K, 4),
+          cmtbf_at_end      = round(K * max(t)^alpha, 2)
         )
-      }
+      },
+      name        = "fit_duane",
+      description = "Fit a Duane reliability growth model, CMTBF(t) = K * t^alpha.
+                     Returns the growth rate alpha (the slope of the log-log Duane plot;
+                     positive means reliability is improving), the scale K, and the
+                     fitted cumulative MTBF at the last time.",
+      arguments   = list(times = times_arg, failures = failures_arg)
     ),
 
     fit_crow_amsaa = tool(
-      .name        = "fit_crow_amsaa",
-      .description = "Fit a Crow-AMSAA (NHPP Power Law) reliability growth model.
-                      Returns beta (shape) and lambda (scale). Beta < 1 means
-                      reliability is improving; beta > 1 means worsening.",
-      times    = type_string("Comma-separated cumulative times"),
-      failures = type_string("Comma-separated cumulative failure counts"),
       function(times, failures) {
-        t <- parse_vec(times)
+        t <- parse_times(times)
         f <- parse_vec(failures)
-        fit <- rga(t, f, model_type = "Crow-AMSAA")
+        fit <- rga(t, f, times_type = "cumulative_failure_times",
+                   model_type = "Crow-AMSAA")
         list(
-          beta   = round(fit$beta, 4),
-          lambda = round(fit$lambda, 6)
+          beta              = round(unname(fit$betas), 4),
+          lambda            = round(unname(fit$lambdas), 6),
+          growth_rate_alpha = round(unname(fit$growth_rate), 4)
         )
-      }
+      },
+      name        = "fit_crow_amsaa",
+      description = "Fit a Crow-AMSAA (NHPP power law) reliability growth model,
+                     N(t) = lambda * t^beta. Returns the shape beta, the scale lambda,
+                     and the growth rate alpha = 1 - beta. Beta < 1 (alpha > 0) means
+                     reliability is improving; beta > 1 means it is getting worse.",
+      arguments   = list(times = times_arg, failures = failures_arg)
     ),
 
     fit_piecewise_nhpp = tool(
-      .name        = "fit_piecewise_nhpp",
-      .description = "Fit a piecewise Crow-AMSAA model with an optional known breakpoint.
-                      If no breakpoint is supplied, the change point is detected automatically.
-                      Returns per-segment beta and lambda values.",
-      times     = type_string("Comma-separated cumulative times"),
-      failures  = type_string("Comma-separated cumulative failure counts"),
-      breakpoint = type_string("Optional breakpoint time, or empty string for auto-detection"),
-      function(times, failures, breakpoint = "") {
-        t  <- parse_vec(times)
-        f  <- parse_vec(failures)
-        bp <- if (nchar(trimws(breakpoint)) == 0) NULL else as.numeric(breakpoint)
-        fit <- if (is.null(bp)) {
-          rga(t, f, model_type = "Piecewise NHPP")
-        } else {
-          rga(t, f, model_type = "Piecewise NHPP", breaks = bp)
-        }
+      function(times, failures, breakpoint = NULL) {
+        t <- parse_times(times)
+        f <- parse_vec(failures)
+        fit <- rga(t, f, times_type = "cumulative_failure_times",
+                   model_type = "Piecewise NHPP", breaks = breakpoint)
         list(
-          segments   = length(fit$beta),
-          beta       = round(fit$beta, 4),
-          lambda     = round(fit$lambda, 6),
-          breakpoints = fit$breaks
+          segments          = length(fit$growth_rate),
+          beta              = round(unname(fit$betas[[1]][, "Est."]), 4),
+          lambda            = round(unname(fit$lambdas[, 1]), 6),
+          growth_rate_alpha = round(unname(fit$growth_rate), 4),
+          breakpoints       = round(exp(fit$breakpoints), 1)  # stored on the log scale
         )
-      }
+      },
+      name        = "fit_piecewise_nhpp",
+      description = "Fit a piecewise Crow-AMSAA model with two segments, for a test in
+                     which the growth rate changed (for example after a design change).
+                     If no breakpoint is given, the change point is found automatically.
+                     Returns beta, lambda and growth rate alpha = 1 - beta per segment,
+                     and the breakpoint in cumulative test time.",
+      arguments   = list(
+        times      = times_arg,
+        failures   = failures_arg,
+        breakpoint = type_number(
+          "Cumulative test time at which the growth rate changed. Omit to detect
+           it automatically.",
+          required = FALSE
+        )
+      )
     ),
 
     predict_growth = tool(
-      .name        = "predict_growth",
-      .description = "Predict cumulative failures at future times from a fitted Crow-AMSAA model.",
-      times      = type_string("Historical cumulative times used to fit the model"),
-      failures   = type_string("Historical cumulative failure counts"),
-      pred_times = type_string("Future times to predict at (comma-separated)"),
       function(times, failures, pred_times) {
-        t  <- parse_vec(times)
+        t  <- parse_times(times)
         f  <- parse_vec(failures)
         pt <- parse_vec(pred_times)
-        fit  <- rga(t, f)
+        fit  <- rga(t, f, times_type = "cumulative_failure_times")
         pred <- predict_rga(fit, times = pt)
         data.frame(
-          time               = pt,
-          predicted_failures = round(pred$predicted, 2),
-          lower_95           = round(pred$lower, 2),
-          upper_95           = round(pred$upper, 2)
+          time         = pred$times,
+          cum_failures = round(unname(pred$cum_failures), 2),
+          lower_95     = round(unname(pred$lower_bounds), 2),
+          upper_95     = round(unname(pred$upper_bounds), 2)
         )
-      }
+      },
+      name        = "predict_growth",
+      description = "Fit a Crow-AMSAA model and forecast the cumulative number of
+                     failures at future cumulative test times, with 95% confidence
+                     bounds.",
+      arguments   = list(
+        times      = times_arg,
+        failures   = failures_arg,
+        pred_times = type_string(
+          "Comma-separated future cumulative test times to forecast at"
+        )
+      )
     ),
 
     fit_nhpp = tool(
-      .name        = "fit_nhpp",
-      .description = "Fit a Crow-AMSAA Non-Homogeneous Poisson Process (NHPP) to
-                      repairable systems fleet failure times. Returns beta and lambda.",
-      failure_times = type_string("Comma-separated failure times across all systems (pooled)"),
       function(failure_times) {
-        ft  <- parse_vec(failure_times)
-        fit <- nhpp(time = ft, event = rep(1L, length(ft)))
+        ft <- parse_vec(failure_times)
+        # nhpp() needs strictly increasing times, so count failures at tied times
+        counts <- table(ft)
+        fit <- nhpp(time = as.numeric(names(counts)), event = as.integer(counts))
         list(
-          beta   = round(fit$beta, 4),
-          lambda = round(fit$lambda, 6)
+          beta   = round(fit$params$beta, 4),
+          lambda = round(fit$params$lambda, 6)
         )
-      }
+      },
+      name        = "fit_nhpp",
+      description = "Fit a power law NHPP, N(t) = lambda * t^beta, to repairable
+                     system failure times by maximum likelihood. Returns beta and
+                     lambda. Beta > 1 means failures are arriving faster (the system
+                     is deteriorating); beta < 1 means they are slowing down.",
+      arguments   = list(
+        failure_times = type_string(
+          "Comma-separated failure times (system age at each failure), from one
+           system or pooled across several systems on the same clock"
+        )
+      )
     ),
 
     compute_mcf = tool(
-      .name        = "compute_mcf",
-      .description = "Compute the non-parametric Mean Cumulative Function (MCF) for a fleet.
-                      Provide system IDs, event times, event indicators (1=failure, 0=censored),
-                      and end times. Returns the MCF table.",
-      ids        = type_string("Comma-separated system IDs (e.g. '1,1,1,2,2,2')"),
-      times      = type_string("Comma-separated event times"),
-      events     = type_string("Comma-separated event indicators (1=failure, 0=censored)"),
-      end_times  = type_string("Comma-separated end-of-observation times, one per unique system"),
       function(ids, times, events, end_times) {
-        id  <- parse_vec(ids)
-        t   <- parse_vec(times)
-        ev  <- as.integer(parse_vec(events))
-        et  <- parse_vec(end_times)
-        uid <- sort(unique(id))
-        end <- setNames(et, as.character(uid))
-        result <- mcf(id = id, time = t, event = ev, end_time = end)
-        df <- as.data.frame(result)
-        df[, sapply(df, is.numeric)] <- round(df[, sapply(df, is.numeric)], 4)
-        df
-      }
+        id <- strsplit(trimws(ids), "\\s*,\\s*")[[1]]
+        t  <- parse_vec(times)
+        ev <- as.integer(parse_vec(events))
+        et <- parse_vec(end_times)
+        result <- mcf(id = id, time = t, event = ev,
+                      end_time = setNames(et, unique(id)))
+        data.frame(
+          time     = result$time,
+          mcf      = round(result$mcf, 4),
+          lower_95 = round(result$lower_bounds, 4),
+          upper_95 = round(result$upper_bounds, 4)
+        )
+      },
+      name        = "compute_mcf",
+      description = "Compute the non-parametric Mean Cumulative Function (MCF) for a
+                     fleet of repairable systems: the expected cumulative number of
+                     failures per system at each event time, with 95% confidence
+                     bounds.",
+      arguments   = list(
+        ids       = type_string("Comma-separated system ID for each event (e.g. 'A,A,B,B')"),
+        times     = type_string("Comma-separated event times (system age)"),
+        events    = type_string("Comma-separated event indicators (1 = failure, 0 = censored)"),
+        end_times = type_string(
+          "Comma-separated end-of-observation times, one per system, in the order
+           the systems first appear in ids"
+        )
+      )
     ),
 
     plan_rdt = tool(
-      .name        = "plan_rdt",
-      .description = "Plan a Reliability Demonstration Test (RDT). Calculates the required
-                      test time to demonstrate a reliability target at a given confidence level.",
-      target       = type_number("Target reliability (e.g. 0.90 for 90%)"),
-      mission_time = type_number("Mission time in hours (or any consistent unit)"),
-      conf_level   = type_number("Confidence level (e.g. 0.80 for 80%)"),
-      beta         = type_number("Assumed Weibull shape parameter"),
-      n            = type_integer("Number of test units"),
       function(target, mission_time, conf_level, beta, n) {
         plan <- rdt(
           target       = target,
@@ -175,13 +219,26 @@ reliagrow_mcp_tools <- function() {
           n            = n
         )
         list(
-          required_test_time = round(plan$test_time, 1),
+          test_time_per_unit = round(plan$Required_Test_Time, 1),
+          allowed_failures   = plan$Allowed_Failures,
           target_reliability = target,
           mission_time       = mission_time,
           confidence_level   = conf_level,
           sample_size        = n
         )
-      }
+      },
+      name        = "plan_rdt",
+      description = "Plan a zero-failure Reliability Demonstration Test (RDT).
+                     Calculates how long each of n units must be tested, with no
+                     failures, to demonstrate a reliability target at the mission time
+                     with the given confidence.",
+      arguments   = list(
+        target       = type_number("Target reliability at the mission time (e.g. 0.90)"),
+        mission_time = type_number("Mission time in hours (or any consistent unit)"),
+        conf_level   = type_number("Confidence level (e.g. 0.80)"),
+        beta         = type_number("Assumed Weibull shape parameter (1 = exponential)"),
+        n            = type_integer("Number of test units")
+      )
     )
 
   )
@@ -191,7 +248,7 @@ reliagrow_mcp_tools <- function() {
 ::: {.callout-note}
 ## What happens inside each tool
 
-Each `tool()` call takes a `.name`, a `.description` that the AI reads to decide when to call the tool, named argument descriptors (`type_string()`, `type_number()`, etc.), and a handler function. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON.
+Each `tool()` call takes a handler function, a `name`, a `description` that the AI reads to decide when to call the tool, and an `arguments` list of type descriptors (`type_string()`, `type_number()`, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON. An argument marked `required = FALSE` may be left out, in which case the handler's default is used.
 :::
 
 ## Define the Plotting Tools {#sec-mcp-plot-tools}
@@ -209,88 +266,117 @@ reliaplotr_mcp_tools <- function() {
 
   parse_vec <- function(x) as.numeric(strsplit(trimws(x), "\\s*,\\s*")[[1]])
 
+  parse_times <- function(x) {
+    t <- parse_vec(x)
+    if (is.unsorted(t, strictly = TRUE)) {
+      stop("'times' must be cumulative test times in increasing order.")
+    }
+    t
+  }
+
   save_plot <- function(widget, prefix) {
     outpath <- tempfile(pattern = prefix, fileext = ".html")
     htmlwidgets::saveWidget(widget, file = outpath, selfcontained = TRUE)
     list(path = outpath)
   }
 
+  times_arg <- type_string(
+    "Comma-separated cumulative test times at which failures were counted,
+     in increasing order (e.g. '100,200,300')"
+  )
+  failures_arg <- type_string(
+    "Comma-separated failure counts for each interval: the failures since the
+     previous time, not a running total (e.g. '3,2,2')"
+  )
+  title_arg <- type_string("Plot title", required = FALSE)
+
   list(
 
     plot_duane = tool(
-      .name        = "plot_duane",
-      .description = "Fit a Duane model and save an interactive Duane plot as a
-                      self-contained HTML file. Returns the file path.",
-      times    = type_string("Comma-separated cumulative times"),
-      failures = type_string("Comma-separated cumulative failure counts"),
-      title    = type_string("Optional plot title"),
       function(times, failures, title = "Duane Reliability Growth") {
-        t   <- parse_vec(times)
+        t   <- parse_times(times)
         f   <- parse_vec(failures)
-        fit <- duane(t, f)
+        fit <- duane(diff(c(0, t)), f)  # duane() sums the period lengths itself
         p   <- plotly_duane(fit, main = title,
                             xlab = "Cumulative Time",
                             ylab = "Cumulative MTBF")
         save_plot(p, "duane_")
-      }
+      },
+      name        = "plot_duane",
+      description = "Fit a Duane model and save an interactive Duane plot
+                     (cumulative MTBF against cumulative test time, log-log) as a
+                     self-contained HTML file. Returns the file path.",
+      arguments   = list(times = times_arg, failures = failures_arg, title = title_arg)
     ),
 
     plot_crow_amsaa = tool(
-      .name        = "plot_crow_amsaa",
-      .description = "Fit a Crow-AMSAA model and save an interactive cumulative
-                      failures plot as a self-contained HTML file. Returns the file path.",
-      times    = type_string("Comma-separated cumulative times"),
-      failures = type_string("Comma-separated cumulative failure counts"),
-      title    = type_string("Optional plot title"),
       function(times, failures, title = "Crow-AMSAA Reliability Growth") {
-        t   <- parse_vec(times)
+        t   <- parse_times(times)
         f   <- parse_vec(failures)
-        fit <- rga(t, f)
+        fit <- rga(t, f, times_type = "cumulative_failure_times")
         p   <- plotly_rga(fit, main = title,
                           xlab = "Cumulative Time",
                           ylab = "Cumulative Failures")
         save_plot(p, "rga_")
-      }
+      },
+      name        = "plot_crow_amsaa",
+      description = "Fit a Crow-AMSAA model and save an interactive plot of cumulative
+                     failures against cumulative test time as a self-contained HTML
+                     file. Returns the file path.",
+      arguments   = list(times = times_arg, failures = failures_arg, title = title_arg)
     ),
 
     plot_nhpp = tool(
-      .name        = "plot_nhpp",
-      .description = "Fit a Crow-AMSAA NHPP to repairable system failure times and
-                      save an interactive plot as a self-contained HTML file.",
-      failure_times = type_string("Comma-separated pooled failure times"),
-      title         = type_string("Optional plot title"),
-      function(failure_times, title = "Crow-AMSAA NHPP") {
-        ft  <- parse_vec(failure_times)
-        fit <- nhpp(time = ft, event = rep(1L, length(ft)))
+      function(failure_times, title = "Power Law NHPP") {
+        ft <- parse_vec(failure_times)
+        # nhpp() needs strictly increasing times, so count failures at tied times
+        counts <- table(ft)
+        fit <- nhpp(time = as.numeric(names(counts)), event = as.integer(counts))
         p   <- plotly_nhpp(fit, main = title,
                            xlab = "Operating Hours",
                            ylab = "Cumulative Failures")
         save_plot(p, "nhpp_")
-      }
+      },
+      name        = "plot_nhpp",
+      description = "Fit a power law NHPP to repairable system failure times and save
+                     an interactive plot of cumulative failures as a self-contained
+                     HTML file. Returns the file path.",
+      arguments   = list(
+        failure_times = type_string(
+          "Comma-separated failure times (system age at each failure), from one
+           system or pooled across several systems on the same clock"
+        ),
+        title = title_arg
+      )
     ),
 
     plot_mcf = tool(
-      .name        = "plot_mcf",
-      .description = "Compute the non-parametric MCF for a fleet and save an interactive
-                      plot as a self-contained HTML file.",
-      ids       = type_string("Comma-separated system IDs"),
-      times     = type_string("Comma-separated event times"),
-      events    = type_string("Comma-separated event indicators (1=failure, 0=censored)"),
-      end_times = type_string("Comma-separated end-of-observation times, one per system"),
-      title     = type_string("Optional plot title"),
       function(ids, times, events, end_times, title = "Mean Cumulative Function") {
-        id  <- parse_vec(ids)
-        t   <- parse_vec(times)
-        ev  <- as.integer(parse_vec(events))
-        et  <- parse_vec(end_times)
-        uid <- sort(unique(id))
-        end <- setNames(et, as.character(uid))
-        result <- mcf(id = id, time = t, event = ev, end_time = end)
+        id <- strsplit(trimws(ids), "\\s*,\\s*")[[1]]
+        t  <- parse_vec(times)
+        ev <- as.integer(parse_vec(events))
+        et <- parse_vec(end_times)
+        result <- mcf(id = id, time = t, event = ev,
+                      end_time = setNames(et, unique(id)))
         p <- plotly_mcf(result, main = title,
                         xlab = "Operating Hours",
                         ylab = "Expected Cumulative Failures per System")
         save_plot(p, "mcf_")
-      }
+      },
+      name        = "plot_mcf",
+      description = "Compute the non-parametric MCF for a fleet and save an
+                     interactive plot as a self-contained HTML file. Returns the
+                     file path.",
+      arguments   = list(
+        ids       = type_string("Comma-separated system ID for each event (e.g. 'A,A,B,B')"),
+        times     = type_string("Comma-separated event times (system age)"),
+        events    = type_string("Comma-separated event indicators (1 = failure, 0 = censored)"),
+        end_times = type_string(
+          "Comma-separated end-of-observation times, one per system, in the order
+           the systems first appear in ids"
+        ),
+        title     = title_arg
+      )
     )
 
   )
@@ -358,21 +444,21 @@ Once the server is connected, describe your data and what you want to know. The 
 
 **Example 1 — Crow-AMSAA fit and interpretation:**
 
-> **You:** I ran a reliability growth test. The cumulative times were 100, 200, 300, 400, 500 hours with 1, 2, 1, 3, 2 failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.
+> **You:** I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400 and 500 cumulative hours, I'd seen 3, 2, 2, 1 and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.
 >
-> **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.87** and **λ = 0.023**. Because β < 1, cumulative failures are growing more slowly than linearly — reliability is **improving**. The system is responding well to corrective actions during test.
+> **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.69** and **λ = 0.126**, so the growth rate is **α = 1 − β = 0.31**. Because β < 1, cumulative failures are growing more slowly than linearly: reliability is **improving**. The corrective actions made during the test are working.
 
 **Example 2 — Forecasting and test-continuation decision:**
 
 > **You:** Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.
 >
-> **Claude:** *(calls `predict_growth`)* At 600 hours: **10.2 failures** (95% CI: 8.1–12.7). At 800 hours: **12.9** (CI: 10.1–16.5). At 1000 hours: **15.4** (CI: 11.8–20.1). The growth trend is still active (β < 1). If your target is fewer than 15 cumulative failures at 1000 hours, you are on track — but the upper confidence bound exceeds 15, so additional test time would tighten that uncertainty.
+> **Claude:** *(calls `predict_growth`)* At 600 hours: **10.7 failures** (95% CI: 9.5–11.9). At 800 hours: **13.0** (CI: 11.3–15.0). At 1000 hours: **15.2** (CI: 12.9–17.9). Growth is still active (α = 0.31). If your target is no more than 18 cumulative failures at 1000 hours, you are on track even at the upper confidence bound. A target of 15 is not yet assured: the point forecast is just above it, so keep testing and refitting.
 
 **Example 3 — Interactive MCF plot for stakeholders:**
 
 > **You:** I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.
 >
-> **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to `/var/folders/.../mcf_abc123.html`. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF is concave upward across the fleet, indicating that failure rate is increasing with age; a preventive maintenance interval may be warranted.
+> **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to `/var/folders/.../mcf_abc123.html`. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1,890 hours, and no pump failed between then and the end of observation at 3,000 hours. That's no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.
 
 ## Getting Help
 
