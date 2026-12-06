@@ -37,6 +37,7 @@ articles:
   desc: Steps for specific tasks. For the theory, see the companion book.
   contents:
   - helpers
+  - articles/weibull-suspensions
 - title: About
   contents:
   - articles/about
