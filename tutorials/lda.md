@@ -1,1 +1,1 @@
-# An Introduction to Life Data Analysis
+# Life Data Analysis

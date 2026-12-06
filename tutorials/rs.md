@@ -1,1 +1,1 @@
-# An Introduction to Repairable Systems Analysis
+# Repairable Systems Analysis

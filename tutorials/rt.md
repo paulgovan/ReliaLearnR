@@ -1,1 +1,1 @@
-# An Introduction to Reliability Testing
+# Reliability Testing
