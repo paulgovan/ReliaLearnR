@@ -62,12 +62,14 @@ guide to R, check out the resources at
 
 ## Where to Start
 
+The documentation is organized by what you want to do. Each kind has its own menu on the [website](https://paulgovan.github.io/ReliaLearnR/):
+
 | If you want to... | Go to |
 |---|---|
-| **Learn** reliability analysis step by step | The [interactive tutorials](#tutorials) below |
-| **Compute** RAM metrics such as availability or MTBF from your own data | [How to compute RAM metrics from operating logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.html) |
-| **Look up** a function and its arguments | The [function reference](https://paulgovan.github.io/ReliaLearnR/reference/) |
-| **Understand** the theory behind the methods | The [companion book](https://paulgovan.github.io/ReliaLearnR/book/) |
+| **Learn** reliability analysis step by step | **Tutorials**: the [interactive tutorials](#tutorials) below |
+| **Do** a specific task with your own data, such as computing availability or fitting a Weibull model | **How-to guides**: [step-by-step guides](https://paulgovan.github.io/ReliaLearnR/articles/) for common tasks |
+| **Look up** a function and its arguments | **Reference**: the [function reference](https://paulgovan.github.io/ReliaLearnR/reference/) |
+| **Understand** the theory behind the methods | **Explanation**: the [companion book](https://paulgovan.github.io/ReliaLearnR/book/) |
 
 ## Tutorials
 
