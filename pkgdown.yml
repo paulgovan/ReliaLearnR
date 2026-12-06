@@ -4,7 +4,8 @@ pkgdown_sha: ~
 articles:
   articles/about: about.html
   helpers: helpers.html
-last_built: 2026-12-06T03:44Z
+  articles/weibull-suspensions: weibull-suspensions.html
+last_built: 2026-12-06T04:14Z
 urls:
   reference: https://paulgovan.github.io/ReliaLearnR/reference
   article: https://paulgovan.github.io/ReliaLearnR/articles
