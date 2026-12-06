@@ -6,636 +6,575 @@ prefer-html: true
 
 ## Introduction
 
-In @sec-ram, you learned to calculate reliability metrics for individual components. This chapter extends those concepts to *systems*, collections of components whose arrangement determines whether the system succeeds or fails.
+@sec-ram-systems introduced the two simplest ways to combine components: in series and in parallel. Real systems mix the two, contain parts that are needed only in some number, and have parts that can fail together. This chapter builds the tools for all of these.
 
-A **Reliability Block Diagram (RBD)** is a graphical tool for modeling how component reliabilities combine to produce system-level reliability. RBDs are widely used in reliability engineering to analyze designs, identify vulnerabilities, and evaluate the benefit of redundancy [@Billinton1992].
+A **[reliability block diagram (RBD)]{.idx key="reliability block diagram (RBD)"}** is a graphical model of how the reliabilities of a system's parts combine into the reliability of the whole. RBDs are used throughout reliability engineering to evaluate designs, find the weakest parts, and decide where redundancy is worth its cost [@Billinton1992].
 
-## Learning Objectives
+The examples in this chapter follow the cooling-water system of the factory from @sec-ram, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans and a control loop. Unless stated otherwise, every reliability is the probability that a part survives **one year** of operation.
 
-By the end of this chapter, you will be able to:
+::: {.callout-note}
+## Interactive Tutorial
 
-- Define reliability block diagrams and relate them to physical systems.
-- Compute system reliability for series, parallel, and mixed configurations.
-- Interpret k-out-of-n (voting) systems and calculate their reliability.
-- Describe the relationship between RBDs and Fault Tree Analysis.
-- Apply RBD calculations to a realistic multi-component system.
-
-## What is a Reliability Block Diagram?
-
-An RBD represents each component as a **block** with a known reliability value. Blocks are connected by lines showing logical dependencies, not physical connections. A path from left (input) to right (output) through functioning blocks represents a working system.
-
-Each block has a reliability $R_i(t)$ derived from the exponential model (@sec-ram) or a Weibull fit (@sec-lda).
-
-```{r}
-#| message: false
-library(DiagrammeR)
-```
+To work through these calculations step by step with instant feedback, run `ReliaLearnR::rbd()` in R, or open the [Reliability Block Diagrams tutorial](https://govan.shinyapps.io/ReliabilityBlocks/) in a browser.
+:::
 
 ```{r}
 #| include: false
-# Generate static PNG fallbacks for PDF/EPUB output if not yet present
-imgs <- c(
-  "images/rbd-series.png",
-  "images/rbd-parallel.png",
-  "images/rbd-mixed.png",
-  "images/rbd-koon.png",
-  "images/rbd-faulttree.png"
-)
-if (any(!file.exists(imgs))) {
-  library(DiagrammeRsvg)
-  library(rsvg)
-  save_diagram <- function(dot_src, path) {
-    svg <- DiagrammeRsvg::export_svg(grViz(dot_src))
-    rsvg::rsvg_png(charToRaw(svg), path, width = 800)
-  }
-  save_diagram('digraph series {
-    rankdir = LR
-    graph [bgcolor = transparent]
-    node [shape = rectangle, style = filled, fillcolor = "#AED6F1",
-          fontname = "sans-serif", fontsize = 12, margin = "0.2,0.1"]
-    edge [arrowsize = 0.8]
-    I [shape = point, width = 0.15, fillcolor = black]
-    A [label = "Motor\nR = 0.95"]
-    B [label = "Pump\nR = 0.90"]
-    C [label = "Valve\nR = 0.98"]
-    O [shape = point, width = 0.15, fillcolor = black]
-    I -> A -> B -> C -> O
-  }', "images/rbd-series.png")
-  save_diagram('digraph parallel {
-    rankdir = LR
-    graph [bgcolor = transparent]
-    node [shape = rectangle, style = filled, fillcolor = "#A9DFBF",
-          fontname = "sans-serif", fontsize = 12, margin = "0.2,0.1"]
-    edge [arrowsize = 0.8]
-    I [shape = point, width = 0.15, fillcolor = black]
-    A [label = "Generator 1\nR = 0.90"]
-    B [label = "Generator 2\nR = 0.85"]
-    O [shape = point, width = 0.15, fillcolor = black]
-    I -> A -> O
-    I -> B -> O
-  }', "images/rbd-parallel.png")
-  save_diagram('digraph mixed {
-    rankdir = LR
-    graph [bgcolor = transparent]
-    node [shape = rectangle, style = filled, fillcolor = "#F9E79F",
-          fontname = "sans-serif", fontsize = 12, margin = "0.2,0.1"]
-    edge [arrowsize = 0.8]
-    I  [shape = point, width = 0.15, fillcolor = black]
-    S  [label = "Sensor\nR = 0.95"]
-    T  [label = "Transmitter\nR = 0.97"]
-    A1 [label = "Actuator 1\nR = 0.90"]
-    A2 [label = "Actuator 2\nR = 0.90"]
-    O  [shape = point, width = 0.15, fillcolor = black]
-    I -> S -> T -> A1 -> O
-    T -> A2 -> O
-  }', "images/rbd-mixed.png")
-  save_diagram('digraph koon {
-    rankdir = LR
-    graph [bgcolor = transparent]
-    node [shape = rectangle, style = filled, fillcolor = "#D7BDE2",
-          fontname = "sans-serif", fontsize = 12, margin = "0.2,0.1"]
-    edge [arrowsize = 0.8]
-    I  [shape = point, width = 0.15, fillcolor = black]
-    C1 [label = "Computer 1\nR = 0.99"]
-    C2 [label = "Computer 2\nR = 0.99"]
-    C3 [label = "Computer 3\nR = 0.99"]
-    V  [label = "Voter\n(2-of-3)", shape = diamond,
-        fillcolor = "#F1948A", fontsize = 11]
-    O  [shape = point, width = 0.15, fillcolor = black]
-    I -> C1 -> V
-    I -> C2 -> V
-    I -> C3 -> V
-    V -> O
-  }', "images/rbd-koon.png")
-  save_diagram('digraph fta {
-    rankdir = TB
-    graph [bgcolor = transparent]
-    node [fontname = "sans-serif", fontsize = 12, style = filled]
-    edge [arrowsize = 0.8]
-    Top [label = "System\nFailure",  shape = rectangle,
-         fillcolor = "#E74C3C", fontcolor = white]
-    OR  [label = "OR Gate", shape = diamond, fillcolor = "#F39C12"]
-    F1  [label = "Component A\nFails", shape = ellipse,
-         fillcolor = "#AED6F1"]
-    F2  [label = "Component B\nFails", shape = ellipse,
-         fillcolor = "#AED6F1"]
-    Top -> OR
-    OR  -> F1
-    OR  -> F2
-  }', "images/rbd-faulttree.png")
-}
-```
+library(DiagrammeR)
 
-## Series Systems
-
-In a **series** system, all components must function for the system to succeed:
-
-$$R_{\text{sys}} = R_1 \times R_2 \times \cdots \times R_n = \prod_{i=1}^{n} R_i$$
-
-A series system is *always less reliable* than its weakest component. Adding more components in series can only reduce system reliability.
-
-### Example: Water Pumping System
-
-A pumping system requires a motor (R = 0.95), a pump (R = 0.90), and a control valve (R = 0.98) to all be operational.
-
-::: {.content-visible when-format="html"}
-```{r}
-if (knitr::is_html_output(excludes = "epub")) grViz("
-digraph series {
-  rankdir = LR
-  graph [bgcolor = transparent]
-  node [shape = rectangle, style = filled, fillcolor = '#AED6F1',
+# DOT source for every diagram in the chapter
+node_style <- function(fill) sprintf(
+  "graph [bgcolor = transparent]
+  node [shape = rectangle, style = filled, fillcolor = '%s',
         fontname = 'sans-serif', fontsize = 12, margin = '0.2,0.1']
   edge [arrowsize = 0.8]
   I [shape = point, width = 0.15, fillcolor = black]
-  A [label = 'Motor\nR = 0.95']
-  B [label = 'Pump\nR = 0.90']
-  C [label = 'Valve\nR = 0.98']
-  O [shape = point, width = 0.15, fillcolor = black]
-  I -> A -> B -> C -> O
-}
-")
-```
-:::
+  O [shape = point, width = 0.15, fillcolor = black]", fill)
 
-::: {.content-visible unless-format="html"}
+dot <- list(
+  series = paste0("digraph series { rankdir = LR\n", node_style("#AED6F1"), "
+    A [label = 'Motor\\nR = 0.95']
+    B [label = 'Pump\\nR = 0.90']
+    C [label = 'Valve\\nR = 0.98']
+    I -> A -> B -> C -> O }"),
+  parallel = paste0("digraph parallel { rankdir = LR\n", node_style("#A9DFBF"), "
+    A [label = 'Pump train 1\\nR = 0.838']
+    B [label = 'Pump train 2\\nR = 0.838']
+    I -> A -> O
+    I -> B -> O }"),
+  mixed = paste0("digraph mixed { rankdir = LR\n", node_style("#F9E79F"), "
+    S  [label = 'Sensor\\nR = 0.95']
+    T  [label = 'Transmitter\\nR = 0.97']
+    V1 [label = 'Control valve 1\\nR = 0.90']
+    V2 [label = 'Control valve 2\\nR = 0.90']
+    I -> S -> T -> V1 -> O
+    T -> V2 -> O }"),
+  koon = paste0("digraph koon { rankdir = LR\n", node_style("#D7BDE2"), "
+    F1 [label = 'Fan 1\\nR = 0.99']
+    F2 [label = 'Fan 2\\nR = 0.99']
+    F3 [label = 'Fan 3\\nR = 0.99']
+    K  [label = '2 of 3', shape = circle, fillcolor = '#F1948A', fontsize = 11]
+    I -> F1 -> K
+    I -> F2 -> K
+    I -> F3 -> K
+    K -> O }"),
+  faulttree = "digraph fta { rankdir = TB
+    graph [bgcolor = transparent]
+    node [fontname = 'sans-serif', fontsize = 12, style = filled]
+    edge [arrowsize = 0.8, dir = none]
+    Top [label = 'Loss of\\ncooling water', shape = rectangle,
+         fillcolor = '#E74C3C', fontcolor = white]
+    OR  [label = 'OR', shape = diamond, fillcolor = '#F39C12']
+    F   [label = 'Filter\\nclogs', shape = ellipse, fillcolor = '#AED6F1']
+    AND [label = 'AND', shape = diamond, fillcolor = '#F39C12']
+    P1  [label = 'Pump train 1\\nfails', shape = ellipse, fillcolor = '#AED6F1']
+    P2  [label = 'Pump train 2\\nfails', shape = ellipse, fillcolor = '#AED6F1']
+    Top -> OR
+    OR  -> F
+    OR  -> AND
+    AND -> P1
+    AND -> P2 }",
+  system = paste0("digraph system { rankdir = LR\n", node_style("#D5DBDB"), "
+    P [label = 'Pump stage\\n2 trains in parallel']
+    F [label = 'Filter\\nR = 0.99']
+    T [label = 'Cooling tower\\n2 of 3 fans']
+    C [label = 'Control loop\\nmixed']
+    I -> P -> F -> T -> C -> O }")
+)
+
+# Static PNG versions for PDF and EPUB, generated only if missing
+png_path <- function(name) file.path("images", paste0("rbd-", name, ".png"))
+missing <- names(dot)[!file.exists(png_path(names(dot)))]
+if (length(missing) > 0) {
+  for (name in missing) {
+    svg <- DiagrammeRsvg::export_svg(grViz(dot[[name]]))
+    rsvg::rsvg_png(charToRaw(svg), png_path(name), width = 800)
+  }
+}
+
+# Interactive diagram in HTML, static image elsewhere
+show_rbd <- function(name) {
+  if (knitr::is_html_output(excludes = "epub")) grViz(dot[[name]])
+  else knitr::include_graphics(png_path(name))
+}
+```
+
+## What is a Reliability Block Diagram? {#sec-rbd-what}
+
+An RBD draws each part of a system as a **block** with a known reliability $R_i$. Lines between the blocks show which parts the system needs to work: the system works if there is at least one path from the input on the left to the output on the right that passes only through working blocks.
+
+An RBD is a diagram of *logic*, not of hardware. Two pumps piped one after the other are drawn in parallel if either one alone can move enough water; a pump and its power supply, side by side on the floor, are drawn in series because the pump needs both. Drawing the RBD forces the question that matters: *what does the system need in order to do its job?*
+
+Each block's reliability can come from any life model: the exponential model of @sec-ram-probability, or a Weibull fit from @sec-lda. The block must state its time: a reliability without a mission time, here one year, has no meaning.
+
+The diagrams in this chapter are drawn with the `DiagrammeR` package, which takes a description of the graph in the DOT language:
+
+```{r}
+#| eval: false
+library(DiagrammeR)
+grViz("
+digraph series {
+  rankdir = LR
+  node [shape = rectangle]
+  Motor -> Pump -> Valve
+}")
+```
+
+Every formula in this chapter except those in @sec-rbd-ccf rests on one assumption: parts fail **[independently]{.idx key="independent failures"}**. The failure of one part says nothing about whether another will fail. Probabilities of independent events multiply, which is where all the formulas come from. @sec-rbd-ccf shows what happens when that assumption fails.
+
+## Series Systems {#sec-rbd-series}
+
+In a **[series system]{.idx}**, every part must work for the system to work. Because the parts fail independently, the probability that all of them survive is the product of their reliabilities:
+
+$$R_{\text{sys}} = R_1 \times R_2 \times \cdots \times R_n = \prod_{i=1}^{n} R_i$$
+
+Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.
+
 ```{r}
 #| echo: false
-#| fig-cap: "Series RBD: Motor → Pump → Valve (all must work)"
-knitr::include_graphics("images/rbd-series.png")
+#| fig-cap: "Series RBD: one pump train needs its motor, pump and valve."
+show_rbd("series")
 ```
-:::
 
 ```{r}
 R_motor <- 0.95
 R_pump  <- 0.90
 R_valve <- 0.98
 
-R_series <- R_motor * R_pump * R_valve
-R_series  # ~0.838
+R_train <- R_motor * R_pump * R_valve
+R_train
 ```
 
-The system reliability is approximately 83.8%, lower than any individual component.
+One pump train survives a year with probability 0.838, lower than any of its parts. Two properties of series systems follow from the product:
+
+- **A series system is never more reliable than its weakest part.** Every factor is at most 1, so the product can only be smaller than each one.
+- **Complexity costs reliability.** A system of 100 parts in series, each 99.9% reliable, is only $0.999^{100} = 90.5\%$ reliable. This is why long series chains, such as production lines, need very reliable parts.
+
+The weakest part is also where improvement pays most. Raising the pump from 0.90 to 0.95 raises the train to $0.95 \times 0.95 \times 0.98 = 0.884$; raising the valve from 0.98 to 0.99 gains less than a point.
 
 ::: {.callout-note}
 ## Try It
 
-A conveyor belt system has 5 components in series with reliabilities 0.98, 0.96, 0.99, 0.94, and 0.97. Calculate the system reliability.
+The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94) and a check valve (0.97). Calculate the line's reliability.
 
 ```{r}
-R_components <- c(0.98, 0.96, 0.99, 0.94, 0.97)
-# R_series <- prod(R_components)
+R_line <- c(0.98, 0.96, 0.99, 0.94, 0.97)
+# prod(R_line)
 ```
 
 <details><summary>Solution</summary>
 ```{r}
-R_components <- c(0.98, 0.96, 0.99, 0.94, 0.97)
-R_series <- prod(R_components)
-R_series  # ~0.845
+prod(R_line)
 ```
+
+About 0.849.
 </details>
 :::
 
 ::: {.callout-tip}
 ## Review
 
-In a series system, which component has the greatest influence on system reliability?
+In a series system, improving which part raises the system reliability the most?
 
 <details><summary>Answer</summary>
-The **least reliable** component. It is the bottleneck; improving it produces the largest gain in system reliability.
+The **least reliable** part. It has the most room to improve, so the same improvement there gives the largest gain in the product.
 </details>
 :::
 
-## Parallel Systems
+## Parallel Systems {#sec-rbd-parallel}
 
-In a **parallel** system, only one component needs to function, through **active redundancy** (all components operate simultaneously). The system fails *only* if all components fail at the same time. Since component failures are assumed to be independent:
-
-$$P(\text{all fail}) = \prod_{i=1}^{n}(1 - R_i)$$
+In a **[parallel system]{.idx}**, one working part is enough. The system fails only if *every* part fails, and with independent failures that probability is the product of the parts' unreliabilities $1 - R_i$:
 
 $$R_{\text{sys}} = 1 - \prod_{i=1}^{n}(1 - R_i)$$
 
-Adding parallel components always increases system reliability.
+This is the formula for **[active redundancy]{.idx key="redundancy!active"}**: all the parts run at the same time, and the system needs only one of them. The cooling system has two identical pump trains, both running, and either one alone can supply enough water.
 
-### Example: Backup Power System
-
-A primary generator (R = 0.90) and a standby generator (R = 0.85); either alone keeps the system running.
-
-::: {.content-visible when-format="html"}
-```{r}
-if (knitr::is_html_output(excludes = "epub")) grViz("
-digraph parallel {
-  rankdir = LR
-  graph [bgcolor = transparent]
-  node [shape = rectangle, style = filled, fillcolor = '#A9DFBF',
-        fontname = 'sans-serif', fontsize = 12, margin = '0.2,0.1']
-  edge [arrowsize = 0.8]
-  I [shape = point, width = 0.15, fillcolor = black]
-  A [label = 'Generator 1\nR = 0.90']
-  B [label = 'Generator 2\nR = 0.85']
-  O [shape = point, width = 0.15, fillcolor = black]
-  I -> A -> O
-  I -> B -> O
-}
-")
-```
-:::
-
-::: {.content-visible unless-format="html"}
 ```{r}
 #| echo: false
-#| fig-cap: "Parallel RBD: Generator 1 and Generator 2 (either can work)"
-knitr::include_graphics("images/rbd-parallel.png")
-```
-:::
-
-```{r}
-R_gen1 <- 0.90  # Generator 1
-R_gen2 <- 0.85  # Generator 2
-
-R_parallel <- 1 - (1 - R_gen1) * (1 - R_gen2)
-R_parallel  # 0.985
+#| fig-cap: "Parallel RBD: either pump train can supply the water."
+show_rbd("parallel")
 ```
 
-The parallel system reliability is 98.5%, much higher than either generator alone.
+```{r}
+R_stage <- 1 - (1 - R_train)^2
+R_stage
+```
 
-The benefit of redundancy grows with each additional component:
+The second train raises the reliability of the pump stage from 0.838 to 0.974. Put the other way, the probability of losing all pumping in a year falls from 16% to under 3%, about a sixfold reduction.
+
+Redundancy has diminishing returns. Each added part multiplies the remaining risk by its own unreliability, so the first spare removes most of the risk and later ones remove a little of what is left:
 
 ```{r}
-n_vals <- 1:8
-Rc     <- 0.90
-R_par  <- 1 - (1 - Rc)^n_vals
+n_vals <- 1:6
+R_par  <- 1 - (1 - R_train)^n_vals
 
 plot(n_vals, R_par, type = "b", col = "steelblue", lwd = 2, pch = 19,
-     xlab = "Number of redundant components",
-     ylab = "System Reliability",
-     main = "Parallel System Reliability vs. Redundancy (R_component = 0.90)",
-     ylim = c(0, 1))
-abline(h = Rc, col = "gray50", lty = 2)
+     xlab = "Number of pump trains in parallel",
+     ylab = "System reliability",
+     main = "Diminishing Returns of Redundancy (R_train = 0.838)",
+     ylim = c(0.8, 1))
+abline(h = R_train, col = "gray50", lty = 2)
 legend("bottomright",
-       legend = c("System reliability", "Single component (0.90)"),
+       legend = c("System reliability", "Single train (0.838)"),
        col = c("steelblue", "gray50"), lty = c(1, 2), pch = c(19, NA), lwd = 2)
 ```
 
+The formula also assumes that the parts share nothing that can fail. If both trains draw power from one supply, that supply is in series with the pair, and it belongs in the diagram as its own block. Failures that strike both trains at once, such as a flood, are the subject of @sec-rbd-ccf.
+
 ::: {.callout-note}
 ## Try It
 
-A critical pump station has 3 pumps in parallel. Each pump has reliability 0.88. What is the system reliability?
+The make-up water station that refills the system has three pumps in parallel, each with reliability 0.88. Any one of them is enough. Calculate the station's reliability.
 
 ```{r}
-R_components <- c(0.88, 0.88, 0.88)
-# R_parallel <- 1 - prod(1 - R_components)
+R_pumps <- c(0.88, 0.88, 0.88)
+# 1 - prod(1 - R_pumps)
 ```
 
 <details><summary>Solution</summary>
 ```{r}
-R_components <- c(0.88, 0.88, 0.88)
-R_parallel <- 1 - prod(1 - R_components)
-R_parallel  # ~0.9983
+1 - prod(1 - R_pumps)
 ```
+
+About 0.998: the station fails only if all three pumps fail, with probability $0.12^3 = 0.0017$.
 </details>
 :::
 
-## Mixed Systems
+## Mixed Systems {#sec-rbd-mixed}
 
-Most real systems combine series and parallel blocks. To analyze a **mixed** system, decompose it into subsystems and apply series and parallel rules step by step, working from the innermost blocks outward.
+Most real systems combine series and parallel parts. To analyze a **[mixed system]{.idx}**, find a group of blocks that is purely in series or purely in parallel, replace it with one block of the same reliability, and repeat until a single block is left. The pump stage above is already mixed: each train is a series group, and the two trains are in parallel.
 
-### Example: Safety System
+The control loop has a temperature sensor and a transmitter in series, followed by two control valves in parallel. Either valve alone can regulate the flow.
 
-- **Subsystem A**: a sensor (R = 0.95) and a transmitter (R = 0.97) in series.
-- **Subsystem B**: two redundant actuators (each R = 0.90) in parallel.
-- Subsystems A and B in series (both must work).
-
-::: {.content-visible when-format="html"}
-```{r}
-if (knitr::is_html_output(excludes = "epub")) grViz("
-digraph mixed {
-  rankdir = LR
-  graph [bgcolor = transparent]
-  node [shape = rectangle, style = filled, fillcolor = '#F9E79F',
-        fontname = 'sans-serif', fontsize = 12, margin = '0.2,0.1']
-  edge [arrowsize = 0.8]
-  I [shape = point, width = 0.15, fillcolor = black]
-  S [label = 'Sensor\nR = 0.95']
-  T [label = 'Transmitter\nR = 0.97']
-  A1 [label = 'Actuator 1\nR = 0.90']
-  A2 [label = 'Actuator 2\nR = 0.90']
-  O [shape = point, width = 0.15, fillcolor = black]
-  I -> S -> T -> A1 -> O
-  T -> A2 -> O
-}
-")
-```
-:::
-
-::: {.content-visible unless-format="html"}
 ```{r}
 #| echo: false
-#| fig-cap: "Mixed RBD: Sensor–Transmitter in series, Actuators 1 & 2 in parallel"
-knitr::include_graphics("images/rbd-mixed.png")
+#| fig-cap: "Mixed RBD: the control loop's sensor and transmitter in series with two redundant control valves."
+show_rbd("mixed")
 ```
-:::
 
 ```{r}
-# Subsystem A (series)
-R_A <- 0.95 * 0.97
-R_A
-
-# Subsystem B (parallel)
-R_B <- 1 - (1 - 0.90) * (1 - 0.90)
-R_B
-
-# Overall system (A and B in series)
-R_system <- R_A * R_B
-R_system
+R_sensing <- 0.95 * 0.97        # sensor and transmitter in series
+R_valves  <- 1 - (1 - 0.90)^2   # two control valves in parallel
+R_control <- R_sensing * R_valves
+c(sensing = R_sensing, valves = R_valves, control = R_control)
 ```
+
+The control loop's reliability is 0.912. The decomposition shows *why*: the valves, as a redundant pair, are 0.99 reliable, so the loop is limited by the sensor and transmitter, which have no backup. Breaking a system into groups this way finds its weak points as well as its reliability.
+
+Not every system can be decomposed. In a *bridge* network, one block connects two parallel paths, and no group of blocks is purely series or purely parallel. Such systems need more general methods, such as enumerating the system's minimal paths or cut sets, which are beyond this chapter [@Billinton1992].
 
 ::: {.callout-tip}
 ## Review
 
-A system has two subsystems in series. Subsystem 1 has two components in parallel (each R = 0.85); Subsystem 2 is a single component with R = 0.92. What is the system reliability?
+Two parts in parallel (each R = 0.85) are in series with a single part (R = 0.92). What is the system reliability?
 
 <details><summary>Answer</summary>
-$R_{\text{sub1}} = 1 - (1 - 0.85)^2 = 0.9775$. $R_{\text{sys}} = 0.9775 \times 0.92 \approx 0.899$.
+The pair is $1 - (1 - 0.85)^2 = 0.9775$, and the system is $0.9775 \times 0.92 = 0.899$.
 </details>
 :::
 
-## k-out-of-n Systems
+## k-out-of-n Systems {#sec-rbd-koon}
 
-A **k-out-of-n** system succeeds if at least $k$ of its $n$ identical components function:
+A **[k-out-of-n system]{.idx}** works if at least $k$ of its $n$ identical parts work. Series and parallel are its two extremes: $k = n$ is a series system and $k = 1$ is a parallel system. Between them are systems such as:
 
-- $k = n$: all must work → series.
-- $k = 1$: at least one works → parallel.
-- $1 < k < n$: voting or load-sharing system.
+- a plant that needs 2 of its 3 fans to carry its heat load, so it has one spare;
+- a safety system that trips when 2 of its 3 sensors agree, a **[voting system]{.idx key="k-out-of-n system!voting"}** that tolerates one failed sensor without tripping on a false signal from one.
 
-The reliability of a k-out-of-n system (identical components, each with reliability $p$) follows the binomial distribution:
+If each part has reliability $p$ and the parts fail independently, the number of working parts follows a **[binomial distribution]{.idx}** with $n$ trials and success probability $p$. The system works if $k$ or more parts work:
 
-$$R_{k/n} = \sum_{i=k}^{n} \binom{n}{i} p^i (1-p)^{n-i} = 1 - \text{pbinom}(k-1,\, n,\, 1-p)$$
+$$R_{k/n} = \sum_{i=k}^{n} \binom{n}{i} p^i (1-p)^{n-i}$$
 
-The compact R expression counts the probability that *at least* $k$ components function: `pbinom(k-1, n, 1-p)` gives the probability that $k-1$ or fewer components work (i.e., the system fails), and we subtract that from 1.
+In R, `pbinom(k - 1, n, p)` is the probability that $k - 1$ or fewer parts work, which is exactly when the system fails. So the system reliability is `1 - pbinom(k - 1, n, p)`.
 
-### Example: Flight Control Computers
+The cooling tower has three fans, each with reliability 0.99, and needs at least two of them.
 
-A 2-out-of-3 voter: at least 2 of 3 computers must agree. Each computer has R = 0.99.
-
-::: {.content-visible when-format="html"}
-```{r}
-if (knitr::is_html_output(excludes = "epub")) grViz("
-digraph koon {
-  rankdir = LR
-  graph [bgcolor = transparent]
-  node [shape = rectangle, style = filled, fillcolor = '#D7BDE2',
-        fontname = 'sans-serif', fontsize = 12, margin = '0.2,0.1']
-  edge [arrowsize = 0.8]
-  I  [shape = point, width = 0.15, fillcolor = black]
-  C1 [label = 'Computer 1\nR = 0.99']
-  C2 [label = 'Computer 2\nR = 0.99']
-  C3 [label = 'Computer 3\nR = 0.99']
-  V  [label = 'Voter\n(2-of-3)', shape = diamond, fillcolor = '#F1948A', fontsize = 11]
-  O  [shape = point, width = 0.15, fillcolor = black]
-  I -> C1 -> V
-  I -> C2 -> V
-  I -> C3 -> V
-  V -> O
-}
-")
-```
-:::
-
-::: {.content-visible unless-format="html"}
 ```{r}
 #| echo: false
-#| fig-cap: "k-out-of-n RBD: 2-of-3 voting system with three computers"
-knitr::include_graphics("images/rbd-koon.png")
+#| fig-cap: "k-out-of-n RBD: the cooling tower needs 2 of its 3 fans."
+show_rbd("koon")
 ```
-:::
 
 ```{r}
-n <- 3      # total components
-k <- 2      # minimum required
-p <- 0.99   # individual reliability
+n <- 3      # fans
+k <- 2      # fans needed
+p <- 0.99   # reliability of each fan
 
-R_voting <- 1 - pbinom(k - 1, n, 1 - p)
-R_voting  # 0.9997
+R_fans <- 1 - pbinom(k - 1, n, p)
+R_fans
+
+sum(dbinom(k:n, n, p))   # the same, from the sum
 ```
+
+The tower survives a year with probability 0.9997. For comparison, three fans in series (all needed) would give 0.970, and three in parallel (one enough) would give 0.999999.
+
+The formula assumes that the surviving parts carry on as before when one fails. In a *load-sharing* system, the survivors take on the failed part's load and may fail faster; two fans running at full speed may wear out sooner than three at part load. The binomial formula is then optimistic.
 
 ::: {.callout-note}
 ## Try It
 
-A 3-out-of-5 redundant sensor array. Each sensor has reliability p = 0.95. Calculate the system reliability.
+An expansion plan calls for a cooling tower with five fans, each with reliability 0.95, of which three are needed. Calculate its reliability.
 
 ```{r}
 n <- 5
 k <- 3
 p <- 0.95
-# R_sys <- 1 - pbinom(k - 1, n, 1 - p)
+# 1 - pbinom(k - 1, n, p)
 ```
 
 <details><summary>Solution</summary>
 ```{r}
-n <- 5
-k <- 3
-p <- 0.95
-R_sys <- 1 - pbinom(k - 1, n, 1 - p)
-R_sys  # ~0.9988
+1 - pbinom(k - 1, n, p)
 ```
+
+About 0.9988.
 </details>
 :::
 
-## System MTTF
+## System MTTF {#sec-rbd-mttf}
 
-For a **series** system of components with constant failure rates, the system failure rate equals the sum of component failure rates:
+The reliabilities so far are for a fixed time, one year. The [mean time to failure]{.idx key="MTTF!of a system"} (MTTF, @sec-ram-mttf-mtbf) summarizes a system's life without choosing a time.
+
+If every part has a constant failure rate, a series system fails at the first part failure, and its failure rate is the sum of its parts' failure rates:
 
 $$\lambda_{\text{sys}} = \sum_{i=1}^{n} \lambda_i \qquad \text{MTTF}_{\text{sys}} = \frac{1}{\lambda_{\text{sys}}}$$
 
-For $n$ identical parallel components each with failure rate $\lambda$:
-
-$$\text{MTTF}_{\text{parallel}} = \frac{1}{\lambda}\left(1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}\right)$$
-
-### Example: Two Pumps in Parallel
+Suppose the pump train's motor, pump and valve have constant failure rates of 0.05, 0.10 and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90 and 0.98, the values used above.
 
 ```{r}
-lambda <- 0.01  # failures per hour
-
-MTTF_single   <- 1 / lambda
-MTTF_parallel <- (1 / lambda) * (1 + 1/2)
-
-MTTF_single    # 100 hours
-MTTF_parallel  # 150 hours — 50% longer with one spare
+lambda_train <- 0.05 + 0.10 + 0.02   # failures per year
+1 / lambda_train                     # MTTF of one train, years
 ```
+
+For $n$ identical parts in parallel, each with failure rate $\lambda$ and no repair, the time to the first failure averages $1/(n\lambda)$, the time from then to the second $1/((n-1)\lambda)$, and so on until the last part fails:
+
+$$\text{MTTF}_{\text{parallel}} = \frac{1}{\lambda}\left(1 + \frac{1}{2} + \cdots + \frac{1}{n}\right)$$
+
+```{r}
+(1 / lambda_train) * (1 + 1/2)       # MTTF of two trains in parallel, years
+```
+
+One train lasts 5.9 years on average; two in parallel last 8.8 years, 50% longer. Three would give $1 + 1/2 + 1/3 = 1.83$ times the MTTF of one, not three times. Redundancy without repair adds less to the MTTF than to the one-year reliability, because the extra parts only help after the others have failed, late in the system's life. With repair, where a failed train is fixed while the other runs, the gain is far larger; this is how redundancy is used in practice.
+
+### Active and Standby Redundancy
+
+In active redundancy, the spare runs and ages alongside the main unit. In **[standby redundancy]{.idx key="redundancy!standby"}**, the spare is idle until the main unit fails, and is then switched in. If the idle spare cannot fail and the switch always works, two identical units with constant failure rate $\lambda$ have:
+
+$$R_{\text{standby}}(t) = e^{-\lambda t}(1 + \lambda t) \qquad \text{MTTF}_{\text{standby}} = \frac{2}{\lambda}$$
+
+```{r}
+t <- 1   # year
+c(active  = 1 - (1 - exp(-lambda_train * t))^2,
+  standby = exp(-lambda_train * t) * (1 + lambda_train * t))
+```
+
+Standby is more reliable (0.987 against 0.976 for one year, and an MTTF of 11.8 years against 8.8) because the spare's life starts only when it is needed. The advantage depends on the switch: a switch that fails to start the spare, or a spare that fails while idle, can make standby worse than active redundancy. The formulas of @sec-rbd-parallel assume active redundancy; using them for a standby spare is an approximation.
 
 ::: {.callout-tip}
 ## Review
 
-Three components in series have failure rates 0.02, 0.03, and 0.05 failures/hour. What is the system MTTF?
+Three parts in series have constant failure rates of 0.02, 0.03 and 0.05 failures per year. What is the system MTTF?
 
 <details><summary>Answer</summary>
-$\lambda_{\text{sys}} = 0.02 + 0.03 + 0.05 = 0.10$, so $\text{MTTF} = 1/0.10 = 10$ hours.
+$\lambda_{\text{sys}} = 0.02 + 0.03 + 0.05 = 0.10$ per year, so the MTTF is $1/0.10 = 10$ years.
 </details>
 :::
 
-## Common Cause Failure
+## Common Cause Failure {#sec-rbd-ccf}
 
-All the analyses above assume that component failures are **statistically independent**: if Component A fails, it tells us nothing about Component B's probability of failing. In practice, this assumption can break down.
+Everything above assumes that parts fail independently. In practice, one event can fail several parts at once. This is a **[common cause failure (CCF)]{.idx key="common cause failure (CCF)"}**. Typical causes are:
 
-**Common Cause Failure (CCF)** occurs when a single event simultaneously causes multiple components to fail. Typical sources include:
+- a shared environment, such as flooding, overheating, vibration or contamination;
+- a design flaw or a bad manufacturing batch shared by identical parts;
+- a maintenance or calibration error repeated on every redundant unit.
 
-- A shared environment (vibration, temperature, contamination) that degrades all components together
-- A common design flaw or manufacturing batch defect
-- A maintenance error that affects multiple redundant units at once
-
-CCF is especially dangerous because **redundancy does not protect against it**: if both pumps in a parallel system can be destroyed by the same flooding event, adding a third pump does not help.
+Common cause failures matter most where redundancy matters most. Redundancy protects against independent failures, because two independent parts are unlikely to fail in the same year; it does nothing against an event that fails both. If one flood can disable both pump trains, a third train in the same room does not help.
 
 ### The Beta-Factor Model
 
-The simplest CCF model splits each component's total failure rate $\lambda$ into two parts:
+The simplest CCF model, the **[beta-factor model]{.idx}**, splits each part's failure rate $\lambda$ into an independent part and a common cause part:
 
-$$\lambda_{\text{ind}} = (1 - \beta_{\text{CCF}}) \cdot \lambda \qquad \text{(independent failures)}$$
-$$\lambda_{\text{CCF}} = \beta_{\text{CCF}} \cdot \lambda \qquad \text{(common-cause failures)}$$
+$$\lambda_{\text{ind}} = (1 - \beta)\,\lambda \qquad \lambda_{\text{CCF}} = \beta\,\lambda$$
 
-The **beta-factor** $\beta_{\text{CCF}}$ is the fraction of failures attributable to common causes. Typical values range from 0.01 (1%) for well-separated, dissimilar components to 0.20 (20%) for closely coupled identical units.
+The beta factor $\beta$ is the fraction of a part's failures that strike all its redundant partners at the same moment. For $n$ identical parts in parallel, the system survives if at least one part survives its independent failures *and* no common cause event occurs:
 
-System reliability for a two-component parallel system with CCF:
+$$R_{\text{sys}} = \underbrace{\left[1 - \left(1 - e^{-\lambda_{\text{ind}} t}\right)^n\right]}_{\text{independent failures}} \times \underbrace{e^{-\lambda_{\text{CCF}}\, t}}_{\text{common cause failures}}$$
 
-$$R_{\text{sys}} = \underbrace{\left[1 - (1 - R_{\text{ind}})^2\right]}_{\text{parallel, independent part}} \times \underbrace{e^{-\lambda_{\text{CCF}} \, t}}_{\text{common-cause part}}$$
+Each pump train has a failure rate of 0.17 per year (@sec-rbd-mttf). How reliable is the pair over one year for different beta factors?
 
 ```{r}
-lambda <- 0.001   # total component failure rate (per hour)
-t      <- 1000    # mission time (hours)
+lambda <- 0.17   # failures per year, per train
+t      <- 1      # years
 
-beta_vals <- c(0, 0.05, 0.10, 0.20)
-
-results <- sapply(beta_vals, function(b) {
-  R_ind <- exp(-(1 - b) * lambda * t)   # independent reliability
-  R_ccf <- exp(-b * lambda * t)         # common-cause reliability
-  R_sys <- (1 - (1 - R_ind)^2) * R_ccf
-  round(R_sys, 4)
-})
-
-data.frame(beta_CCF = beta_vals, R_system = results)
-```
-
-Even a modest $\beta_{\text{CCF}} = 0.10$ visibly reduces the system reliability that redundancy would otherwise provide.
-
-::: {.callout-tip}
-## Review
-
-Why doesn't adding more parallel components help when $\beta_{\text{CCF}}$ is large?
-
-<details><summary>Answer</summary>
-When $\beta_{\text{CCF}}$ is large, a significant fraction of failures are **common cause**, simultaneously affecting all components regardless of how many there are. Adding more identical, coupled components may even increase the common-cause failure rate if they share the same environment or design flaw. Effective mitigation requires **diversity** (different designs, manufacturers, or locations) rather than simple redundancy.
-</details>
-:::
-
-CCF data and beta-factor values for different equipment types are tabulated in IEC 61508 (functional safety) and MIL-HDBK-217F (electronic reliability). For nuclear applications, the NUREG/CR-5497 handbook provides detailed CCF databases.
-
-## Introduction to Fault Tree Analysis
-
-**Fault Tree Analysis (FTA)** [@Vesely1981] is a top-down approach that starts with an undesirable event (the **top event**) and works backward to identify combinations of component failures that could cause it.
-
-While an RBD asks "What must work for the system to succeed?", a fault tree asks "What can cause the system to fail?"
-
-### Gates
-
-- **AND gate**: top event occurs only if *all* inputs occur, corresponding to **parallel** RBD components (all must fail).
-- **OR gate**: top event occurs if *any* input occurs, corresponding to **series** RBD components (any failure causes system failure).
-
-### RBD—Fault Tree Duality
-
-| RBD configuration | Fault tree gate for system failure |
-|:---:|:---:|
-| Series (all must work) | OR gate (any failure causes system failure) |
-| Parallel (any can work) | AND gate (all must fail for system failure) |
-
-::: {.content-visible when-format="html"}
-```{r}
-if (knitr::is_html_output(excludes = "epub")) grViz("
-digraph fta {
-  rankdir = TB
-  graph [bgcolor = transparent]
-  node [fontname = 'sans-serif', fontsize = 12, style = filled]
-  edge [arrowsize = 0.8]
-  Top [label = 'System\nFailure',  shape = rectangle, fillcolor = '#E74C3C', fontcolor = white]
-  OR  [label = 'OR Gate',          shape = diamond,   fillcolor = '#F39C12']
-  F1  [label = 'Component A\nFails', shape = ellipse, fillcolor = '#AED6F1']
-  F2  [label = 'Component B\nFails', shape = ellipse, fillcolor = '#AED6F1']
-  Top -> OR
-  OR  -> F1
-  OR  -> F2
+R_ccf <- function(beta, n = 2) {
+  R_ind <- exp(-(1 - beta) * lambda * t)
+  (1 - (1 - R_ind)^n) * exp(-beta * lambda * t)
 }
-")
+
+beta <- c(0, 0.05, 0.10, 0.20)
+data.frame(beta = beta, R_sys = round(sapply(beta, R_ccf), 4))
 ```
-:::
 
-::: {.content-visible unless-format="html"}
-```{r}
-#| echo: false
-#| fig-cap: "Fault Tree: OR gate — system failure if Component A or B fails"
-knitr::include_graphics("images/rbd-faulttree.png")
-```
-:::
-
-This OR gate corresponds to a two-component series RBD: any single failure causes system failure. For complex fault trees, the R package `FaultTree` on CRAN provides computational support.
-
-::: {.callout-tip}
-## Review
-
-A fault tree has an AND gate combining two component failures. Which RBD configuration does this correspond to?
-
-<details><summary>Answer</summary>
-**Parallel**: an AND gate means the system fails only if both components fail simultaneously, which is exactly the parallel (redundant) configuration.
-</details>
-:::
-
-## Case Study: Industrial Cooling System
-
-An industrial cooling system has the following architecture:
-
-1. **Water supply subsystem**: two pumps in parallel (each R = 0.92), followed by a filter in series (R = 0.99).
-2. **Control subsystem**: a primary controller (R = 0.97) and a backup controller in parallel (R = 0.95).
-3. Both subsystems must work (series at system level).
+With $\beta = 0.10$, the chance that the pump stage fails in a year rises from 2.4% to 3.7%. The common cause term also puts a ceiling on redundancy: however many trains there are, the system can never be more reliable than $e^{-\beta \lambda t}$, the probability that no common cause event occurs.
 
 ```{r}
-# Step 1 — Water supply subsystem
-R_pump_parallel <- 1 - (1 - 0.92)^2
-R_water <- R_pump_parallel * 0.99
-R_water
-
-# Step 2 — Control subsystem
-R_control <- 1 - (1 - 0.97) * (1 - 0.95)
-R_control
-
-# Step 3 — Overall system (both subsystems in series)
-R_system <- R_water * R_control
-R_system
+n_vals <- 1:6
+plot(n_vals, sapply(n_vals, function(n) R_ccf(0, n)), type = "b",
+     col = "steelblue", lwd = 2, pch = 19, ylim = c(0.8, 1),
+     xlab = "Number of pump trains in parallel",
+     ylab = "System reliability",
+     main = "Common Cause Failure Limits Redundancy")
+lines(n_vals, sapply(n_vals, function(n) R_ccf(0.10, n)), type = "b",
+      col = "firebrick", lwd = 2, pch = 17)
+abline(h = exp(-0.10 * lambda * t), col = "firebrick", lty = 2)
+legend("bottomright",
+       legend = c("Independent (beta = 0)", "beta = 0.10",
+                  "Ceiling for beta = 0.10"),
+       col = c("steelblue", "firebrick", "firebrick"),
+       lty = c(1, 1, 2), pch = c(19, 17, NA), lwd = 2)
 ```
+
+Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.
+
+The remedy for common cause failure is not more of the same part but **[diversity]{.idx key="common cause failure (CCF)!diversity"}** and **separation**: different designs or suppliers, separate rooms or power supplies, and staggered maintenance by different crews. Each lowers $\beta$, which raises the ceiling.
 
 ::: {.callout-note}
 ## Try It
 
-Modify the case study: the filter is upgraded to R = 0.999. Recalculate the system reliability.
+With $\beta = 0.10$, would a third pump train be worth it? Calculate the reliability of three trains in parallel and compare it with two trains (0.9634) and with the ceiling (0.9831).
 
 ```{r}
-R_pump1  <- 0.92
-R_pump2  <- 0.92
-R_filter <- 0.999   # upgraded from 0.99
-R_ctrl1  <- 0.97
-R_ctrl2  <- 0.95
+lambda <- 0.17
+t      <- 1
+beta   <- 0.10
+n      <- 3
+# R_ind <- exp(-(1 - beta) * lambda * t)
+# (1 - (1 - R_ind)^n) * exp(-beta * lambda * t)
 ```
 
 <details><summary>Solution</summary>
 ```{r}
-R_pump1  <- 0.92
-R_pump2  <- 0.92
-R_filter <- 0.999
-R_ctrl1  <- 0.97
-R_ctrl2  <- 0.95
-
-R_pump_parallel <- 1 - (1 - R_pump1) * (1 - R_pump2)
-R_water   <- R_pump_parallel * R_filter
-R_control <- 1 - (1 - R_ctrl1) * (1 - R_ctrl2)
-R_system  <- R_water * R_control
-R_system  # ~0.985
+R_ind <- exp(-(1 - beta) * lambda * t)
+(1 - (1 - R_ind)^n) * exp(-beta * lambda * t)
 ```
+
+About 0.9803. A third train captures most of what is left below the ceiling; a fourth would add only 0.0024.
+</details>
+:::
+
+::: {.callout-tip}
+## Review
+
+Why does adding identical redundant parts stop helping when $\beta$ is large?
+
+<details><summary>Answer</summary>
+A common cause event fails all the parts at once, however many there are. Redundancy only protects against the independent failures, so the system's reliability can never exceed $e^{-\beta\lambda t}$. Lowering $\beta$ through diversity and separation raises that ceiling; adding identical parts does not.
+</details>
+:::
+
+## Fault Tree Analysis {#sec-rbd-fta}
+
+**[Fault tree analysis (FTA)]{.idx key="fault tree analysis (FTA)"}** [@Vesely1981] looks at the same logic from the other side. It starts from an unwanted event, the **[top event]{.idx key="fault tree analysis (FTA)!top event"}**, and works down through the combinations of part failures that can cause it. An RBD asks "what must work?"; a fault tree asks "what can make it fail?"
+
+A fault tree combines failure events with logic gates:
+
+- An **[OR gate]{.idx key="fault tree analysis (FTA)!OR gate"}** occurs if *any* of its inputs occurs. It matches parts in **series**, where any one failure fails the system.
+- An **[AND gate]{.idx key="fault tree analysis (FTA)!AND gate"}** occurs only if *all* of its inputs occur, so that all the parts are failed at the same time. It matches parts in **parallel**.
+
+| RBD | Fault tree gate for system failure |
+|:---:|:---:|
+| Series (all must work) | OR gate (any failure fails the system) |
+| Parallel (one is enough) | AND gate (all must fail) |
+
+The cooling system loses its water supply if the filter clogs, or if both pump trains fail:
+
+```{r}
+#| echo: false
+#| fig-cap: "Fault tree: loss of cooling water if the filter clogs OR both pump trains fail."
+show_rbd("faulttree")
+```
+
+A fault tree is evaluated with failure probabilities $Q = 1 - R$. An AND gate multiplies its inputs' probabilities; an OR gate gives $1 - \prod(1 - Q_i)$.
+
+```{r}
+Q_train  <- 1 - R_train
+Q_filter <- 1 - 0.99
+
+Q_pumps <- Q_train * Q_train                   # AND gate
+Q_top   <- 1 - (1 - Q_filter) * (1 - Q_pumps)  # OR gate
+Q_top
+```
+
+The probability of losing cooling water in a year is 0.036, exactly 1 minus the reliability of the pump stage in series with the filter ($1 - 0.974 \times 0.99$). The two tools describe the same logic and give the same answer.
+
+They are useful at different stages. An RBD is a natural way to compute a design's reliability and compare alternatives. A fault tree is a natural way to search for causes: building it top-down prompts the question "how else could this happen?", and it can include events that are not part failures, such as operator errors or loss of power. Its **minimal cut sets**, the smallest combinations of events that cause the top event, show which combinations matter most. For larger trees, the `FaultTree` package on CRAN builds and evaluates them in R.
+
+::: {.callout-tip}
+## Review
+
+A fault tree has an AND gate over two part failures. Which RBD configuration does it match?
+
+<details><summary>Answer</summary>
+**Parallel**. The output occurs only if both parts have failed, which is exactly when a parallel (redundant) pair fails.
+</details>
+:::
+
+## Case Study: The Whole Cooling System {#sec-rbd-case-study}
+
+The cooling system works only if all four of its subsystems work, so at the top level they are in series:
+
+```{r}
+#| echo: false
+#| fig-cap: "The cooling system: four subsystems in series."
+show_rbd("system")
+```
+
+Each subsystem is one of the examples above:
+
+```{r}
+R_sub <- c(pumps   = R_stage,     # two pump trains in parallel
+           filter  = 0.99,        # one filter
+           fans    = R_fans,      # 2 of 3 fans
+           control = R_control)   # sensor, transmitter, two valves
+round(R_sub, 4)
+
+R_system <- prod(R_sub)
+R_system
+```
+
+The whole system survives a year with probability 0.879. The breakdown by subsystem shows where to act. The fans (0.9997) and the pump stage (0.974) are already redundant; the control loop (0.912) is the weakest subsystem, and within it the sensor and transmitter, with no backup, are the weakest link. Improving something else does little: upgrading the filter from 0.99 to 0.999 would raise the system only to 0.887.
+
+This is the main practical use of an RBD: not the system reliability itself, which depends on uncertain inputs, but the comparison of where the unreliability comes from and what each change would buy.
+
+::: {.callout-note}
+## Try It
+
+Suppose you add a second sensor and transmitter in parallel with the first, so that either pair can feed the control valves. Calculate the new control-loop reliability and the new system reliability.
+
+```{r}
+# R_sensing2 <- 1 - (1 - R_sensing)^2
+# R_control2 <- R_sensing2 * R_valves
+# R_stage * 0.99 * R_fans * R_control2
+```
+
+<details><summary>Solution</summary>
+```{r}
+R_sensing2 <- 1 - (1 - R_sensing)^2
+R_control2 <- R_sensing2 * R_valves
+R_control2
+R_stage * 0.99 * R_fans * R_control2
+```
+
+The control loop rises from 0.912 to 0.984 and the system from 0.879 to 0.948, far more than the filter upgrade, because the change strengthens the weakest part of the system.
+</details>
+:::
+
+::: {.callout-tip}
+## Review
+
+Why does upgrading the filter from 0.99 to 0.999 raise the system reliability so little?
+
+<details><summary>Answer</summary>
+The filter is not where most of the unreliability is. The system is a series of subsystems, so its reliability is limited by the weakest one, the control loop at 0.912. Raising the filter removes at most 1% of risk, while the control loop holds almost 9%.
 </details>
 :::
 
@@ -643,11 +582,12 @@ R_system  # ~0.985
 
 **Key takeaways:**
 
-- **Series**: $R_{\text{sys}} = \prod R_i$, every component must work; reliability decreases with more components.
-- **Parallel**: $R_{\text{sys}} = 1 - \prod(1-R_i)$, redundancy; only one component needs to work.
-- **Mixed**: decompose into subsystems, apply formulas step by step.
-- **k-out-of-n**: `1 - pbinom(k-1, n, 1-p)` for voting/load-sharing systems.
-- **Series MTTF**: $1/\sum\lambda_i$; **Parallel MTTF**: $(1/\lambda)\sum_{i=1}^{n}(1/i)$.
-- **Common Cause Failure**: redundancy requires *diversity* to be effective; the $\beta_{\text{CCF}}$ factor quantifies the fraction of failures caused by shared events, and adding more identical, coupled components does not protect against CCF.
-- **FTA duality**: series RBD ↔ OR gate; parallel RBD ↔ AND gate.
-
+- An **RBD** shows what a system needs to work. It is a diagram of logic, not of hardware, and every block's reliability needs a stated time.
+- **Series**: $R_{\text{sys}} = \prod R_i$. A series system is less reliable than its weakest part, and improving the weakest part pays most.
+- **Parallel** (active redundancy): $R_{\text{sys}} = 1 - \prod(1 - R_i)$, with diminishing returns for each added part.
+- **Mixed** systems: replace series and parallel groups with single blocks, from the inside out.
+- **k-out-of-n**: `1 - pbinom(k - 1, n, p)`; series ($k = n$) and parallel ($k = 1$) are its extremes.
+- **Series MTTF**: $1/\sum\lambda_i$. **Parallel MTTF** of $n$ identical parts without repair: $(1/\lambda)\sum_{i=1}^{n} 1/i$. A standby spare gives more, if its switch works.
+- **Common cause failure**: redundancy assumes independent failures; with a beta factor $\beta$, reliability can never exceed $e^{-\beta\lambda t}$. Diversity and separation, not more identical parts, are the remedy.
+- **Fault trees** describe the same logic from the failure side: series ↔ OR gate, parallel ↔ AND gate.
+- The main use of an RBD is to find where a system's unreliability comes from and compare improvements.

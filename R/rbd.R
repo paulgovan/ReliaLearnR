@@ -6,7 +6,9 @@
 #'
 #' @details
 #' \strong{Covers:} series, parallel, mixed, and k-out-of-n systems, system
-#' MTTF, an introduction to Fault Tree Analysis, and a worked case study.
+#' MTTF, common cause failure, an introduction to fault tree analysis, and a
+#' case study that combines them, all following a factory's cooling-water
+#' system.
 #'
 #' \strong{Assumes:} basic R and the component reliability concepts from
 #' \code{\link{ram}()}.

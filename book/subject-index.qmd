@@ -23,6 +23,8 @@ Each term links to the chapters and sections where it is discussed.
 ## B {.unnumbered .unlisted}
 
 - **bathtub curve**: @sec-ram-weibull
+- **beta-factor model**: @sec-rbd-ccf
+- **binomial distribution**: @sec-rbd-koon
 - **Bn life**: @sec-ram-bn-life
 
 ## C {.unnumbered .unlisted}
@@ -36,6 +38,8 @@ Each term links to the chapters and sections where it is discussed.
 - **Claude Code**: @sec-mcp-code
 - **Claude Desktop**: @sec-mcp-desktop
 - **code chunk**: @sec-quarto-basic
+- **common cause failure (CCF)**: @sec-rbd-ccf
+    - diversity: @sec-rbd-ccf
 - **competing failure modes**: @sec-lda-competing-modes, @sec-reliaplotr-lda
 - **contour plot**: @sec-lda-contours, @sec-reliaplotr-lda, @sec-reliashiny-lda
 - **Crow-AMSAA model**: @sec-rt-crow-amsaa, @sec-reliaplotr-rga, @sec-reliashiny-rga, @sec-quarto-packages
@@ -58,6 +62,10 @@ Each term links to the chapters and sections where it is discussed.
 - **failure rate**: @sec-ram-failure-rate
     - hazard rate: @sec-ram-weibull
 - **failure-free period**: @sec-lda-other-models
+- **fault tree analysis (FTA)**: @sec-rbd-fta
+    - AND gate: @sec-rbd-fta
+    - OR gate: @sec-rbd-fta
+    - top event: @sec-rbd-fta
 
 ## G {.unnumbered .unlisted}
 
@@ -67,9 +75,15 @@ Each term links to the chapters and sections where it is discussed.
 
 ## I {.unnumbered .unlisted}
 
+- **independent failures**: @sec-rbd-what
 - **Infant mortality**: @sec-lda-distributions
 - **inline R code**: @sec-quarto-basic
 - **interactive plot**: @sec-reliaplotr
+
+## K {.unnumbered .unlisted}
+
+- **k-out-of-n system**: @sec-rbd-koon
+    - voting: @sec-rbd-koon
 
 ## L {.unnumbered .unlisted}
 
@@ -87,9 +101,11 @@ Each term links to the chapters and sections where it is discussed.
     - tools: @sec-mcp-analysis-tools
 - `mcptools`: @sec-mcp-install
 - **Mean Cumulative Function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
+- **mixed system**: @sec-rbd-mixed
 - `MLEw2p()`: @sec-lda-weibullr
 - **MTBF**: @sec-ram-mttf-mtbf
 - **MTTF**: @sec-ram-mttf-mtbf
+    - of a system: @sec-rbd-mttf
 - **MTTR**: @sec-ram-mttr
 - **multi-plot**: @sec-lda-multiplots
 
@@ -100,7 +116,7 @@ Each term links to the chapters and sections where it is discussed.
 
 ## P {.unnumbered .unlisted}
 
-- **parallel system**: @sec-ram-systems
+- **parallel system**: @sec-ram-systems, @sec-rbd-parallel
 - **parallelization**: @sec-alt-activation-energy
 - **parameter estimation**
     - MLE: @sec-lda-estimation, @sec-reliashiny-lda
@@ -135,8 +151,11 @@ Each term links to the chapters and sections where it is discussed.
 - **RAM**: @sec-ram
 - `rdt()`: @sec-rt-demonstration
 - **redundancy**: @sec-ram-systems
+    - active: @sec-rbd-parallel
+    - standby: @sec-rbd-mttf
 - **reliability**: @sec-ram-definitions
     - time-based: @sec-ram-reliability
+- **reliability block diagram (RBD)**: @sec-rbd
 - **reliability demonstration test**: @sec-rt-demonstration
 - **reliability function**: @sec-ram-probability, @sec-lda-distributions
 - **reliability growth**: @sec-rt, @sec-reliashiny-rga
@@ -151,7 +170,7 @@ Each term links to the chapters and sections where it is discussed.
 
 - **sample size**: @sec-lda-sample-size
 - **scale parameter**: @sec-lda-distributions
-- **series system**: @sec-ram-systems
+- **series system**: @sec-ram-systems, @sec-rbd-series
 - **shape parameter**: @sec-lda-distributions
 - **Shiny**: @sec-reliaplotr-embed, @sec-reliashiny
 - **stress exponent**: @sec-alt-power
