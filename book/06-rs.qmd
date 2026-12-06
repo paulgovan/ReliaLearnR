@@ -219,9 +219,12 @@ plot(fit,
      main = "Crow-AMSAA Model: Industrial Pump Fleet",
      xlab = "Operating Hours",
      ylab = "Cumulative Failures")
+
+beta_hat <- fit$params$beta
+beta_se  <- fit$params_se$beta_se
 ```
 
-The concave curve and $\hat{\beta} < 1$ indicate the pump fleet's failure rate is decreasing, a favorable operating regime.
+Here $\hat{\beta}$ = `r sprintf("%.2f", beta_hat)`, with a standard error of `r sprintf("%.2f", beta_se)`. The approximate 95% interval, $\hat{\beta} \pm 1.96\,\text{SE}$, runs from `r sprintf("%.2f", beta_hat - 1.96 * beta_se)` to `r sprintf("%.2f", beta_hat + 1.96 * beta_se)` and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet's failure rate is roughly constant, so an HPP describes it about as well as the Power Law. Detecting a modest improvement or deterioration would take more failures or a longer observation period.
 
 ::: {.callout-note}
 ## Try It
