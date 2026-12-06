@@ -57,7 +57,7 @@ the resources at <https://education.rstudio.com/learn/beginner/>.
 | If you want to… | Go to |
 |----|----|
 | **Learn** reliability analysis step by step | The [interactive tutorials](#tutorials) below |
-| **Compute** a RAM metric such as availability or MTBF | The [helper functions article](https://paulgovan.github.io/ReliaLearnR/articles/helpers.html) |
+| **Compute** RAM metrics such as availability or MTBF from your own data | [How to compute RAM metrics from operating logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.html) |
 | **Look up** a function and its arguments | The [function reference](https://paulgovan.github.io/ReliaLearnR/reference/) |
 | **Understand** the theory behind the methods | The [companion book](https://paulgovan.github.io/ReliaLearnR/book/) |
 
@@ -100,7 +100,10 @@ which can be used independently of the tutorials:
 
 See the [function
 reference](https://paulgovan.github.io/ReliaLearnR/reference/) for
-arguments and return values.
+arguments and return values, and [How to compute RAM metrics from
+operating
+logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.html) for
+a worked example on a fleet’s outage log.
 
 ## Companion Book
 

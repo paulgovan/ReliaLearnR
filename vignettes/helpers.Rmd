@@ -1,8 +1,8 @@
 ---
-title: "Helper Functions"
+title: "How to Compute RAM Metrics from Operating Logs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Helper Functions}
+  %\VignetteIndexEntry{How to Compute RAM Metrics from Operating Logs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,75 +14,161 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup, include=FALSE}
+This guide shows how to turn an outage log into reliability, availability, and maintainability (RAM) metrics: time-based reliability, availability, MTTR, MTBF, and failure rate, for a whole fleet and for each asset.
+
+**You need:**
+
+- ReliaLearnR installed, and the log and in-service data in R or in CSV files.
+- An **outage log** with one row per outage: the asset, the type of outage (`failure` or `maintenance`), and its start and end times.
+- The **in-service period** of each asset: when you started and stopped counting its time.
+
+For what the metrics mean and when to use each, see the [RAM chapter](https://paulgovan.github.io/ReliaLearnR/book/01-ram.html) of the companion book.
+
+```{r setup}
 library(ReliaLearnR)
 ```
 
-The `ReliaLearnR` package includes several helper functions to calculate common reliability metrics. These functions include:
+## 1. Read the outage log
 
-- `rel(outageTime, totalTime)`: Calculates reliability given the outage time and total time.
-- `avail(unavailTime, totalTime)`: Calculates availability given the unavailable time and total time.
-- `mttf(failures, totalTime)`: Estimates the Mean Time To Failure.
-- `mtbf(failures, totalTime)`: Estimates the Mean Time Between Failures.
-- `fr(failures, totalTime)`: Estimates the failure rate.
+Read the log with `read.csv()`. The example below reads it from text so that it runs as is; for your own data, pass the file name instead, as in `read.csv("outages.csv")`.
 
-This vignette provides examples of how to use these functions.
-
-## Examples
-
-To calculate the reliability of an item that ran for 3 years total and was failed for 5 of those days:
-
-```{r echo=TRUE, results='asis'}
-result <- rel(5, 3 * 365)
-cat(result)
+```{r}
+outages <- read.csv(text = "
+asset,type,start,end
+P-101,failure,2025-02-03 08:00,2025-02-04 14:00
+P-101,maintenance,2025-06-10 07:00,2025-06-10 19:00
+P-101,failure,2025-09-21 22:00,2025-09-23 10:00
+P-102,maintenance,2025-03-15 07:00,2025-03-15 15:00
+P-102,failure,2025-05-02 13:00,2025-05-03 01:00
+P-102,failure,2025-08-11 06:00,2025-08-12 06:00
+P-102,failure,2025-11-30 18:00,2025-12-01 12:00
+P-103,maintenance,2025-04-22 07:00,2025-04-22 17:00
+P-103,maintenance,2025-10-14 07:00,2025-10-14 17:00
+P-104,failure,2025-10-05 09:00,2025-10-05 21:00
+")
 ```
 
-To calculate the availability of an item that ran 3 years total, was failed for 5 days, and had scheduled maintenance for 14 days:
+## 2. Compute each outage's duration
 
-```{r echo=TRUE, results='asis'}
-result <- avail(5 + 14, 3 * 365)
-cat(result)
+Convert the times with `as.POSIXct()` and take the difference in hours. Parse the times in UTC, so that a daylight-saving change does not add or remove an hour from an outage.
+
+```{r}
+outages$start <- as.POSIXct(outages$start, tz = "UTC")
+outages$end   <- as.POSIXct(outages$end,   tz = "UTC")
+outages$hours <- as.numeric(difftime(outages$end, outages$start, units = "hours"))
+outages[, c("asset", "type", "hours")]
 ```
 
-The MTTR can be estimated with the base function `mean`. The MTTR for 5 failures with repair times in days of 5, 10, 15, 8, and 12:
+Check that no duration is negative or missing before you go on: the helper functions stop with an error if they are.
 
-```{r echo=TRUE, results='asis'}
-result <- mean(c(5, 10, 15, 8, 12))
-cat(result)
+```{r}
+stopifnot(!anyNA(outages$hours), all(outages$hours >= 0))
 ```
 
-To estimate the MTTF for an item that failed 5 times over a 3-year period:
+## 3. Compute each asset's in-service hours
 
-```{r echo=TRUE, results='asis'}
-result <- mttf(5, 3 * 365)
-cat(result)
+List when each asset entered and left the period you are measuring. Here, P-104 was installed on 1 July, so it has about half a year of service.
+
+```{r}
+service <- read.csv(text = "
+asset,from,to
+P-101,2025-01-01,2026-01-01
+P-102,2025-01-01,2026-01-01
+P-103,2025-01-01,2026-01-01
+P-104,2025-07-01,2026-01-01
+")
+service$total_hours <- as.numeric(difftime(
+  as.POSIXct(service$to, tz = "UTC"),
+  as.POSIXct(service$from, tz = "UTC"),
+  units = "hours"
+))
+service
 ```
 
-To estimate the MTBF for an item that failed 5 times over a total time of 45,000 hours:
+## 4. Summarize the log by asset
 
-```{r echo=TRUE, results='asis'}
-result <- mtbf(5, 45000)
-cat(result)
+Add up the failures, forced outage hours, and maintenance hours of each asset. Building the table from `service$asset`, rather than from the log, keeps assets that had no outages.
+
+```{r}
+is_failure <- outages$type == "failure"
+is_maint   <- outages$type == "maintenance"
+
+sum_by_asset <- function(x) {
+  totals <- tapply(x, factor(outages$asset, levels = service$asset), sum)
+  as.numeric(ifelse(is.na(totals), 0, totals))
+}
+
+assets <- data.frame(
+  asset         = service$asset,
+  total_hours   = service$total_hours,
+  failures      = sum_by_asset(is_failure),
+  outage_hours  = sum_by_asset(outages$hours * is_failure),
+  maint_hours   = sum_by_asset(outages$hours * is_maint)
+)
+assets$up_hours <- assets$total_hours - assets$outage_hours - assets$maint_hours
+assets
 ```
 
-To estimate the failure rate for 100 items that ran for 5000 hours and had 75 failures:
+`up_hours` is the time each asset was running. Use it, not the calendar time, for MTBF and the failure rate.
 
-```{r echo=TRUE, results='asis'}
-result <- fr(75, 100 * 5000)
-cat(result)
+## 5. Compute the fleet metrics
+
+Pass whole columns to the helper functions. Each helper **adds up** its vector inputs before dividing, so the result is one figure for the whole fleet, weighted by each asset's time.
+
+```{r}
+fleet <- c(
+  reliability  = rel(assets$outage_hours, assets$total_hours),
+  availability = avail(assets$outage_hours + assets$maint_hours, assets$total_hours),
+  MTTR_hours   = mean(outages$hours[is_failure]),
+  MTBF_hours   = mtbf(assets$failures, assets$up_hours),
+  failure_rate = fr(assets$failures, assets$up_hours)
+)
+noquote(sapply(fleet, format, digits = 4))
 ```
 
-The Exponential failure probability can be estimated with the base function `pexp`. To estimate the probability of survival at time 5 for an item with a failure rate of 0.1:
+The failure rate is in failures per running hour, the unit of `up_hours`.
 
-```{r echo=TRUE, results='asis'}
-result <- 1 - pexp(5, 0.1)
-cat(result)
+MTTR has no helper: it is the mean duration of the failure outages, from `mean()`.
+
+To compare designs or suppliers, you may also want the inherent availability, $\text{MTBF} / (\text{MTBF} + \text{MTTR})$. It counts only failures and repairs, and leaves out planned maintenance:
+
+```{r}
+fleet[["MTBF_hours"]] / (fleet[["MTBF_hours"]] + fleet[["MTTR_hours"]])
 ```
 
-The $B_n$ life for the Exponential distribution can be estimated with the base function `qexp`. To estimate the B10 life for an item with a failure rate of 0.1:
+## 6. Compute the metrics for each asset
 
-```{r echo=TRUE, results='asis'}
-result <- qexp(0.1, 0.1)
-cat(result)
+To get one figure per asset instead, call the helper once per row with `mapply()`:
+
+```{r}
+assets$reliability  <- mapply(rel, assets$outage_hours, assets$total_hours)
+assets$availability <- mapply(avail, assets$outage_hours + assets$maint_hours,
+                              assets$total_hours)
+assets$MTBF_hours   <- suppressWarnings(mapply(mtbf, assets$failures, assets$up_hours))
+assets[, c("asset", "failures", "reliability", "availability", "MTBF_hours")]
 ```
 
+P-103 had no failures, so `mtbf()` warns and returns `Inf`. That is correct, but it is not an estimate: with no failures, you know only that its MTBF is probably longer than its `up_hours`. Report such assets separately, or use the fleet MTBF if the assets are alike.
+
+## 7. Optional: turn the failure rate into probabilities
+
+If the failure rate is roughly constant, the exponential distribution turns it into the probability that a pump runs a given time without failing, and into its B10 life, the time by which 10% of pumps are expected to have failed:
+
+```{r}
+lambda <- fleet[["failure_rate"]]
+
+exp(-lambda * 720)   # probability of running 720 hours (30 days) without failure
+qexp(0.10, lambda)   # B10 life, in hours
+```
+
+Check that assumption before you rely on these numbers: if failures depend on age, fit a Weibull model to the times between failures instead, as described in the [Life Data Analysis chapter](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html).
+
+## Result
+
+For this log, the fleet was in forced outage `r round(100 * (1 - fleet[["reliability"]]), 2)`% of the time and unavailable `r round(100 * (1 - fleet[["availability"]]), 2)`% of the time, failed on average every `r format(round(fleet[["MTBF_hours"]]), big.mark = ",")` running hours, and took `r round(fleet[["MTTR_hours"]], 1)` hours to repair.
+
+## See also
+
+- Reference: [`rel()`](https://paulgovan.github.io/ReliaLearnR/reference/rel.html), [`avail()`](https://paulgovan.github.io/ReliaLearnR/reference/avail.html), [`mtbf()`](https://paulgovan.github.io/ReliaLearnR/reference/mtbf.html), [`mttf()`](https://paulgovan.github.io/ReliaLearnR/reference/mttf.html), [`fr()`](https://paulgovan.github.io/ReliaLearnR/reference/fr.html).
+- To learn these calculations step by step, run the RAM tutorial with `ram()`.
+- For the theory, see the [RAM chapter](https://paulgovan.github.io/ReliaLearnR/book/01-ram.html) of the companion book.

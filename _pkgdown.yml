@@ -32,6 +32,15 @@ reference:
   contents:
   - ReliaLearnR-package
 
+articles:
+- title: How-to guides
+  desc: Steps for specific tasks. For the theory, see the companion book.
+  contents:
+  - helpers
+- title: About
+  contents:
+  - articles/about
+
 tutorials:
 - name: ram
   title: Reliability, Availability, and Maintainability (RAM)
