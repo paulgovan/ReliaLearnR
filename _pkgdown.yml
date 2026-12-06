@@ -7,10 +7,31 @@ development:
   mode: auto
 
 navbar:
-  right:
-    - text: "Companion Book"
-      href: https://paulgovan.github.io/ReliaLearnR/book/
+  structure:
+    left: [tutorials, howto, reference, explanation, news]
+    right: [search, about, github, lightswitch]
+  components:
+    howto:
+      text: How-to guides
+      menu:
+      - text: Compute RAM metrics from operating logs
+        href: articles/helpers.html
+      - text: Fit a Weibull model to failures and suspensions
+        href: articles/weibull-suspensions.html
+      - text: Analyze interval (inspection) data
+        href: articles/interval-data.html
+      - text: -------
+      - text: All how-to guides
+        href: articles/index.html
+    explanation:
+      text: Explanation (book)
       icon: fa-book
+      aria-label: Companion book
+      href: https://paulgovan.github.io/ReliaLearnR/book/
+    about:
+      text: About
+      href: articles/about.html
+
 reference:
 - title: Tutorial launchers
   desc: Start an interactive tutorial. They are listed in the recommended order.
@@ -51,12 +72,12 @@ tutorials:
   title: Reliability Block Diagrams
   url: https://govan.shinyapps.io/ReliabilityBlocks/
 - name: lda
-  title: An Introduction to Life Data Analysis
+  title: Life Data Analysis
   url: https://paulgovan.shinyapps.io/LifeDataAnalysis/
 - name: rt
-  title: An Introduction to Reliability Testing
+  title: Reliability Testing
   url: https://paulgovan.shinyapps.io/ReliabilityTesting/
 - name: rs
-  title: An Introduction to Repairable Systems Analysis
+  title: Repairable Systems Analysis
   url: https://govan.shinyapps.io/RepairableSystems/
 
