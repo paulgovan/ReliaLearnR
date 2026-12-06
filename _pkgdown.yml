@@ -38,6 +38,7 @@ articles:
   contents:
   - helpers
   - articles/weibull-suspensions
+  - articles/interval-data
 - title: About
   contents:
   - articles/about
