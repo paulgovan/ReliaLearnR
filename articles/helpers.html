@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Helper Functions • ReliaLearnR</title>
+<title>How to Compute RAM Metrics from Operating Logs • ReliaLearnR</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Helper Functions">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="How to Compute RAM Metrics from Operating Logs">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -34,13 +34,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/about.html">About ReliaLearnR</a></li>
-    <li><a class="dropdown-item" href="../articles/helpers.html">Helper Functions</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
@@ -67,7 +61,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Helper Functions</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>How to Compute RAM Metrics from Operating Logs</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/paulgovan/ReliaLearnR/blob/master/vignettes/helpers.Rmd" class="external-link"><code>vignettes/helpers.Rmd</code></a></small>
@@ -76,85 +70,230 @@
 
     
     
-<p>The <code>ReliaLearnR</code> package includes several helper
-functions to calculate common reliability metrics. These functions
-include:</p>
+<p>This guide shows how to turn an outage log into reliability,
+availability, and maintainability (RAM) metrics: time-based reliability,
+availability, MTTR, MTBF, and failure rate, for a whole fleet and for
+each asset.</p>
+<p><strong>You need:</strong></p>
 <ul>
-<li>
-<code>rel(outageTime, totalTime)</code>: Calculates reliability
-given the outage time and total time.</li>
-<li>
-<code>avail(unavailTime, totalTime)</code>: Calculates availability
-given the unavailable time and total time.</li>
-<li>
-<code>mttf(failures, totalTime)</code>: Estimates the Mean Time To
-Failure.</li>
-<li>
-<code>mtbf(failures, totalTime)</code>: Estimates the Mean Time
-Between Failures.</li>
-<li>
-<code>fr(failures, totalTime)</code>: Estimates the failure
-rate.</li>
+<li>ReliaLearnR installed, and the log and in-service data in R or in
+CSV files.</li>
+<li>An <strong>outage log</strong> with one row per outage: the asset,
+the type of outage (<code>failure</code> or <code>maintenance</code>),
+and its start and end times.</li>
+<li>The <strong>in-service period</strong> of each asset: when you
+started and stopped counting its time.</li>
 </ul>
-<p>This vignette provides examples of how to use these functions.</p>
-<div class="section level2">
-<h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
-</h2>
-<p>To calculate the reliability of an item that ran for 3 years total
-and was failed for 5 of those days:</p>
+<p>For what the metrics mean and when to use each, see the <a href="https://paulgovan.github.io/ReliaLearnR/book/01-ram.html">RAM
+chapter</a> of the companion book.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rel.html">rel</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span> <span class="op">*</span> <span class="fl">365</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>0.9954338</p>
-<p>To calculate the availability of an item that ran 3 years total, was
-failed for 5 days, and had scheduled maintenance for 14 days:</p>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://paulgovan.github.io/ReliaLearnR/">ReliaLearnR</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Attaching package: 'ReliaLearnR'</span></span>
+<span><span class="co">#&gt; The following object is masked from 'package:stats':</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;     rt</span></span></code></pre></div>
+<div class="section level2">
+<h2 id="read-the-outage-log">1. Read the outage log<a class="anchor" aria-label="anchor" href="#read-the-outage-log"></a>
+</h2>
+<p>Read the log with <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>. The example below reads it
+from text so that it runs as is; for your own data, pass the file name
+instead, as in <code>read.csv("outages.csv")</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/avail.html">avail</a></span><span class="op">(</span><span class="fl">5</span> <span class="op">+</span> <span class="fl">14</span>, <span class="fl">3</span> <span class="op">*</span> <span class="fl">365</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>0.9826484</p>
-<p>The MTTR can be estimated with the base function <code>mean</code>.
-The MTTR for 5 failures with repair times in days of 5, 10, 15, 8, and
-12:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">8</span>, <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>10</p>
-<p>To estimate the MTTF for an item that failed 5 times over a 3-year
-period:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mttf.html">mttf</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span> <span class="op">*</span> <span class="fl">365</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>219</p>
-<p>To estimate the MTBF for an item that failed 5 times over a total
-time of 45,000 hours:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mtbf.html">mtbf</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">45000</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>9000</p>
-<p>To estimate the failure rate for 100 items that ran for 5000 hours
-and had 75 failures:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr.html">fr</a></span><span class="op">(</span><span class="fl">75</span>, <span class="fl">100</span> <span class="op">*</span> <span class="fl">5000</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>0.00015</p>
-<p>The Exponential failure probability can be estimated with the base
-function <code>pexp</code>. To estimate the probability of survival at
-time 5 for an item with a failure rate of 0.1:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">pexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">0.1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>0.6065307</p>
-<p>The
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>n</mi></msub><annotation encoding="application/x-tex">B_n</annotation></semantics></math>
-life for the Exponential distribution can be estimated with the base
-function <code>qexp</code>. To estimate the B10 life for an item with a
-failure rate of 0.1:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">qexp</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p>1.053605</p>
+<code class="sourceCode R"><span><span class="va">outages</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span>text <span class="op">=</span> <span class="st">"</span></span>
+<span><span class="st">asset,type,start,end</span></span>
+<span><span class="st">P-101,failure,2025-02-03 08:00,2025-02-04 14:00</span></span>
+<span><span class="st">P-101,maintenance,2025-06-10 07:00,2025-06-10 19:00</span></span>
+<span><span class="st">P-101,failure,2025-09-21 22:00,2025-09-23 10:00</span></span>
+<span><span class="st">P-102,maintenance,2025-03-15 07:00,2025-03-15 15:00</span></span>
+<span><span class="st">P-102,failure,2025-05-02 13:00,2025-05-03 01:00</span></span>
+<span><span class="st">P-102,failure,2025-08-11 06:00,2025-08-12 06:00</span></span>
+<span><span class="st">P-102,failure,2025-11-30 18:00,2025-12-01 12:00</span></span>
+<span><span class="st">P-103,maintenance,2025-04-22 07:00,2025-04-22 17:00</span></span>
+<span><span class="st">P-103,maintenance,2025-10-14 07:00,2025-10-14 17:00</span></span>
+<span><span class="st">P-104,failure,2025-10-05 09:00,2025-10-05 21:00</span></span>
+<span><span class="st">"</span><span class="op">)</span></span></code></pre></div>
 </div>
-  </main>
+<div class="section level2">
+<h2 id="compute-each-outages-duration">2. Compute each outage’s duration<a class="anchor" aria-label="anchor" href="#compute-each-outages-duration"></a>
+</h2>
+<p>Convert the times with <code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct()</a></code> and take the
+difference in hours. Parse the times in UTC, so that a daylight-saving
+change does not add or remove an hour from an outage.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">outages</span><span class="op">$</span><span class="va">start</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">start</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span></span>
+<span><span class="va">outages</span><span class="op">$</span><span class="va">end</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">end</span>,   tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span></span>
+<span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">end</span>, <span class="va">outages</span><span class="op">$</span><span class="va">start</span>, units <span class="op">=</span> <span class="st">"hours"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">outages</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"asset"</span>, <span class="st">"type"</span>, <span class="st">"hours"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;    asset        type hours</span></span>
+<span><span class="co">#&gt; 1  P-101     failure    30</span></span>
+<span><span class="co">#&gt; 2  P-101 maintenance    12</span></span>
+<span><span class="co">#&gt; 3  P-101     failure    36</span></span>
+<span><span class="co">#&gt; 4  P-102 maintenance     8</span></span>
+<span><span class="co">#&gt; 5  P-102     failure    12</span></span>
+<span><span class="co">#&gt; 6  P-102     failure    24</span></span>
+<span><span class="co">#&gt; 7  P-102     failure    18</span></span>
+<span><span class="co">#&gt; 8  P-103 maintenance    10</span></span>
+<span><span class="co">#&gt; 9  P-103 maintenance    10</span></span>
+<span><span class="co">#&gt; 10 P-104     failure    12</span></span></code></pre></div>
+<p>Check that no duration is negative or missing before you go on: the
+helper functions stop with an error if they are.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">anyNA</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span> <span class="op">&gt;=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="compute-each-assets-in-service-hours">3. Compute each asset’s in-service hours<a class="anchor" aria-label="anchor" href="#compute-each-assets-in-service-hours"></a>
+</h2>
+<p>List when each asset entered and left the period you are measuring.
+Here, P-104 was installed on 1 July, so it has about half a year of
+service.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">service</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span>text <span class="op">=</span> <span class="st">"</span></span>
+<span><span class="st">asset,from,to</span></span>
+<span><span class="st">P-101,2025-01-01,2026-01-01</span></span>
+<span><span class="st">P-102,2025-01-01,2026-01-01</span></span>
+<span><span class="st">P-103,2025-01-01,2026-01-01</span></span>
+<span><span class="st">P-104,2025-07-01,2026-01-01</span></span>
+<span><span class="st">"</span><span class="op">)</span></span>
+<span><span class="va">service</span><span class="op">$</span><span class="va">total_hours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">service</span><span class="op">$</span><span class="va">to</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">service</span><span class="op">$</span><span class="va">from</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span>,</span>
+<span>  units <span class="op">=</span> <span class="st">"hours"</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">service</span></span>
+<span><span class="co">#&gt;   asset       from         to total_hours</span></span>
+<span><span class="co">#&gt; 1 P-101 2025-01-01 2026-01-01        8760</span></span>
+<span><span class="co">#&gt; 2 P-102 2025-01-01 2026-01-01        8760</span></span>
+<span><span class="co">#&gt; 3 P-103 2025-01-01 2026-01-01        8760</span></span>
+<span><span class="co">#&gt; 4 P-104 2025-07-01 2026-01-01        4416</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="summarize-the-log-by-asset">4. Summarize the log by asset<a class="anchor" aria-label="anchor" href="#summarize-the-log-by-asset"></a>
+</h2>
+<p>Add up the failures, forced outage hours, and maintenance hours of
+each asset. Building the table from <code>service$asset</code>, rather
+than from the log, keeps assets that had no outages.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">is_failure</span> <span class="op">&lt;-</span> <span class="va">outages</span><span class="op">$</span><span class="va">type</span> <span class="op">==</span> <span class="st">"failure"</span></span>
+<span><span class="va">is_maint</span>   <span class="op">&lt;-</span> <span class="va">outages</span><span class="op">$</span><span class="va">type</span> <span class="op">==</span> <span class="st">"maintenance"</span></span>
+<span></span>
+<span><span class="va">sum_by_asset</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">totals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">asset</span>, levels <span class="op">=</span> <span class="va">service</span><span class="op">$</span><span class="va">asset</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">totals</span><span class="op">)</span>, <span class="fl">0</span>, <span class="va">totals</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">assets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  asset         <span class="op">=</span> <span class="va">service</span><span class="op">$</span><span class="va">asset</span>,</span>
+<span>  total_hours   <span class="op">=</span> <span class="va">service</span><span class="op">$</span><span class="va">total_hours</span>,</span>
+<span>  failures      <span class="op">=</span> <span class="fu">sum_by_asset</span><span class="op">(</span><span class="va">is_failure</span><span class="op">)</span>,</span>
+<span>  outage_hours  <span class="op">=</span> <span class="fu">sum_by_asset</span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span> <span class="op">*</span> <span class="va">is_failure</span><span class="op">)</span>,</span>
+<span>  maint_hours   <span class="op">=</span> <span class="fu">sum_by_asset</span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span> <span class="op">*</span> <span class="va">is_maint</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">assets</span><span class="op">$</span><span class="va">up_hours</span> <span class="op">&lt;-</span> <span class="va">assets</span><span class="op">$</span><span class="va">total_hours</span> <span class="op">-</span> <span class="va">assets</span><span class="op">$</span><span class="va">outage_hours</span> <span class="op">-</span> <span class="va">assets</span><span class="op">$</span><span class="va">maint_hours</span></span>
+<span><span class="va">assets</span></span>
+<span><span class="co">#&gt;   asset total_hours failures outage_hours maint_hours up_hours</span></span>
+<span><span class="co">#&gt; 1 P-101        8760        2           66          12     8682</span></span>
+<span><span class="co">#&gt; 2 P-102        8760        3           54           8     8698</span></span>
+<span><span class="co">#&gt; 3 P-103        8760        0            0          20     8740</span></span>
+<span><span class="co">#&gt; 4 P-104        4416        1           12           0     4404</span></span></code></pre></div>
+<p><code>up_hours</code> is the time each asset was running. Use it, not
+the calendar time, for MTBF and the failure rate.</p>
+</div>
+<div class="section level2">
+<h2 id="compute-the-fleet-metrics">5. Compute the fleet metrics<a class="anchor" aria-label="anchor" href="#compute-the-fleet-metrics"></a>
+</h2>
+<p>Pass whole columns to the helper functions. Each helper <strong>adds
+up</strong> its vector inputs before dividing, so the result is one
+figure for the whole fleet, weighted by each asset’s time.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fleet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  reliability  <span class="op">=</span> <span class="fu"><a href="../reference/rel.html">rel</a></span><span class="op">(</span><span class="va">assets</span><span class="op">$</span><span class="va">outage_hours</span>, <span class="va">assets</span><span class="op">$</span><span class="va">total_hours</span><span class="op">)</span>,</span>
+<span>  availability <span class="op">=</span> <span class="fu"><a href="../reference/avail.html">avail</a></span><span class="op">(</span><span class="va">assets</span><span class="op">$</span><span class="va">outage_hours</span> <span class="op">+</span> <span class="va">assets</span><span class="op">$</span><span class="va">maint_hours</span>, <span class="va">assets</span><span class="op">$</span><span class="va">total_hours</span><span class="op">)</span>,</span>
+<span>  MTTR_hours   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">outages</span><span class="op">$</span><span class="va">hours</span><span class="op">[</span><span class="va">is_failure</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  MTBF_hours   <span class="op">=</span> <span class="fu"><a href="../reference/mtbf.html">mtbf</a></span><span class="op">(</span><span class="va">assets</span><span class="op">$</span><span class="va">failures</span>, <span class="va">assets</span><span class="op">$</span><span class="va">up_hours</span><span class="op">)</span>,</span>
+<span>  failure_rate <span class="op">=</span> <span class="fu"><a href="../reference/fr.html">fr</a></span><span class="op">(</span><span class="va">assets</span><span class="op">$</span><span class="va">failures</span>, <span class="va">assets</span><span class="op">$</span><span class="va">up_hours</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/noquote.html" class="external-link">noquote</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">fleet</span>, <span class="va">format</span>, digits <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  reliability availability   MTTR_hours   MTBF_hours failure_rate </span></span>
+<span><span class="co">#&gt;       0.9957       0.9944           22         5087    0.0001966</span></span></code></pre></div>
+<p>The failure rate is in failures per running hour, the unit of
+<code>up_hours</code>.</p>
+<p>MTTR has no helper: it is the mean duration of the failure outages,
+from <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>.</p>
+<p>To compare designs or suppliers, you may also want the inherent
+availability,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">MTBF</mtext><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">MTBF</mtext><mo>+</mo><mtext mathvariant="normal">MTTR</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{MTBF} / (\text{MTBF} + \text{MTTR})</annotation></semantics></math>.
+It counts only failures and repairs, and leaves out planned
+maintenance:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fleet</span><span class="op">[[</span><span class="st">"MTBF_hours"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="op">(</span><span class="va">fleet</span><span class="op">[[</span><span class="st">"MTBF_hours"</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="va">fleet</span><span class="op">[[</span><span class="st">"MTTR_hours"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.9956942</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="compute-the-metrics-for-each-asset">6. Compute the metrics for each asset<a class="anchor" aria-label="anchor" href="#compute-the-metrics-for-each-asset"></a>
+</h2>
+<p>To get one figure per asset instead, call the helper once per row
+with <code><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply()</a></code>:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">assets</span><span class="op">$</span><span class="va">reliability</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="va">rel</span>, <span class="va">assets</span><span class="op">$</span><span class="va">outage_hours</span>, <span class="va">assets</span><span class="op">$</span><span class="va">total_hours</span><span class="op">)</span></span>
+<span><span class="va">assets</span><span class="op">$</span><span class="va">availability</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="va">avail</span>, <span class="va">assets</span><span class="op">$</span><span class="va">outage_hours</span> <span class="op">+</span> <span class="va">assets</span><span class="op">$</span><span class="va">maint_hours</span>,</span>
+<span>                              <span class="va">assets</span><span class="op">$</span><span class="va">total_hours</span><span class="op">)</span></span>
+<span><span class="va">assets</span><span class="op">$</span><span class="va">MTBF_hours</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="va">mtbf</span>, <span class="va">assets</span><span class="op">$</span><span class="va">failures</span>, <span class="va">assets</span><span class="op">$</span><span class="va">up_hours</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">assets</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"asset"</span>, <span class="st">"failures"</span>, <span class="st">"reliability"</span>, <span class="st">"availability"</span>, <span class="st">"MTBF_hours"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   asset failures reliability availability MTBF_hours</span></span>
+<span><span class="co">#&gt; 1 P-101        2   0.9924658    0.9910959   4341.000</span></span>
+<span><span class="co">#&gt; 2 P-102        3   0.9938356    0.9929224   2899.333</span></span>
+<span><span class="co">#&gt; 3 P-103        0   1.0000000    0.9977169        Inf</span></span>
+<span><span class="co">#&gt; 4 P-104        1   0.9972826    0.9972826   4404.000</span></span></code></pre></div>
+<p>P-103 had no failures, so <code><a href="../reference/mtbf.html">mtbf()</a></code> warns and returns
+<code>Inf</code>. That is correct, but it is not an estimate: with no
+failures, you know only that its MTBF is probably longer than its
+<code>up_hours</code>. Report such assets separately, or use the fleet
+MTBF if the assets are alike.</p>
+</div>
+<div class="section level2">
+<h2 id="optional-turn-the-failure-rate-into-probabilities">7. Optional: turn the failure rate into probabilities<a class="anchor" aria-label="anchor" href="#optional-turn-the-failure-rate-into-probabilities"></a>
+</h2>
+<p>If the failure rate is roughly constant, the exponential distribution
+turns it into the probability that a pump runs a given time without
+failing, and into its B10 life, the time by which 10% of pumps are
+expected to have failed:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lambda</span> <span class="op">&lt;-</span> <span class="va">fleet</span><span class="op">[[</span><span class="st">"failure_rate"</span><span class="op">]</span><span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="va">lambda</span> <span class="op">*</span> <span class="fl">720</span><span class="op">)</span>   <span class="co"># probability of running 720 hours (30 days) without failure</span></span>
+<span><span class="co">#&gt; [1] 0.8680309</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">qexp</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="va">lambda</span><span class="op">)</span>   <span class="co"># B10 life, in hours</span></span>
+<span><span class="co">#&gt; [1] 536.0041</span></span></code></pre></div>
+<p>Check that assumption before you rely on these numbers: if failures
+depend on age, fit a Weibull model to the times between failures
+instead, as described in the <a href="https://paulgovan.github.io/ReliaLearnR/book/03-lda.html">Life
+Data Analysis chapter</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="result">Result<a class="anchor" aria-label="anchor" href="#result"></a>
+</h2>
+<p>For this log, the fleet was in forced outage 0.43% of the time and
+unavailable 0.56% of the time, failed on average every 5,087 running
+hours, and took 22 hours to repair.</p>
+</div>
+<div class="section level2">
+<h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
+</h2>
+<ul>
+<li>Reference: <a href="https://paulgovan.github.io/ReliaLearnR/reference/rel.html"><code>rel()</code></a>,
+<a href="https://paulgovan.github.io/ReliaLearnR/reference/avail.html"><code>avail()</code></a>,
+<a href="https://paulgovan.github.io/ReliaLearnR/reference/mtbf.html"><code>mtbf()</code></a>,
+<a href="https://paulgovan.github.io/ReliaLearnR/reference/mttf.html"><code>mttf()</code></a>,
+<a href="https://paulgovan.github.io/ReliaLearnR/reference/fr.html"><code>fr()</code></a>.</li>
+<li>To learn these calculations step by step, run the RAM tutorial with
+<code><a href="../reference/ram.html">ram()</a></code>.</li>
+<li>For the theory, see the <a href="https://paulgovan.github.io/ReliaLearnR/book/01-ram.html">RAM
+chapter</a> of the companion book.</li>
+</ul>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
