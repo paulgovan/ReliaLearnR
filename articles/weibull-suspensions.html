@@ -49,6 +49,7 @@
 <li><a class="dropdown-item" href="../articles/helpers.html">Compute RAM metrics from operating logs</a></li>
     <li><a class="dropdown-item" href="../articles/weibull-suspensions.html">Fit a Weibull model to failures and suspensions</a></li>
     <li><a class="dropdown-item" href="../articles/interval-data.html">Analyze interval (inspection) data</a></li>
+    <li><a class="dropdown-item" href="../articles/b10-bounds.html">Compute a B10 life with confidence bounds</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">All how-to guides</a></li>
   </ul>
@@ -235,7 +236,9 @@ hours (the time by which 63.2% of pumps are expected to fail).</p>
 <span><span class="co">#&gt; [1] 0.725487</span></span></code></pre></div>
 <p>The second element of the result, <code>fit[[2]]</code>, holds the
 confidence bounds on the time to failure at a range of unreliabilities,
-including B10 (<code>unrel</code> of 0.10).</p>
+including B10 (<code>unrel</code> of 0.10). To choose the bound type and
+confidence level, or to state a one-sided bound, see <a href="b10-bounds.html">How to Compute a B10 Life with Confidence
+Bounds</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="result">Result<a class="anchor" aria-label="anchor" href="#result"></a>

@@ -167,7 +167,10 @@ pweibull(t + 20, beta, eta, lower.tail = FALSE) /
 
 The second element of the result, `fit[[2]]`, holds the confidence
 bounds on the time to failure at a range of unreliabilities, including
-B10 (`unrel` of 0.10).
+B10 (`unrel` of 0.10). To choose the bound type and confidence level, or
+to state a one-sided bound, see [How to Compute a B10 Life with
+Confidence
+Bounds](https://paulgovan.github.io/ReliaLearnR/articles/b10-bounds.md).
 
 ## Result
 
