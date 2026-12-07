@@ -5,8 +5,9 @@ account: govan
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 17308989
-bundleId: 12014977
+bundleId: 12913108
 url: https://govan.shinyapps.io/RepairableSystems/
 version: 1
 asMultiple: FALSE
 asStatic: FALSE
+ignoredFiles: rs.html|rs_files

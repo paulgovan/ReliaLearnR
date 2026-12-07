@@ -5,7 +5,7 @@ account: govan
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 17388447
-bundleId: 12015015
+bundleId: 12913054
 url: https://govan.shinyapps.io/ReliabilityBlocks/
 version: 1
 asMultiple: FALSE
