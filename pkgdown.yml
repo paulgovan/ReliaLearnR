@@ -6,9 +6,10 @@ articles:
   articles/b10-bounds: b10-bounds.html
   helpers: helpers.html
   articles/interval-data: interval-data.html
+  articles/kaplan-meier: kaplan-meier.html
   articles/koon: koon.html
   articles/weibull-suspensions: weibull-suspensions.html
-last_built: 2026-12-07T13:39Z
+last_built: 2026-12-09T19:56Z
 urls:
   reference: https://paulgovan.github.io/ReliaLearnR/reference
   article: https://paulgovan.github.io/ReliaLearnR/articles

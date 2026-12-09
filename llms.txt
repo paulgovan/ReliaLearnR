@@ -172,6 +172,8 @@ Steps for specific tasks. For the theory, see the companion book.
   File](https://paulgovan.github.io/ReliaLearnR/articles/weibull-suspensions.md):
 - [How to Analyze Interval (Inspection)
   Data](https://paulgovan.github.io/ReliaLearnR/articles/interval-data.md):
+- [How to Estimate Reliability Without Assuming a
+  Distribution](https://paulgovan.github.io/ReliaLearnR/articles/kaplan-meier.md):
 - [How to Compute a B10 Life with Confidence
   Bounds](https://paulgovan.github.io/ReliaLearnR/articles/b10-bounds.md):
 
