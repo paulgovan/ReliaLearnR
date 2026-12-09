@@ -388,7 +388,7 @@ Each region calls for a different strategy:
 
 - **Infant mortality** ($\beta < 1$): manufacturing defects, assembly errors, material flaws. Screen out weak units before they go into service, for example with *burn-in testing*.
 - **Useful life** ($\beta \approx 1$): random shocks, load spikes, operator error. Because the failure rate doesn't depend on age, replacing parts early doesn't help; *redundancy* does.
-- **Wear-out** ($\beta > 1$): fatigue, corrosion, aging. Replace parts on a schedule, *before* they reach their B5 or B10 life.
+- **Wear-out** ($\beta > 1$): fatigue, corrosion, aging. Replace parts on a schedule, *before* they reach their B5 or B10 life. When the costs of a planned replacement and of a failure are known, the best replacement age can be calculated: see [How to Find the Optimal Preventive Replacement Interval](https://paulgovan.github.io/ReliaLearnR/articles/age-replacement.html).
 
 The bathtub curve describes a population: individual units fail at random times, but the failure rate of a large fleet traces this shape. Separating the failure modes in real data is covered in @sec-lda.
 
