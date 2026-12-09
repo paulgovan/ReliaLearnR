@@ -54,7 +54,7 @@ Each term links to the chapters and sections where it is discussed.
 ## E {.unnumbered .unlisted}
 
 - `ellmer`: @sec-mcp-install
-- **exponential distribution**: @sec-ram-probability
+- **exponential distribution**: @sec-ram-probability, @sec-lda-other-models
 - **exposure**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
 
 ## F {.unnumbered .unlisted}

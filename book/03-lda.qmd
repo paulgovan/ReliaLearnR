@@ -378,6 +378,8 @@ plot(obj)
 
 With $\beta$ fixed at 2, $\hat\eta \approx 88.8$ hours. Confidence bounds are not shown for Weibayes because $\beta$ is fixed by assumption.
 
+With $\beta$ fixed at 1, the Weibayes model is the [exponential distribution]{.idx}, and $\hat\eta$ is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see [How to Fit an Exponential Model and Put Confidence Bounds on the MTBF](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html).
+
 ### The 3-Parameter Weibull
 
 The **[3-parameter Weibull]{.idx}** adds a [failure-free period]{.idx} $t_0$, the time before which no failures can occur:
