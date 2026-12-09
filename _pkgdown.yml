@@ -22,6 +22,8 @@ navbar:
         href: articles/weibull-suspensions.html
       - text: Analyze interval (inspection) data
         href: articles/interval-data.html
+      - text: Estimate reliability without assuming a distribution
+        href: articles/kaplan-meier.html
       - text: Compute a B10 life with confidence bounds
         href: articles/b10-bounds.html
       - text: -------
@@ -65,6 +67,7 @@ articles:
   - articles/koon
   - articles/weibull-suspensions
   - articles/interval-data
+  - articles/kaplan-meier
   - articles/b10-bounds
 - title: About
   contents:

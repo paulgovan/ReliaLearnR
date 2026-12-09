@@ -1,0 +1,157 @@
+---
+title: "How to Estimate Reliability Without Assuming a Distribution"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+This guide shows how to estimate a reliability curve directly from life data with the Kaplan–Meier estimator, without assuming a Weibull or any other distribution, and how to use it to check a fitted model and to compare two groups of units.
+
+**You need:**
+
+- The survival package. It is a recommended package that comes with every standard installation of R.
+- One row per unit: its operating time, and whether it failed or was suspended (still running, or removed without failing).
+- Exact failure times. Units must be followed from the time they entered service.
+
+For failures, suspensions, and why suspensions must be kept, see the [data censoring section](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html#sec-lda-censoring) of the Life Data Analysis chapter in the companion book.
+
+```{r setup}
+library(survival)
+```
+
+## 1. Read the data
+
+Twenty pumps at two sites have been in service for up to 6,000 hours. For your own data, pass the file name to `read.csv()`:
+
+```{r}
+pumps <- read.csv(text = "
+unit,site,hours,status
+A-01,North,1210,failed
+A-02,North,1890,failed
+A-03,North,2340,failed
+A-04,North,2600,running
+A-05,North,2950,failed
+A-06,North,3400,failed
+A-07,North,3800,running
+A-08,North,4100,failed
+A-09,North,4500,running
+A-10,North,4500,running
+B-01,South,1650,failed
+B-02,South,2200,removed
+B-03,South,3100,failed
+B-04,South,3900,failed
+B-05,South,4400,running
+B-06,South,4800,failed
+B-07,South,5300,running
+B-08,South,5600,failed
+B-09,South,6000,running
+B-10,South,6000,running
+")
+
+pumps$failed <- pumps$status == "failed"
+table(pumps$site, pumps$failed)
+```
+
+## 2. Estimate the reliability curve
+
+`Surv()` pairs each time with its status, and `survfit()` with `~ 1` computes the Kaplan–Meier estimate for the whole fleet:
+
+```{r}
+km <- survfit(Surv(hours, failed) ~ 1, data = pumps)
+summary(km)
+```
+
+At each failure time, the estimate drops by the fraction of the units still running (`n.risk`) that failed then. A suspended unit counts as running up to its suspension time and then leaves the count, so it contributes what is known about it and nothing more. The `survival` column is the estimated reliability, with 95% confidence bounds.
+
+## 3. Read reliability at chosen times and B-lives
+
+Ask for the reliability at specific times with the `times` argument:
+
+```{r}
+summary(km, times = c(2000, 3000, 4000))
+```
+
+Use `quantile()` for B-lives: the time by which a given fraction of the units have failed. The B10 life is the 0.10 quantile, and the median life is the 0.50 quantile:
+
+```{r}
+quantile(km, probs = c(0.10, 0.50))
+```
+
+The estimate is a step function, so a B-life is one of the failure times. When the curve sits exactly at the requested level, as it does at 0.90 between 1,650 and 1,890 hours, `quantile()` reports the midpoint. An upper bound of `NA` means the data do not reach far enough to set one.
+
+The estimate stops at the last observed time. Kaplan–Meier cannot say anything about reliability beyond the data; that needs a fitted distribution.
+
+## 4. Check a fitted Weibull model
+
+Plot the Kaplan–Meier curve and draw a Weibull fit on top. If the fitted curve stays within the confidence band, the data do not contradict the model:
+
+```{r}
+library(WeibullR)
+
+wb   <- MLEw2p(pumps$hours[pumps$failed], pumps$hours[!pumps$failed])
+beta <- wb[["Beta"]]
+eta  <- wb[["Eta"]]
+wb
+```
+
+```{r fig.width = 7, fig.height = 5, fig.alt = "Kaplan-Meier reliability step curve for 20 pumps with its 95% confidence band, and a smooth Weibull reliability curve that stays inside the band"}
+plot(km, conf.int = TRUE, mark.time = TRUE, lwd = 2,
+     xlab = "Operating hours", ylab = "Reliability",
+     main = "Kaplan-Meier Estimate and Weibull Fit")
+curve(pweibull(x, beta, eta, lower.tail = FALSE),
+      add = TRUE, col = "red", lwd = 2)
+legend("bottomleft", c("Kaplan-Meier", "95% bounds", "Weibull fit"),
+       col = c("black", "black", "red"), lty = c(1, 2, 1), lwd = 2)
+```
+
+The tick marks are the suspensions. Compare the two estimates at the same times:
+
+```{r}
+t <- c(2000, 3000, 4000)
+cbind(hours       = t,
+      kaplan_meier = summary(km, times = t)$surv,
+      weibull      = pweibull(t, beta, eta, lower.tail = FALSE))
+```
+
+Use the Weibull fit to extrapolate and to compute smooth B-lives; use the Kaplan–Meier curve to check that the fit is honest about the data you have.
+
+## 5. Compare two groups
+
+Put a grouping column on the right-hand side of the formula to estimate one curve per group:
+
+```{r}
+km_site <- survfit(Surv(hours, failed) ~ site, data = pumps)
+km_site
+```
+
+```{r fig.width = 7, fig.height = 5, fig.alt = "Kaplan-Meier reliability curves for the North and South sites; the North curve drops faster"}
+plot(km_site, col = c("blue", "darkgreen"), lwd = 2, mark.time = TRUE,
+     xlab = "Operating hours", ylab = "Reliability",
+     main = "Pump Reliability by Site")
+legend("bottomleft", c("North", "South"), col = c("blue", "darkgreen"), lwd = 2)
+```
+
+The North pumps seem to fail sooner. The log-rank test asks whether the difference is larger than chance would produce:
+
+```{r}
+lr <- survdiff(Surv(hours, failed) ~ site, data = pumps)
+lr
+p_value <- pchisq(lr$chisq, df = 1, lower.tail = FALSE)
+```
+
+Here the p-value is `r round(p_value, 2)`: with 11 failures, the difference between the sites is not statistically clear. Collect more data before acting on it, or look for a physical cause, such as different duty or water quality, that would explain it.
+
+## Result
+
+The 20 pumps have an estimated reliability of `r round(summary(km, times = 3000)$surv, 2)` at 3,000 hours (95% bounds `r round(summary(km, times = 3000)$lower, 2)` to `r round(summary(km, times = 3000)$upper, 2)`) and a median life of `r format(quantile(km, 0.5)$quantile[[1]], big.mark = ",")` hours, estimated without assuming a distribution. A Weibull fit ($\hat\beta =$ `r round(beta, 2)`, $\hat\eta =$ `r format(round(eta), big.mark = ",")` hours) stays within the Kaplan–Meier confidence band. The North site's pumps appear less reliable than the South site's, but the log-rank test (p = `r round(p_value, 2)`) cannot confirm the difference.
+
+## See also
+
+- The survival package's help pages: `?survfit`, `?summary.survfit`, `?quantile.survfit`, and `?survdiff`.
+- [How to Fit a Weibull Model to Failures and Suspensions](weibull-suspensions.html), for a parametric model that can extrapolate.
+- [How to Analyze Interval (Inspection) Data](interval-data.html), for failures known only to lie between two inspections.
+- For the theory of censoring and distribution fitting, see the [Life Data Analysis chapter](https://paulgovan.github.io/ReliaLearnR/book/03-lda.html) of the companion book.
