@@ -20,6 +20,8 @@ navbar:
         href: articles/koon.html
       - text: Fit a Weibull model to failures and suspensions
         href: articles/weibull-suspensions.html
+      - text: Fit a lognormal model and read its parameters
+        href: articles/lognormal.html
       - text: Analyze interval (inspection) data
         href: articles/interval-data.html
       - text: Compute a B10 life with confidence bounds
@@ -64,6 +66,7 @@ articles:
   - helpers
   - articles/koon
   - articles/weibull-suspensions
+  - articles/lognormal
   - articles/interval-data
   - articles/b10-bounds
 - title: About
