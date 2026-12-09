@@ -24,6 +24,8 @@ navbar:
         href: articles/interval-data.html
       - text: Compute a B10 life with confidence bounds
         href: articles/b10-bounds.html
+      - text: Plan a zero-failure (success-run) test
+        href: articles/success-run.html
       - text: -------
       - text: All how-to guides
         href: articles/index.html
@@ -66,6 +68,7 @@ articles:
   - articles/weibull-suspensions
   - articles/interval-data
   - articles/b10-bounds
+  - articles/success-run
 - title: About
   contents:
   - articles/about
