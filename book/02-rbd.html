@@ -614,8 +614,8 @@ window.Quarto = {
 <p>Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-f25a42e4384121d2301a" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-f25a42e4384121d2301a">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-a60fae3dae78d2654834" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-a60fae3dae78d2654834">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Series RBD: one pump train needs its motor, pump and valve.</p>
 </div>
 </div>
@@ -692,8 +692,8 @@ The <strong>least reliable</strong> part. It has the most room to improve, so th
 <p>This is the formula for <strong>active redundancy</strong>: all the parts run at the same time, and the system needs only one of them. The cooling system has two identical pump trains, both running, and either one alone can supply enough water.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-4530de2e187bbca76eaa" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-4530de2e187bbca76eaa">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-2d1c48bbbd965da9b2b6" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-2d1c48bbbd965da9b2b6">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Parallel RBD: either pump train can supply the water.</p>
 </div>
 </div>
@@ -764,8 +764,8 @@ About 0.998: the station fails only if all three pumps fail, with probability <s
 <p>The control loop has a temperature sensor and a transmitter in series, followed by two control valves in parallel. Either valve alone can regulate the flow.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-261847d39a5e50184d11" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-261847d39a5e50184d11">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-b3d9b80b7172087f0cbc" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-b3d9b80b7172087f0cbc">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Mixed RBD: the control loop’s sensor and transmitter in series with two redundant control valves.</p>
 </div>
 </div>
@@ -814,8 +814,8 @@ The pair is <span class="math inline">\(1 - (1 - 0.85)^2 = 0.9775\)</span>, and 
 <p>The cooling tower has three fans, each with reliability 0.99, and needs at least two of them.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-1477e7debe4715e81089" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-1477e7debe4715e81089">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-55562c67af8d739b4276" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-55562c67af8d739b4276">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>k-out-of-n RBD: the cooling tower needs 2 of its 3 fans.</p>
 </div>
 </div>
@@ -1070,8 +1070,8 @@ A common cause event fails all the parts at once, however many there are. Redund
 <p>The cooling system loses its water supply if the filter clogs, or if both pump trains fail:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-6c1dcdab31979153c67c" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-6c1dcdab31979153c67c">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = diamond, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = diamond, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-82b68703c2c665691896" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-82b68703c2c665691896">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = diamond, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = diamond, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Fault tree: loss of cooling water if the filter clogs OR both pump trains fail.</p>
 </div>
 </div>
@@ -1114,8 +1114,8 @@ Answer
 <p>The cooling system works only if all four of its subsystems work, so at the top level they are in series:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-3b5c4be6a366d2c367e8" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-3b5c4be6a366d2c367e8">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-42410a5dbc250fbd2f57" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-42410a5dbc250fbd2f57">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>The cooling system: four subsystems in series.</p>
 </div>
 </div>
