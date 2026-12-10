@@ -20,6 +20,8 @@ navbar:
         href: articles/exponential-mtbf.html
       - text: Compute k-out-of-n system reliability
         href: articles/koon.html
+      - text: Find the optimal preventive replacement interval
+        href: articles/age-replacement.html
       - text: Fit a Weibull model to failures and suspensions
         href: articles/weibull-suspensions.html
       - text: Fit a lognormal model and read its parameters
@@ -72,6 +74,7 @@ articles:
   - helpers
   - articles/exponential-mtbf
   - articles/koon
+  - articles/age-replacement
   - articles/weibull-suspensions
   - articles/lognormal
   - articles/interval-data
