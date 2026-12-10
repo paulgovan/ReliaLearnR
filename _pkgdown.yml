@@ -22,6 +22,8 @@ navbar:
         href: articles/koon.html
       - text: Fit a Weibull model to failures and suspensions
         href: articles/weibull-suspensions.html
+      - text: Fit a lognormal model and read its parameters
+        href: articles/lognormal.html
       - text: Analyze interval (inspection) data
         href: articles/interval-data.html
       - text: Estimate reliability without assuming a distribution
@@ -71,6 +73,7 @@ articles:
   - articles/exponential-mtbf
   - articles/koon
   - articles/weibull-suspensions
+  - articles/lognormal
   - articles/interval-data
   - articles/kaplan-meier
   - articles/b10-bounds
