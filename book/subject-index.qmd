@@ -54,7 +54,7 @@ Each term links to the chapters and sections where it is discussed.
 ## E {.unnumbered .unlisted}
 
 - `ellmer`: @sec-mcp-install
-- **exponential distribution**: @sec-ram-probability
+- **exponential distribution**: @sec-ram-probability, @sec-lda-other-models
 - **exposure**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
 
 ## F {.unnumbered .unlisted}
@@ -92,7 +92,9 @@ Each term links to the chapters and sections where it is discussed.
     - relationship plot: @sec-alt-relationship
 - **likelihood ratio bounds**: @sec-lda-contours
 - **log-likelihood**: @sec-lda-gof
-- **lognormal distribution**: @sec-lda-choosing-distribution
+- **lognormal distribution**: @sec-lda-distributions, @sec-lda-choosing-distribution
+    - log-mean: @sec-lda-distributions
+    - log-standard deviation: @sec-lda-distributions
 
 ## M {.unnumbered .unlisted}
 
@@ -101,6 +103,7 @@ Each term links to the chapters and sections where it is discussed.
     - tools: @sec-mcp-analysis-tools
 - `mcptools`: @sec-mcp-install
 - **Mean Cumulative Function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
+- **median life**: @sec-lda-distributions
 - **mixed system**: @sec-rbd-mixed
 - `MLEw2p()`: @sec-lda-weibullr
 - **MTBF**: @sec-ram-mttf-mtbf

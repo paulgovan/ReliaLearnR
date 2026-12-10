@@ -75,6 +75,51 @@ $\beta > 1$. A shape parameter greater than 1 indicates a wear-out failure mode 
 </details>
 :::
 
+### The Lognormal Distribution {#sec-lda-lognormal}
+
+A time to failure follows a **[lognormal distribution]{.idx}** when its logarithm follows a normal distribution. This happens naturally when failure is the result of many small, multiplicative steps of damage, such as a crack that grows by a fraction of its length with each load cycle, or corrosion that advances a little faster as it deepens. Its reliability function is
+
+$$R(t) = 1 - \Phi\left(\frac{\ln t - \mu}{\sigma}\right),$$
+
+where $\Phi$ is the standard normal CDF. The two parameters describe the logarithm of the time, not the time itself:
+
+- $\mu$, the **[log-mean]{.idx key="lognormal distribution!log-mean"}**, sets the location. The **[median life]{.idx}** $t_{50} = e^{\mu}$ is the time by which half of the units fail, and it plays the role that $\eta$ plays for the Weibull.
+- $\sigma$, the **[log-standard deviation]{.idx key="lognormal distribution!log-standard deviation"}**, sets the spread and the shape. A small $\sigma$ means lives cluster tightly around the median; a large $\sigma$ means a few units fail very early while others last many times longer.
+
+WeibullR reports these as `Mulog` and `Sigmalog`, and R's `plnorm()`, `qlnorm()` and `dlnorm()` take them as `meanlog` and `sdlog`.
+
+The lognormal's failure rate behaves differently from the Weibull's. It starts at zero, rises to a peak, and then falls for the rest of life, however the parameters are set. The larger $\sigma$, the earlier the peak:
+
+```{r}
+t <- seq(1, 400, by = 1)
+h_ln <- function(t, mu, sigma) {
+  dlnorm(t, mu, sigma) / plnorm(t, mu, sigma, lower.tail = FALSE)
+}
+
+# Lognormal hazard rates, all with a median life of 100
+plot(t, h_ln(t, log(100), 0.5), type = "l", col = "darkgreen", lwd = 2,
+     xlab = "Time", ylab = "Failure Rate h(t)",
+     main = "Lognormal Hazard Rates (median life = 100)")
+lines(t, h_ln(t, log(100), 1.0), col = "red",  lwd = 2)
+lines(t, h_ln(t, log(100), 1.5), col = "blue", lwd = 2)
+legend("topright", legend = c("σ = 0.5", "σ = 1.0", "σ = 1.5"),
+       col = c("darkgreen", "red", "blue"), lwd = 2)
+```
+
+So the Weibull rule of thumb, that the shape parameter tells you whether the failure rate rises or falls, does not carry over. A lognormal fit with a small $\sigma$ looks like wear-out over the period of interest, because the peak comes long after most units have failed; with a large $\sigma$, the failure rate falls for most of the life, more like infant mortality. Read the hazard curve over the ages that matter, rather than a single parameter.
+
+Which distribution to use is decided by the data and the failure mechanism, as described in @sec-lda-choosing-distribution. To fit a lognormal model step by step, see the how-to guide [How to Fit a Lognormal Model and Read Its Parameters](https://paulgovan.github.io/ReliaLearnR/articles/lognormal.html).
+
+::: {.callout-tip}
+## Review
+
+A lognormal fit gives $\mu = 8.0$ and $\sigma = 0.6$, with time in hours. What is the median life, and does the failure rate keep rising with age?
+
+<details><summary>Answer</summary>
+The median life is $e^{8.0} \approx 2981$ hours. No: a lognormal failure rate always rises to a peak and then falls. With $\sigma = 0.6$ the peak comes late, after most units have failed, so over the useful life the failure rate rises, but it does not keep rising forever as a Weibull with $\beta > 1$ does.
+</details>
+:::
+
 ## WeibullR {#sec-lda-weibullr}
 
 The [`WeibullR`]{.idx} package [@WeibullR; @Silkworth2020] is the primary R tool for Weibull analysis.
@@ -274,7 +319,7 @@ The Weibull fit has $r^2 \approx 0.998$ and the lognormal fit $r^2 \approx 0.977
 
 ## Choosing a Distribution {#sec-lda-choosing-distribution}
 
-The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time-to-failure is normally distributed.
+The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** (@sec-lda-lognormal) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time-to-failure is normally distributed.
 
 | Distribution | When it tends to fit best |
 |---|---|
@@ -377,6 +422,8 @@ plot(obj)
 ```
 
 With $\beta$ fixed at 2, $\hat\eta \approx 88.8$ hours. Confidence bounds are not shown for Weibayes because $\beta$ is fixed by assumption.
+
+With $\beta$ fixed at 1, the Weibayes model is the [exponential distribution]{.idx}, and $\hat\eta$ is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see [How to Fit an Exponential Model and Put Confidence Bounds on the MTBF](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html).
 
 ### The 3-Parameter Weibull
 
