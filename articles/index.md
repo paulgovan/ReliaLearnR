@@ -6,6 +6,8 @@ Steps for specific tasks. For the theory, see the companion book.
 
 - [How to Compute RAM Metrics from Operating
   Logs](https://paulgovan.github.io/ReliaLearnR/articles/helpers.md):
+- [How to Fit an Exponential Model and Put Confidence Bounds on the
+  MTBF](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.md):
 - [How to Compute k-out-of-n System
   Reliability](https://paulgovan.github.io/ReliaLearnR/articles/koon.md):
 - [How to Fit a Weibull Model to Failures and Suspensions from a CSV
