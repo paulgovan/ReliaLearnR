@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6ffc3e463b5af6fc9ff3518709877937.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b10bbec5c4b7af35a9a392e678bab05e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6ffc3e463b5af6fc9ff3518709877937.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-55b78d76560dd1c1f1ad357647413aaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1050,7 +1050,7 @@ Answer
 <ul>
 <li><strong>Infant mortality</strong> (<span class="math inline">\(\beta &lt; 1\)</span>): manufacturing defects, assembly errors, material flaws. Screen out weak units before they go into service, for example with <em>burn-in testing</em>.</li>
 <li><strong>Useful life</strong> (<span class="math inline">\(\beta \approx 1\)</span>): random shocks, load spikes, operator error. Because the failure rate doesn’t depend on age, replacing parts early doesn’t help; <em>redundancy</em> does.</li>
-<li><strong>Wear-out</strong> (<span class="math inline">\(\beta &gt; 1\)</span>): fatigue, corrosion, aging. Replace parts on a schedule, <em>before</em> they reach their B5 or B10 life.</li>
+<li><strong>Wear-out</strong> (<span class="math inline">\(\beta &gt; 1\)</span>): fatigue, corrosion, aging. Replace parts on a schedule, <em>before</em> they reach their B5 or B10 life. When the costs of a planned replacement and of a failure are known, the best replacement age can be calculated: see <a href="https://paulgovan.github.io/ReliaLearnR/articles/age-replacement.html">How to Find the Optimal Preventive Replacement Interval</a>.</li>
 </ul>
 <p>The bathtub curve describes a population: individual units fail at random times, but the failure rate of a large fleet traces this shape. Separating the failure modes in real data is covered in <a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -2183,7 +2183,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-428"><a href="#cb45-428" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-429"><a href="#cb45-429" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Infant mortality** ($\beta &lt; 1$): manufacturing defects, assembly errors, material flaws. Screen out weak units before they go into service, for example with *burn-in testing*.</span>
 <span id="cb45-430"><a href="#cb45-430" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Useful life** ($\beta \approx 1$): random shocks, load spikes, operator error. Because the failure rate doesn't depend on age, replacing parts early doesn't help; *redundancy* does.</span>
-<span id="cb45-431"><a href="#cb45-431" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Wear-out** ($\beta &gt; 1$): fatigue, corrosion, aging. Replace parts on a schedule, *before* they reach their B5 or B10 life.</span>
+<span id="cb45-431"><a href="#cb45-431" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Wear-out** ($\beta &gt; 1$): fatigue, corrosion, aging. Replace parts on a schedule, *before* they reach their B5 or B10 life. When the costs of a planned replacement and of a failure are known, the best replacement age can be calculated: see <span class="co">[</span><span class="ot">How to Find the Optimal Preventive Replacement Interval</span><span class="co">](https://paulgovan.github.io/ReliaLearnR/articles/age-replacement.html)</span>.</span>
 <span id="cb45-432"><a href="#cb45-432" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-433"><a href="#cb45-433" aria-hidden="true" tabindex="-1"></a>The bathtub curve describes a population: individual units fail at random times, but the failure rate of a large fleet traces this shape. Separating the failure modes in real data is covered in @sec-lda.</span>
 <span id="cb45-434"><a href="#cb45-434" aria-hidden="true" tabindex="-1"></a></span>
