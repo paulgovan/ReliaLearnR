@@ -1159,6 +1159,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 </div>
 </div>
 <p>With <span class="math inline">\(\beta\)</span> fixed at 2, <span class="math inline">\(\hat\eta \approx 88.8\)</span> hours. Confidence bounds are not shown for Weibayes because <span class="math inline">\(\beta\)</span> is fixed by assumption.</p>
+<p>With <span class="math inline">\(\beta\)</span> fixed at 1, the Weibayes model is the exponential distribution, and <span class="math inline">\(\hat\eta\)</span> is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see <a href="https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html">How to Fit an Exponential Model and Put Confidence Bounds on the MTBF</a>.</p>
 </section>
 <section id="the-3-parameter-weibull" class="level3">
 <h3 class="anchored" data-anchor-id="the-3-parameter-weibull">The 3-Parameter Weibull</h3>
@@ -2291,130 +2292,132 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb26-416"><a href="#cb26-416" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-417"><a href="#cb26-417" aria-hidden="true" tabindex="-1"></a>With $\beta$ fixed at 2, $\hat\eta \approx 88.8$ hours. Confidence bounds are not shown for Weibayes because $\beta$ is fixed by assumption.</span>
 <span id="cb26-418"><a href="#cb26-418" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-419"><a href="#cb26-419" aria-hidden="true" tabindex="-1"></a><span class="fu">### The 3-Parameter Weibull</span></span>
+<span id="cb26-419"><a href="#cb26-419" aria-hidden="true" tabindex="-1"></a>With $\beta$ fixed at 1, the Weibayes model is the <span class="co">[</span><span class="ot">exponential distribution</span><span class="co">]</span>{.idx}, and $\hat\eta$ is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see <span class="co">[</span><span class="ot">How to Fit an Exponential Model and Put Confidence Bounds on the MTBF</span><span class="co">](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html)</span>.</span>
 <span id="cb26-420"><a href="#cb26-420" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-421"><a href="#cb26-421" aria-hidden="true" tabindex="-1"></a>The **[3-parameter Weibull]{.idx}** adds a <span class="co">[</span><span class="ot">failure-free period</span><span class="co">]</span>{.idx} $t_0$, the time before which no failures can occur:</span>
+<span id="cb26-421"><a href="#cb26-421" aria-hidden="true" tabindex="-1"></a><span class="fu">### The 3-Parameter Weibull</span></span>
 <span id="cb26-422"><a href="#cb26-422" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-423"><a href="#cb26-423" aria-hidden="true" tabindex="-1"></a>$$R(t) = e^{-((t - t_0)/\eta)^\beta}$$</span>
+<span id="cb26-423"><a href="#cb26-423" aria-hidden="true" tabindex="-1"></a>The **[3-parameter Weibull]{.idx}** adds a <span class="co">[</span><span class="ot">failure-free period</span><span class="co">]</span>{.idx} $t_0$, the time before which no failures can occur:</span>
 <span id="cb26-424"><a href="#cb26-424" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-425"><a href="#cb26-425" aria-hidden="true" tabindex="-1"></a>This is appropriate for components that must age, wear, or fatigue before they can fail.</span>
+<span id="cb26-425"><a href="#cb26-425" aria-hidden="true" tabindex="-1"></a>$$R(t) = e^{-((t - t_0)/\eta)^\beta}$$</span>
 <span id="cb26-426"><a href="#cb26-426" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-429"><a href="#cb26-429" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-430"><a href="#cb26-430" aria-hidden="true" tabindex="-1"></a>failures_3p <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb26-431"><a href="#cb26-431" aria-hidden="true" tabindex="-1"></a>  <span class="fl">3.46623</span>,  <span class="fl">3.73271</span>,  <span class="fl">4.05300</span>,  <span class="fl">4.62870</span>,  <span class="fl">4.81570</span>,</span>
-<span id="cb26-432"><a href="#cb26-432" aria-hidden="true" tabindex="-1"></a>  <span class="fl">5.84517</span>,  <span class="fl">5.88831</span>,  <span class="fl">5.89297</span>,  <span class="fl">8.16836</span>, <span class="fl">10.02799</span>,</span>
-<span id="cb26-433"><a href="#cb26-433" aria-hidden="true" tabindex="-1"></a> <span class="fl">10.06062</span>, <span class="fl">10.49785</span>, <span class="fl">11.11493</span>, <span class="fl">11.87369</span>, <span class="fl">12.21122</span>,</span>
-<span id="cb26-434"><a href="#cb26-434" aria-hidden="true" tabindex="-1"></a> <span class="fl">12.51854</span>, <span class="fl">12.91357</span>, <span class="fl">18.04246</span>, <span class="fl">18.20712</span>, <span class="fl">19.57305</span>,</span>
-<span id="cb26-435"><a href="#cb26-435" aria-hidden="true" tabindex="-1"></a> <span class="fl">21.20873</span>, <span class="fl">30.03917</span>, <span class="fl">34.88001</span>, <span class="fl">36.87355</span>, <span class="fl">53.91168</span></span>
-<span id="cb26-436"><a href="#cb26-436" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-437"><a href="#cb26-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-438"><a href="#cb26-438" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"darkgreen"</span>)</span>
-<span id="cb26-439"><a href="#cb26-439" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_3p)</span>
-<span id="cb26-440"><a href="#cb26-440" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-441"><a href="#cb26-441" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-442"><a href="#cb26-442" aria-hidden="true" tabindex="-1"></a>This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the 3-parameter fit straightens them by measuring time from $t_0$.</span>
+<span id="cb26-427"><a href="#cb26-427" aria-hidden="true" tabindex="-1"></a>This is appropriate for components that must age, wear, or fatigue before they can fail.</span>
+<span id="cb26-428"><a href="#cb26-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-431"><a href="#cb26-431" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-432"><a href="#cb26-432" aria-hidden="true" tabindex="-1"></a>failures_3p <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb26-433"><a href="#cb26-433" aria-hidden="true" tabindex="-1"></a>  <span class="fl">3.46623</span>,  <span class="fl">3.73271</span>,  <span class="fl">4.05300</span>,  <span class="fl">4.62870</span>,  <span class="fl">4.81570</span>,</span>
+<span id="cb26-434"><a href="#cb26-434" aria-hidden="true" tabindex="-1"></a>  <span class="fl">5.84517</span>,  <span class="fl">5.88831</span>,  <span class="fl">5.89297</span>,  <span class="fl">8.16836</span>, <span class="fl">10.02799</span>,</span>
+<span id="cb26-435"><a href="#cb26-435" aria-hidden="true" tabindex="-1"></a> <span class="fl">10.06062</span>, <span class="fl">10.49785</span>, <span class="fl">11.11493</span>, <span class="fl">11.87369</span>, <span class="fl">12.21122</span>,</span>
+<span id="cb26-436"><a href="#cb26-436" aria-hidden="true" tabindex="-1"></a> <span class="fl">12.51854</span>, <span class="fl">12.91357</span>, <span class="fl">18.04246</span>, <span class="fl">18.20712</span>, <span class="fl">19.57305</span>,</span>
+<span id="cb26-437"><a href="#cb26-437" aria-hidden="true" tabindex="-1"></a> <span class="fl">21.20873</span>, <span class="fl">30.03917</span>, <span class="fl">34.88001</span>, <span class="fl">36.87355</span>, <span class="fl">53.91168</span></span>
+<span id="cb26-438"><a href="#cb26-438" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-439"><a href="#cb26-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-440"><a href="#cb26-440" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"darkgreen"</span>)</span>
+<span id="cb26-441"><a href="#cb26-441" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_3p)</span>
+<span id="cb26-442"><a href="#cb26-442" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-443"><a href="#cb26-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-444"><a href="#cb26-444" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Plots {#sec-lda-multiplots}</span></span>
+<span id="cb26-444"><a href="#cb26-444" aria-hidden="true" tabindex="-1"></a>This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the 3-parameter fit straightens them by measuring time from $t_0$.</span>
 <span id="cb26-445"><a href="#cb26-445" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-446"><a href="#cb26-446" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Multi-plots</span><span class="co">]</span>{.idx key="multi-plot"} overlay multiple Weibull fits on one chart, making comparisons easy.</span>
+<span id="cb26-446"><a href="#cb26-446" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Plots {#sec-lda-multiplots}</span></span>
 <span id="cb26-447"><a href="#cb26-447" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-450"><a href="#cb26-450" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-451"><a href="#cb26-451" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
-<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a>suspensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">45</span>, <span class="dv">10</span>)</span>
-<span id="cb26-453"><a href="#cb26-453" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-454"><a href="#cb26-454" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures),             <span class="at">col =</span> <span class="st">"red"</span>)</span>
-<span id="cb26-455"><a href="#cb26-455" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions), <span class="at">col =</span> <span class="st">"purple"</span>)</span>
-<span id="cb26-456"><a href="#cb26-456" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-457"><a href="#cb26-457" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.wblr</span>(<span class="fu">list</span>(obj1, obj2))</span>
-<span id="cb26-458"><a href="#cb26-458" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-459"><a href="#cb26-459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-460"><a href="#cb26-460" aria-hidden="true" tabindex="-1"></a>The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher beta and lower eta than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</span>
+<span id="cb26-448"><a href="#cb26-448" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Multi-plots</span><span class="co">]</span>{.idx key="multi-plot"} overlay multiple Weibull fits on one chart, making comparisons easy.</span>
+<span id="cb26-449"><a href="#cb26-449" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-452"><a href="#cb26-452" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-453"><a href="#cb26-453" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
+<span id="cb26-454"><a href="#cb26-454" aria-hidden="true" tabindex="-1"></a>suspensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">45</span>, <span class="dv">10</span>)</span>
+<span id="cb26-455"><a href="#cb26-455" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-456"><a href="#cb26-456" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures),             <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb26-457"><a href="#cb26-457" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions), <span class="at">col =</span> <span class="st">"purple"</span>)</span>
+<span id="cb26-458"><a href="#cb26-458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-459"><a href="#cb26-459" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.wblr</span>(<span class="fu">list</span>(obj1, obj2))</span>
+<span id="cb26-460"><a href="#cb26-460" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-461"><a href="#cb26-461" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-462"><a href="#cb26-462" aria-hidden="true" tabindex="-1"></a><span class="fu">## Competing Failure Modes {#sec-lda-competing-modes}</span></span>
+<span id="cb26-462"><a href="#cb26-462" aria-hidden="true" tabindex="-1"></a>The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher beta and lower eta than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</span>
 <span id="cb26-463"><a href="#cb26-463" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-464"><a href="#cb26-464" aria-hidden="true" tabindex="-1"></a>When a component can fail in <span class="co">[</span><span class="ot">several distinct ways</span><span class="co">]</span>{.idx key="competing failure modes"} (corrosion, fatigue, overload), fitting a single Weibull to the combined data produces a poor fit because each mode has its own distribution.</span>
+<span id="cb26-464"><a href="#cb26-464" aria-hidden="true" tabindex="-1"></a><span class="fu">## Competing Failure Modes {#sec-lda-competing-modes}</span></span>
 <span id="cb26-465"><a href="#cb26-465" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-466"><a href="#cb26-466" aria-hidden="true" tabindex="-1"></a>The approach: fit a separate Weibull to each failure mode, treating failures from other modes as suspensions. This is valid because a unit that failed from another cause had not yet failed from this one: its time is a lower bound on its life for this mode, exactly like any other suspension.</span>
+<span id="cb26-466"><a href="#cb26-466" aria-hidden="true" tabindex="-1"></a>When a component can fail in <span class="co">[</span><span class="ot">several distinct ways</span><span class="co">]</span>{.idx key="competing failure modes"} (corrosion, fatigue, overload), fitting a single Weibull to the combined data produces a poor fit because each mode has its own distribution.</span>
 <span id="cb26-467"><a href="#cb26-467" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-468"><a href="#cb26-468" aria-hidden="true" tabindex="-1"></a>In the example below, three failure modes are simulated from Weibull distributions with true shapes of 0.5, 1, and 2:</span>
+<span id="cb26-468"><a href="#cb26-468" aria-hidden="true" tabindex="-1"></a>The approach: fit a separate Weibull to each failure mode, treating failures from other modes as suspensions. This is valid because a unit that failed from another cause had not yet failed from this one: its time is a lower bound on its life for this mode, exactly like any other suspension.</span>
 <span id="cb26-469"><a href="#cb26-469" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-472"><a href="#cb26-472" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-473"><a href="#cb26-473" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb26-474"><a href="#cb26-474" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb26-475"><a href="#cb26-475" aria-hidden="true" tabindex="-1"></a>  <span class="at">time =</span> <span class="fu">c</span>(</span>
-<span id="cb26-476"><a href="#cb26-476" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">5</span>,   <span class="fl">0.5</span>, <span class="dv">20</span>),   <span class="co"># Failure Mode A</span></span>
-<span id="cb26-477"><a href="#cb26-477" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">10</span>,  <span class="dv">1</span>,   <span class="dv">10</span>),   <span class="co"># Failure Mode B</span></span>
-<span id="cb26-478"><a href="#cb26-478" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">5</span>,   <span class="dv">2</span>,    <span class="dv">5</span>),   <span class="co"># Failure Mode C</span></span>
-<span id="cb26-479"><a href="#cb26-479" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">100</span>, <span class="dv">2</span>,   <span class="dv">10</span>)    <span class="co"># Suspensions</span></span>
-<span id="cb26-480"><a href="#cb26-480" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb26-481"><a href="#cb26-481" aria-hidden="true" tabindex="-1"></a>  <span class="at">event =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">20</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">100</span>)),</span>
-<span id="cb26-482"><a href="#cb26-482" aria-hidden="true" tabindex="-1"></a>  <span class="at">failure_mode =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"A"</span>, <span class="dv">5</span>), <span class="fu">rep</span>(<span class="st">"B"</span>, <span class="dv">10</span>), <span class="fu">rep</span>(<span class="st">"C"</span>, <span class="dv">5</span>), <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">100</span>))</span>
-<span id="cb26-483"><a href="#cb26-483" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-484"><a href="#cb26-484" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-485"><a href="#cb26-485" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate dataset per failure mode (others treated as suspensions)</span></span>
-<span id="cb26-486"><a href="#cb26-486" aria-hidden="true" tabindex="-1"></a>dat1 <span class="ot">&lt;-</span> dat2 <span class="ot">&lt;-</span> dat3 <span class="ot">&lt;-</span> data</span>
-<span id="cb26-487"><a href="#cb26-487" aria-hidden="true" tabindex="-1"></a>dat1<span class="sc">$</span>event[dat1<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"A"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb26-488"><a href="#cb26-488" aria-hidden="true" tabindex="-1"></a>dat2<span class="sc">$</span>event[dat2<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"B"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb26-489"><a href="#cb26-489" aria-hidden="true" tabindex="-1"></a>dat3<span class="sc">$</span>event[dat3<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"C"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb26-490"><a href="#cb26-490" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-491"><a href="#cb26-491" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat1, <span class="at">col =</span> <span class="st">"blue"</span>))</span>
-<span id="cb26-492"><a href="#cb26-492" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat2, <span class="at">col =</span> <span class="st">"red"</span>))</span>
-<span id="cb26-493"><a href="#cb26-493" aria-hidden="true" tabindex="-1"></a>obj3 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat3, <span class="at">col =</span> <span class="st">"orange"</span>))</span>
-<span id="cb26-494"><a href="#cb26-494" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.wblr</span>(<span class="fu">list</span>(obj1, obj2, obj3), <span class="at">is.plot.legend =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb26-495"><a href="#cb26-495" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-496"><a href="#cb26-496" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-497"><a href="#cb26-497" aria-hidden="true" tabindex="-1"></a>Each failure mode gets its own fit. Mode A has $\hat\beta \approx 0.8$ (decreasing rate, infant mortality), Mode B has $\hat\beta \approx 1.2$, and Mode C has $\hat\beta \approx 1.0$. A single Weibull fitted to all 20 failures gives $\hat\beta \approx 0.9$, which hides the three modes.</span>
+<span id="cb26-470"><a href="#cb26-470" aria-hidden="true" tabindex="-1"></a>In the example below, three failure modes are simulated from Weibull distributions with true shapes of 0.5, 1, and 2:</span>
+<span id="cb26-471"><a href="#cb26-471" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-474"><a href="#cb26-474" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-475"><a href="#cb26-475" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb26-476"><a href="#cb26-476" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb26-477"><a href="#cb26-477" aria-hidden="true" tabindex="-1"></a>  <span class="at">time =</span> <span class="fu">c</span>(</span>
+<span id="cb26-478"><a href="#cb26-478" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">5</span>,   <span class="fl">0.5</span>, <span class="dv">20</span>),   <span class="co"># Failure Mode A</span></span>
+<span id="cb26-479"><a href="#cb26-479" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">10</span>,  <span class="dv">1</span>,   <span class="dv">10</span>),   <span class="co"># Failure Mode B</span></span>
+<span id="cb26-480"><a href="#cb26-480" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">5</span>,   <span class="dv">2</span>,    <span class="dv">5</span>),   <span class="co"># Failure Mode C</span></span>
+<span id="cb26-481"><a href="#cb26-481" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rweibull</span>(<span class="dv">100</span>, <span class="dv">2</span>,   <span class="dv">10</span>)    <span class="co"># Suspensions</span></span>
+<span id="cb26-482"><a href="#cb26-482" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb26-483"><a href="#cb26-483" aria-hidden="true" tabindex="-1"></a>  <span class="at">event =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">20</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">100</span>)),</span>
+<span id="cb26-484"><a href="#cb26-484" aria-hidden="true" tabindex="-1"></a>  <span class="at">failure_mode =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"A"</span>, <span class="dv">5</span>), <span class="fu">rep</span>(<span class="st">"B"</span>, <span class="dv">10</span>), <span class="fu">rep</span>(<span class="st">"C"</span>, <span class="dv">5</span>), <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">100</span>))</span>
+<span id="cb26-485"><a href="#cb26-485" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-486"><a href="#cb26-486" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-487"><a href="#cb26-487" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate dataset per failure mode (others treated as suspensions)</span></span>
+<span id="cb26-488"><a href="#cb26-488" aria-hidden="true" tabindex="-1"></a>dat1 <span class="ot">&lt;-</span> dat2 <span class="ot">&lt;-</span> dat3 <span class="ot">&lt;-</span> data</span>
+<span id="cb26-489"><a href="#cb26-489" aria-hidden="true" tabindex="-1"></a>dat1<span class="sc">$</span>event[dat1<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"A"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb26-490"><a href="#cb26-490" aria-hidden="true" tabindex="-1"></a>dat2<span class="sc">$</span>event[dat2<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"B"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb26-491"><a href="#cb26-491" aria-hidden="true" tabindex="-1"></a>dat3<span class="sc">$</span>event[dat3<span class="sc">$</span>failure_mode <span class="sc">!=</span> <span class="st">"C"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb26-492"><a href="#cb26-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-493"><a href="#cb26-493" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat1, <span class="at">col =</span> <span class="st">"blue"</span>))</span>
+<span id="cb26-494"><a href="#cb26-494" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat2, <span class="at">col =</span> <span class="st">"red"</span>))</span>
+<span id="cb26-495"><a href="#cb26-495" aria-hidden="true" tabindex="-1"></a>obj3 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat3, <span class="at">col =</span> <span class="st">"orange"</span>))</span>
+<span id="cb26-496"><a href="#cb26-496" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.wblr</span>(<span class="fu">list</span>(obj1, obj2, obj3), <span class="at">is.plot.legend =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb26-497"><a href="#cb26-497" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-498"><a href="#cb26-498" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-499"><a href="#cb26-499" aria-hidden="true" tabindex="-1"></a>Notice that the fitted shapes are not the true ones: Mode C was simulated with $\beta = 2$, but with only 5 failures among 120 units its estimate comes out near 1. This is the sample size problem from @sec-lda-sample-size again, and the contour plots below show how much uncertainty it leaves.</span>
+<span id="cb26-499"><a href="#cb26-499" aria-hidden="true" tabindex="-1"></a>Each failure mode gets its own fit. Mode A has $\hat\beta \approx 0.8$ (decreasing rate, infant mortality), Mode B has $\hat\beta \approx 1.2$, and Mode C has $\hat\beta \approx 1.0$. A single Weibull fitted to all 20 failures gives $\hat\beta \approx 0.9$, which hides the three modes.</span>
 <span id="cb26-500"><a href="#cb26-500" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-501"><a href="#cb26-501" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contour Plots {#sec-lda-contours}</span></span>
+<span id="cb26-501"><a href="#cb26-501" aria-hidden="true" tabindex="-1"></a>Notice that the fitted shapes are not the true ones: Mode C was simulated with $\beta = 2$, but with only 5 failures among 120 units its estimate comes out near 1. This is the sample size problem from @sec-lda-sample-size again, and the contour plots below show how much uncertainty it leaves.</span>
 <span id="cb26-502"><a href="#cb26-502" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-503"><a href="#cb26-503" aria-hidden="true" tabindex="-1"></a>A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from <span class="co">[</span><span class="ot">likelihood ratio bounds</span><span class="co">]</span>{.idx} (<span class="in">`method.conf = "lrb"`</span>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:</span>
+<span id="cb26-503"><a href="#cb26-503" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contour Plots {#sec-lda-contours}</span></span>
 <span id="cb26-504"><a href="#cb26-504" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-507"><a href="#cb26-507" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-508"><a href="#cb26-508" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
-<span id="cb26-509"><a href="#cb26-509" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
-<span id="cb26-510"><a href="#cb26-510" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb26-511"><a href="#cb26-511" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
-<span id="cb26-512"><a href="#cb26-512" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
-<span id="cb26-513"><a href="#cb26-513" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-514"><a href="#cb26-514" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(obj, <span class="at">CL =</span> <span class="fl">0.9</span>)</span>
-<span id="cb26-515"><a href="#cb26-515" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-516"><a href="#cb26-516" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-517"><a href="#cb26-517" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparing Contour Plots</span></span>
+<span id="cb26-505"><a href="#cb26-505" aria-hidden="true" tabindex="-1"></a>A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from <span class="co">[</span><span class="ot">likelihood ratio bounds</span><span class="co">]</span>{.idx} (<span class="in">`method.conf = "lrb"`</span>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:</span>
+<span id="cb26-506"><a href="#cb26-506" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-509"><a href="#cb26-509" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-510"><a href="#cb26-510" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
+<span id="cb26-511"><a href="#cb26-511" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
+<span id="cb26-512"><a href="#cb26-512" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
+<span id="cb26-513"><a href="#cb26-513" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb26-514"><a href="#cb26-514" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
+<span id="cb26-515"><a href="#cb26-515" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-516"><a href="#cb26-516" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(obj, <span class="at">CL =</span> <span class="fl">0.9</span>)</span>
+<span id="cb26-517"><a href="#cb26-517" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-518"><a href="#cb26-518" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-521"><a href="#cb26-521" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-522"><a href="#cb26-522" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
-<span id="cb26-523"><a href="#cb26-523" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb26-524"><a href="#cb26-524" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat1, <span class="at">col =</span> <span class="st">"blue"</span>),   <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
-<span id="cb26-525"><a href="#cb26-525" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
-<span id="cb26-526"><a href="#cb26-526" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-527"><a href="#cb26-527" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb26-528"><a href="#cb26-528" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat2, <span class="at">col =</span> <span class="st">"red"</span>),    <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
-<span id="cb26-529"><a href="#cb26-529" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
-<span id="cb26-530"><a href="#cb26-530" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-531"><a href="#cb26-531" aria-hidden="true" tabindex="-1"></a>obj3 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb26-532"><a href="#cb26-532" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat3, <span class="at">col =</span> <span class="st">"orange"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
-<span id="cb26-533"><a href="#cb26-533" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
-<span id="cb26-534"><a href="#cb26-534" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-535"><a href="#cb26-535" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(<span class="fu">list</span>(obj1, obj2, obj3), <span class="at">CL =</span> <span class="fl">0.9</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1500</span>))</span>
-<span id="cb26-536"><a href="#cb26-536" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-537"><a href="#cb26-537" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-538"><a href="#cb26-538" aria-hidden="true" tabindex="-1"></a>All three contours overlap, so at 90% confidence the three failure modes are not statistically distinguishable, even though they were simulated from different distributions. With 5 to 10 failures per mode, the data cannot rule out that they share one distribution. Telling them apart would need more failures, or engineering evidence, such as failure analysis of the parts, that the mechanisms differ.</span>
+<span id="cb26-519"><a href="#cb26-519" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparing Contour Plots</span></span>
+<span id="cb26-520"><a href="#cb26-520" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-523"><a href="#cb26-523" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-524"><a href="#cb26-524" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
+<span id="cb26-525"><a href="#cb26-525" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
+<span id="cb26-526"><a href="#cb26-526" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat1, <span class="at">col =</span> <span class="st">"blue"</span>),   <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb26-527"><a href="#cb26-527" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
+<span id="cb26-528"><a href="#cb26-528" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-529"><a href="#cb26-529" aria-hidden="true" tabindex="-1"></a>obj2 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
+<span id="cb26-530"><a href="#cb26-530" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat2, <span class="at">col =</span> <span class="st">"red"</span>),    <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb26-531"><a href="#cb26-531" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
+<span id="cb26-532"><a href="#cb26-532" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-533"><a href="#cb26-533" aria-hidden="true" tabindex="-1"></a>obj3 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
+<span id="cb26-534"><a href="#cb26-534" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(dat3, <span class="at">col =</span> <span class="st">"orange"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb26-535"><a href="#cb26-535" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
+<span id="cb26-536"><a href="#cb26-536" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-537"><a href="#cb26-537" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(<span class="fu">list</span>(obj1, obj2, obj3), <span class="at">CL =</span> <span class="fl">0.9</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1500</span>))</span>
+<span id="cb26-538"><a href="#cb26-538" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-539"><a href="#cb26-539" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-540"><a href="#cb26-540" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb26-540"><a href="#cb26-540" aria-hidden="true" tabindex="-1"></a>All three contours overlap, so at 90% confidence the three failure modes are not statistically distinguishable, even though they were simulated from different distributions. With 5 to 10 failures per mode, the data cannot rule out that they share one distribution. Telling them apart would need more failures, or engineering evidence, such as failure analysis of the parts, that the mechanisms differ.</span>
 <span id="cb26-541"><a href="#cb26-541" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-542"><a href="#cb26-542" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb26-542"><a href="#cb26-542" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
 <span id="cb26-543"><a href="#cb26-543" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-544"><a href="#cb26-544" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Weibull CDF: $R(t) = e^{-(t/\eta)^\beta}$.</span>
-<span id="cb26-545"><a href="#cb26-545" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &lt; 1$: decreasing rate (infant mortality); $\beta = 1$: constant (exponential); $\beta &gt; 1$: increasing (wear-out).</span>
-<span id="cb26-546"><a href="#cb26-546" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At $t = \eta$: $F(\eta) = 63.2\%$ for any $\beta$.</span>
-<span id="cb26-547"><a href="#cb26-547" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Suspensions are units that did not fail; always include them in the analysis.</span>
-<span id="cb26-548"><a href="#cb26-548" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MRR and MLE can give noticeably different fits; choose the method from the data (MLE for small or censored samples), not from a fit statistic.</span>
-<span id="cb26-549"><a href="#cb26-549" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Goodness of fit: $r^2$ and prr for rank regression, log-likelihood for MLE; compare like with like, for example to choose between Weibull and lognormal.</span>
-<span id="cb26-550"><a href="#cb26-550" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Weibayes is appropriate for scarce data with prior knowledge of $\beta$.</span>
-<span id="cb26-551"><a href="#cb26-551" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3-parameter Weibull handles failure-free periods.</span>
-<span id="cb26-552"><a href="#cb26-552" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Multi-plots and contour plots are powerful tools for comparing distributions.</span>
+<span id="cb26-544"><a href="#cb26-544" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb26-545"><a href="#cb26-545" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-546"><a href="#cb26-546" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Weibull CDF: $R(t) = e^{-(t/\eta)^\beta}$.</span>
+<span id="cb26-547"><a href="#cb26-547" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &lt; 1$: decreasing rate (infant mortality); $\beta = 1$: constant (exponential); $\beta &gt; 1$: increasing (wear-out).</span>
+<span id="cb26-548"><a href="#cb26-548" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At $t = \eta$: $F(\eta) = 63.2\%$ for any $\beta$.</span>
+<span id="cb26-549"><a href="#cb26-549" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Suspensions are units that did not fail; always include them in the analysis.</span>
+<span id="cb26-550"><a href="#cb26-550" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MRR and MLE can give noticeably different fits; choose the method from the data (MLE for small or censored samples), not from a fit statistic.</span>
+<span id="cb26-551"><a href="#cb26-551" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Goodness of fit: $r^2$ and prr for rank regression, log-likelihood for MLE; compare like with like, for example to choose between Weibull and lognormal.</span>
+<span id="cb26-552"><a href="#cb26-552" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Weibayes is appropriate for scarce data with prior knowledge of $\beta$.</span>
+<span id="cb26-553"><a href="#cb26-553" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3-parameter Weibull handles failure-free periods.</span>
+<span id="cb26-554"><a href="#cb26-554" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Multi-plots and contour plots are powerful tools for comparing distributions.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
