@@ -16,6 +16,8 @@ navbar:
       menu:
       - text: Compute RAM metrics from operating logs
         href: articles/helpers.html
+      - text: Fit an exponential model and bound the MTBF
+        href: articles/exponential-mtbf.html
       - text: Compute k-out-of-n system reliability
         href: articles/koon.html
       - text: Fit a Weibull model to failures and suspensions
@@ -64,6 +66,7 @@ articles:
   desc: Steps for specific tasks. For the theory, see the companion book.
   contents:
   - helpers
+  - articles/exponential-mtbf
   - articles/koon
   - articles/weibull-suspensions
   - articles/interval-data
