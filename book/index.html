@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Paul Govan">
-<meta name="dcterms.date" content="2026-12-10">
+<meta name="dcterms.date" content="2026-12-11">
 <meta name="description" content="A companion reference guide to the ReliaLearnR interactive tutorials, covering RAM analysis, life data analysis, reliability testing, repairable systems, and reliability block diagrams, with additional chapters on interactive visualization with ReliaPlotR, web-based analysis with ReliaShiny, reproducible reports with Quarto, and AI-assisted analysis with MCP.">
 
 <title>Reliability Analysis with R: A Companion Guide</title>
@@ -64,7 +64,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -478,6 +497,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
   <ul class="collapse">
+  <li><a href="#sec-scope" id="toc-sec-scope" class="nav-link" data-scroll-target="#sec-scope">Scope of This Book</a></li>
   <li><a href="#how-to-use-this-book-and-the-tutorials-together" id="toc-how-to-use-this-book-and-the-tutorials-together" class="nav-link" data-scroll-target="#how-to-use-this-book-and-the-tutorials-together">How to Use This Book and the Tutorials Together</a></li>
   <li><a href="#the-relialearnr-ecosystem" id="toc-the-relialearnr-ecosystem" class="nav-link" data-scroll-target="#the-relialearnr-ecosystem">The ReliaLearnR Ecosystem</a></li>
   <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">Installation</a></li>
@@ -520,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 10, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -536,6 +556,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1><p><img src="cover.png" title="Reliability Analysis with R: A Companion Guide" class="quarto-cover-image nolightbox img-fluid"></p>
 <p>This book is a companion reference guide to the <strong>ReliaLearnR</strong> interactive learning modules. Where the tutorials offer hands-on practice with immediate feedback and interactive widgets, this book provides readable, searchable, printable chapters that cover the same material in a narrative format, plus four how-to guides for working with the wider ReliaLearnR ecosystem.</p>
+<section id="sec-scope" class="level2">
+<h2 class="anchored" data-anchor-id="sec-scope">Scope of This Book</h2>
+<p>This book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.</p>
+<p>The book is introductory by design, not by omission. Reliability engineering has many more advanced methods than one book can teach well, and covering them all would bury the basics that every analysis depends on. Where a chapter reaches the edge of its scope, it points to the specialist texts that go further, and the full list is in the References. For example, <span class="citation" data-cites="Meeker1998">Meeker and Escobar (<a href="references.html#ref-Meeker1998" role="doc-biblioref">1998</a>)</span> covers degradation data and Bayesian methods, <span class="citation" data-cites="Nelson1990">Nelson (<a href="references.html#ref-Nelson1990" role="doc-biblioref">1990</a>)</span> covers the planning of accelerated tests, <span class="citation" data-cites="Billinton1992">Billinton and Allan (<a href="references.html#ref-Billinton1992" role="doc-biblioref">1992</a>)</span> covers systems that cannot be reduced to series and parallel blocks, as well as Markov models, and <span class="citation" data-cites="Ascher1984">Ascher and Feingold (<a href="references.html#ref-Ascher1984" role="doc-biblioref">1984</a>)</span> treats repairable systems in depth. Short how-to guides on the <a href="https://paulgovan.github.io/ReliaLearnR/">package website</a> extend some chapters with related tasks, such as confidence bounds on an MTBF, zero-failure test plans, nonparametric (Kaplan–Meier) estimates, and optimal preventive replacement intervals.</p>
+<p>The book also covers only quantitative methods: methods that turn data or component probabilities into numbers, such as a reliability, a failure rate, a B10 life, or a test time. It does not cover qualitative methods, which include:</p>
+<ul>
+<li>failure modes and effects analysis (FMEA) and its criticality extension (FMECA),</li>
+<li>risk matrices and risk priority numbers,</li>
+<li>reliability-centered maintenance (RCM) decision logic,</li>
+<li>hazard and operability studies (HAZOP), and</li>
+<li>root cause analysis.</li>
+</ul>
+<p>These methods matter. They are usually where a reliability program starts, because they decide which failure modes and which equipment deserve attention. They are team exercises built on engineering judgment, though, not calculations, and they are better learned from the standards and handbooks written for them. The two kinds of method work together: a qualitative study finds the failure modes worth worrying about, and the methods in this book put numbers on them. Fault trees appear in <a href="02-rbd.html" class="quarto-xref"><span>2&nbsp; Reliability Block Diagrams</span></a> in that spirit, as a way to calculate the probability of a top event from the probabilities of its causes, not as a workshop for identifying hazards.</p>
+</section>
 <section id="how-to-use-this-book-and-the-tutorials-together" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use-this-book-and-the-tutorials-together">How to Use This Book and the Tutorials Together</h2>
 <p>The interactive tutorials and this book cover the same core content but serve different purposes:</p>
@@ -737,6 +771,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Ascher1984" class="csl-entry" role="listitem">
+Ascher, Harold, and Harry Feingold. 1984. <em>Repairable Systems Reliability</em>. Marcel Dekker.
+</div>
+<div id="ref-Billinton1992" class="csl-entry" role="listitem">
+Billinton, Roy, and Ronald N. Allan. 1992. <em>Reliability Evaluation of Engineering Systems</em>. 2nd ed. Plenum Press.
+</div>
+<div id="ref-Meeker1998" class="csl-entry" role="listitem">
+Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Reliability Data</em>. Wiley-Interscience.
+</div>
+<div id="ref-Nelson1990" class="csl-entry" role="listitem">
+Nelson, Wayne. 1990. <em>Accelerated Testing</em>. Wiley-Interscience.
+</div>
+</div>
 </section>
 </section>
 
@@ -1329,109 +1377,125 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>This book is a companion reference guide to the **ReliaLearnR** interactive learning modules. Where the tutorials offer hands-on practice with immediate feedback and interactive widgets, this book provides readable, searchable, printable chapters that cover the same material in a narrative format, plus four how-to guides for working with the wider ReliaLearnR ecosystem.</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to Use This Book and the Tutorials Together</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Scope of This Book {#sec-scope}</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>The interactive tutorials and this book cover the same core content but serve different purposes:</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>This book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Feature <span class="pp">|</span> Interactive Tutorials <span class="pp">|</span> This Book <span class="pp">|</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Instant code feedback <span class="pp">|</span> Yes <span class="pp">|</span> No <span class="pp">|</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quiz questions <span class="pp">|</span> Yes <span class="pp">|</span> Review questions <span class="pp">|</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interactive sliders <span class="pp">|</span> Yes <span class="pp">|</span> Static equivalents <span class="pp">|</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Searchable / printable <span class="pp">|</span> No <span class="pp">|</span> Yes <span class="pp">|</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Copy-paste code <span class="pp">|</span> Limited <span class="pp">|</span> Full <span class="pp">|</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> How-to guides (ReliaPlotR, ReliaShiny, Quarto, MCP) <span class="pp">|</span> No <span class="pp">|</span> Yes <span class="pp">|</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>**Recommended workflow**: Read a chapter here first to understand the concepts and see the code, then open the corresponding tutorial to practice. The chapter order mirrors the tutorial progression.</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## The ReliaLearnR Ecosystem</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>ReliaLearnR is one part of a broader suite of R packages for reliability analysis:</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Package <span class="pp">|</span> Role <span class="pp">|</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaLearnR** <span class="pp">|</span> Interactive learning modules <span class="pp">|</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **WeibullR** <span class="pp">|</span> Weibull life data analysis <span class="pp">|</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaGrowR** <span class="pp">|</span> Reliability growth and repairable systems <span class="pp">|</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **WeibullR.ALT** <span class="pp">|</span> Accelerated life testing <span class="pp">|</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaPlotR** <span class="pp">|</span> Interactive reliability plots <span class="pp">|</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaShiny** <span class="pp">|</span> Web-based reliability analysis app <span class="pp">|</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Quarto** <span class="pp">|</span> Reproducible document and book publishing system <span class="pp">|</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>The book is introductory by design, not by omission. Reliability engineering has many more advanced methods than one book can teach well, and covering them all would bury the basics that every analysis depends on. Where a chapter reaches the edge of its scope, it points to the specialist texts that go further, and the full list is in the References. For example, @Meeker1998 covers degradation data and Bayesian methods, @Nelson1990 covers the planning of accelerated tests, @Billinton1992 covers systems that cannot be reduced to series and parallel blocks, as well as Markov models, and @Ascher1984 treats repairable systems in depth. Short how-to guides on the <span class="co">[</span><span class="ot">package website</span><span class="co">](https://paulgovan.github.io/ReliaLearnR/)</span> extend some chapters with related tasks, such as confidence bounds on an MTBF, zero-failure test plans, nonparametric (Kaplan–Meier) estimates, and optimal preventive replacement intervals.</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>The book also covers only quantitative methods: methods that turn data or component probabilities into numbers, such as a reliability, a failure rate, a B10 life, or a test time. It does not cover qualitative methods, which include:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>failure modes and effects analysis (FMEA) and its criticality extension (FMECA),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>risk matrices and risk priority numbers,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>reliability-centered maintenance (RCM) decision logic,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>hazard and operability studies (HAZOP), and</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>root cause analysis.</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>These methods matter. They are usually where a reliability program starts, because they decide which failure modes and which equipment deserve attention. They are team exercises built on engineering judgment, though, not calculations, and they are better learned from the standards and handbooks written for them. The two kinds of method work together: a qualitative study finds the failure modes worth worrying about, and the methods in this book put numbers on them. Fault trees appear in @sec-rbd in that spirit, as a way to calculate the probability of a top event from the probabilities of its causes, not as a workshop for identifying hazards.</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to Use This Book and the Tutorials Together</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>The interactive tutorials and this book cover the same core content but serve different purposes:</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Feature <span class="pp">|</span> Interactive Tutorials <span class="pp">|</span> This Book <span class="pp">|</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Instant code feedback <span class="pp">|</span> Yes <span class="pp">|</span> No <span class="pp">|</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quiz questions <span class="pp">|</span> Yes <span class="pp">|</span> Review questions <span class="pp">|</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interactive sliders <span class="pp">|</span> Yes <span class="pp">|</span> Static equivalents <span class="pp">|</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Searchable / printable <span class="pp">|</span> No <span class="pp">|</span> Yes <span class="pp">|</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Copy-paste code <span class="pp">|</span> Limited <span class="pp">|</span> Full <span class="pp">|</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> How-to guides (ReliaPlotR, ReliaShiny, Quarto, MCP) <span class="pp">|</span> No <span class="pp">|</span> Yes <span class="pp">|</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>**Recommended workflow**: Read a chapter here first to understand the concepts and see the code, then open the corresponding tutorial to practice. The chapter order mirrors the tutorial progression.</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>Install the core packages needed to run the code in this book:</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## The ReliaLearnR Ecosystem</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaLearnR"</span>,</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="st">"WeibullR"</span>,</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaGrowR"</span>,</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"WeibullR.ALT"</span>,</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DiagrammeR"</span>,</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaPlotR"</span>,</span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaShiny"</span>,</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quarto"</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>ReliaLearnR is one part of a broader suite of R packages for reliability analysis:</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Package <span class="pp">|</span> Role <span class="pp">|</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaLearnR** <span class="pp">|</span> Interactive learning modules <span class="pp">|</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **WeibullR** <span class="pp">|</span> Weibull life data analysis <span class="pp">|</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaGrowR** <span class="pp">|</span> Reliability growth and repairable systems <span class="pp">|</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **WeibullR.ALT** <span class="pp">|</span> Accelerated life testing <span class="pp">|</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaPlotR** <span class="pp">|</span> Interactive reliability plots <span class="pp">|</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ReliaShiny** <span class="pp">|</span> Web-based reliability analysis app <span class="pp">|</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Quarto** <span class="pp">|</span> Reproducible document and book publishing system <span class="pp">|</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>Install the core packages needed to run the code in this book:</span>
 <span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Overview</span></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>The book is in three parts.</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>**Understanding Reliability Analysis** explains the methods, with worked examples and practice exercises:</span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**RAM**: Foundational reliability, availability, and maintainability metrics.</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Reliability Block Diagrams**: Series, parallel, mixed, k-out-of-n systems, and fault tree analysis.</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Life Data Analysis**: Weibull distribution, censoring, MRR vs. MLE, and contour plots.</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Reliability Growth Analysis**: Duane and Crow-AMSAA growth models, test planning, and forecasting.</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Accelerated Life Testing**: Arrhenius and Power Law acceleration models for compressed test time.</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Repairable Systems**: Power Law Process, MCF, and fleet-level analysis.</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>**How-To Guides** give the steps for specific tasks once you know the methods:</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**How to Create Interactive Plots with ReliaPlotR**: Turn fitted models into interactive charts and embed them in reports and apps.</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**How to Run an Analysis in ReliaShiny**: Run each kind of analysis in a point-and-click app, without writing code.</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**How to Produce Reproducible Reliability Reports with Quarto**: Create, render, and parameterize reports that re-run the analysis.</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**How to Run Reliability Analyses with an AI Assistant (MCP)**: Let an AI assistant call reliability functions during a conversation.</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaLearnR"</span>,</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="st">"WeibullR"</span>,</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaGrowR"</span>,</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="st">"WeibullR.ALT"</span>,</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DiagrammeR"</span>,</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaPlotR"</span>,</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ReliaShiny"</span>,</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="st">"quarto"</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Overview</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>The book is in three parts.</span>
 <span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>**Reference** collects material to look up while you work: an **Appendix** (R function reference), a **Glossary** (key symbols and formulas), and an **Index** of terms.</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>**Understanding Reliability Analysis** explains the methods, with worked examples and practice exercises:</span>
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing a Tool {#sec-choosing-tool}</span></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>This book shows four ways to run a reliability analysis: scripted R (chapters 1–6), the point-and-click ReliaShiny app (@sec-reliashiny), Quarto reports (@sec-quarto), and an AI assistant connected through MCP (@sec-mcp). They complement rather than replace each other, and many projects use more than one.</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Situation <span class="pp">|</span> Good fit <span class="pp">|</span></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quick one-off exploration without writing code <span class="pp">|</span> ReliaShiny <span class="pp">|</span></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Sharing an analysis with people who don't use R <span class="pp">|</span> ReliaShiny, or an HTML report made with Quarto and ReliaPlotR <span class="pp">|</span></span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Teaching or a live demonstration <span class="pp">|</span> ReliaShiny or an AI assistant <span class="pp">|</span></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Asking about results in plain language and iterating on model choice <span class="pp">|</span> An AI assistant <span class="pp">|</span></span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Explaining results to a non-technical audience <span class="pp">|</span> ReliaShiny or an AI assistant <span class="pp">|</span></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Automating repeated or batch analyses <span class="pp">|</span> Scripted R, or parameterized Quarto reports <span class="pp">|</span></span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A reproducible, version-controlled, auditable analysis <span class="pp">|</span> Quarto <span class="pp">|</span></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Embedding results in a report, book, or paper <span class="pp">|</span> Quarto <span class="pp">|</span></span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Custom plot formatting and multi-panel layouts <span class="pp">|</span> Scripted R or Quarto <span class="pp">|</span></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Large or computationally intensive analyses <span class="pp">|</span> Scripted R or Quarto <span class="pp">|</span></span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>ReliaShiny is fastest for exploration and for audiences who don't use R, but each session is hard to repeat exactly. An AI assistant is best at conversation: ask a question, get an answer in plain language, then ask a follow-up. Scripted R, and Quarto reports built on it, give the most control and are the right choice for production pipelines and analyses that must be reproduced later.</span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interactive or Static Plots</span></span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>The base plots from WeibullR and ReliaGrowR suit quick exploratory work in a script, PDF or print output, and batch processing. Interactive ReliaPlotR plots (@sec-reliaplotr) are worth the extra step when the results go to people who will want to hover over and inspect individual points, in an HTML report, a dashboard, a Shiny app, or a browser presentation.</span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why Reproducibility Matters {#sec-quarto-repro}</span></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>**Audits and regulatory compliance.** Defence, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an <span class="in">`renv.lock`</span> package snapshot provides an exact, time-stamped audit trail. Regulators can re-run the analysis years later and confirm the results.</span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>**Re-analysis and collaboration.** A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A <span class="in">`.qmd`</span> file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.</span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>**Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.</span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## About the Author</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**RAM**: Foundational reliability, availability, and maintainability metrics.</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Reliability Block Diagrams**: Series, parallel, mixed, k-out-of-n systems, and fault tree analysis.</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Life Data Analysis**: Weibull distribution, censoring, MRR vs. MLE, and contour plots.</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Reliability Growth Analysis**: Duane and Crow-AMSAA growth models, test planning, and forecasting.</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Accelerated Life Testing**: Arrhenius and Power Law acceleration models for compressed test time.</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Repairable Systems**: Power Law Process, MCF, and fleet-level analysis.</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>**How-To Guides** give the steps for specific tasks once you know the methods:</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**How to Create Interactive Plots with ReliaPlotR**: Turn fitted models into interactive charts and embed them in reports and apps.</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**How to Run an Analysis in ReliaShiny**: Run each kind of analysis in a point-and-click app, without writing code.</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**How to Produce Reproducible Reliability Reports with Quarto**: Create, render, and parameterize reports that re-run the analysis.</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**How to Run Reliability Analyses with an AI Assistant (MCP)**: Let an AI assistant call reliability functions during a conversation.</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>**Reference** collects material to look up while you work: an **Appendix** (R function reference), a **Glossary** (key symbols and formulas), and an **Index** of terms.</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing a Tool {#sec-choosing-tool}</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>This book shows four ways to run a reliability analysis: scripted R (chapters 1–6), the point-and-click ReliaShiny app (@sec-reliashiny), Quarto reports (@sec-quarto), and an AI assistant connected through MCP (@sec-mcp). They complement rather than replace each other, and many projects use more than one.</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Situation <span class="pp">|</span> Good fit <span class="pp">|</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quick one-off exploration without writing code <span class="pp">|</span> ReliaShiny <span class="pp">|</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Sharing an analysis with people who don't use R <span class="pp">|</span> ReliaShiny, or an HTML report made with Quarto and ReliaPlotR <span class="pp">|</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Teaching or a live demonstration <span class="pp">|</span> ReliaShiny or an AI assistant <span class="pp">|</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Asking about results in plain language and iterating on model choice <span class="pp">|</span> An AI assistant <span class="pp">|</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Explaining results to a non-technical audience <span class="pp">|</span> ReliaShiny or an AI assistant <span class="pp">|</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Automating repeated or batch analyses <span class="pp">|</span> Scripted R, or parameterized Quarto reports <span class="pp">|</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A reproducible, version-controlled, auditable analysis <span class="pp">|</span> Quarto <span class="pp">|</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Embedding results in a report, book, or paper <span class="pp">|</span> Quarto <span class="pp">|</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Custom plot formatting and multi-panel layouts <span class="pp">|</span> Scripted R or Quarto <span class="pp">|</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Large or computationally intensive analyses <span class="pp">|</span> Scripted R or Quarto <span class="pp">|</span></span>
 <span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&amp;M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>ReliaShiny is fastest for exploration and for audiences who don't use R, but each session is hard to repeat exactly. An AI assistant is best at conversation: ask a question, get an answer in plain language, then ask a follow-up. Scripted R, and Quarto reports built on it, give the most control and are the right choice for production pipelines and analyses that must be reproduced later.</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interactive or Static Plots</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>The base plots from WeibullR and ReliaGrowR suit quick exploratory work in a script, PDF or print output, and batch processing. Interactive ReliaPlotR plots (@sec-reliaplotr) are worth the extra step when the results go to people who will want to hover over and inspect individual points, in an HTML report, a dashboard, a Shiny app, or a browser presentation.</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why Reproducibility Matters {#sec-quarto-repro}</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>**Audits and regulatory compliance.** Defence, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an <span class="in">`renv.lock`</span> package snapshot provides an exact, time-stamped audit trail. Regulators can re-run the analysis years later and confirm the results.</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>**Re-analysis and collaboration.** A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A <span class="in">`.qmd`</span> file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>**Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.</span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## About the Author</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&amp;M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

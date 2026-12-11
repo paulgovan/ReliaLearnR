@@ -10,6 +10,16 @@
     ]
   },
   {
+    "objectID": "index.html#sec-scope",
+    "href": "index.html#sec-scope",
+    "title": "Reliability Analysis with R: A Companion Guide",
+    "section": "Scope of This Book",
+    "text": "Scope of This Book\nThis book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.\nThe book is introductory by design, not by omission. Reliability engineering has many more advanced methods than one book can teach well, and covering them all would bury the basics that every analysis depends on. Where a chapter reaches the edge of its scope, it points to the specialist texts that go further, and the full list is in the References. For example, Meeker and Escobar (1998) covers degradation data and Bayesian methods, Nelson (1990) covers the planning of accelerated tests, Billinton and Allan (1992) covers systems that cannot be reduced to series and parallel blocks, as well as Markov models, and Ascher and Feingold (1984) treats repairable systems in depth. Short how-to guides on the package website extend some chapters with related tasks, such as confidence bounds on an MTBF, zero-failure test plans, nonparametric (Kaplan–Meier) estimates, and optimal preventive replacement intervals.\nThe book also covers only quantitative methods: methods that turn data or component probabilities into numbers, such as a reliability, a failure rate, a B10 life, or a test time. It does not cover qualitative methods, which include:\n\nfailure modes and effects analysis (FMEA) and its criticality extension (FMECA),\nrisk matrices and risk priority numbers,\nreliability-centered maintenance (RCM) decision logic,\nhazard and operability studies (HAZOP), and\nroot cause analysis.\n\nThese methods matter. They are usually where a reliability program starts, because they decide which failure modes and which equipment deserve attention. They are team exercises built on engineering judgment, though, not calculations, and they are better learned from the standards and handbooks written for them. The two kinds of method work together: a qualitative study finds the failure modes worth worrying about, and the methods in this book put numbers on them. Fault trees appear in 2  Reliability Block Diagrams in that spirit, as a way to calculate the probability of a top event from the probabilities of its causes, not as a workshop for identifying hazards.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
     "objectID": "index.html#how-to-use-this-book-and-the-tutorials-together",
     "href": "index.html#how-to-use-this-book-and-the-tutorials-together",
     "title": "Reliability Analysis with R: A Companion Guide",
@@ -64,7 +74,7 @@
     "href": "index.html#about-the-author",
     "title": "Reliability Analysis with R: A Companion Guide",
     "section": "About the Author",
-    "text": "About the Author\nPaul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.",
+    "text": "About the Author\nPaul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.\n\n\n\n\n\n\nAscher, Harold, and Harry Feingold. 1984. Repairable Systems Reliability. Marcel Dekker.\n\n\nBillinton, Roy, and Ronald N. Allan. 1992. Reliability Evaluation of Engineering Systems. 2nd ed. Plenum Press.\n\n\nMeeker, William Q., and Luis A. Escobar. 1998. Statistical Methods for Reliability Data. Wiley-Interscience.\n\n\nNelson, Wayne. 1990. Accelerated Testing. Wiley-Interscience.",
     "crumbs": [
       "Preface"
     ]
