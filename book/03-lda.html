@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-55b78d76560dd1c1f1ad357647413aaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ffc3e463b5af6fc9ff3518709877937.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b10bbec5c4b7af35a9a392e678bab05e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6ffc3e463b5af6fc9ff3518709877937.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -905,7 +905,7 @@ Solution
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>inspection_suspensions <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">time =</span> <span class="fl">63.48</span>, <span class="at">event =</span> <span class="dv">0</span>, <span class="at">qty =</span> <span class="dv">73</span>)</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr</span>(inspection_suspensions, <span class="at">interval =</span> inspection_data)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(obj1, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(obj1, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(obj1, <span class="at">method.conf =</span> <span class="st">"fm"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(obj1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1147,7 +1147,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">30</span>)) {</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  f   <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">rweibull</span>(n, <span class="at">shape =</span> beta_true, <span class="at">scale =</span> eta_true))</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(f, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(f, <span class="at">col =</span> <span class="st">"black"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">method.conf =</span> <span class="st">"fm"</span>)</span>
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(obj, <span class="at">main =</span> <span class="fu">paste0</span>(n, <span class="st">" failures"</span>))</span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1203,7 +1203,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>suspensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">45</span>, <span class="dv">10</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions, <span class="at">col =</span> <span class="st">"blue"</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions, <span class="at">col =</span> <span class="st">"black"</span>),</span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">method.fit =</span> <span class="st">"weibayes"</span>, <span class="at">weibayes.beta =</span> <span class="dv">2</span>)</span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(obj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1231,7 +1231,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a> <span class="fl">21.20873</span>, <span class="fl">30.03917</span>, <span class="fl">34.88001</span>, <span class="fl">36.87355</span>, <span class="fl">53.91168</span></span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"darkgreen"</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"black"</span>)</span>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_3p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1310,7 +1310,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"black"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(obj, <span class="at">CL =</span> <span class="fl">0.9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2206,7 +2206,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-260"><a href="#cb27-260" aria-hidden="true" tabindex="-1"></a>inspection_suspensions <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">time =</span> <span class="fl">63.48</span>, <span class="at">event =</span> <span class="dv">0</span>, <span class="at">qty =</span> <span class="dv">73</span>)</span>
 <span id="cb27-261"><a href="#cb27-261" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-262"><a href="#cb27-262" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr</span>(inspection_suspensions, <span class="at">interval =</span> inspection_data)</span>
-<span id="cb27-263"><a href="#cb27-263" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(obj1, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb27-263"><a href="#cb27-263" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(obj1, <span class="at">method.fit =</span> <span class="st">"mle"</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span>
 <span id="cb27-264"><a href="#cb27-264" aria-hidden="true" tabindex="-1"></a>obj1 <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(obj1, <span class="at">method.conf =</span> <span class="st">"fm"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
 <span id="cb27-265"><a href="#cb27-265" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(obj1)</span>
 <span id="cb27-266"><a href="#cb27-266" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
@@ -2355,7 +2355,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-423"><a href="#cb27-423" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
 <span id="cb27-424"><a href="#cb27-424" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">30</span>)) {</span>
 <span id="cb27-425"><a href="#cb27-425" aria-hidden="true" tabindex="-1"></a>  f   <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">rweibull</span>(n, <span class="at">shape =</span> beta_true, <span class="at">scale =</span> eta_true))</span>
-<span id="cb27-426"><a href="#cb27-426" aria-hidden="true" tabindex="-1"></a>  obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(f, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb27-426"><a href="#cb27-426" aria-hidden="true" tabindex="-1"></a>  obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(f, <span class="at">col =</span> <span class="st">"black"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
 <span id="cb27-427"><a href="#cb27-427" aria-hidden="true" tabindex="-1"></a>                   <span class="at">method.conf =</span> <span class="st">"fm"</span>)</span>
 <span id="cb27-428"><a href="#cb27-428" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(obj, <span class="at">main =</span> <span class="fu">paste0</span>(n, <span class="st">" failures"</span>))</span>
 <span id="cb27-429"><a href="#cb27-429" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -2386,7 +2386,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-456"><a href="#cb27-456" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb27-457"><a href="#cb27-457" aria-hidden="true" tabindex="-1"></a>suspensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">45</span>, <span class="dv">10</span>)</span>
 <span id="cb27-458"><a href="#cb27-458" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-459"><a href="#cb27-459" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions, <span class="at">col =</span> <span class="st">"blue"</span>),</span>
+<span id="cb27-459"><a href="#cb27-459" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, suspensions, <span class="at">col =</span> <span class="st">"black"</span>),</span>
 <span id="cb27-460"><a href="#cb27-460" aria-hidden="true" tabindex="-1"></a>                <span class="at">method.fit =</span> <span class="st">"weibayes"</span>, <span class="at">weibayes.beta =</span> <span class="dv">2</span>)</span>
 <span id="cb27-461"><a href="#cb27-461" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(obj)</span>
 <span id="cb27-462"><a href="#cb27-462" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
@@ -2412,7 +2412,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-484"><a href="#cb27-484" aria-hidden="true" tabindex="-1"></a> <span class="fl">21.20873</span>, <span class="fl">30.03917</span>, <span class="fl">34.88001</span>, <span class="fl">36.87355</span>, <span class="fl">53.91168</span></span>
 <span id="cb27-485"><a href="#cb27-485" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb27-486"><a href="#cb27-486" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-487"><a href="#cb27-487" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"darkgreen"</span>)</span>
+<span id="cb27-487"><a href="#cb27-487" aria-hidden="true" tabindex="-1"></a>fit_3p <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(<span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures_3p), <span class="at">dist =</span> <span class="st">"weibull3p"</span>), <span class="at">col =</span> <span class="st">"black"</span>)</span>
 <span id="cb27-488"><a href="#cb27-488" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_3p)</span>
 <span id="cb27-489"><a href="#cb27-489" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb27-490"><a href="#cb27-490" aria-hidden="true" tabindex="-1"></a></span>
@@ -2479,7 +2479,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-557"><a href="#cb27-557" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
 <span id="cb27-558"><a href="#cb27-558" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb27-559"><a href="#cb27-559" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
-<span id="cb27-560"><a href="#cb27-560" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"blue"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
+<span id="cb27-560"><a href="#cb27-560" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(failures, <span class="at">col =</span> <span class="st">"black"</span>), <span class="at">method.fit =</span> <span class="st">"mle"</span>),</span>
 <span id="cb27-561"><a href="#cb27-561" aria-hidden="true" tabindex="-1"></a>  <span class="at">method.conf =</span> <span class="st">"lrb"</span></span>
 <span id="cb27-562"><a href="#cb27-562" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb27-563"><a href="#cb27-563" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_contour</span>(obj, <span class="at">CL =</span> <span class="fl">0.9</span>)</span>
