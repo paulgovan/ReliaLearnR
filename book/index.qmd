@@ -2,6 +2,22 @@
 
 This book is a companion reference guide to the **ReliaLearnR** interactive learning modules. Where the tutorials offer hands-on practice with immediate feedback and interactive widgets, this book provides readable, searchable, printable chapters that cover the same material in a narrative format, plus four how-to guides for working with the wider ReliaLearnR ecosystem.
 
+## Scope of This Book {#sec-scope}
+
+This book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.
+
+The book is introductory by design, not by omission. Reliability engineering has many more advanced methods than one book can teach well, and covering them all would bury the basics that every analysis depends on. Where a chapter reaches the edge of its scope, it points to the specialist texts that go further, and the full list is in the References. For example, @Meeker1998 covers degradation data and Bayesian methods, @Nelson1990 covers the planning of accelerated tests, @Billinton1992 covers systems that cannot be reduced to series and parallel blocks, as well as Markov models, and @Ascher1984 treats repairable systems in depth. Short how-to guides on the [package website](https://paulgovan.github.io/ReliaLearnR/) extend some chapters with related tasks, such as confidence bounds on an MTBF, zero-failure test plans, nonparametric (Kaplan–Meier) estimates, and optimal preventive replacement intervals.
+
+The book also covers only quantitative methods: methods that turn data or component probabilities into numbers, such as a reliability, a failure rate, a B10 life, or a test time. It does not cover qualitative methods, which include:
+
+- failure modes and effects analysis (FMEA) and its criticality extension (FMECA),
+- risk matrices and risk priority numbers,
+- reliability-centered maintenance (RCM) decision logic,
+- hazard and operability studies (HAZOP), and
+- root cause analysis.
+
+These methods matter. They are usually where a reliability program starts, because they decide which failure modes and which equipment deserve attention. They are team exercises built on engineering judgment, though, not calculations, and they are better learned from the standards and handbooks written for them. The two kinds of method work together: a qualitative study finds the failure modes worth worrying about, and the methods in this book put numbers on them. Fault trees appear in @sec-rbd in that spirit, as a way to calculate the probability of a top event from the probabilities of its causes, not as a workshop for identifying hazards.
+
 ## How to Use This Book and the Tutorials Together
 
 The interactive tutorials and this book cover the same core content but serve different purposes:
