@@ -436,7 +436,7 @@ n_vals <- 1:8
 R_c    <- 0.90
 R_par  <- 1 - (1 - R_c)^n_vals
 
-plot(n_vals, R_par, type = "b", col = "steelblue", lwd = 2, pch = 19,
+plot(n_vals, R_par, type = "b", col = "black", lwd = 2, pch = 19,
      xlab = "Number of parallel components",
      ylab = "System Reliability",
      main = "Effect of Redundancy on System Reliability (R_component = 0.90)",
@@ -444,7 +444,7 @@ plot(n_vals, R_par, type = "b", col = "steelblue", lwd = 2, pch = 19,
 abline(h = R_c, col = "gray50", lty = 2)
 legend("bottomright",
        legend = c("System reliability", "Single component (0.90)"),
-       col = c("steelblue", "gray50"), lty = c(1, 2), pch = c(19, NA), lwd = 2)
+       col = c("black", "gray50"), lty = c(1, 2), pch = c(19, NA), lwd = 2)
 ```
 
 In practice, redundancy helps less than the formula suggests when components share a cause of failure, such as a common power supply or the same maintenance error. These *common cause failures*, and systems more complex than pure series or parallel, are covered in @sec-rbd.

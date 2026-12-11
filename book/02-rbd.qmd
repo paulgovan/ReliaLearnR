@@ -208,7 +208,7 @@ Redundancy has diminishing returns. Each added part multiplies the remaining ris
 n_vals <- 1:6
 R_par  <- 1 - (1 - R_train)^n_vals
 
-plot(n_vals, R_par, type = "b", col = "steelblue", lwd = 2, pch = 19,
+plot(n_vals, R_par, type = "b", col = "black", lwd = 2, pch = 19,
      xlab = "Number of pump trains in parallel",
      ylab = "System reliability",
      main = "Diminishing Returns of Redundancy (R_train = 0.838)",
@@ -216,7 +216,7 @@ plot(n_vals, R_par, type = "b", col = "steelblue", lwd = 2, pch = 19,
 abline(h = R_train, col = "gray50", lty = 2)
 legend("bottomright",
        legend = c("System reliability", "Single train (0.838)"),
-       col = c("steelblue", "gray50"), lty = c(1, 2), pch = c(19, NA), lwd = 2)
+       col = c("black", "gray50"), lty = c(1, 2), pch = c(19, NA), lwd = 2)
 ```
 
 The formula also assumes that the parts share nothing that can fail. If both trains draw power from one supply, that supply is in series with the pair, and it belongs in the diagram as its own block. Failures that strike both trains at once, such as a flood, are the subject of @sec-rbd-ccf.

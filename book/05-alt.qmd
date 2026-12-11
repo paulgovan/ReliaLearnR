@@ -31,7 +31,7 @@ $$\text{Life at use conditions} = AF \times \text{Life at test conditions}$$
 AF_vals <- seq(1, 10, by = 0.1)
 life_use <- 10000  # life at use conditions (hours)
 
-plot(AF_vals, life_use / AF_vals, type = "l", col = "blue", lwd = 2,
+plot(AF_vals, life_use / AF_vals, type = "l", col = "black", lwd = 2,
      xlab = "Acceleration Factor (AF)",
      ylab = "Life at Test Conditions (hours)",
      main = "Effect of the Acceleration Factor on Test Life")

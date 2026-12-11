@@ -236,7 +236,7 @@ inspection_data <- data.frame(
 inspection_suspensions <- data.frame(time = 63.48, event = 0, qty = 73)
 
 obj1 <- wblr(inspection_suspensions, interval = inspection_data)
-obj1 <- wblr.fit(obj1, method.fit = "mle", col = "red")
+obj1 <- wblr.fit(obj1, method.fit = "mle", col = "black")
 obj1 <- wblr.conf(obj1, method.conf = "fm", lty = 2)
 plot(obj1)
 ```
@@ -385,7 +385,7 @@ eta_true <- 100; beta_true <- 2
 par(mfrow = c(1, 3))
 for (n in c(5, 15, 30)) {
   f   <- sort(rweibull(n, shape = beta_true, scale = eta_true))
-  obj <- wblr.conf(wblr.fit(wblr(f, col = "blue"), method.fit = "mle"),
+  obj <- wblr.conf(wblr.fit(wblr(f, col = "black"), method.fit = "mle"),
                    method.conf = "fm")
   plot(obj, main = paste0(n, " failures"))
 }
@@ -416,7 +416,7 @@ A **[Weibayes]{.idx key="Weibayes model"}** (one-parameter Weibull) has a fixed 
 failures    <- c(30, 49, 82, 90, 96)
 suspensions <- c(100, 45, 10)
 
-obj <- wblr.fit(wblr(failures, suspensions, col = "blue"),
+obj <- wblr.fit(wblr(failures, suspensions, col = "black"),
                 method.fit = "weibayes", weibayes.beta = 2)
 plot(obj)
 ```
@@ -442,7 +442,7 @@ failures_3p <- c(
  21.20873, 30.03917, 34.88001, 36.87355, 53.91168
 )
 
-fit_3p <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "weibull3p"), col = "darkgreen")
+fit_3p <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "weibull3p"), col = "black")
 plot(fit_3p)
 ```
 
@@ -509,7 +509,7 @@ A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\e
 #| results: hide
 failures <- c(30, 49, 82, 90, 96)
 obj <- wblr.conf(
-  wblr.fit(wblr(failures, col = "blue"), method.fit = "mle"),
+  wblr.fit(wblr(failures, col = "black"), method.fit = "mle"),
   method.conf = "lrb"
 )
 plot_contour(obj, CL = 0.9)
