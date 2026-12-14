@@ -241,7 +241,7 @@ pred
 # Forecast on a fine grid for the plot, so the curve starts at the end of the test
 pred_curve <- predict_rga(fit, times = seq(1525, 3000, by = 25))
 plot(pred_curve, main = "Crow-AMSAA Forecast",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+     xlab = "Cumulative Time", ylab = "Cumulative Failures", legend_pos = "topleft")
 ```
 
 The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.
