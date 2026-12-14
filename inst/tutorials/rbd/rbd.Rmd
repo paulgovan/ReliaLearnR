@@ -587,9 +587,9 @@ digraph fta {
   node [fontname = 'sans-serif', fontsize = 12, style = filled]
   edge [arrowsize = 0.8, dir = none]
   Top [label = 'Loss of\ncooling water', shape = rectangle, fillcolor = '#E74C3C', fontcolor = white]
-  OR  [label = 'OR', shape = diamond, fillcolor = '#F39C12']
+  OR  [label = 'OR', shape = triangle, fillcolor = '#F39C12']
   F   [label = 'Filter\nclogs', shape = ellipse, fillcolor = '#AED6F1']
-  AND [label = 'AND', shape = diamond, fillcolor = '#F39C12']
+  AND [label = 'AND', shape = house, fillcolor = '#F39C12']
   P1  [label = 'Pump train 1\nfails', shape = ellipse, fillcolor = '#AED6F1']
   P2  [label = 'Pump train 2\nfails', shape = ellipse, fillcolor = '#AED6F1']
   Top -> OR
@@ -600,6 +600,8 @@ digraph fta {
 }
 ")
 ```
+
+Standard fault tree symbols draw an OR gate as a shield with a pointed top and an AND gate as a dome with a flat base; the triangle and the flat-based house here are simplified versions of them.
 
 Gates are evaluated like the RBD, but with failure probabilities $Q = 1 - R$. An AND gate multiplies its inputs' $Q$; an OR gate gives $1 - \prod (1 - Q_i)$.
 
