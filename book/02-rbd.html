@@ -614,8 +614,8 @@ window.Quarto = {
 <p>Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-5249fbd3b242935724f6" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-5249fbd3b242935724f6">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-572dce80694290ad7767" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-572dce80694290ad7767">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Series RBD: one pump train needs its motor, pump and valve.</p>
 </div>
 </div>
@@ -692,8 +692,8 @@ The <strong>least reliable</strong> part. It has the most room to improve, so th
 <p>This is the formula for <strong>active redundancy</strong>: all the parts run at the same time, and the system needs only one of them. The cooling system has two identical pump trains, both running, and either one alone can supply enough water.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-5a78fa730f97c6227bdc" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-5a78fa730f97c6227bdc">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-23fb1a1e5ca176eec617" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-23fb1a1e5ca176eec617">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Parallel RBD: either pump train can supply the water.</p>
 </div>
 </div>
@@ -764,8 +764,8 @@ About 0.998: the station fails only if all three pumps fail, with probability <s
 <p>The control loop has a temperature sensor and a transmitter in series, followed by two control valves in parallel. Either valve alone can regulate the flow.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-05fcbca196ad64dacd92" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-05fcbca196ad64dacd92">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-05de8c93663d8fc468ad" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-05de8c93663d8fc468ad">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Mixed RBD: the control loop’s sensor and transmitter in series with two redundant control valves.</p>
 </div>
 </div>
@@ -814,8 +814,8 @@ The pair is <span class="math inline">\(1 - (1 - 0.85)^2 = 0.9775\)</span>, and 
 <p>The cooling tower has three fans, each with reliability 0.99, and needs at least two of them.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-b43d6f446119bc98027b" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-b43d6f446119bc98027b">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-3eb0a44a0343b6343ea1" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3eb0a44a0343b6343ea1">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>k-out-of-n RBD: the cooling tower needs 2 of its 3 fans.</p>
 </div>
 </div>
@@ -1070,11 +1070,12 @@ A common cause event fails all the parts at once, however many there are. Redund
 <p>The cooling system loses its water supply if the filter clogs, or if both pump trains fail:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-51a83945ef37ce55395d" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-51a83945ef37ce55395d">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = diamond, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = diamond, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-1928320e9a5bc355517d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-1928320e9a5bc355517d">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = triangle, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = house, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Fault tree: loss of cooling water if the filter clogs OR both pump trains fail.</p>
 </div>
 </div>
+<p>The gates are drawn as different shapes so the tree reads the same in black and white. Standard fault tree symbols draw an OR gate as a shield with a pointed top and an AND gate as a dome with a flat base; the triangle and the flat-based house here are simplified versions of them.</p>
 <p>A fault tree is evaluated with failure probabilities <span class="math inline">\(Q = 1 - R\)</span>. An AND gate multiplies its inputs’ probabilities; an OR gate gives <span class="math inline">\(1 - \prod(1 - Q_i)\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Q_train  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> R_train</span>
@@ -1114,8 +1115,8 @@ Answer
 <p>The cooling system works only if all four of its subsystems work, so at the top level they are in series:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-20e5daf744e9f86f0c36" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-20e5daf744e9f86f0c36">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-3f506e6139dc1743326d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3f506e6139dc1743326d">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>The cooling system: four subsystems in series.</p>
 </div>
 </div>
@@ -1876,9 +1877,9 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-66"><a href="#cb45-66" aria-hidden="true" tabindex="-1"></a><span class="st">    edge [arrowsize = 0.8, dir = none]</span></span>
 <span id="cb45-67"><a href="#cb45-67" aria-hidden="true" tabindex="-1"></a><span class="st">    Top [label = 'Loss of</span><span class="sc">\\</span><span class="st">ncooling water', shape = rectangle,</span></span>
 <span id="cb45-68"><a href="#cb45-68" aria-hidden="true" tabindex="-1"></a><span class="st">         fillcolor = '#E74C3C', fontcolor = white]</span></span>
-<span id="cb45-69"><a href="#cb45-69" aria-hidden="true" tabindex="-1"></a><span class="st">    OR  [label = 'OR', shape = diamond, fillcolor = '#F39C12']</span></span>
+<span id="cb45-69"><a href="#cb45-69" aria-hidden="true" tabindex="-1"></a><span class="st">    OR  [label = 'OR', shape = triangle, fillcolor = '#F39C12']</span></span>
 <span id="cb45-70"><a href="#cb45-70" aria-hidden="true" tabindex="-1"></a><span class="st">    F   [label = 'Filter</span><span class="sc">\\</span><span class="st">nclogs', shape = ellipse, fillcolor = '#AED6F1']</span></span>
-<span id="cb45-71"><a href="#cb45-71" aria-hidden="true" tabindex="-1"></a><span class="st">    AND [label = 'AND', shape = diamond, fillcolor = '#F39C12']</span></span>
+<span id="cb45-71"><a href="#cb45-71" aria-hidden="true" tabindex="-1"></a><span class="st">    AND [label = 'AND', shape = house, fillcolor = '#F39C12']</span></span>
 <span id="cb45-72"><a href="#cb45-72" aria-hidden="true" tabindex="-1"></a><span class="st">    P1  [label = 'Pump train 1</span><span class="sc">\\</span><span class="st">nfails', shape = ellipse, fillcolor = '#AED6F1']</span></span>
 <span id="cb45-73"><a href="#cb45-73" aria-hidden="true" tabindex="-1"></a><span class="st">    P2  [label = 'Pump train 2</span><span class="sc">\\</span><span class="st">nfails', shape = ellipse, fillcolor = '#AED6F1']</span></span>
 <span id="cb45-74"><a href="#cb45-74" aria-hidden="true" tabindex="-1"></a><span class="st">    Top -&gt; OR</span></span>
@@ -2305,104 +2306,106 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-543"><a href="#cb45-543" aria-hidden="true" tabindex="-1"></a><span class="fu">show_rbd</span>(<span class="st">"faulttree"</span>)</span>
 <span id="cb45-544"><a href="#cb45-544" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-545"><a href="#cb45-545" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-546"><a href="#cb45-546" aria-hidden="true" tabindex="-1"></a>A fault tree is evaluated with failure probabilities $Q = 1 - R$. An AND gate multiplies its inputs' probabilities; an OR gate gives $1 - \prod(1 - Q_i)$.</span>
+<span id="cb45-546"><a href="#cb45-546" aria-hidden="true" tabindex="-1"></a>The gates are drawn as different shapes so the tree reads the same in black and white. Standard fault tree symbols draw an OR gate as a shield with a pointed top and an AND gate as a dome with a flat base; the triangle and the flat-based house here are simplified versions of them.</span>
 <span id="cb45-547"><a href="#cb45-547" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-550"><a href="#cb45-550" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb45-551"><a href="#cb45-551" aria-hidden="true" tabindex="-1"></a>Q_train  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> R_train</span>
-<span id="cb45-552"><a href="#cb45-552" aria-hidden="true" tabindex="-1"></a>Q_filter <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.99</span></span>
-<span id="cb45-553"><a href="#cb45-553" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-554"><a href="#cb45-554" aria-hidden="true" tabindex="-1"></a>Q_pumps <span class="ot">&lt;-</span> Q_train <span class="sc">*</span> Q_train                   <span class="co"># AND gate</span></span>
-<span id="cb45-555"><a href="#cb45-555" aria-hidden="true" tabindex="-1"></a>Q_top   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> Q_filter) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> Q_pumps)  <span class="co"># OR gate</span></span>
-<span id="cb45-556"><a href="#cb45-556" aria-hidden="true" tabindex="-1"></a>Q_top</span>
-<span id="cb45-557"><a href="#cb45-557" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb45-558"><a href="#cb45-558" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-559"><a href="#cb45-559" aria-hidden="true" tabindex="-1"></a>The probability of losing cooling water in a year is 0.036, exactly 1 minus the reliability of the pump stage in series with the filter ($1 - 0.974 \times 0.99$). The two tools describe the same logic and give the same answer.</span>
+<span id="cb45-548"><a href="#cb45-548" aria-hidden="true" tabindex="-1"></a>A fault tree is evaluated with failure probabilities $Q = 1 - R$. An AND gate multiplies its inputs' probabilities; an OR gate gives $1 - \prod(1 - Q_i)$.</span>
+<span id="cb45-549"><a href="#cb45-549" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-552"><a href="#cb45-552" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-553"><a href="#cb45-553" aria-hidden="true" tabindex="-1"></a>Q_train  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> R_train</span>
+<span id="cb45-554"><a href="#cb45-554" aria-hidden="true" tabindex="-1"></a>Q_filter <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.99</span></span>
+<span id="cb45-555"><a href="#cb45-555" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-556"><a href="#cb45-556" aria-hidden="true" tabindex="-1"></a>Q_pumps <span class="ot">&lt;-</span> Q_train <span class="sc">*</span> Q_train                   <span class="co"># AND gate</span></span>
+<span id="cb45-557"><a href="#cb45-557" aria-hidden="true" tabindex="-1"></a>Q_top   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> Q_filter) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> Q_pumps)  <span class="co"># OR gate</span></span>
+<span id="cb45-558"><a href="#cb45-558" aria-hidden="true" tabindex="-1"></a>Q_top</span>
+<span id="cb45-559"><a href="#cb45-559" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-560"><a href="#cb45-560" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-561"><a href="#cb45-561" aria-hidden="true" tabindex="-1"></a>They are useful at different stages. An RBD is a natural way to compute a design's reliability and compare alternatives. A fault tree is a natural way to search for causes: building it top-down prompts the question "how else could this happen?", and it can include events that are not part failures, such as operator errors or loss of power. Its **minimal cut sets**, the smallest combinations of events that cause the top event, show which combinations matter most. For larger trees, the <span class="in">`FaultTree`</span> package on CRAN builds and evaluates them in R.</span>
+<span id="cb45-561"><a href="#cb45-561" aria-hidden="true" tabindex="-1"></a>The probability of losing cooling water in a year is 0.036, exactly 1 minus the reliability of the pump stage in series with the filter ($1 - 0.974 \times 0.99$). The two tools describe the same logic and give the same answer.</span>
 <span id="cb45-562"><a href="#cb45-562" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-563"><a href="#cb45-563" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb45-564"><a href="#cb45-564" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
-<span id="cb45-565"><a href="#cb45-565" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-566"><a href="#cb45-566" aria-hidden="true" tabindex="-1"></a>A fault tree has an AND gate over two part failures. Which RBD configuration does it match?</span>
+<span id="cb45-563"><a href="#cb45-563" aria-hidden="true" tabindex="-1"></a>They are useful at different stages. An RBD is a natural way to compute a design's reliability and compare alternatives. A fault tree is a natural way to search for causes: building it top-down prompts the question "how else could this happen?", and it can include events that are not part failures, such as operator errors or loss of power. Its **minimal cut sets**, the smallest combinations of events that cause the top event, show which combinations matter most. For larger trees, the <span class="in">`FaultTree`</span> package on CRAN builds and evaluates them in R.</span>
+<span id="cb45-564"><a href="#cb45-564" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-565"><a href="#cb45-565" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb45-566"><a href="#cb45-566" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb45-567"><a href="#cb45-567" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-568"><a href="#cb45-568" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb45-569"><a href="#cb45-569" aria-hidden="true" tabindex="-1"></a>**Parallel**. The output occurs only if both parts have failed, which is exactly when a parallel (redundant) pair fails.</span>
-<span id="cb45-570"><a href="#cb45-570" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb45-571"><a href="#cb45-571" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb45-572"><a href="#cb45-572" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-573"><a href="#cb45-573" aria-hidden="true" tabindex="-1"></a><span class="fu">## Case Study: The Whole Cooling System {#sec-rbd-case-study}</span></span>
+<span id="cb45-568"><a href="#cb45-568" aria-hidden="true" tabindex="-1"></a>A fault tree has an AND gate over two part failures. Which RBD configuration does it match?</span>
+<span id="cb45-569"><a href="#cb45-569" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-570"><a href="#cb45-570" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb45-571"><a href="#cb45-571" aria-hidden="true" tabindex="-1"></a>**Parallel**. The output occurs only if both parts have failed, which is exactly when a parallel (redundant) pair fails.</span>
+<span id="cb45-572"><a href="#cb45-572" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb45-573"><a href="#cb45-573" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb45-574"><a href="#cb45-574" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-575"><a href="#cb45-575" aria-hidden="true" tabindex="-1"></a>The cooling system works only if all four of its subsystems work, so at the top level they are in series:</span>
+<span id="cb45-575"><a href="#cb45-575" aria-hidden="true" tabindex="-1"></a><span class="fu">## Case Study: The Whole Cooling System {#sec-rbd-case-study}</span></span>
 <span id="cb45-576"><a href="#cb45-576" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-579"><a href="#cb45-579" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb45-580"><a href="#cb45-580" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb45-581"><a href="#cb45-581" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The cooling system: four subsystems in series."</span></span>
-<span id="cb45-582"><a href="#cb45-582" aria-hidden="true" tabindex="-1"></a><span class="fu">show_rbd</span>(<span class="st">"system"</span>)</span>
-<span id="cb45-583"><a href="#cb45-583" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb45-584"><a href="#cb45-584" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-585"><a href="#cb45-585" aria-hidden="true" tabindex="-1"></a>Each subsystem is one of the examples above:</span>
+<span id="cb45-577"><a href="#cb45-577" aria-hidden="true" tabindex="-1"></a>The cooling system works only if all four of its subsystems work, so at the top level they are in series:</span>
+<span id="cb45-578"><a href="#cb45-578" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-581"><a href="#cb45-581" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-582"><a href="#cb45-582" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb45-583"><a href="#cb45-583" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The cooling system: four subsystems in series."</span></span>
+<span id="cb45-584"><a href="#cb45-584" aria-hidden="true" tabindex="-1"></a><span class="fu">show_rbd</span>(<span class="st">"system"</span>)</span>
+<span id="cb45-585"><a href="#cb45-585" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-586"><a href="#cb45-586" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-589"><a href="#cb45-589" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb45-590"><a href="#cb45-590" aria-hidden="true" tabindex="-1"></a>R_sub <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">pumps   =</span> R_stage,     <span class="co"># two pump trains in parallel</span></span>
-<span id="cb45-591"><a href="#cb45-591" aria-hidden="true" tabindex="-1"></a>           <span class="at">filter  =</span> <span class="fl">0.99</span>,        <span class="co"># one filter</span></span>
-<span id="cb45-592"><a href="#cb45-592" aria-hidden="true" tabindex="-1"></a>           <span class="at">fans    =</span> R_fans,      <span class="co"># 2 of 3 fans</span></span>
-<span id="cb45-593"><a href="#cb45-593" aria-hidden="true" tabindex="-1"></a>           <span class="at">control =</span> R_control)   <span class="co"># sensor, transmitter, two valves</span></span>
-<span id="cb45-594"><a href="#cb45-594" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(R_sub, <span class="dv">4</span>)</span>
-<span id="cb45-595"><a href="#cb45-595" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-596"><a href="#cb45-596" aria-hidden="true" tabindex="-1"></a>R_system <span class="ot">&lt;-</span> <span class="fu">prod</span>(R_sub)</span>
-<span id="cb45-597"><a href="#cb45-597" aria-hidden="true" tabindex="-1"></a>R_system</span>
-<span id="cb45-598"><a href="#cb45-598" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb45-599"><a href="#cb45-599" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-600"><a href="#cb45-600" aria-hidden="true" tabindex="-1"></a>The whole system survives a year with probability 0.879. The breakdown by subsystem shows where to act. The fans (0.9997) and the pump stage (0.974) are already redundant; the control loop (0.912) is the weakest subsystem, and within it the sensor and transmitter, with no backup, are the weakest link. Improving something else does little: upgrading the filter from 0.99 to 0.999 would raise the system only to 0.887.</span>
+<span id="cb45-587"><a href="#cb45-587" aria-hidden="true" tabindex="-1"></a>Each subsystem is one of the examples above:</span>
+<span id="cb45-588"><a href="#cb45-588" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-591"><a href="#cb45-591" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-592"><a href="#cb45-592" aria-hidden="true" tabindex="-1"></a>R_sub <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">pumps   =</span> R_stage,     <span class="co"># two pump trains in parallel</span></span>
+<span id="cb45-593"><a href="#cb45-593" aria-hidden="true" tabindex="-1"></a>           <span class="at">filter  =</span> <span class="fl">0.99</span>,        <span class="co"># one filter</span></span>
+<span id="cb45-594"><a href="#cb45-594" aria-hidden="true" tabindex="-1"></a>           <span class="at">fans    =</span> R_fans,      <span class="co"># 2 of 3 fans</span></span>
+<span id="cb45-595"><a href="#cb45-595" aria-hidden="true" tabindex="-1"></a>           <span class="at">control =</span> R_control)   <span class="co"># sensor, transmitter, two valves</span></span>
+<span id="cb45-596"><a href="#cb45-596" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(R_sub, <span class="dv">4</span>)</span>
+<span id="cb45-597"><a href="#cb45-597" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-598"><a href="#cb45-598" aria-hidden="true" tabindex="-1"></a>R_system <span class="ot">&lt;-</span> <span class="fu">prod</span>(R_sub)</span>
+<span id="cb45-599"><a href="#cb45-599" aria-hidden="true" tabindex="-1"></a>R_system</span>
+<span id="cb45-600"><a href="#cb45-600" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-601"><a href="#cb45-601" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-602"><a href="#cb45-602" aria-hidden="true" tabindex="-1"></a>This is the main practical use of an RBD: not the system reliability itself, which depends on uncertain inputs, but the comparison of where the unreliability comes from and what each change would buy.</span>
+<span id="cb45-602"><a href="#cb45-602" aria-hidden="true" tabindex="-1"></a>The whole system survives a year with probability 0.879. The breakdown by subsystem shows where to act. The fans (0.9997) and the pump stage (0.974) are already redundant; the control loop (0.912) is the weakest subsystem, and within it the sensor and transmitter, with no backup, are the weakest link. Improving something else does little: upgrading the filter from 0.99 to 0.999 would raise the system only to 0.887.</span>
 <span id="cb45-603"><a href="#cb45-603" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-604"><a href="#cb45-604" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb45-605"><a href="#cb45-605" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
-<span id="cb45-606"><a href="#cb45-606" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-607"><a href="#cb45-607" aria-hidden="true" tabindex="-1"></a>Suppose you add a second sensor and transmitter in parallel with the first, so that either pair can feed the control valves. Calculate the new control-loop reliability and the new system reliability.</span>
+<span id="cb45-604"><a href="#cb45-604" aria-hidden="true" tabindex="-1"></a>This is the main practical use of an RBD: not the system reliability itself, which depends on uncertain inputs, but the comparison of where the unreliability comes from and what each change would buy.</span>
+<span id="cb45-605"><a href="#cb45-605" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-606"><a href="#cb45-606" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb45-607"><a href="#cb45-607" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb45-608"><a href="#cb45-608" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-611"><a href="#cb45-611" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb45-612"><a href="#cb45-612" aria-hidden="true" tabindex="-1"></a><span class="co"># R_sensing2 &lt;- 1 - (1 - R_sensing)^2</span></span>
-<span id="cb45-613"><a href="#cb45-613" aria-hidden="true" tabindex="-1"></a><span class="co"># R_control2 &lt;- R_sensing2 * R_valves</span></span>
-<span id="cb45-614"><a href="#cb45-614" aria-hidden="true" tabindex="-1"></a><span class="co"># R_stage * 0.99 * R_fans * R_control2</span></span>
-<span id="cb45-615"><a href="#cb45-615" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb45-616"><a href="#cb45-616" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-617"><a href="#cb45-617" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb45-620"><a href="#cb45-620" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb45-621"><a href="#cb45-621" aria-hidden="true" tabindex="-1"></a>R_sensing2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> R_sensing)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb45-622"><a href="#cb45-622" aria-hidden="true" tabindex="-1"></a>R_control2 <span class="ot">&lt;-</span> R_sensing2 <span class="sc">*</span> R_valves</span>
-<span id="cb45-623"><a href="#cb45-623" aria-hidden="true" tabindex="-1"></a>R_control2</span>
-<span id="cb45-624"><a href="#cb45-624" aria-hidden="true" tabindex="-1"></a>R_stage <span class="sc">*</span> <span class="fl">0.99</span> <span class="sc">*</span> R_fans <span class="sc">*</span> R_control2</span>
-<span id="cb45-625"><a href="#cb45-625" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb45-626"><a href="#cb45-626" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-627"><a href="#cb45-627" aria-hidden="true" tabindex="-1"></a>The control loop rises from 0.912 to 0.984 and the system from 0.879 to 0.948, far more than the filter upgrade, because the change strengthens the weakest part of the system.</span>
-<span id="cb45-628"><a href="#cb45-628" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb45-629"><a href="#cb45-629" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb45-630"><a href="#cb45-630" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-631"><a href="#cb45-631" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb45-632"><a href="#cb45-632" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
-<span id="cb45-633"><a href="#cb45-633" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-634"><a href="#cb45-634" aria-hidden="true" tabindex="-1"></a>Why does upgrading the filter from 0.99 to 0.999 raise the system reliability so little?</span>
+<span id="cb45-609"><a href="#cb45-609" aria-hidden="true" tabindex="-1"></a>Suppose you add a second sensor and transmitter in parallel with the first, so that either pair can feed the control valves. Calculate the new control-loop reliability and the new system reliability.</span>
+<span id="cb45-610"><a href="#cb45-610" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-613"><a href="#cb45-613" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-614"><a href="#cb45-614" aria-hidden="true" tabindex="-1"></a><span class="co"># R_sensing2 &lt;- 1 - (1 - R_sensing)^2</span></span>
+<span id="cb45-615"><a href="#cb45-615" aria-hidden="true" tabindex="-1"></a><span class="co"># R_control2 &lt;- R_sensing2 * R_valves</span></span>
+<span id="cb45-616"><a href="#cb45-616" aria-hidden="true" tabindex="-1"></a><span class="co"># R_stage * 0.99 * R_fans * R_control2</span></span>
+<span id="cb45-617"><a href="#cb45-617" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb45-618"><a href="#cb45-618" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-619"><a href="#cb45-619" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb45-622"><a href="#cb45-622" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb45-623"><a href="#cb45-623" aria-hidden="true" tabindex="-1"></a>R_sensing2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> R_sensing)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb45-624"><a href="#cb45-624" aria-hidden="true" tabindex="-1"></a>R_control2 <span class="ot">&lt;-</span> R_sensing2 <span class="sc">*</span> R_valves</span>
+<span id="cb45-625"><a href="#cb45-625" aria-hidden="true" tabindex="-1"></a>R_control2</span>
+<span id="cb45-626"><a href="#cb45-626" aria-hidden="true" tabindex="-1"></a>R_stage <span class="sc">*</span> <span class="fl">0.99</span> <span class="sc">*</span> R_fans <span class="sc">*</span> R_control2</span>
+<span id="cb45-627"><a href="#cb45-627" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb45-628"><a href="#cb45-628" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-629"><a href="#cb45-629" aria-hidden="true" tabindex="-1"></a>The control loop rises from 0.912 to 0.984 and the system from 0.879 to 0.948, far more than the filter upgrade, because the change strengthens the weakest part of the system.</span>
+<span id="cb45-630"><a href="#cb45-630" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb45-631"><a href="#cb45-631" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb45-632"><a href="#cb45-632" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-633"><a href="#cb45-633" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb45-634"><a href="#cb45-634" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb45-635"><a href="#cb45-635" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-636"><a href="#cb45-636" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb45-637"><a href="#cb45-637" aria-hidden="true" tabindex="-1"></a>The filter is not where most of the unreliability is. The system is a series of subsystems, so its reliability is limited by the weakest one, the control loop at 0.912. Raising the filter removes at most 1% of risk, while the control loop holds almost 9%.</span>
-<span id="cb45-638"><a href="#cb45-638" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb45-639"><a href="#cb45-639" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb45-640"><a href="#cb45-640" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-641"><a href="#cb45-641" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb45-636"><a href="#cb45-636" aria-hidden="true" tabindex="-1"></a>Why does upgrading the filter from 0.99 to 0.999 raise the system reliability so little?</span>
+<span id="cb45-637"><a href="#cb45-637" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-638"><a href="#cb45-638" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb45-639"><a href="#cb45-639" aria-hidden="true" tabindex="-1"></a>The filter is not where most of the unreliability is. The system is a series of subsystems, so its reliability is limited by the weakest one, the control loop at 0.912. Raising the filter removes at most 1% of risk, while the control loop holds almost 9%.</span>
+<span id="cb45-640"><a href="#cb45-640" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb45-641"><a href="#cb45-641" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb45-642"><a href="#cb45-642" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-643"><a href="#cb45-643" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb45-643"><a href="#cb45-643" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
 <span id="cb45-644"><a href="#cb45-644" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-645"><a href="#cb45-645" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>An **RBD** shows what a system needs to work. It is a diagram of logic, not of hardware, and every block's reliability needs a stated time.</span>
-<span id="cb45-646"><a href="#cb45-646" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series**: $R_{\text{sys}} = \prod R_i$. A series system is less reliable than its weakest part, and improving the weakest part pays most.</span>
-<span id="cb45-647"><a href="#cb45-647" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Parallel** (active redundancy): $R_{\text{sys}} = 1 - \prod(1 - R_i)$, with diminishing returns for each added part.</span>
-<span id="cb45-648"><a href="#cb45-648" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mixed** systems: replace series and parallel groups with single blocks, from the inside out.</span>
-<span id="cb45-649"><a href="#cb45-649" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**k-out-of-n**: <span class="in">`1 - pbinom(k - 1, n, p)`</span>; series ($k = n$) and parallel ($k = 1$) are its extremes.</span>
-<span id="cb45-650"><a href="#cb45-650" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series MTTF**: $1/\sum\lambda_i$. **Parallel MTTF** of $n$ identical parts without repair: $(1/\lambda)\sum_{i=1}^{n} 1/i$. A standby spare gives more, if its switch works.</span>
-<span id="cb45-651"><a href="#cb45-651" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Common cause failure**: redundancy assumes independent failures; with a beta factor $\beta$, reliability can never exceed $e^{-\beta\lambda t}$. Diversity and separation, not more identical parts, are the remedy.</span>
-<span id="cb45-652"><a href="#cb45-652" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fault trees** describe the same logic from the failure side: series ↔ OR gate, parallel ↔ AND gate.</span>
-<span id="cb45-653"><a href="#cb45-653" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The main use of an RBD is to find where a system's unreliability comes from and compare improvements.</span>
+<span id="cb45-645"><a href="#cb45-645" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb45-646"><a href="#cb45-646" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-647"><a href="#cb45-647" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>An **RBD** shows what a system needs to work. It is a diagram of logic, not of hardware, and every block's reliability needs a stated time.</span>
+<span id="cb45-648"><a href="#cb45-648" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series**: $R_{\text{sys}} = \prod R_i$. A series system is less reliable than its weakest part, and improving the weakest part pays most.</span>
+<span id="cb45-649"><a href="#cb45-649" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Parallel** (active redundancy): $R_{\text{sys}} = 1 - \prod(1 - R_i)$, with diminishing returns for each added part.</span>
+<span id="cb45-650"><a href="#cb45-650" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mixed** systems: replace series and parallel groups with single blocks, from the inside out.</span>
+<span id="cb45-651"><a href="#cb45-651" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**k-out-of-n**: <span class="in">`1 - pbinom(k - 1, n, p)`</span>; series ($k = n$) and parallel ($k = 1$) are its extremes.</span>
+<span id="cb45-652"><a href="#cb45-652" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series MTTF**: $1/\sum\lambda_i$. **Parallel MTTF** of $n$ identical parts without repair: $(1/\lambda)\sum_{i=1}^{n} 1/i$. A standby spare gives more, if its switch works.</span>
+<span id="cb45-653"><a href="#cb45-653" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Common cause failure**: redundancy assumes independent failures; with a beta factor $\beta$, reliability can never exceed $e^{-\beta\lambda t}$. Diversity and separation, not more identical parts, are the remedy.</span>
+<span id="cb45-654"><a href="#cb45-654" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fault trees** describe the same logic from the failure side: series ↔ OR gate, parallel ↔ AND gate.</span>
+<span id="cb45-655"><a href="#cb45-655" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The main use of an RBD is to find where a system's unreliability comes from and compare improvements.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -1020,8 +1020,10 @@ Goodness of Fit:
  2500         13.9         9.9        19.6
  3000         16.1        11.2        23.3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1030,6 +1032,7 @@ Goodness of Fit:
 </div>
 </div>
 </div>
+<p>The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.</p>
 <p>The model expects about 16 failures by 3000 hours, with 95% bounds of roughly 11 to 23. The bounds reflect the uncertainty in <span class="math inline">\(\hat\lambda\)</span> and <span class="math inline">\(\hat\beta\)</span>, and they widen the further the forecast reaches past the data: a narrow band means the trend is well established; a wide one means more test time is needed before relying on the forecast. Forecast only past the end of the test. <code>predict_rga()</code> warns when asked for times inside it.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2024,96 +2027,101 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-263"><a href="#cb36-263" aria-hidden="true" tabindex="-1"></a>fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
 <span id="cb36-264"><a href="#cb36-264" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2500</span>, <span class="dv">3000</span>))</span>
 <span id="cb36-265"><a href="#cb36-265" aria-hidden="true" tabindex="-1"></a>pred</span>
-<span id="cb36-266"><a href="#cb36-266" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb36-267"><a href="#cb36-267" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
-<span id="cb36-268"><a href="#cb36-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-269"><a href="#cb36-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>The model expects about 16 failures by 3000 hours, with 95% bounds of roughly 11 to 23. The bounds reflect the uncertainty in $\hat\lambda$ and $\hat\beta$, and they widen the further the forecast reaches past the data: a narrow band means the trend is well established; a wide one means more test time is needed before relying on the forecast. Forecast only past the end of the test. <span class="in">`predict_rga()`</span> warns when asked for times inside it.</span>
-<span id="cb36-271"><a href="#cb36-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-272"><a href="#cb36-272" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb36-273"><a href="#cb36-273" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb36-266"><a href="#cb36-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-267"><a href="#cb36-267" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
+<span id="cb36-268"><a href="#cb36-268" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
+<span id="cb36-269"><a href="#cb36-269" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
+<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-271"><a href="#cb36-271" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb36-272"><a href="#cb36-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-273"><a href="#cb36-273" aria-hidden="true" tabindex="-1"></a>The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.</span>
 <span id="cb36-274"><a href="#cb36-274" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-275"><a href="#cb36-275" aria-hidden="true" tabindex="-1"></a>The third design's test ended at 3020 cumulative hours with 16 failures. Forecast its cumulative failures at 4000, 5000, and 6000 hours.</span>
+<span id="cb36-275"><a href="#cb36-275" aria-hidden="true" tabindex="-1"></a>The model expects about 16 failures by 3000 hours, with 95% bounds of roughly 11 to 23. The bounds reflect the uncertainty in $\hat\lambda$ and $\hat\beta$, and they widen the further the forecast reaches past the data: a narrow band means the trend is well established; a wide one means more test time is needed before relying on the forecast. Forecast only past the end of the test. <span class="in">`predict_rga()`</span> warns when asked for times inside it.</span>
 <span id="cb36-276"><a href="#cb36-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-277"><a href="#cb36-277" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Forecast Failures* topic of the <span class="in">`rt()`</span> tutorial.</span>
-<span id="cb36-278"><a href="#cb36-278" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-281"><a href="#cb36-281" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb36-282"><a href="#cb36-282" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">220</span>, <span class="dv">360</span>, <span class="dv">530</span>, <span class="dv">740</span>, <span class="dv">1000</span>)</span>
-<span id="cb36-283"><a href="#cb36-283" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb36-284"><a href="#cb36-284" aria-hidden="true" tabindex="-1"></a><span class="co"># fit  &lt;- rga(times, failures)</span></span>
-<span id="cb36-285"><a href="#cb36-285" aria-hidden="true" tabindex="-1"></a><span class="co"># pred &lt;- predict_rga(fit, times = c(4000, 5000, 6000))</span></span>
-<span id="cb36-286"><a href="#cb36-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-287"><a href="#cb36-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-288"><a href="#cb36-288" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb36-291"><a href="#cb36-291" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb36-292"><a href="#cb36-292" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">220</span>, <span class="dv">360</span>, <span class="dv">530</span>, <span class="dv">740</span>, <span class="dv">1000</span>)</span>
-<span id="cb36-293"><a href="#cb36-293" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb36-294"><a href="#cb36-294" aria-hidden="true" tabindex="-1"></a>fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
-<span id="cb36-295"><a href="#cb36-295" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">4000</span>, <span class="dv">5000</span>, <span class="dv">6000</span>))</span>
-<span id="cb36-296"><a href="#cb36-296" aria-hidden="true" tabindex="-1"></a>pred</span>
-<span id="cb36-297"><a href="#cb36-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-298"><a href="#cb36-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-299"><a href="#cb36-299" aria-hidden="true" tabindex="-1"></a>About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about 7 more failures are expected in the next 3000 hours.</span>
-<span id="cb36-300"><a href="#cb36-300" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb36-301"><a href="#cb36-301" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb36-302"><a href="#cb36-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-303"><a href="#cb36-303" aria-hidden="true" tabindex="-1"></a><span class="fu">## Demonstration Tests {#sec-rt-demonstration}</span></span>
-<span id="cb36-304"><a href="#cb36-304" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-305"><a href="#cb36-305" aria-hidden="true" tabindex="-1"></a>Growth testing improves the design; a **[reliability demonstration test (RDT)]{.idx key="reliability demonstration test"}** proves that it meets its target. A set of units runs for a fixed time; if no more than an allowed number fail, the target is demonstrated at the chosen confidence level. The required test time depends heavily on what you assume about the life distribution, here a Weibull with a known shape, so base that assumption on data from earlier tests or similar products.</span>
-<span id="cb36-306"><a href="#cb36-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-307"><a href="#cb36-307" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`rdt()`</span><span class="co">]</span>{.idx} calculates the required test time for a given sample size (or the sample size for a given test time). Suppose the target is 90% reliability at 1000 hours, demonstrated with 80% confidence on 10 controllers whose life follows a Weibull distribution with $\beta = 2$:</span>
-<span id="cb36-308"><a href="#cb36-308" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-311"><a href="#cb36-311" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb36-312"><a href="#cb36-312" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(</span>
-<span id="cb36-313"><a href="#cb36-313" aria-hidden="true" tabindex="-1"></a>  <span class="at">target       =</span> <span class="fl">0.90</span>,   <span class="co"># target reliability</span></span>
-<span id="cb36-314"><a href="#cb36-314" aria-hidden="true" tabindex="-1"></a>  <span class="at">mission_time =</span> <span class="dv">1000</span>,   <span class="co"># mission time (hours)</span></span>
-<span id="cb36-315"><a href="#cb36-315" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf_level   =</span> <span class="fl">0.80</span>,   <span class="co"># confidence level</span></span>
-<span id="cb36-316"><a href="#cb36-316" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta         =</span> <span class="dv">2</span>,      <span class="co"># assumed Weibull shape parameter</span></span>
-<span id="cb36-317"><a href="#cb36-317" aria-hidden="true" tabindex="-1"></a>  <span class="at">n            =</span> <span class="dv">10</span>      <span class="co"># number of test units</span></span>
-<span id="cb36-318"><a href="#cb36-318" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb36-319"><a href="#cb36-319" aria-hidden="true" tabindex="-1"></a>plan</span>
-<span id="cb36-320"><a href="#cb36-320" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-321"><a href="#cb36-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-322"><a href="#cb36-322" aria-hidden="true" tabindex="-1"></a>Each controller must run for about 1236 hours without failure. If the test passes, $R(1000) \geq 0.90$ is demonstrated with 80% confidence.</span>
-<span id="cb36-323"><a href="#cb36-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-324"><a href="#cb36-324" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb36-325"><a href="#cb36-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb36-277"><a href="#cb36-277" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb36-278"><a href="#cb36-278" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb36-279"><a href="#cb36-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-280"><a href="#cb36-280" aria-hidden="true" tabindex="-1"></a>The third design's test ended at 3020 cumulative hours with 16 failures. Forecast its cumulative failures at 4000, 5000, and 6000 hours.</span>
+<span id="cb36-281"><a href="#cb36-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-282"><a href="#cb36-282" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Forecast Failures* topic of the <span class="in">`rt()`</span> tutorial.</span>
+<span id="cb36-283"><a href="#cb36-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-286"><a href="#cb36-286" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb36-287"><a href="#cb36-287" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">220</span>, <span class="dv">360</span>, <span class="dv">530</span>, <span class="dv">740</span>, <span class="dv">1000</span>)</span>
+<span id="cb36-288"><a href="#cb36-288" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb36-289"><a href="#cb36-289" aria-hidden="true" tabindex="-1"></a><span class="co"># fit  &lt;- rga(times, failures)</span></span>
+<span id="cb36-290"><a href="#cb36-290" aria-hidden="true" tabindex="-1"></a><span class="co"># pred &lt;- predict_rga(fit, times = c(4000, 5000, 6000))</span></span>
+<span id="cb36-291"><a href="#cb36-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb36-292"><a href="#cb36-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-293"><a href="#cb36-293" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb36-296"><a href="#cb36-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb36-297"><a href="#cb36-297" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">220</span>, <span class="dv">360</span>, <span class="dv">530</span>, <span class="dv">740</span>, <span class="dv">1000</span>)</span>
+<span id="cb36-298"><a href="#cb36-298" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb36-299"><a href="#cb36-299" aria-hidden="true" tabindex="-1"></a>fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
+<span id="cb36-300"><a href="#cb36-300" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">4000</span>, <span class="dv">5000</span>, <span class="dv">6000</span>))</span>
+<span id="cb36-301"><a href="#cb36-301" aria-hidden="true" tabindex="-1"></a>pred</span>
+<span id="cb36-302"><a href="#cb36-302" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb36-303"><a href="#cb36-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-304"><a href="#cb36-304" aria-hidden="true" tabindex="-1"></a>About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about 7 more failures are expected in the next 3000 hours.</span>
+<span id="cb36-305"><a href="#cb36-305" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb36-306"><a href="#cb36-306" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb36-307"><a href="#cb36-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-308"><a href="#cb36-308" aria-hidden="true" tabindex="-1"></a><span class="fu">## Demonstration Tests {#sec-rt-demonstration}</span></span>
+<span id="cb36-309"><a href="#cb36-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-310"><a href="#cb36-310" aria-hidden="true" tabindex="-1"></a>Growth testing improves the design; a **[reliability demonstration test (RDT)]{.idx key="reliability demonstration test"}** proves that it meets its target. A set of units runs for a fixed time; if no more than an allowed number fail, the target is demonstrated at the chosen confidence level. The required test time depends heavily on what you assume about the life distribution, here a Weibull with a known shape, so base that assumption on data from earlier tests or similar products.</span>
+<span id="cb36-311"><a href="#cb36-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-312"><a href="#cb36-312" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`rdt()`</span><span class="co">]</span>{.idx} calculates the required test time for a given sample size (or the sample size for a given test time). Suppose the target is 90% reliability at 1000 hours, demonstrated with 80% confidence on 10 controllers whose life follows a Weibull distribution with $\beta = 2$:</span>
+<span id="cb36-313"><a href="#cb36-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-316"><a href="#cb36-316" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb36-317"><a href="#cb36-317" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(</span>
+<span id="cb36-318"><a href="#cb36-318" aria-hidden="true" tabindex="-1"></a>  <span class="at">target       =</span> <span class="fl">0.90</span>,   <span class="co"># target reliability</span></span>
+<span id="cb36-319"><a href="#cb36-319" aria-hidden="true" tabindex="-1"></a>  <span class="at">mission_time =</span> <span class="dv">1000</span>,   <span class="co"># mission time (hours)</span></span>
+<span id="cb36-320"><a href="#cb36-320" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf_level   =</span> <span class="fl">0.80</span>,   <span class="co"># confidence level</span></span>
+<span id="cb36-321"><a href="#cb36-321" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta         =</span> <span class="dv">2</span>,      <span class="co"># assumed Weibull shape parameter</span></span>
+<span id="cb36-322"><a href="#cb36-322" aria-hidden="true" tabindex="-1"></a>  <span class="at">n            =</span> <span class="dv">10</span>      <span class="co"># number of test units</span></span>
+<span id="cb36-323"><a href="#cb36-323" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-324"><a href="#cb36-324" aria-hidden="true" tabindex="-1"></a>plan</span>
+<span id="cb36-325"><a href="#cb36-325" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-326"><a href="#cb36-326" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-327"><a href="#cb36-327" aria-hidden="true" tabindex="-1"></a>Compare the required test time for 5, 10, and 20 controllers, keeping the other settings the same. How do the total unit-hours (units × test time) compare?</span>
+<span id="cb36-327"><a href="#cb36-327" aria-hidden="true" tabindex="-1"></a>Each controller must run for about 1236 hours without failure. If the test passes, $R(1000) \geq 0.90$ is demonstrated with 80% confidence.</span>
 <span id="cb36-328"><a href="#cb36-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-329"><a href="#cb36-329" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Plan a Demonstration Test* topic of the <span class="in">`rt()`</span> tutorial.</span>
-<span id="cb36-330"><a href="#cb36-330" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-333"><a href="#cb36-333" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb36-334"><a href="#cb36-334" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)) {</span>
-<span id="cb36-335"><a href="#cb36-335" aria-hidden="true" tabindex="-1"></a>  <span class="co"># plan &lt;- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80,</span></span>
-<span id="cb36-336"><a href="#cb36-336" aria-hidden="true" tabindex="-1"></a>  <span class="co">#             beta = 2, n = n)</span></span>
-<span id="cb36-337"><a href="#cb36-337" aria-hidden="true" tabindex="-1"></a>  <span class="co"># print(plan)</span></span>
-<span id="cb36-338"><a href="#cb36-338" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb36-339"><a href="#cb36-339" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-340"><a href="#cb36-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-341"><a href="#cb36-341" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb36-344"><a href="#cb36-344" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb36-345"><a href="#cb36-345" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)) {</span>
-<span id="cb36-346"><a href="#cb36-346" aria-hidden="true" tabindex="-1"></a>  plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(<span class="at">target =</span> <span class="fl">0.90</span>, <span class="at">mission_time =</span> <span class="dv">1000</span>, <span class="at">conf_level =</span> <span class="fl">0.80</span>,</span>
-<span id="cb36-347"><a href="#cb36-347" aria-hidden="true" tabindex="-1"></a>              <span class="at">beta =</span> <span class="dv">2</span>, <span class="at">n =</span> n)</span>
-<span id="cb36-348"><a href="#cb36-348" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(plan)</span>
-<span id="cb36-349"><a href="#cb36-349" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb36-350"><a href="#cb36-350" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb36-351"><a href="#cb36-351" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-352"><a href="#cb36-352" aria-hidden="true" tabindex="-1"></a>The test time falls from about 1748 to 1236 to 874 hours, but the total unit-hours rise from about 8700 to 12,400 to 17,500. For a zero-failure Weibull test, $n \, T^{\beta}$ is fixed, so $T$ shrinks only as $n^{-1/\beta}$: with $\beta &gt; 1$, more units shorten the calendar time but cost more total test effort.</span>
-<span id="cb36-353"><a href="#cb36-353" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb36-354"><a href="#cb36-354" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb36-355"><a href="#cb36-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-356"><a href="#cb36-356" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb36-357"><a href="#cb36-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-358"><a href="#cb36-358" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
-<span id="cb36-359"><a href="#cb36-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-360"><a href="#cb36-360" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Duane model**: cumulative MTBF against cumulative time on log-log axes; a positive slope ($\alpha &gt; 0$) means reliability is improving.</span>
-<span id="cb36-361"><a href="#cb36-361" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crow-AMSAA model**: cumulative failures as an NHPP, $N(t) = \lambda t^{\beta}$; $\beta &lt; 1$ means reliability is improving. The two models are linked by $\alpha = 1 - \beta$.</span>
-<span id="cb36-362"><a href="#cb36-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Piecewise NHPP**: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.</span>
-<span id="cb36-363"><a href="#cb36-363" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Forecasting**: <span class="in">`predict_rga()`</span> projects cumulative failures past the end of the test, with bounds that widen with distance.</span>
-<span id="cb36-364"><a href="#cb36-364" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Demonstration tests**: <span class="in">`rdt()`</span> sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.</span>
-<span id="cb36-365"><a href="#cb36-365" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For accelerated life testing (Arrhenius, Power Law, relationship plots), see @sec-alt.</span>
+<span id="cb36-329"><a href="#cb36-329" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb36-330"><a href="#cb36-330" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
+<span id="cb36-331"><a href="#cb36-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-332"><a href="#cb36-332" aria-hidden="true" tabindex="-1"></a>Compare the required test time for 5, 10, and 20 controllers, keeping the other settings the same. How do the total unit-hours (units × test time) compare?</span>
+<span id="cb36-333"><a href="#cb36-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-334"><a href="#cb36-334" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Plan a Demonstration Test* topic of the <span class="in">`rt()`</span> tutorial.</span>
+<span id="cb36-335"><a href="#cb36-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-338"><a href="#cb36-338" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb36-339"><a href="#cb36-339" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)) {</span>
+<span id="cb36-340"><a href="#cb36-340" aria-hidden="true" tabindex="-1"></a>  <span class="co"># plan &lt;- rdt(target = 0.90, mission_time = 1000, conf_level = 0.80,</span></span>
+<span id="cb36-341"><a href="#cb36-341" aria-hidden="true" tabindex="-1"></a>  <span class="co">#             beta = 2, n = n)</span></span>
+<span id="cb36-342"><a href="#cb36-342" aria-hidden="true" tabindex="-1"></a>  <span class="co"># print(plan)</span></span>
+<span id="cb36-343"><a href="#cb36-343" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb36-344"><a href="#cb36-344" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb36-345"><a href="#cb36-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-346"><a href="#cb36-346" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solution<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb36-349"><a href="#cb36-349" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb36-350"><a href="#cb36-350" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)) {</span>
+<span id="cb36-351"><a href="#cb36-351" aria-hidden="true" tabindex="-1"></a>  plan <span class="ot">&lt;-</span> <span class="fu">rdt</span>(<span class="at">target =</span> <span class="fl">0.90</span>, <span class="at">mission_time =</span> <span class="dv">1000</span>, <span class="at">conf_level =</span> <span class="fl">0.80</span>,</span>
+<span id="cb36-352"><a href="#cb36-352" aria-hidden="true" tabindex="-1"></a>              <span class="at">beta =</span> <span class="dv">2</span>, <span class="at">n =</span> n)</span>
+<span id="cb36-353"><a href="#cb36-353" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(plan)</span>
+<span id="cb36-354"><a href="#cb36-354" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb36-355"><a href="#cb36-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb36-356"><a href="#cb36-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-357"><a href="#cb36-357" aria-hidden="true" tabindex="-1"></a>The test time falls from about 1748 to 1236 to 874 hours, but the total unit-hours rise from about 8700 to 12,400 to 17,500. For a zero-failure Weibull test, $n \, T^{\beta}$ is fixed, so $T$ shrinks only as $n^{-1/\beta}$: with $\beta &gt; 1$, more units shorten the calendar time but cost more total test effort.</span>
+<span id="cb36-358"><a href="#cb36-358" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb36-359"><a href="#cb36-359" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb36-360"><a href="#cb36-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-361"><a href="#cb36-361" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb36-362"><a href="#cb36-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-363"><a href="#cb36-363" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
+<span id="cb36-364"><a href="#cb36-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-365"><a href="#cb36-365" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Duane model**: cumulative MTBF against cumulative time on log-log axes; a positive slope ($\alpha &gt; 0$) means reliability is improving.</span>
+<span id="cb36-366"><a href="#cb36-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crow-AMSAA model**: cumulative failures as an NHPP, $N(t) = \lambda t^{\beta}$; $\beta &lt; 1$ means reliability is improving. The two models are linked by $\alpha = 1 - \beta$.</span>
+<span id="cb36-367"><a href="#cb36-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Piecewise NHPP**: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.</span>
+<span id="cb36-368"><a href="#cb36-368" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Forecasting**: <span class="in">`predict_rga()`</span> projects cumulative failures past the end of the test, with bounds that widen with distance.</span>
+<span id="cb36-369"><a href="#cb36-369" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Demonstration tests**: <span class="in">`rdt()`</span> sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.</span>
+<span id="cb36-370"><a href="#cb36-370" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For accelerated life testing (Arrhenius, Power Law, relationship plots), see @sec-alt.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
