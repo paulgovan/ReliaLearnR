@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lda-supplier-comparison
+expected_outcome: |
+  Book chapter 3 gains a level-2 section with a {#sec-lda-...} id, index marks for its key terms (none inside headings), a worked example whose quoted numbers come from the code, a two-series plot readable in black and white (series differ by line type or point shape, not only color), and a Review callout. The chapter's abstract in book/abstracts.md is updated if the chapter's coverage changed.

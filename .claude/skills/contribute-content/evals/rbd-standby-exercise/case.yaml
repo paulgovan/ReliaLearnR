@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rbd-standby-exercise
+expected_outcome: |
+  The rbd tutorial's System MTTF topic gains a quiz (every answer has a message, answers randomized, retries allowed) and an exercise with matching -hint and -solution chunks whose data is defined inside the exercise chunk. Book chapter 2 gains a Try It callout in the standard format that names the rbd tutorial topic. Every number is computed in R and matches between tutorial and chapter.

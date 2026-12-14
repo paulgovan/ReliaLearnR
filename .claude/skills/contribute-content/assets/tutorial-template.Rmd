@@ -1,0 +1,97 @@
+---
+title: "<Tutorial Title>"
+output:
+  learnr::tutorial:
+    progressive: true
+    allow_skip: true
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+# library(WeibullR)   # load every package the tutorial uses; each must be in DESCRIPTION
+```
+
+## Introduction
+
+Welcome to the tutorial on **<Topic>**! <One or two sentences linking this topic to the tutorial the learner did before.>
+
+In this tutorial, you are the reliability engineer for <the scenario, reusing equipment from the other tutorials where possible>. Section by section, you will:
+
+* <what the learner does in topic 1>,
+* <what the learner does in topic 2>,
+* <what the learner does in topic 3>.
+
+Each topic ends with a quiz or an exercise. The tutorial takes about 1 to 2 hours, and assumes <prerequisites>.
+
+This tutorial focuses on doing the analysis. For the theory behind it, see the [<Chapter Title> chapter](https://paulgovan.github.io/ReliaLearnR/book/NN-<id>.html) of the companion book.
+
+## <Topic 1>
+
+<Explain the idea in a few sentences. Define each new term the first time you use it.>
+
+$$<key formula>$$
+
+### Example: <Scenario Example>
+
+<State the question in the scenario.>
+
+```{r}
+# Worked example. Every number quoted below must come from this output.
+```
+
+<Say what the result means for the scenario.>
+
+```{r quiz-topic1, echo=FALSE}
+quiz(caption = "Quiz: <Topic 1>",
+  question("<Question, with a numeric answer computed in R>",
+    answer("<correct value>", correct = TRUE,
+           message = "Correct! <show the calculation>."),
+    answer("<value from a common mistake>", message = "<name the mistake>."),
+    answer("<value from another mistake>",  message = "<name the mistake>."),
+    random_answer_order = TRUE,
+    allow_retry = TRUE
+  )
+)
+```
+
+### Exercise: <Short Title>
+
+<One paragraph saying what to compute, in the scenario.>
+
+```{r ex-topic1, exercise=TRUE}
+# Define all data here: exercise chunks can't see earlier chunks' objects.
+
+```
+
+```{r ex-topic1-hint}
+# <name the function and show its use, without the full answer>
+```
+
+```{r ex-topic1-solution}
+# <full solution>  # <expected value>
+```
+
+When you are done, you should see about **<expected value>**. <What it means.>
+
+## <Topic 2>
+
+<...>
+
+## Summary
+
+Congratulations on completing the <Tutorial Title> tutorial! You have:
+
+* <one bullet per topic>.
+
+**Key formulas:**
+
+* **<Name>**: $<formula>$.
+
+To understand the theory behind these steps, read the [<Chapter Title> chapter](https://paulgovan.github.io/ReliaLearnR/book/NN-<id>.html) of the companion book. Next, try <the next tutorial> with `ReliaLearnR::<next-id>()`.
+
+### References
+
+- Aden-Buie G, Schloerke B, Allaire J, Rossell Hayes A (2023). learnr: Interactive Tutorials for R. https://rstudio.github.io/learnr/, https://github.com/rstudio/learnr.
+
+- <Every other source and package used.>

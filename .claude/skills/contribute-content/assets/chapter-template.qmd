@@ -1,0 +1,76 @@
+# <Chapter Title> {#sec-<id>}
+
+## Introduction
+
+**[<Main term>]{.idx}** is <a plain definition>. <Why an engineer would use it, and how it connects to the chapters before it.>
+
+The examples in this chapter follow <the scenario>, the same scenario as the interactive tutorial.
+
+::: {.callout-note}
+## Interactive Tutorial
+
+To work through these analyses step by step with instant feedback, run `ReliaLearnR::<id>()` in R, or open the [<Title> tutorial](<shinyapps.io URL>) in a browser.
+:::
+
+```{r}
+#| message: false
+library(ReliaLearnR)
+# library(WeibullR)   # packages the chapter uses
+```
+
+## <First Concept> {#sec-<id>-<slug>}
+
+<Explain what it is, why it works, and when to use it. Mark key terms for the index where they are defined: [term]{.idx} or [term]{.idx key="parent!child"}. Don't mark terms inside headings.>
+
+$$<formula>$$
+
+<Worked example in the scenario: state the question, run the code, interpret the output.>
+
+```{r}
+# Every number quoted in the text must come from this output.
+# Single-series plots: col = "black"; reference lines: col = "gray50", lty = 2.
+```
+
+<What the result means.>
+
+::: {.callout-tip}
+## Review
+
+<A conceptual question about this section.>
+
+<details><summary>Answer</summary>
+<The answer, with the reasoning.>
+</details>
+:::
+
+## <Second Concept> {#sec-<id>-<slug2>}
+
+<...>
+
+::: {.callout-note}
+## Try It
+
+<A short problem in the scenario.>
+
+You can also try this interactively in the *<Topic heading>* topic of the `<id>()` tutorial.
+
+```{r}
+# Set up the data; leave the calls for the reader commented out:
+# <call>
+```
+
+<details><summary>Solution</summary>
+```{r}
+# <the call>
+```
+
+<The result, in words.>
+</details>
+:::
+
+## Summary
+
+**Key takeaways:**
+
+- <One bullet per main idea, with its key formula.>
+- <Point to related chapters with @sec-... cross-references.>
