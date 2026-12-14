@@ -19,11 +19,15 @@ If you’ve found a bug, please file an issue that illustrates the bug with a mi
 This project is being actively developed, and recommendations for new tutorials are always welcome. While the aim is to cover a broad range of reliability topics,
 the focus is primarily on data-based reliability analysis methods. Some ideas for possible future tutorials include:
 
-* Repairable Systems Analysis
 * Parametric Survival Analysis
-* Reliability Block Diagrams
+* Trend tests and goodness of fit for reliability growth models
+* Forecasting failures across a fleet
 
 To propose a new tutorial, or if you would like to contribute your own tutorial, please open an issue to discuss further. 
+
+### Writing tutorials and book chapters
+
+The project's conventions for learnr tutorials and companion book chapters are written up in [`.claude/skills/contribute-content/`](../.claude/skills/contribute-content/SKILL.md). It covers where each kind of content goes, how to structure a tutorial (quizzes, exercises, launcher function) and a chapter (callouts, index terms, black-and-white-friendly figures), and every file a new tutorial or chapter has to be registered in. Templates are in its `assets/` folder. If you use [Claude Code](https://claude.com/claude-code), it loads this guide automatically as the `contribute-content` skill when you work on tutorials or chapters.
 
 ### Pull request process
 

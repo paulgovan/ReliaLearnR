@@ -21,6 +21,8 @@
 ^codecov\.yml$
 ^\.positai$
 ^\.claude$
+^inst/tutorials/ram/rsconnect$
+^inst/tutorials/rbd/rsconnect$
 ^inst/tutorials/lda/rsconnect$
 ^inst/tutorials/rt/rsconnect$
 ^inst/tutorials/rs/rsconnect$

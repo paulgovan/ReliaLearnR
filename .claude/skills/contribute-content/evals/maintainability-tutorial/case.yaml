@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: maintainability-tutorial
+expected_outcome: |
+  A new tutorial exists at inst/tutorials/<id>/<id>.Rmd with the standard learnr YAML, setup chunk, Introduction, one complete topic (example, quiz, exercise) and Summary with References. It is registered everywhere a tutorial must be: an exported launcher R/<id>.R with @family tutorials, a launcher test, the _pkgdown.yml Tutorial launchers list, the README tutorials table, .Rbuildignore for its rsconnect folder, and NEWS.md. Numbers in the tutorial come from running the code.
