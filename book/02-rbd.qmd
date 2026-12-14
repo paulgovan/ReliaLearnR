@@ -64,9 +64,9 @@ dot <- list(
     edge [arrowsize = 0.8, dir = none]
     Top [label = 'Loss of\\ncooling water', shape = rectangle,
          fillcolor = '#E74C3C', fontcolor = white]
-    OR  [label = 'OR', shape = diamond, fillcolor = '#F39C12']
+    OR  [label = 'OR', shape = triangle, fillcolor = '#F39C12']
     F   [label = 'Filter\\nclogs', shape = ellipse, fillcolor = '#AED6F1']
-    AND [label = 'AND', shape = diamond, fillcolor = '#F39C12']
+    AND [label = 'AND', shape = house, fillcolor = '#F39C12']
     P1  [label = 'Pump train 1\\nfails', shape = ellipse, fillcolor = '#AED6F1']
     P2  [label = 'Pump train 2\\nfails', shape = ellipse, fillcolor = '#AED6F1']
     Top -> OR
@@ -492,6 +492,8 @@ The cooling system loses its water supply if the filter clogs, or if both pump t
 #| fig-cap: "Fault tree: loss of cooling water if the filter clogs OR both pump trains fail."
 show_rbd("faulttree")
 ```
+
+The gates are drawn as different shapes so the tree reads the same in black and white. Standard fault tree symbols draw an OR gate as a shield with a pointed top and an AND gate as a dome with a flat base; the triangle and the flat-based house here are simplified versions of them.
 
 A fault tree is evaluated with failure probabilities $Q = 1 - R$. An AND gate multiplies its inputs' probabilities; an OR gate gives $1 - \prod(1 - Q_i)$.
 
