@@ -1023,7 +1023,7 @@ Goodness of Fit:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2031,7 +2031,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-267"><a href="#cb36-267" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
 <span id="cb36-268"><a href="#cb36-268" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
 <span id="cb36-269"><a href="#cb36-269" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span>
 <span id="cb36-271"><a href="#cb36-271" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-272"><a href="#cb36-272" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-273"><a href="#cb36-273" aria-hidden="true" tabindex="-1"></a>The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.</span>
