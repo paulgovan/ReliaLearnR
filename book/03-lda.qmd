@@ -236,7 +236,7 @@ inspection_data <- data.frame(
 inspection_suspensions <- data.frame(time = 63.48, event = 0, qty = 73)
 
 obj1 <- wblr(inspection_suspensions, interval = inspection_data)
-obj1 <- wblr.fit(obj1, method.fit = "mle", col = "black")
+obj1 <- wblr.fit(obj1, method.fit = "mle", col = "red")
 obj1 <- wblr.conf(obj1, method.conf = "fm", lty = 2)
 plot(obj1)
 ```
