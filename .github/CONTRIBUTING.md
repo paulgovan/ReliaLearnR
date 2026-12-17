@@ -27,7 +27,7 @@ To propose a new tutorial, or if you would like to contribute your own tutorial,
 
 ### Writing tutorials and book chapters
 
-The project's conventions for learnr tutorials and companion book chapters are written up in [`.claude/skills/contribute-content/`](../.claude/skills/contribute-content/SKILL.md). It covers where each kind of content goes, how to structure a tutorial (quizzes, exercises, launcher function) and a chapter (callouts, index terms, black-and-white-friendly figures), and every file a new tutorial or chapter has to be registered in. Templates are in its `assets/` folder. If you use [Claude Code](https://claude.com/claude-code), it loads this guide automatically as the `contribute-content` skill when you work on tutorials or chapters.
+The project's conventions for learnr tutorials and companion book chapters are written up in [`.claude/skills/contribute-content/`](https://github.com/paulgovan/ReliaLearnR/blob/master/.claude/skills/contribute-content/SKILL.md). It covers where each kind of content goes, how to structure a tutorial (quizzes, exercises, launcher function) and a chapter (callouts, index terms, black-and-white-friendly figures), and every file a new tutorial or chapter has to be registered in. Templates are in its `assets/` folder. If you use [Claude Code](https://claude.com/claude-code), it loads this guide automatically as the `contribute-content` skill when you work on tutorials or chapters.
 
 ### Pull request process
 
