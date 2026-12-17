@@ -37,7 +37,7 @@ tutorial, please open an issue to discuss further.
 
 The project’s conventions for learnr tutorials and companion book
 chapters are written up in
-[`.claude/skills/contribute-content/`](https://paulgovan.github.io/.claude/skills/contribute-content/SKILL.md).
+[`.claude/skills/contribute-content/`](https://github.com/paulgovan/ReliaLearnR/blob/master/.claude/skills/contribute-content/SKILL.md).
 It covers where each kind of content goes, how to structure a tutorial
 (quizzes, exercises, launcher function) and a chapter (callouts, index
 terms, black-and-white-friendly figures), and every file a new tutorial
