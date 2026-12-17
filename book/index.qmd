@@ -118,6 +118,16 @@ The base plots from WeibullR and ReliaGrowR suit quick exploratory work in a scr
 
 **Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.
 
+## Contributing {#sec-contributing}
+
+ReliaLearnR is an open-source project, and contributions to this book, the tutorials, and the R package are welcome. You don't need to write code to help: reporting a typo, an unclear explanation, or a result you can't reproduce makes the material better for the next reader.
+
+The contributing guide on the package website explains how to fix a typo, report a bug, propose a new tutorial or chapter, and submit a change:
+
+<https://paulgovan.github.io/ReliaLearnR/CONTRIBUTING.html>
+
+For anything larger than a small fix, please open an issue first at <https://github.com/paulgovan/ReliaLearnR/issues>, so the idea can be discussed before you put time into it. The source for this book is in the `book/` folder of the same repository.
+
 ## About the Author
 
 Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.
