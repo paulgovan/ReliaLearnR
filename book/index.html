@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Paul Govan">
-<meta name="dcterms.date" content="2026-12-14">
+<meta name="dcterms.date" content="2026-12-17">
 <meta name="description" content="A companion reference guide to the ReliaLearnR interactive tutorials, covering RAM analysis, life data analysis, reliability testing, repairable systems, and reliability block diagrams, with additional chapters on interactive visualization with ReliaPlotR, web-based analysis with ReliaShiny, reproducible reports with Quarto, and AI-assisted analysis with MCP.">
 
 <title>Reliability Analysis with R: A Companion Guide</title>
@@ -507,6 +507,7 @@ div.csl-indent {
   <li><a href="#interactive-or-static-plots" id="toc-interactive-or-static-plots" class="nav-link" data-scroll-target="#interactive-or-static-plots">Interactive or Static Plots</a></li>
   <li><a href="#sec-quarto-repro" id="toc-sec-quarto-repro" class="nav-link" data-scroll-target="#sec-quarto-repro">Why Reproducibility Matters</a></li>
   </ul></li>
+  <li><a href="#sec-contributing" id="toc-sec-contributing" class="nav-link" data-scroll-target="#sec-contributing">Contributing</a></li>
   <li><a href="#about-the-author" id="toc-about-the-author" class="nav-link" data-scroll-target="#about-the-author">About the Author</a></li>
   </ul></li>
   </ul>
@@ -540,7 +541,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 14, 2026</p>
+      <p class="date">December 17, 2026</p>
     </div>
   </div>
   
@@ -763,6 +764,13 @@ div.csl-indent {
 <p><strong>Re-analysis and collaboration.</strong> A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A <code>.qmd</code> file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.</p>
 <p><strong>Version control.</strong> Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.</p>
 </section>
+</section>
+<section id="sec-contributing" class="level2">
+<h2 class="anchored" data-anchor-id="sec-contributing">Contributing</h2>
+<p>ReliaLearnR is an open-source project, and contributions to this book, the tutorials, and the R package are welcome. You don’t need to write code to help: reporting a typo, an unclear explanation, or a result you can’t reproduce makes the material better for the next reader.</p>
+<p>The contributing guide on the package website explains how to fix a typo, report a bug, propose a new tutorial or chapter, and submit a change:</p>
+<p><a href="https://paulgovan.github.io/ReliaLearnR/CONTRIBUTING.html" class="uri">https://paulgovan.github.io/ReliaLearnR/CONTRIBUTING.html</a></p>
+<p>For anything larger than a small fix, please open an issue first at <a href="https://github.com/paulgovan/ReliaLearnR/issues" class="uri">https://github.com/paulgovan/ReliaLearnR/issues</a>, so the idea can be discussed before you put time into it. The source for this book is in the <code>book/</code> folder of the same repository.</p>
 </section>
 <section id="about-the-author" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-author">About the Author</h2>
@@ -1493,9 +1501,19 @@ Nelson, Wayne. 1990. <em>Accelerated Testing</em>. Wiley-Interscience.
 <span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>**Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.</span>
 <span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## About the Author</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contributing {#sec-contributing}</span></span>
 <span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&amp;M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>ReliaLearnR is an open-source project, and contributions to this book, the tutorials, and the R package are welcome. You don't need to write code to help: reporting a typo, an unclear explanation, or a result you can't reproduce makes the material better for the next reader.</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>The contributing guide on the package website explains how to fix a typo, report a bug, propose a new tutorial or chapter, and submit a change:</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://paulgovan.github.io/ReliaLearnR/CONTRIBUTING.html&gt;</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>For anything larger than a small fix, please open an issue first at <span class="ot">&lt;https://github.com/paulgovan/ReliaLearnR/issues&gt;</span>, so the idea can be discussed before you put time into it. The source for this book is in the <span class="in">`book/`</span> folder of the same repository.</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## About the Author</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&amp;M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

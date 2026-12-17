@@ -70,6 +70,16 @@
     ]
   },
   {
+    "objectID": "index.html#sec-contributing",
+    "href": "index.html#sec-contributing",
+    "title": "Reliability Analysis with R: A Companion Guide",
+    "section": "Contributing",
+    "text": "Contributing\nReliaLearnR is an open-source project, and contributions to this book, the tutorials, and the R package are welcome. You don’t need to write code to help: reporting a typo, an unclear explanation, or a result you can’t reproduce makes the material better for the next reader.\nThe contributing guide on the package website explains how to fix a typo, report a bug, propose a new tutorial or chapter, and submit a change:\nhttps://paulgovan.github.io/ReliaLearnR/CONTRIBUTING.html\nFor anything larger than a small fix, please open an issue first at https://github.com/paulgovan/ReliaLearnR/issues, so the idea can be discussed before you put time into it. The source for this book is in the book/ folder of the same repository.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
     "objectID": "index.html#about-the-author",
     "href": "index.html#about-the-author",
     "title": "Reliability Analysis with R: A Companion Guide",
