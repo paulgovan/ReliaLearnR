@@ -68,10 +68,35 @@ format:
     toc: true
     number-sections: true
     colorlinks: true
+    # R's default PDF device can't draw Greek letters in plot labels, so use
+    # high-resolution PNGs instead
+    fig-format: png
+    fig-dpi: 600
     include-in-header:
       text: |
         \usepackage{fvextra}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+        % The default fonts have no Greek letters, so typeset them (in text and code) from the math font
+        \usepackage{newunicodechar}
+        \newunicodechar{α}{\ensuremath{\alpha}}
+        \newunicodechar{β}{\ensuremath{\beta}}
+        \newunicodechar{γ}{\ensuremath{\gamma}}
+        \newunicodechar{δ}{\ensuremath{\delta}}
+        \newunicodechar{ε}{\ensuremath{\varepsilon}}
+        \newunicodechar{η}{\ensuremath{\eta}}
+        \newunicodechar{θ}{\ensuremath{\theta}}
+        \newunicodechar{λ}{\ensuremath{\lambda}}
+        \newunicodechar{μ}{\ensuremath{\mu}}
+        \newunicodechar{ρ}{\ensuremath{\rho}}
+        \newunicodechar{σ}{\ensuremath{\sigma}}
+        \newunicodechar{τ}{\ensuremath{\tau}}
+        \newunicodechar{φ}{\ensuremath{\varphi}}
+        \newunicodechar{Γ}{\ensuremath{\Gamma}}
+        \newunicodechar{Δ}{\ensuremath{\Delta}}
+        \newunicodechar{Σ}{\ensuremath{\Sigma}}
+        \newunicodechar{Φ}{\ensuremath{\Phi}}
+        \newunicodechar{Ω}{\ensuremath{\Omega}}
+        \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
         \usepackage{imakeidx}
         \makeindex
         % subject-index.qmd supplies the "Index" chapter heading, so print the index without its own
