@@ -71,7 +71,10 @@ format:
     # R's default PDF device can't draw Greek letters in plot labels, so use
     # high-resolution PNGs instead
     fig-format: png
-    fig-dpi: 600
+    fig-dpi: 450
+    # Same plot size as the HTML book, so a legend that fits there fits here too
+    fig-width: 7
+    fig-height: 5
     include-in-header:
       text: |
         \usepackage{fvextra}

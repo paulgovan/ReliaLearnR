@@ -81,7 +81,7 @@ plot(t, nhpp_improving, type = "l", col = "blue", lwd = 2,
 lines(t, nhpp_stable,    col = "red",       lwd = 2)
 lines(t, nhpp_worsening, col = "darkgreen", lwd = 2)
 abline(h = 0.05, col = "gray50", lwd = 2, lty = 2)
-legend("topright",
+legend("topleft", inset = c(0.02, 0.2),
        legend = c("β = 0.7 (improving)", "β = 1.0 (stable / HPP)",
                   "β = 1.5 (worsening)", "HPP reference λ = 0.05"),
        col = c("blue", "red", "darkgreen", "gray50"),
@@ -173,7 +173,8 @@ mcf_result <- mcf(id = pump_data$id, time = pump_data$time,
 plot(mcf_result,
      main = "Mean Cumulative Function: Industrial Pump Fleet",
      xlab = "Operating Hours",
-     ylab = "Expected Cumulative Failures per System")
+     ylab = "Expected Cumulative Failures per System",
+     legend_pos = "bottomright")
 ```
 
 The slope of the MCF reveals the recurrence trend: steepening = increasing failure rate; flattening = improving.
@@ -199,7 +200,8 @@ time  <- c(400, 900, 1500,   300, 700, 1200, 1800,   600, 1400)
 event <- rep(1, 9)
 end_times2 <- c("1" = 2000, "2" = 2000, "3" = 2000)
 fit <- mcf(id = id, time = time, event = event, end_time = end_times2)
-plot(fit, main = "MCF Example", xlab = "Time (hours)", ylab = "MCF")
+plot(fit, main = "MCF Example", xlab = "Time (hours)", ylab = "MCF",
+     legend_pos = "right")
 ```
 </details>
 :::
