@@ -379,7 +379,7 @@ text(1.25,  max(h_total) * 0.85, "Infant\nMortality",    col = "blue",      cex 
 text(5.75,  max(h_total) * 0.55, "Useful Life\n(Random)", col = "red",       cex = 0.85)
 text(12.25, max(h_total) * 0.85, "Wear-out",              col = "darkgreen", cex = 0.85)
 
-legend("top", inset = 0.02,
+legend(x = 5.75, y = max(h_total) * 1.1, xjust = 0.5,
        legend = c("Total h(t)", "Infant (β = 0.4)", "Random (β = 1)", "Wear-out (β = 3.5)"),
        col = c("black", "blue", "red", "darkgreen"), lwd = c(3, 2, 2, 2), lty = c(1, 2, 2, 2))
 ```

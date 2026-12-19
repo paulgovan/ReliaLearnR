@@ -73,6 +73,7 @@ The ranges are wide, and the AF depends exponentially on $E_a$, so a published v
 The controller uses carbon-film resistors. `MeekerData("table10")` holds a temperature test of these resistors [@Meeker1998]: 30 resistors at 10 °C, 100 at 40 °C, 20 at 60 °C, and 15 at 80 °C. None failed at 10 °C.
 
 ```{r}
+#| fig-height: 7
 data <- MeekerData("table10")
 
 data10C <- alt.data(data[data$TempC == 10, 1:3], stress = 10)
@@ -216,7 +217,22 @@ data36 <- alt.data(data_nelson$kV36, stress = 36)
 data38 <- alt.data(data_nelson$kV38, stress = 38)
 
 pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38),
-                   dist = "weibull", alt.model = "power")
+                   dist = "weibull", alt.model = "power", view_dist_fits = FALSE)
+```
+
+By default `alt.make()` plots the fits with a table of results for each one. Seven tables would cover the data, so `view_dist_fits = FALSE` turns that plot off, and the same fits are drawn here with one short legend:
+
+```{r}
+volts  <- c(26, 28, 30, 32, 34, 36, 38)
+colors <- c("blue", "darkgreen", "red", "purple", "darkseagreen", "chocolate", "lightblue4")
+
+# data_nelson holds one set of times per voltage, in the same order as volts
+fits <- lapply(seq_along(volts), function(i) {
+  wblr.fit(wblr(data_nelson[[i]], col = colors[i]), method.fit = "mle-rba")
+})
+
+plot.wblr(fits, is.plot.legend = FALSE)
+legend("bottomright", legend = paste(volts, "kV"), col = colors, lwd = 2, bg = "white")
 ```
 
 The fits shift left as voltage rises. The 26 kV fit is shallower than the rest, but it rests on only 3 failures, so its slope is very uncertain; parallelization pools the evidence from all seven levels.
@@ -241,7 +257,11 @@ Each line is a percentile of the failure distribution: P10 is the time by which 
 For the Power Law model, `alt.fit()` fits log life against log stress, which is exactly the Power Law, so its slope is $-n$:
 
 ```{r}
-expobj  <- alt.parallel(pwrobj)
+#| fig-height: 7
+expobj <- alt.parallel(pwrobj)
+```
+
+```{r}
 lnrobj2 <- alt.fit(expobj)
 plot(lnrobj2, suppress.dev.new = TRUE)
 

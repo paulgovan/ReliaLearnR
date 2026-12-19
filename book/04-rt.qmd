@@ -122,7 +122,7 @@ plot(t, 0.5 * t^0.6, type = "l", col = "blue", lwd = 2,
      main = "Crow-AMSAA: Three Shapes", ylim = c(0, 20))
 lines(t, 0.5 * t^1.0, col = "red",       lwd = 2)
 lines(t, 0.5 * t^1.5, col = "darkgreen", lwd = 2)
-legend("topleft",
+legend("topright",
        legend = c("β = 0.6 (improving)", "β = 1.0 (constant)", "β = 1.5 (getting worse)"),
        col = c("blue", "red", "darkgreen"), lwd = 2)
 ```
