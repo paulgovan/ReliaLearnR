@@ -4,6 +4,8 @@ output:
   learnr::tutorial:
     progressive: true
     allow_skip: true
+    fig_width: 7
+    fig_height: 5
 runtime: shiny_prerendered
 ---
 
@@ -530,7 +532,7 @@ data80C <- alt.data(data[data$TempC == 80, 1:3], stress = 80)
 
 Then, use `alt.make()` to fit a Weibull distribution at each temperature, with the Arrhenius model (`alt.model = "arrhenius"`) and maximum likelihood estimation (`method.fit = "mle"`):
 
-```{r}
+```{r, fig.height=7}
 arrobj <- alt.make(list(data10C, data40C, data60C, data80C), dist = "weibull",
                    alt.model = "arrhenius", method.fit = "mle")
 ```
@@ -734,7 +736,22 @@ Then fit a Weibull distribution at each voltage with the Power Law model (`alt.m
 
 ```{r}
 pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38),
-                   dist = "weibull", alt.model = "power")
+                   dist = "weibull", alt.model = "power", view_dist_fits = FALSE)
+```
+
+By default, `alt.make()` plots the fits with a table of results for each one. Seven tables would cover the data, so `view_dist_fits = FALSE` turns that plot off. Draw the same fits with one short legend instead:
+
+```{r}
+volts  <- c(26, 28, 30, 32, 34, 36, 38)
+colors <- c("blue", "darkgreen", "red", "purple", "darkseagreen", "chocolate", "lightblue4")
+
+# data holds one set of times per voltage, in the same order as volts
+fits <- lapply(seq_along(volts), function(i) {
+  wblr.fit(wblr(data[[i]], col = colors[i]), method.fit = "mle-rba")
+})
+
+plot.wblr(fits, is.plot.legend = FALSE)
+legend("bottomright", legend = paste(volts, "kV"), col = colors, lwd = 2, bg = "white")
 ```
 
 As with temperature, the fits shift left as the voltage rises: higher voltage means shorter life.
@@ -750,11 +767,11 @@ quiz(caption = "Quiz: Power Law Model",
     random_answer_order = TRUE,
     allow_retry = TRUE
   ),
-  question("The 26 kV fit lies to the right of the 30 kV fit. Which statements are true? (Select all that apply.)",
-    answer("At any time, the fluid at 26 kV has a lower unreliability than at 30 kV", correct = TRUE),
-    answer("At any time, the fluid at 26 kV has a higher unreliability than at 30 kV"),
-    answer("At any time, the fluid at 26 kV has a lower reliability than at 30 kV"),
-    answer("At any time, the fluid at 26 kV has a higher reliability than at 30 kV", correct = TRUE),
+  question("Compare the 26 kV and 30 kV fits at 100 minutes. Which statements are true? (Select all that apply.)",
+    answer("At 100 minutes, the fluid at 26 kV has a lower unreliability than at 30 kV", correct = TRUE),
+    answer("At 100 minutes, the fluid at 26 kV has a higher unreliability than at 30 kV"),
+    answer("At 100 minutes, the fluid at 26 kV has a lower reliability than at 30 kV"),
+    answer("At 100 minutes, the fluid at 26 kV has a higher reliability than at 30 kV", correct = TRUE),
     random_answer_order = TRUE,
     allow_retry = TRUE
   )
@@ -784,8 +801,11 @@ WeibullR.ALT draws log life as a straight line in the stress value you supply: h
 
 Now fit the relationship for the insulating fluid:
 
-```{r}
+```{r, fig.height=7}
 expobj <- alt.parallel(pwrobj)
+```
+
+```{r}
 lnrobj2 <- alt.fit(expobj)
 plot(lnrobj2, suppress.dev.new = TRUE)
 ```
