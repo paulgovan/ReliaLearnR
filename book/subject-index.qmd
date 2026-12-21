@@ -6,10 +6,6 @@
 
 Each term links to the chapters and sections where it is discussed.
 
-## 3 {.unnumbered .unlisted}
-
-- **3-parameter Weibull**: @sec-lda-other-models
-
 ## A {.unnumbered .unlisted}
 
 - **accelerated life testing**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
@@ -90,7 +86,7 @@ Each term links to the chapters and sections where it is discussed.
 - **life data analysis**: @sec-lda, @sec-reliashiny-lda
 - **life-stress relationship**: @sec-alt-af, @sec-reliaplotr-alt, @sec-reliashiny-alt
     - relationship plot: @sec-alt-relationship
-- **likelihood ratio bounds**: @sec-lda-contours
+- **likelihood-ratio bounds**: @sec-lda-contours
 - **log-likelihood**: @sec-lda-gof
 - **lognormal distribution**: @sec-lda-distributions, @sec-lda-choosing-distribution
     - log-mean: @sec-lda-distributions
@@ -102,7 +98,7 @@ Each term links to the chapters and sections where it is discussed.
 - **MCP (Model Context Protocol)**: @sec-mcp
     - tools: @sec-mcp-analysis-tools
 - `mcptools`: @sec-mcp-install
-- **Mean Cumulative Function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
+- **mean cumulative function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
 - **median life**: @sec-lda-distributions
 - **mixed system**: @sec-rbd-mixed
 - `MLEw2p()`: @sec-lda-weibullr
@@ -115,7 +111,7 @@ Each term links to the chapters and sections where it is discussed.
 ## N {.unnumbered .unlisted}
 
 - **NHPP**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
-- **non-homogeneous Poisson process**: @sec-rt-crow-amsaa
+- **nonhomogeneous Poisson process**: @sec-rt-crow-amsaa
 
 ## P {.unnumbered .unlisted}
 
@@ -136,7 +132,7 @@ Each term links to the chapters and sections where it is discussed.
 - `plotly_rel()`: @sec-reliaplotr-alt
 - `plotly_rga()`: @sec-reliaplotr-rga
 - `plotly_wblr()`: @sec-reliaplotr-lda
-- **Power Law model**: @sec-alt-power, @sec-reliaplotr-alt, @sec-reliashiny-alt
+- **power-law model**: @sec-alt-power, @sec-reliaplotr-alt, @sec-reliashiny-alt
 - `predict_rga()`: @sec-rt-forecast
 - **prr**: @sec-lda-gof
 
@@ -178,6 +174,10 @@ Each term links to the chapters and sections where it is discussed.
 - **Shiny**: @sec-reliaplotr-embed, @sec-reliashiny
 - **stress exponent**: @sec-alt-power
 - **suspensions**: @sec-lda-censoring, @sec-reliaplotr-lda, @sec-reliashiny-lda
+
+## T {.unnumbered .unlisted}
+
+- **three-parameter Weibull**: @sec-lda-other-models
 
 ## W {.unnumbered .unlisted}
 

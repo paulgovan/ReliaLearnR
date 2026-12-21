@@ -10,7 +10,7 @@ prefer-html: true
 
 A **[reliability block diagram (RBD)]{.idx key="reliability block diagram (RBD)"}** is a graphical model of how the reliabilities of a system's parts combine into the reliability of the whole. RBDs are used throughout reliability engineering to evaluate designs, find the weakest parts, and decide where redundancy is worth its cost [@Billinton1992].
 
-The examples in this chapter follow the cooling-water system of the factory from @sec-ram, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans and a control loop. Unless stated otherwise, every reliability is the probability that a part survives **one year** of operation.
+The examples in this chapter follow the cooling-water system of the factory from @sec-ram, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans, and a control loop. Unless stated otherwise, every reliability is the probability that a part survives **one year** of operation.
 
 ::: {.callout-note}
 ## Interactive Tutorial
@@ -99,7 +99,7 @@ show_rbd <- function(name) {
 }
 ```
 
-## What is a Reliability Block Diagram? {#sec-rbd-what}
+## What Is a Reliability Block Diagram? {#sec-rbd-what}
 
 An RBD draws each part of a system as a **block** with a known reliability $R_i$. Lines between the blocks show which parts the system needs to work: the system works if there is at least one path from the input on the left to the output on the right that passes only through working blocks.
 
@@ -128,11 +128,11 @@ In a **[series system]{.idx}**, every part must work for the system to work. Bec
 
 $$R_{\text{sys}} = R_1 \times R_2 \times \cdots \times R_n = \prod_{i=1}^{n} R_i$$
 
-Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.
+Each pump train in the cooling system has a motor, a pump, and a control valve. The train delivers water only if all three work.
 
 ```{r}
 #| echo: false
-#| fig-cap: "Series RBD: one pump train needs its motor, pump and valve."
+#| fig-cap: "Series RBD: one pump train needs its motor, pump, and valve."
 show_rbd("series")
 ```
 
@@ -155,7 +155,7 @@ The weakest part is also where improvement pays most. Raising the pump from 0.90
 ::: {.callout-note}
 ## Try It
 
-The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94) and a check valve (0.97). Calculate the line's reliability.
+The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94), and a check valve (0.97). Calculate the line's reliability.
 
 ```{r}
 R_line <- c(0.98, 0.96, 0.99, 0.94, 0.97)
@@ -266,19 +266,19 @@ Not every system can be decomposed. In a *bridge* network, one block connects tw
 ::: {.callout-tip}
 ## Review
 
-Two parts in parallel (each R = 0.85) are in series with a single part (R = 0.92). What is the system reliability?
+Two parts in parallel (each $R = 0.85$) are in series with a single part ($R = 0.92$). What is the system reliability?
 
 <details><summary>Answer</summary>
 The pair is $1 - (1 - 0.85)^2 = 0.9775$, and the system is $0.9775 \times 0.92 = 0.899$.
 </details>
 :::
 
-## k-out-of-n Systems {#sec-rbd-koon}
+## *k*-out-of-*n* Systems {#sec-rbd-koon}
 
-A **[k-out-of-n system]{.idx}** works if at least $k$ of its $n$ identical parts work. Series and parallel are its two extremes: $k = n$ is a series system and $k = 1$ is a parallel system. Between them are systems such as:
+A **[*k*-out-of-*n* system]{.idx key="k-out-of-n system"}** works if at least $k$ of its $n$ identical parts work. Series and parallel are its two extremes: $k = n$ is a series system and $k = 1$ is a parallel system. Between them are systems such as:
 
-- a plant that needs 2 of its 3 fans to carry its heat load, so it has one spare;
-- a safety system that trips when 2 of its 3 sensors agree, a **[voting system]{.idx key="k-out-of-n system!voting"}** that tolerates one failed sensor without tripping on a false signal from one.
+- a plant that needs two of its three fans to carry its heat load, so it has one spare;
+- a safety system that trips when two of its three sensors agree, a **[voting system]{.idx key="k-out-of-n system!voting"}** that tolerates one failed sensor without tripping on a false signal from one.
 
 If each part has reliability $p$ and the parts fail independently, the number of working parts follows a **[binomial distribution]{.idx}** with $n$ trials and success probability $p$. The system works if $k$ or more parts work:
 
@@ -290,7 +290,7 @@ The cooling tower has three fans, each with reliability 0.99, and needs at least
 
 ```{r}
 #| echo: false
-#| fig-cap: "k-out-of-n RBD: the cooling tower needs 2 of its 3 fans."
+#| fig-cap: "*k*-out-of-*n* RBD: the cooling tower needs two of its three fans."
 show_rbd("koon")
 ```
 
@@ -338,7 +338,7 @@ If every part has a constant failure rate, a series system fails at the first pa
 
 $$\lambda_{\text{sys}} = \sum_{i=1}^{n} \lambda_i \qquad \text{MTTF}_{\text{sys}} = \frac{1}{\lambda_{\text{sys}}}$$
 
-Suppose the pump train's motor, pump and valve have constant failure rates of 0.05, 0.10 and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90 and 0.98, the values used above.
+Suppose the pump train's motor, pump, and valve have constant failure rates of 0.05, 0.10, and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90, and 0.98, the values used above.
 
 ```{r}
 lambda_train <- 0.05 + 0.10 + 0.02   # failures per year
@@ -372,7 +372,7 @@ Standby is more reliable (0.987 against 0.976 for one year, and an MTTF of 11.8 
 ::: {.callout-tip}
 ## Review
 
-Three parts in series have constant failure rates of 0.02, 0.03 and 0.05 failures per year. What is the system MTTF?
+Three parts in series have constant failure rates of 0.02, 0.03, and 0.05 failures per year. What is the system MTTF?
 
 <details><summary>Answer</summary>
 $\lambda_{\text{sys}} = 0.02 + 0.03 + 0.05 = 0.10$ per year, so the MTTF is $1/0.10 = 10$ years.
@@ -383,7 +383,7 @@ $\lambda_{\text{sys}} = 0.02 + 0.03 + 0.05 = 0.10$ per year, so the MTTF is $1/0
 
 Everything above assumes that parts fail independently. In practice, one event can fail several parts at once. This is a **[common cause failure (CCF)]{.idx key="common cause failure (CCF)"}**. Typical causes are:
 
-- a shared environment, such as flooding, overheating, vibration or contamination;
+- a shared environment, such as flooding, overheating, vibration, or contamination;
 - a design flaw or a bad manufacturing batch shared by identical parts;
 - a maintenance or calibration error repeated on every redundant unit.
 
@@ -433,7 +433,7 @@ legend("bottomright",
        lty = c(1, 1, 2), pch = c(19, 17, NA), lwd = 2)
 ```
 
-Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.
+Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic, and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.
 
 The remedy for common cause failure is not more of the same part but **[diversity]{.idx key="common cause failure (CCF)!diversity"}** and **separation**: different designs or suppliers, separate rooms or power supplies, and staggered maintenance by different crews. Each lowers $\beta$, which raises the ceiling.
 
@@ -588,7 +588,7 @@ The filter is not where most of the unreliability is. The system is a series of 
 - **Series**: $R_{\text{sys}} = \prod R_i$. A series system is less reliable than its weakest part, and improving the weakest part pays most.
 - **Parallel** (active redundancy): $R_{\text{sys}} = 1 - \prod(1 - R_i)$, with diminishing returns for each added part.
 - **Mixed** systems: replace series and parallel groups with single blocks, from the inside out.
-- **k-out-of-n**: `1 - pbinom(k - 1, n, p)`; series ($k = n$) and parallel ($k = 1$) are its extremes.
+- ***k*-out-of-*n***: `1 - pbinom(k - 1, n, p)`; series ($k = n$) and parallel ($k = 1$) are its extremes.
 - **Series MTTF**: $1/\sum\lambda_i$. **Parallel MTTF** of $n$ identical parts without repair: $(1/\lambda)\sum_{i=1}^{n} 1/i$. A standby spare gives more, if its switch works.
 - **Common cause failure**: redundancy assumes independent failures; with a beta factor $\beta$, reliability can never exceed $e^{-\beta\lambda t}$. Diversity and separation, not more identical parts, are the remedy.
 - **Fault trees** describe the same logic from the failure side: series ↔ OR gate, parallel ↔ AND gate.
