@@ -4,6 +4,8 @@ output:
   learnr::tutorial:
     progressive: true
     allow_skip: true
+    fig_width: 7
+    fig_height: 5
 runtime: shiny_prerendered
 ---
 
@@ -86,7 +88,7 @@ output$processPlot <- renderPlot({
   t <- seq(1, 100, by = 1)
   hpp_intensity <- rep(input$lambda_hpp, length(t))
   nhpp_intensity <- 0.01 * input$beta_nhpp * t^(input$beta_nhpp - 1)
-  ylim_max <- max(c(hpp_intensity, nhpp_intensity)) * 1.2
+  ylim_max <- max(c(hpp_intensity, nhpp_intensity)) * 1.4  # leave room for the legend
   plot(t, hpp_intensity, type = "l", col = "blue", lwd = 2,
        ylim = c(0, ylim_max),
        xlab = "Time", ylab = "Intensity ρ(t)",
@@ -453,7 +455,8 @@ mcf_result <- mcf(id = pump_data$id, time = pump_data$time,
 plot(mcf_result,
      main = "Mean Cumulative Function: Industrial Pump Fleet",
      xlab = "Operating Hours",
-     ylab = "Expected Cumulative Failures per System")
+     ylab = "Expected Cumulative Failures per System",
+     legend_pos = "bottomright")
 ```
 
 The slope of the MCF curve reveals the recurrence trend: a steepening slope indicates an increasing failure rate; a flattening slope indicates improvement. Confidence bounds (shown by default) reflect uncertainty in the estimate.
@@ -517,7 +520,8 @@ time  <- c(400, 900, 1500,   300, 700, 1200, 1800,   600, 1400)
 event <- rep(1, 9)
 end_times <- c("1" = 2000, "2" = 2000, "3" = 2000)
 fit <- mcf(id = id, time = time, event = event, end_time = end_times)
-plot(fit, main = "Mean Cumulative Function", xlab = "Time (hours)", ylab = "MCF")
+plot(fit, main = "Mean Cumulative Function", xlab = "Time (hours)", ylab = "MCF",
+     legend_pos = "right")
 ```
 
 ## Interpreting Results and Repair Effectiveness
