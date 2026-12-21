@@ -235,7 +235,7 @@ library(ReliaGrowR)
 times    <- c(9.2, 25, 61.5, 260, 300, 710, 916, 1010, 1220)
 failures <- rep(1, length(times))
 rga_fit  <- rga(times, failures)
-plot(rga_fit, xlab = "Cumulative Time", ylab = "Cumulative Failures")
+plot(rga_fit, xlab = "Cumulative Time (h)", ylab = "Cumulative Failures")
 ```
 
 ### ReliaLearnR: RAM Metrics
