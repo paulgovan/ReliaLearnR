@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**[Reliability Growth Analysis (RGA)]{.idx key="reliability growth"}** measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a *test-analyze-fix* program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.
+**[Reliability growth analysis (RGA)]{.idx key="reliability growth"}** measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a *test-analyze-fix* program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.
 
 The examples in this chapter follow the development of a new pump controller, the same scenario as the interactive tutorial.
 
@@ -28,11 +28,11 @@ times    <- c(100, 200, 300, 400, 500)  # test hours in each period
 failures <- c(1, 2, 1, 3, 2)            # failures in each period
 ```
 
-By default, ReliaGrowR adds the test hours up, so the [cumulative test time]{.idx key="cumulative time"} at the end of each period is 100, 300, 600, 1000, and 1500 hours, with 9 failures in all. Growth models are written in terms of cumulative time $t$. If your data already holds cumulative times, pass `times_type = "cumulative_failure_times"` to `rga()`.
+By default, ReliaGrowR adds the test hours up, so the [cumulative test time]{.idx key="cumulative time"} at the end of each period is 100, 300, 600, 1000, and 1500 hours, with nine failures in all. Growth models are written in terms of cumulative time $t$. If your data already holds cumulative times, pass `times_type = "cumulative_failure_times"` to `rga()`.
 
 ## The Duane Model {#sec-rt-duane}
 
-The **[Duane Model]{.idx key="Duane model"}** [@Duane1964] is the oldest and simplest growth model. At each point in a test, the **[cumulative MTBF]{.idx}** is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:
+The **[Duane model]{.idx key="Duane model"}** [@Duane1964] is the oldest and simplest growth model. At each point in a test, the **[cumulative MTBF]{.idx}** is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:
 
 $$\text{CMTBF}(t) = K \cdot t^{\alpha}$$
 
@@ -68,7 +68,7 @@ The Duane model is an empirical fit, not a probability model: it describes the t
 fit <- duane(times, failures)
 fit
 plot(fit, main = "Duane Plot: Controller Growth Test",
-     xlab = "Cumulative Time", ylab = "Cumulative MTBF")
+     xlab = "Cumulative Time (h)", ylab = "Cumulative MTBF (h)")
 ```
 
 The slope, the `log_cum_times` coefficient, is $\hat\alpha \approx 0.20$: the controller's reliability is improving, though slowly.
@@ -94,7 +94,7 @@ failures <- c(3, 2, 2, 1, 1, 1)
 fit <- duane(times, failures)
 fit
 plot(fit, main = "Duane Plot: Second Batch",
-     xlab = "Cumulative Test Time", ylab = "Cumulative MTBF")
+     xlab = "Cumulative Test Time (h)", ylab = "Cumulative MTBF (h)")
 ```
 
 $\hat\alpha \approx 0.65$: much faster growth than the first batch.
@@ -103,7 +103,7 @@ $\hat\alpha \approx 0.65$: much faster growth than the first batch.
 
 ## The Crow-AMSAA Model {#sec-rt-crow-amsaa}
 
-The **[Crow-AMSAA Model]{.idx key="Crow-AMSAA model"}** [@Crow1975] puts the Duane trend on a statistical footing. It treats failures as a [non-homogeneous Poisson process (NHPP)]{.idx key="non-homogeneous Poisson process"}, a process whose failure rate changes over time, with the expected cumulative number of failures
+The **[Crow-AMSAA model]{.idx key="Crow-AMSAA model"}** [@Crow1975] puts the Duane trend on a statistical footing. It treats failures as a [nonhomogeneous Poisson process (NHPP)]{.idx key="nonhomogeneous Poisson process"}, a process whose failure rate changes over time, with the expected cumulative number of failures
 
 $$N(t) = \lambda \cdot t^{\beta}$$
 
@@ -118,7 +118,7 @@ where $\lambda > 0$ is the scale parameter and $\beta$ is the shape parameter. T
 ```{r}
 t <- seq(0.1, 100, by = 0.1)
 plot(t, 0.5 * t^0.6, type = "l", col = "blue", lwd = 2,
-     xlab = "Cumulative Time", ylab = "Cumulative Failures",
+     xlab = "Cumulative Time (h)", ylab = "Cumulative Failures",
      main = "Crow-AMSAA: Three Shapes", ylim = c(0, 20))
 lines(t, 0.5 * t^1.0, col = "red",       lwd = 2)
 lines(t, 0.5 * t^1.5, col = "darkgreen", lwd = 2)
@@ -148,7 +148,7 @@ failures <- c(1, 2, 1, 3, 2)
 result <- rga(times, failures)
 result
 plot(result, main = "Crow-AMSAA: Controller Growth Test",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+     xlab = "Cumulative Time (h)", ylab = "Cumulative Failures")
 ```
 
 $\hat\beta \approx 0.80$, and the reported growth rate, 0.20, is $1 - \hat\beta$: the same trend as the Duane fit.
@@ -174,7 +174,7 @@ failures <- c(4, 3, 3, 2, 2, 1, 1)
 fit <- rga(times, failures)
 fit
 plot(fit, main = "Crow-AMSAA: Third Design",
-     xlab = "Cumulative Test Time", ylab = "Cumulative Failures")
+     xlab = "Cumulative Test Time (h)", ylab = "Cumulative Failures")
 ```
 
 $\hat\beta \approx 0.34$, a growth rate of about 0.66: strong growth.
@@ -191,7 +191,7 @@ $\beta = 1 - \alpha = 0.6$. Both parameters say the same thing: $\alpha > 0$ and
 </details>
 :::
 
-## Design Changes: the Piecewise NHPP {#sec-rt-piecewise}
+## Design Changes: The Piecewise NHPP {#sec-rt-piecewise}
 
 A single Crow-AMSAA curve assumes that the growth rate stays the same for the whole test. A major design change can break that assumption: failures before and after the change follow different curves, and one curve fitted through both describes neither. The **[piecewise NHPP]{.idx}** [@Guo2010] fits a separate curve to each phase of the test, joined at breakpoints:
 
@@ -206,7 +206,7 @@ failures <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
 result <- rga(times, failures, model_type = "Piecewise NHPP", breaks = 500)
 result
 plot(result, main = "Piecewise NHPP: Known Design Change",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+     xlab = "Cumulative Time (h)", ylab = "Cumulative Failures")
 ```
 
 $\hat\beta$ drops from about 0.82 before the change to about 0.39 after it: the redesign sped up reliability growth.
@@ -219,16 +219,16 @@ When the time of the change is unknown, or you want to check whether a change ha
 result_auto <- rga(times, failures, model_type = "Piecewise NHPP")
 result_auto
 plot(result_auto, main = "Piecewise NHPP: Detected Change Point",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures")
+     xlab = "Cumulative Time (h)", ylab = "Cumulative Failures")
 ```
 
 The detected change point is at about 524 cumulative hours: the end of the test period in which the redesign was made. A detected change point that matches a known event is good evidence that the event changed the failure behavior.
 
 ## Forecasting Growth {#sec-rt-forecast}
 
-Once a growth test is underway, [`predict_rga()`]{.idx} projects the cumulative number of failures beyond the end of the test, with confidence bounds. A [forecast]{.idx key="reliability growth!forecasting"} helps you decide whether to keep testing, and whether a target will be met by a program deadline.
+Once a growth test is under way, [`predict_rga()`]{.idx} projects the cumulative number of failures beyond the end of the test, with confidence bounds. A [forecast]{.idx key="reliability growth!forecasting"} helps you decide whether to keep testing, and whether a target will be met by a program deadline.
 
-The controller growth test ended at 1500 cumulative hours with 9 failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:
+The controller growth test ended at 1500 cumulative hours with nine failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:
 
 ```{r}
 times    <- c(100, 200, 300, 400, 500)
@@ -241,7 +241,7 @@ pred
 # Forecast on a fine grid for the plot, so the curve starts at the end of the test
 pred_curve <- predict_rga(fit, times = seq(1525, 3000, by = 25))
 plot(pred_curve, main = "Crow-AMSAA Forecast",
-     xlab = "Cumulative Time", ylab = "Cumulative Failures", legend_pos = "topleft")
+     xlab = "Cumulative Time (h)", ylab = "Cumulative Failures", legend_pos = "topleft")
 ```
 
 The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.
@@ -271,7 +271,7 @@ pred <- predict_rga(fit, times = c(4000, 5000, 6000))
 pred
 ```
 
-About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about 7 more failures are expected in the next 3000 hours.
+About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about seven more failures are expected in the next 3000 hours.
 </details>
 :::
 
@@ -331,4 +331,4 @@ The test time falls from about 1748 to 1236 to 874 hours, but the total unit-hou
 - **Piecewise NHPP**: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.
 - **Forecasting**: `predict_rga()` projects cumulative failures past the end of the test, with bounds that widen with distance.
 - **Demonstration tests**: `rdt()` sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.
-- For accelerated life testing (Arrhenius, Power Law, relationship plots), see @sec-alt.
+- For accelerated life testing (Arrhenius, power law, relationship plots), see @sec-alt.

@@ -21,7 +21,7 @@ install.packages(c(
 
 ## ReliaLearnR
 
-RAM (Reliability, Availability, and Maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.
+RAM (reliability, availability, and maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.
 
 ```{r}
 #| eval: false
@@ -33,8 +33,8 @@ library(ReliaLearnR)
 |---|---|---|
 | `rel(outageTime, totalTime)` | Reliability: $1 - \text{outage} / \text{total}$ | Ch. 1 |
 | `avail(unavailTime, totalTime)` | Availability: $1 - \text{unavailable} / \text{total}$ (failures + maintenance) | Ch. 1 |
-| `mttf(failures, totalTime)` | Mean Time to Failure for non-repairable items | Ch. 1 |
-| `mtbf(failures, totalTime)` | Mean Time Between Failures for repairable systems | Ch. 1 |
+| `mttf(failures, totalTime)` | Mean time to failure for nonrepairable items | Ch. 1 |
+| `mtbf(failures, totalTime)` | Mean time between failures for repairable systems | Ch. 1 |
 | `fr(failures, totalTime)` | Failure rate $\lambda = \text{failures} / \text{total time}$ | Ch. 1 |
 
 **Example usage:**
@@ -66,8 +66,8 @@ library(WeibullR)
 | `wblr(...)` | Create a Weibull object from time/event data | Ch. 3, 7 |
 | `wblr.fit(obj, ...)` | Fit a distribution (MLE or MRR) to a `wblr` object | Ch. 3, 7 |
 | `wblr.conf(obj, ...)` | Compute confidence bounds on a fitted `wblr` object | Ch. 3, 7 |
-| `MLEw2p(...)` | Fit a 2-parameter Weibull distribution via MLE directly | Ch. 3 |
-| `plot_contour(obj)` | Static likelihood ratio contour plot | Ch. 3 |
+| `MLEw2p(...)` | Fit a two-parameter Weibull distribution via MLE directly | Ch. 3 |
+| `plot_contour(obj)` | Static likelihood-ratio contour plot | Ch. 3 |
 
 **Example usage:**
 
@@ -86,7 +86,7 @@ plot(da)
 
 ## WeibullR.ALT
 
-Accelerated Life Testing (ALT): fit Arrhenius (temperature) and Power Law (non-thermal stress) life-stress relationships to data from tests at several stress levels.
+Accelerated life testing (ALT): fit Arrhenius (temperature) and power-law (nonthermal stress) life-stress relationships to data from tests at several stress levels.
 
 ```{r}
 #| eval: false
@@ -120,7 +120,7 @@ plot(mo)
 
 ## ReliaGrowR
 
-Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, Power Law Process, and Mean Cumulative Function.
+Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, power-law process, and mean cumulative function.
 
 ```{r}
 #| eval: false
@@ -130,12 +130,12 @@ library(ReliaGrowR)
 
 | Function | Description | Chapter |
 |---|---|---|
-| `rdt(...)` | Plan a Reliability Demonstration Test | Ch. 4 |
-| `rga(times, ...)` | Fit a Crow-AMSAA (NHPP Power Law) reliability growth model | Ch. 4, 7 |
-| `predict_rga(obj, ...)` | Forecast cumulative failures from a `rga` object | Ch. 4 |
+| `rdt(...)` | Plan a reliability demonstration test | Ch. 4 |
+| `rga(times, ...)` | Fit a Crow-AMSAA (power-law NHPP) reliability growth model | Ch. 4, 7 |
+| `predict_rga(obj, ...)` | Forecast cumulative failures from an `rga` object | Ch. 4 |
 | `duane(times, ...)` | Fit a Duane reliability growth model | Ch. 4, 7 |
-| `nhpp(...)` | Fit a Power Law Process to repairable systems data | Ch. 6, 7 |
-| `mcf(...)` | Estimate the Mean Cumulative Function (Nelson-Aalen) | Ch. 6, 7 |
+| `nhpp(...)` | Fit a power-law process to repairable systems data | Ch. 6, 7 |
+| `mcf(...)` | Estimate the mean cumulative function (Nelson–Aalen) | Ch. 6, 7 |
 | `exposure(...)` | Compute fleet exposure from multi-system event data | Ch. 6, 7 |
 
 **Example usage:**
@@ -159,7 +159,7 @@ plot(mcf_fit)
 
 ## DiagrammeR
 
-Graph and diagram visualisation: render Graphviz DOT diagrams for reliability block diagrams and fault trees.
+Graph and diagram visualization: render Graphviz DOT diagrams for reliability block diagrams and fault trees.
 
 ```{r}
 #| eval: false
@@ -201,13 +201,13 @@ library(ReliaPlotR)
 | Function | Description | Chapter |
 |---|---|---|
 | `plotly_wblr(obj)` | Interactive Weibull probability plot | Ch. 7 |
-| `plotly_contour(obj)` | Interactive likelihood ratio contour plot | Ch. 7 |
+| `plotly_contour(obj)` | Interactive likelihood-ratio contour plot | Ch. 7 |
 | `plotly_duane(obj)` | Interactive Duane reliability growth plot | Ch. 7 |
 | `plotly_rga(obj)` | Interactive Crow-AMSAA plot | Ch. 7 |
 | `plotly_alt(obj)` | Interactive ALT probability plot | Ch. 7 |
 | `plotly_rel(obj)` | Interactive life-stress relationship plot | Ch. 7 |
 | `plotly_nhpp(obj)` | Interactive NHPP intensity (recurrence rate) plot | Ch. 7 |
-| `plotly_mcf(obj)` | Interactive Mean Cumulative Function plot | Ch. 7 |
+| `plotly_mcf(obj)` | Interactive mean cumulative function plot | Ch. 7 |
 | `plotly_exposure(obj)` | Interactive fleet exposure plot | Ch. 7 |
 
 **Example usage:**
@@ -227,7 +227,7 @@ plotly_wblr(da)   # interactive version of plot(da)
 
 ## ReliaShiny
 
-A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Modules cover RAM, Life Data Analysis, Reliability Growth, ALT, Repairable Systems, and RBD.
+A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Its four modules cover life data analysis, reliability growth, accelerated life testing, and repairable systems.
 
 ```{r}
 #| eval: false

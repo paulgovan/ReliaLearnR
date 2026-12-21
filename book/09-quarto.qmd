@@ -1,6 +1,6 @@
 # How to Produce Reproducible Reliability Reports with Quarto {#sec-quarto}
 
-This guide shows how to turn a reliability analysis into a [Quarto]{.idx} [@Quarto] report that re-runs the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in @sec-lda and @sec-rt in R.
+This guide shows how to turn a reliability analysis into a [Quarto]{.idx} [@Quarto] report that reruns the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in @sec-lda and @sec-rt in R.
 
 For why [reproducibility]{.idx} matters in reliability work, see [Why Reproducibility Matters](index.qmd#sec-quarto-repro). For when to choose Quarto over ReliaShiny or an AI assistant, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
@@ -21,7 +21,7 @@ These terms are used throughout this guide:
 | `.qmd` | Quarto Markdown source file |
 | YAML front matter | Document metadata block delimited by `---` |
 | Code chunk | Fenced block (` ```{r} `) containing executable R code |
-| Chunk option | `#|`-prefixed line controlling chunk behaviour (`eval`, `echo`, `fig-cap`) |
+| Chunk option | `#|`-prefixed line controlling chunk behavior (`eval`, `echo`, `fig-cap`) |
 | Render | Convert the `.qmd` to its target format |
 | `_quarto.yml` | Project-level configuration for multi-file books and websites |
 
@@ -83,7 +83,7 @@ Put the analysis in an R code chunk. Quarto runs it when the report is rendered 
 
 ```{r}
 #| echo: true
-#| fig-cap: "Weibull probability plot for pump fleet failures with MLE fit and likelihood ratio confidence bounds."
+#| fig-cap: "Weibull probability plot for pump fleet failures with MLE fit and likelihood-ratio confidence bounds."
 #| label: fig-weibull-basic
 library(WeibullR)
 
@@ -104,9 +104,9 @@ Control how each chunk appears with [chunk options]{.idx}:
 | `#\| echo: false` | Run code but hide the source block |
 | `#\| include: false` | Run code, hide both code and output |
 | `#\| fig-cap: "..."` | Add a figure caption |
-| `#\| fig-width: 6` | Set output figure width in inches |
+| `#\| fig-width: 6` | Set output figure width in inches (1 in = 2.54 cm) |
 | `#\| label: fig-xxx` | Enable cross-referencing with `@fig-xxx` |
-| `#\| cache: true` | Cache the result; re-run only when the chunk changes |
+| `#\| cache: true` | Cache the result; rerun only when the chunk changes |
 
 ### Report Computed Values in the Text
 
@@ -235,7 +235,7 @@ library(ReliaGrowR)
 times    <- c(9.2, 25, 61.5, 260, 300, 710, 916, 1010, 1220)
 failures <- rep(1, length(times))
 rga_fit  <- rga(times, failures)
-plot(rga_fit, xlab = "Cumulative Time", ylab = "Cumulative Failures")
+plot(rga_fit, xlab = "Cumulative Time (h)", ylab = "Cumulative Failures")
 ```
 
 ### ReliaLearnR: RAM Metrics
@@ -281,7 +281,7 @@ saveWidget(p, "weibull_interactive.html", selfcontained = TRUE)
 
 To combine several analyses into one document, such as a reliability handbook, create a [Quarto book]{.idx}: a `type: book` project in which [`_quarto.yml`]{.idx} controls the chapter order, sidebar search, bibliography, HTML theme, PDF layout, and global execution options. To add a chapter, create a `.qmd` file and add one line to the chapters list.
 
-The global `execute:` block in `_quarto.yml` sets default chunk behaviour across all chapters:
+The global `execute:` block in `_quarto.yml` sets default chunk behavior across all chapters:
 
 ```yaml
 execute:
