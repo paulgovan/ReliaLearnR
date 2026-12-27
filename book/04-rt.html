@@ -535,7 +535,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#fitting-with-reliagrowr-1" id="toc-fitting-with-reliagrowr-1" class="nav-link" data-scroll-target="#fitting-with-reliagrowr-1">Fitting with ReliaGrowR</a></li>
   </ul></li>
-  <li><a href="#sec-rt-piecewise" id="toc-sec-rt-piecewise" class="nav-link" data-scroll-target="#sec-rt-piecewise"><span class="header-section-number">4.4</span> Design Changes: the Piecewise NHPP</a>
+  <li><a href="#sec-rt-piecewise" id="toc-sec-rt-piecewise" class="nav-link" data-scroll-target="#sec-rt-piecewise"><span class="header-section-number">4.4</span> Design Changes: The Piecewise NHPP</a>
   <ul class="collapse">
   <li><a href="#change-point-detection" id="toc-change-point-detection" class="nav-link" data-scroll-target="#change-point-detection">Change Point Detection</a></li>
   </ul></li>
@@ -570,7 +570,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">4.1</span> Introduction</h2>
-<p><strong>Reliability Growth Analysis (RGA)</strong> measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a <em>test-analyze-fix</em> program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.</p>
+<p><strong>Reliability growth analysis (RGA)</strong> measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a <em>test-analyze-fix</em> program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.</p>
 <p>The examples in this chapter follow the development of a new pump controller, the same scenario as the interactive tutorial.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -596,12 +596,12 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">400</span>, <span class="dv">500</span>)  <span class="co"># test hours in each period</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>)            <span class="co"># failures in each period</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>By default, ReliaGrowR adds the test hours up, so the cumulative test time at the end of each period is 100, 300, 600, 1000, and 1500 hours, with 9 failures in all. Growth models are written in terms of cumulative time <span class="math inline">\(t\)</span>. If your data already holds cumulative times, pass <code>times_type = "cumulative_failure_times"</code> to <code>rga()</code>.</p>
+<p>By default, ReliaGrowR adds the test hours up, so the cumulative test time at the end of each period is 100, 300, 600, 1000, and 1500 hours, with nine failures in all. Growth models are written in terms of cumulative time <span class="math inline">\(t\)</span>. If your data already holds cumulative times, pass <code>times_type = "cumulative_failure_times"</code> to <code>rga()</code>.</p>
 </section>
 </section>
 <section id="sec-rt-duane" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-rt-duane"><span class="header-section-number">4.2</span> The Duane Model</h2>
-<p>The <strong>Duane Model</strong> <span class="citation" data-cites="Duane1964">(<a href="references.html#ref-Duane1964" role="doc-biblioref">Duane 1964</a>)</span> is the oldest and simplest growth model. At each point in a test, the <strong>cumulative MTBF</strong> is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:</p>
+<p>The <strong>Duane model</strong> <span class="citation" data-cites="Duane1964">(<a href="references.html#ref-Duane1964" role="doc-biblioref">Duane 1964</a>)</span> is the oldest and simplest growth model. At each point in a test, the <strong>cumulative MTBF</strong> is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:</p>
 <p><span class="math display">\[\text{CMTBF}(t) = K \cdot t^{\alpha}\]</span></p>
 <p>where <span class="math inline">\(K &gt; 0\)</span> is set by the early failure rate and <span class="math inline">\(\alpha\)</span> is the <strong>growth rate</strong>: the slope of the line on the log-log plot.</p>
 <table class="caption-top table">
@@ -669,7 +669,7 @@ AIC: -3.55, BIC: -4.72
 Confidence level: 95.0%</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Duane Plot: Controller Growth Test"</span>,</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF (h)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -723,7 +723,7 @@ AIC: -11.45, BIC: -12.08
 Confidence level: 95.0%</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Duane Plot: Second Batch"</span>,</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF (h)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -740,7 +740,7 @@ Confidence level: 95.0%</code></pre>
 </section>
 <section id="sec-rt-crow-amsaa" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="sec-rt-crow-amsaa"><span class="header-section-number">4.3</span> The Crow-AMSAA Model</h2>
-<p>The <strong>Crow-AMSAA Model</strong> <span class="citation" data-cites="Crow1975">(<a href="references.html#ref-Crow1975" role="doc-biblioref">Crow 1975</a>)</span> puts the Duane trend on a statistical footing. It treats failures as a non-homogeneous Poisson process (NHPP), a process whose failure rate changes over time, with the expected cumulative number of failures</p>
+<p>The <strong>Crow-AMSAA model</strong> <span class="citation" data-cites="Crow1975">(<a href="references.html#ref-Crow1975" role="doc-biblioref">Crow 1975</a>)</span> puts the Duane trend on a statistical footing. It treats failures as a nonhomogeneous Poisson process (NHPP), a process whose failure rate changes over time, with the expected cumulative number of failures</p>
 <p><span class="math display">\[N(t) = \lambda \cdot t^{\beta}\]</span></p>
 <p>where <span class="math inline">\(\lambda &gt; 0\)</span> is the scale parameter and <span class="math inline">\(\beta\)</span> is the shape parameter. The failure intensity, the rate at which failures are occurring at time <span class="math inline">\(t\)</span>, is the derivative <span class="math inline">\(\lambda \beta t^{\beta - 1}\)</span>.</p>
 <table class="caption-top table">
@@ -768,7 +768,7 @@ Confidence level: 95.0%</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">0.6</span>, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Crow-AMSAA: Three Shapes"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">1.0</span>, <span class="at">col =</span> <span class="st">"red"</span>,       <span class="at">lwd =</span> <span class="dv">2</span>)</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">1.5</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
@@ -826,7 +826,7 @@ Goodness of Fit:
   BIC: -4.72</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Controller Growth Test"</span>,</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -882,7 +882,7 @@ Goodness of Fit:
   BIC: -9.32</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Third Design"</span>,</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -917,7 +917,7 @@ Answer
 </section>
 </section>
 <section id="sec-rt-piecewise" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="sec-rt-piecewise"><span class="header-section-number">4.4</span> Design Changes: the Piecewise NHPP</h2>
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-rt-piecewise"><span class="header-section-number">4.4</span> Design Changes: The Piecewise NHPP</h2>
 <p>A single Crow-AMSAA curve assumes that the growth rate stays the same for the whole test. A major design change can break that assumption: failures before and after the change follow different curves, and one curve fitted through both describes neither. The <strong>piecewise NHPP</strong> <span class="citation" data-cites="Guo2010">(<a href="references.html#ref-Guo2010" role="doc-biblioref">Guo et al. 2010</a>)</span> fits a separate curve to each phase of the test, joined at breakpoints:</p>
 <p><span class="math display">\[N_i(t) = N(t_{i-1}) + \lambda_i (t - t_{i-1})^{\beta_i}, \quad t_{i-1} &lt; t \leq t_i\]</span></p>
 <p>A longer test of the controller ran in 15 periods. After about 500 cumulative hours, the team redesigned the power supply. Give the breakpoint in cumulative hours:</p>
@@ -950,7 +950,7 @@ Goodness of Fit:
   BIC: -21.10</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result, <span class="at">main =</span> <span class="st">"Piecewise NHPP: Known Design Change"</span>,</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -989,7 +989,7 @@ Goodness of Fit:
   BIC: -21.10</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result_auto, <span class="at">main =</span> <span class="st">"Piecewise NHPP: Detected Change Point"</span>,</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1003,8 +1003,8 @@ Goodness of Fit:
 </section>
 <section id="sec-rt-forecast" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="sec-rt-forecast"><span class="header-section-number">4.5</span> Forecasting Growth</h2>
-<p>Once a growth test is underway, <code>predict_rga()</code> projects the cumulative number of failures beyond the end of the test, with confidence bounds. A forecast helps you decide whether to keep testing, and whether a target will be met by a program deadline.</p>
-<p>The controller growth test ended at 1500 cumulative hours with 9 failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:</p>
+<p>Once a growth test is under way, <code>predict_rga()</code> projects the cumulative number of failures beyond the end of the test, with confidence bounds. A forecast helps you decide whether to keep testing, and whether a target will be met by a program deadline.</p>
+<p>The controller growth test ended at 1500 cumulative hours with nine failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">400</span>, <span class="dv">500</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
@@ -1023,7 +1023,7 @@ Goodness of Fit:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1071,7 +1071,7 @@ Solution
  6000         22.6        18.7        27.3</code></pre>
 </div>
 </div>
-About 20, 21, and 23 cumulative failures. With <span class="math inline">\(\hat\beta \approx 0.34\)</span>, only about 7 more failures are expected in the next 3000 hours.
+About 20, 21, and 23 cumulative failures. With <span class="math inline">\(\hat\beta \approx 0.34\)</span>, only about seven more failures are expected in the next 3000 hours.
 </details>
 </div>
 </div>
@@ -1175,7 +1175,7 @@ The test time falls from about 1748 to 1236 to 874 hours, but the total unit-hou
 <li><strong>Piecewise NHPP</strong>: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.</li>
 <li><strong>Forecasting</strong>: <code>predict_rga()</code> projects cumulative failures past the end of the test, with bounds that widen with distance.</li>
 <li><strong>Demonstration tests</strong>: <code>rdt()</code> sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.</li>
-<li>For accelerated life testing (Arrhenius, Power Law, relationship plots), see <a href="05-alt.html" class="quarto-xref"><span>Chapter 5</span></a>.</li>
+<li>For accelerated life testing (Arrhenius, power law, relationship plots), see <a href="05-alt.html" class="quarto-xref"><span>Chapter 5</span></a>.</li>
 </ul>
 
 
@@ -1792,7 +1792,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>**[Reliability Growth Analysis (RGA)]{.idx key="reliability growth"}** measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a *test-analyze-fix* program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>**[Reliability growth analysis (RGA)]{.idx key="reliability growth"}** measures how reliability improves during development. Prototypes are tested until something fails, the cause is fixed, and testing resumes: a *test-analyze-fix* program. If the fixes work, failures become less frequent. Growth models turn the failure record into a trend, so you can tell whether the program is working, forecast how many more failures to expect, and judge when the design will be ready to demonstrate its reliability target.</span>
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>The examples in this chapter follow the development of a new pump controller, the same scenario as the interactive tutorial.</span>
 <span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -1818,11 +1818,11 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-32"><a href="#cb36-32" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>)            <span class="co"># failures in each period</span></span>
 <span id="cb36-33"><a href="#cb36-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-34"><a href="#cb36-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-35"><a href="#cb36-35" aria-hidden="true" tabindex="-1"></a>By default, ReliaGrowR adds the test hours up, so the <span class="co">[</span><span class="ot">cumulative test time</span><span class="co">]</span>{.idx key="cumulative time"} at the end of each period is 100, 300, 600, 1000, and 1500 hours, with 9 failures in all. Growth models are written in terms of cumulative time $t$. If your data already holds cumulative times, pass <span class="in">`times_type = "cumulative_failure_times"`</span> to <span class="in">`rga()`</span>.</span>
+<span id="cb36-35"><a href="#cb36-35" aria-hidden="true" tabindex="-1"></a>By default, ReliaGrowR adds the test hours up, so the <span class="co">[</span><span class="ot">cumulative test time</span><span class="co">]</span>{.idx key="cumulative time"} at the end of each period is 100, 300, 600, 1000, and 1500 hours, with nine failures in all. Growth models are written in terms of cumulative time $t$. If your data already holds cumulative times, pass <span class="in">`times_type = "cumulative_failure_times"`</span> to <span class="in">`rga()`</span>.</span>
 <span id="cb36-36"><a href="#cb36-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-37"><a href="#cb36-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Duane Model {#sec-rt-duane}</span></span>
 <span id="cb36-38"><a href="#cb36-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-39"><a href="#cb36-39" aria-hidden="true" tabindex="-1"></a>The **[Duane Model]{.idx key="Duane model"}** [@Duane1964] is the oldest and simplest growth model. At each point in a test, the **[cumulative MTBF]{.idx}** is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:</span>
+<span id="cb36-39"><a href="#cb36-39" aria-hidden="true" tabindex="-1"></a>The **[Duane model]{.idx key="Duane model"}** [@Duane1964] is the oldest and simplest growth model. At each point in a test, the **[cumulative MTBF]{.idx}** is the cumulative test time divided by the cumulative number of failures. Duane observed that, in many development programs, cumulative MTBF plotted against cumulative time on log-log axes falls close to a straight line:</span>
 <span id="cb36-40"><a href="#cb36-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-41"><a href="#cb36-41" aria-hidden="true" tabindex="-1"></a>$$\text{CMTBF}(t) = K \cdot t^{\alpha}$$</span>
 <span id="cb36-42"><a href="#cb36-42" aria-hidden="true" tabindex="-1"></a></span>
@@ -1858,7 +1858,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-76"><a href="#cb36-76" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(times, failures)</span>
 <span id="cb36-77"><a href="#cb36-77" aria-hidden="true" tabindex="-1"></a>fit</span>
 <span id="cb36-78"><a href="#cb36-78" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Duane Plot: Controller Growth Test"</span>,</span>
-<span id="cb36-79"><a href="#cb36-79" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
+<span id="cb36-79"><a href="#cb36-79" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF (h)"</span>)</span>
 <span id="cb36-80"><a href="#cb36-80" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-81"><a href="#cb36-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-82"><a href="#cb36-82" aria-hidden="true" tabindex="-1"></a>The slope, the <span class="in">`log_cum_times`</span> coefficient, is $\hat\alpha \approx 0.20$: the controller's reliability is improving, though slowly.</span>
@@ -1884,7 +1884,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-106"><a href="#cb36-106" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(times, failures)</span>
 <span id="cb36-107"><a href="#cb36-107" aria-hidden="true" tabindex="-1"></a>fit</span>
 <span id="cb36-108"><a href="#cb36-108" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Duane Plot: Second Batch"</span>,</span>
-<span id="cb36-109"><a href="#cb36-109" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
+<span id="cb36-109"><a href="#cb36-109" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative MTBF (h)"</span>)</span>
 <span id="cb36-110"><a href="#cb36-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-111"><a href="#cb36-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-112"><a href="#cb36-112" aria-hidden="true" tabindex="-1"></a>$\hat\alpha \approx 0.65$: much faster growth than the first batch.</span>
@@ -1893,7 +1893,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-115"><a href="#cb36-115" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-116"><a href="#cb36-116" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Crow-AMSAA Model {#sec-rt-crow-amsaa}</span></span>
 <span id="cb36-117"><a href="#cb36-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-118"><a href="#cb36-118" aria-hidden="true" tabindex="-1"></a>The **[Crow-AMSAA Model]{.idx key="Crow-AMSAA model"}** <span class="co">[</span><span class="ot">@Crow1975</span><span class="co">]</span> puts the Duane trend on a statistical footing. It treats failures as a <span class="co">[</span><span class="ot">non-homogeneous Poisson process (NHPP)</span><span class="co">]</span>{.idx key="non-homogeneous Poisson process"}, a process whose failure rate changes over time, with the expected cumulative number of failures</span>
+<span id="cb36-118"><a href="#cb36-118" aria-hidden="true" tabindex="-1"></a>The **[Crow-AMSAA model]{.idx key="Crow-AMSAA model"}** <span class="co">[</span><span class="ot">@Crow1975</span><span class="co">]</span> puts the Duane trend on a statistical footing. It treats failures as a <span class="co">[</span><span class="ot">nonhomogeneous Poisson process (NHPP)</span><span class="co">]</span>{.idx key="nonhomogeneous Poisson process"}, a process whose failure rate changes over time, with the expected cumulative number of failures</span>
 <span id="cb36-119"><a href="#cb36-119" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-120"><a href="#cb36-120" aria-hidden="true" tabindex="-1"></a>$$N(t) = \lambda \cdot t^{\beta}$$</span>
 <span id="cb36-121"><a href="#cb36-121" aria-hidden="true" tabindex="-1"></a></span>
@@ -1908,7 +1908,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-132"><a href="#cb36-132" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb36-133"><a href="#cb36-133" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb36-134"><a href="#cb36-134" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">0.6</span>, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb36-135"><a href="#cb36-135" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>,</span>
+<span id="cb36-135"><a href="#cb36-135" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>,</span>
 <span id="cb36-136"><a href="#cb36-136" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Crow-AMSAA: Three Shapes"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
 <span id="cb36-137"><a href="#cb36-137" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">1.0</span>, <span class="at">col =</span> <span class="st">"red"</span>,       <span class="at">lwd =</span> <span class="dv">2</span>)</span>
 <span id="cb36-138"><a href="#cb36-138" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fl">0.5</span> <span class="sc">*</span> t<span class="sc">^</span><span class="fl">1.5</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
@@ -1938,7 +1938,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-164"><a href="#cb36-164" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
 <span id="cb36-165"><a href="#cb36-165" aria-hidden="true" tabindex="-1"></a>result</span>
 <span id="cb36-166"><a href="#cb36-166" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Controller Growth Test"</span>,</span>
-<span id="cb36-167"><a href="#cb36-167" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-167"><a href="#cb36-167" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb36-168"><a href="#cb36-168" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-169"><a href="#cb36-169" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-170"><a href="#cb36-170" aria-hidden="true" tabindex="-1"></a>$\hat\beta \approx 0.80$, and the reported growth rate, 0.20, is $1 - \hat\beta$: the same trend as the Duane fit.</span>
@@ -1964,7 +1964,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-194"><a href="#cb36-194" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
 <span id="cb36-195"><a href="#cb36-195" aria-hidden="true" tabindex="-1"></a>fit</span>
 <span id="cb36-196"><a href="#cb36-196" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Third Design"</span>,</span>
-<span id="cb36-197"><a href="#cb36-197" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-197"><a href="#cb36-197" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Test Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb36-198"><a href="#cb36-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-199"><a href="#cb36-199" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-200"><a href="#cb36-200" aria-hidden="true" tabindex="-1"></a>$\hat\beta \approx 0.34$, a growth rate of about 0.66: strong growth.</span>
@@ -1981,7 +1981,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-211"><a href="#cb36-211" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb36-212"><a href="#cb36-212" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb36-213"><a href="#cb36-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-214"><a href="#cb36-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Design Changes: the Piecewise NHPP {#sec-rt-piecewise}</span></span>
+<span id="cb36-214"><a href="#cb36-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Design Changes: The Piecewise NHPP {#sec-rt-piecewise}</span></span>
 <span id="cb36-215"><a href="#cb36-215" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-216"><a href="#cb36-216" aria-hidden="true" tabindex="-1"></a>A single Crow-AMSAA curve assumes that the growth rate stays the same for the whole test. A major design change can break that assumption: failures before and after the change follow different curves, and one curve fitted through both describes neither. The **[piecewise NHPP]{.idx}** <span class="co">[</span><span class="ot">@Guo2010</span><span class="co">]</span> fits a separate curve to each phase of the test, joined at breakpoints:</span>
 <span id="cb36-217"><a href="#cb36-217" aria-hidden="true" tabindex="-1"></a></span>
@@ -1996,7 +1996,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-228"><a href="#cb36-228" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>, <span class="at">breaks =</span> <span class="dv">500</span>)</span>
 <span id="cb36-229"><a href="#cb36-229" aria-hidden="true" tabindex="-1"></a>result</span>
 <span id="cb36-230"><a href="#cb36-230" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result, <span class="at">main =</span> <span class="st">"Piecewise NHPP: Known Design Change"</span>,</span>
-<span id="cb36-231"><a href="#cb36-231" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-231"><a href="#cb36-231" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb36-232"><a href="#cb36-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-233"><a href="#cb36-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-234"><a href="#cb36-234" aria-hidden="true" tabindex="-1"></a>$\hat\beta$ drops from about 0.82 before the change to about 0.39 after it: the redesign sped up reliability growth.</span>
@@ -2009,16 +2009,16 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-243"><a href="#cb36-243" aria-hidden="true" tabindex="-1"></a>result_auto <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures, <span class="at">model_type =</span> <span class="st">"Piecewise NHPP"</span>)</span>
 <span id="cb36-244"><a href="#cb36-244" aria-hidden="true" tabindex="-1"></a>result_auto</span>
 <span id="cb36-245"><a href="#cb36-245" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(result_auto, <span class="at">main =</span> <span class="st">"Piecewise NHPP: Detected Change Point"</span>,</span>
-<span id="cb36-246"><a href="#cb36-246" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb36-246"><a href="#cb36-246" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb36-247"><a href="#cb36-247" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-248"><a href="#cb36-248" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-249"><a href="#cb36-249" aria-hidden="true" tabindex="-1"></a>The detected change point is at about 524 cumulative hours: the end of the test period in which the redesign was made. A detected change point that matches a known event is good evidence that the event changed the failure behavior.</span>
 <span id="cb36-250"><a href="#cb36-250" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-251"><a href="#cb36-251" aria-hidden="true" tabindex="-1"></a><span class="fu">## Forecasting Growth {#sec-rt-forecast}</span></span>
 <span id="cb36-252"><a href="#cb36-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-253"><a href="#cb36-253" aria-hidden="true" tabindex="-1"></a>Once a growth test is underway, <span class="co">[</span><span class="ot">`predict_rga()`</span><span class="co">]</span>{.idx} projects the cumulative number of failures beyond the end of the test, with confidence bounds. A <span class="co">[</span><span class="ot">forecast</span><span class="co">]</span>{.idx key="reliability growth!forecasting"} helps you decide whether to keep testing, and whether a target will be met by a program deadline.</span>
+<span id="cb36-253"><a href="#cb36-253" aria-hidden="true" tabindex="-1"></a>Once a growth test is under way, <span class="co">[</span><span class="ot">`predict_rga()`</span><span class="co">]</span>{.idx} projects the cumulative number of failures beyond the end of the test, with confidence bounds. A <span class="co">[</span><span class="ot">forecast</span><span class="co">]</span>{.idx key="reliability growth!forecasting"} helps you decide whether to keep testing, and whether a target will be met by a program deadline.</span>
 <span id="cb36-254"><a href="#cb36-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-255"><a href="#cb36-255" aria-hidden="true" tabindex="-1"></a>The controller growth test ended at 1500 cumulative hours with 9 failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:</span>
+<span id="cb36-255"><a href="#cb36-255" aria-hidden="true" tabindex="-1"></a>The controller growth test ended at 1500 cumulative hours with nine failures. Forecast the cumulative failures at 2000, 2500, and 3000 hours:</span>
 <span id="cb36-256"><a href="#cb36-256" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-259"><a href="#cb36-259" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb36-260"><a href="#cb36-260" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">400</span>, <span class="dv">500</span>)</span>
@@ -2031,7 +2031,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-267"><a href="#cb36-267" aria-hidden="true" tabindex="-1"></a><span class="co"># Forecast on a fine grid for the plot, so the curve starts at the end of the test</span></span>
 <span id="cb36-268"><a href="#cb36-268" aria-hidden="true" tabindex="-1"></a>pred_curve <span class="ot">&lt;-</span> <span class="fu">predict_rga</span>(fit, <span class="at">times =</span> <span class="fu">seq</span>(<span class="dv">1525</span>, <span class="dv">3000</span>, <span class="at">by =</span> <span class="dv">25</span>))</span>
 <span id="cb36-269"><a href="#cb36-269" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pred_curve, <span class="at">main =</span> <span class="st">"Crow-AMSAA Forecast"</span>,</span>
-<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span>
+<span id="cb36-270"><a href="#cb36-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>, <span class="at">legend_pos =</span> <span class="st">"topleft"</span>)</span>
 <span id="cb36-271"><a href="#cb36-271" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-272"><a href="#cb36-272" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-273"><a href="#cb36-273" aria-hidden="true" tabindex="-1"></a>The plot uses forecasts every 25 hours rather than only the three times in the table, so the forecast and its bounds continue smoothly from the end of the test.</span>
@@ -2061,7 +2061,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-301"><a href="#cb36-301" aria-hidden="true" tabindex="-1"></a>pred</span>
 <span id="cb36-302"><a href="#cb36-302" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb36-303"><a href="#cb36-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-304"><a href="#cb36-304" aria-hidden="true" tabindex="-1"></a>About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about 7 more failures are expected in the next 3000 hours.</span>
+<span id="cb36-304"><a href="#cb36-304" aria-hidden="true" tabindex="-1"></a>About 20, 21, and 23 cumulative failures. With $\hat\beta \approx 0.34$, only about seven more failures are expected in the next 3000 hours.</span>
 <span id="cb36-305"><a href="#cb36-305" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb36-306"><a href="#cb36-306" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb36-307"><a href="#cb36-307" aria-hidden="true" tabindex="-1"></a></span>
@@ -2121,7 +2121,7 @@ Guo, H., A. Mettas, G. Sarakakis, and P. Niu. 2010. <span>“Piecewise <span>NHP
 <span id="cb36-367"><a href="#cb36-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Piecewise NHPP**: fits a separate curve to each phase of a test; change point detection finds when the failure behavior changed.</span>
 <span id="cb36-368"><a href="#cb36-368" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Forecasting**: <span class="in">`predict_rga()`</span> projects cumulative failures past the end of the test, with bounds that widen with distance.</span>
 <span id="cb36-369"><a href="#cb36-369" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Demonstration tests**: <span class="in">`rdt()`</span> sizes a test that proves a reliability target; more units shorten the test but raise the total unit-hours.</span>
-<span id="cb36-370"><a href="#cb36-370" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For accelerated life testing (Arrhenius, Power Law, relationship plots), see @sec-alt.</span>
+<span id="cb36-370"><a href="#cb36-370" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For accelerated life testing (Arrhenius, power law, relationship plots), see @sec-alt.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

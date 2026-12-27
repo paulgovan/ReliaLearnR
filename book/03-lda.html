@@ -544,7 +544,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-lda-estimation" id="toc-sec-lda-estimation" class="nav-link" data-scroll-target="#sec-lda-estimation"><span class="header-section-number">3.5</span> Parameter Estimation Methods</a>
   <ul class="collapse">
-  <li><a href="#mrr-vs-mle" id="toc-mrr-vs-mle" class="nav-link" data-scroll-target="#mrr-vs-mle">MRR vs MLE</a></li>
+  <li><a href="#mrr-vs.-mle" id="toc-mrr-vs.-mle" class="nav-link" data-scroll-target="#mrr-vs.-mle">MRR vs.&nbsp;MLE</a></li>
   </ul></li>
   <li><a href="#sec-lda-gof" id="toc-sec-lda-gof" class="nav-link" data-scroll-target="#sec-lda-gof"><span class="header-section-number">3.6</span> Goodness of Fit</a></li>
   <li><a href="#sec-lda-choosing-distribution" id="toc-sec-lda-choosing-distribution" class="nav-link" data-scroll-target="#sec-lda-choosing-distribution"><span class="header-section-number">3.7</span> Choosing a Distribution</a></li>
@@ -552,7 +552,7 @@ window.Quarto = {
   <li><a href="#sec-lda-other-models" id="toc-sec-lda-other-models" class="nav-link" data-scroll-target="#sec-lda-other-models"><span class="header-section-number">3.9</span> Other Weibull Models</a>
   <ul class="collapse">
   <li><a href="#the-weibayes-model" id="toc-the-weibayes-model" class="nav-link" data-scroll-target="#the-weibayes-model">The Weibayes Model</a></li>
-  <li><a href="#the-3-parameter-weibull" id="toc-the-3-parameter-weibull" class="nav-link" data-scroll-target="#the-3-parameter-weibull">The 3-Parameter Weibull</a></li>
+  <li><a href="#the-three-parameter-weibull" id="toc-the-three-parameter-weibull" class="nav-link" data-scroll-target="#the-three-parameter-weibull">The Three-Parameter Weibull</a></li>
   </ul></li>
   <li><a href="#sec-lda-multiplots" id="toc-sec-lda-multiplots" class="nav-link" data-scroll-target="#sec-lda-multiplots"><span class="header-section-number">3.10</span> Multi-Plots</a></li>
   <li><a href="#sec-lda-competing-modes" id="toc-sec-lda-competing-modes" class="nav-link" data-scroll-target="#sec-lda-competing-modes"><span class="header-section-number">3.11</span> Competing Failure Modes</a></li>
@@ -589,7 +589,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">3.1</span> Introduction</h2>
-<p><strong>Life Data Analysis</strong> is the study of how systems function over time. Life data tells us how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, we can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called <strong>Weibull analysis</strong> because the Weibull distribution is the dominant model <span class="citation" data-cites="Weibull">(<a href="references.html#ref-Weibull" role="doc-biblioref">Abernethy 2004</a>)</span>.</p>
+<p><strong>Life data analysis</strong> is the study of how systems function over time. Life data tells you how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, you can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called <strong>Weibull analysis</strong> because the Weibull distribution is the dominant model <span class="citation" data-cites="Weibull">(<a href="references.html#ref-Weibull" role="doc-biblioref">Abernethy 2004</a>)</span>.</p>
 <p>The examples in this chapter follow a factory’s fleet of pumps, the same scenario as the interactive tutorial.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -713,7 +713,7 @@ Answer
 <li><span class="math inline">\(\mu\)</span>, the <strong>log-mean</strong>, sets the location. The <strong>median life</strong> <span class="math inline">\(t_{50} = e^{\mu}\)</span> is the time by which half of the units fail, and it plays the role that <span class="math inline">\(\eta\)</span> plays for the Weibull.</li>
 <li><span class="math inline">\(\sigma\)</span>, the <strong>log-standard deviation</strong>, sets the spread and the shape. A small <span class="math inline">\(\sigma\)</span> means lives cluster tightly around the median; a large <span class="math inline">\(\sigma\)</span> means a few units fail very early while others last many times longer.</li>
 </ul>
-<p>WeibullR reports these as <code>Mulog</code> and <code>Sigmalog</code>, and R’s <code>plnorm()</code>, <code>qlnorm()</code> and <code>dlnorm()</code> take them as <code>meanlog</code> and <code>sdlog</code>.</p>
+<p>WeibullR reports these as <code>Mulog</code> and <code>Sigmalog</code>, and R’s <code>plnorm()</code>, <code>qlnorm()</code>, and <code>dlnorm()</code> take them as <code>meanlog</code> and <code>sdlog</code>.</p>
 <p>The lognormal’s failure rate behaves differently from the Weibull’s. It starts at zero, rises to a peak, and then falls for the rest of life, however the parameters are set. The larger <span class="math inline">\(\sigma\)</span>, the earlier the peak:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">400</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
@@ -774,7 +774,7 @@ The median life is <span class="math inline">\(e^{8.0} \approx 2981\)</span> hou
 </section>
 <section id="fitting-a-weibull-model" class="level3">
 <h3 class="anchored" data-anchor-id="fitting-a-weibull-model">Fitting a Weibull Model</h3>
-<p>Five pumps in the factory’s fleet failed at 30, 49, 82, 90, and 96 hours. <code>MLEw2p()</code> fits a 2-parameter Weibull model to them using Maximum Likelihood Estimation and displays the probability plot.</p>
+<p>Five pumps in the factory’s fleet failed at 30, 49, 82, 90, and 96 hours. <code>MLEw2p()</code> fits a two-parameter Weibull model to them using maximum likelihood estimation and displays the probability plot.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">MLEw2p</span>(failures, <span class="at">bounds =</span> <span class="cn">TRUE</span>, <span class="at">show =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -806,7 +806,7 @@ The median life is <span class="math inline">\(e^{8.0} \approx 2981\)</span> hou
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The pumps on the factory’s second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use <code>MLEw2p()</code> to fit a 2-parameter Weibull model.</p>
+<p>The pumps on the factory’s second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use <code>MLEw2p()</code> to fit a two-parameter Weibull model.</p>
 <p>You can also try this interactively in the <em>Fit a Weibull Model</em> topic of the <code>lda()</code> tutorial.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">205</span>, <span class="dv">310</span>, <span class="dv">445</span>, <span class="dv">590</span>, <span class="dv">780</span>)</span>
@@ -838,7 +838,7 @@ Solution
 <p>In life data analysis, data is often <strong>censored</strong>: the exact time to failure is not known for all units.</p>
 <section id="right-censored-data-suspensions" class="level3">
 <h3 class="anchored" data-anchor-id="right-censored-data-suspensions">Right-Censored Data (Suspensions)</h3>
-<p><strong>Right censoring</strong> occurs when a unit has operated for a period of time without failing (a <strong>suspension</strong>). The unit was removed from service, or was still running when the data was collected, so we only know that its failure time is later than its last recorded time.</p>
+<p><strong>Right censoring</strong> occurs when a unit has operated for a period of time without failing (a <strong>suspension</strong>). The unit was removed from service, or was still running when the data was collected, so all that is known is that its failure time is later than its last recorded time.</p>
 <p>Suspensions carry real information: every hour a unit runs without failing is evidence about its life. Leaving them out keeps only the units that failed, which biases the analysis toward short lives and makes the population look less reliable than it is.</p>
 <p>Three more pumps in the fleet were removed from service at 100, 45, and 10 hours without failing:</p>
 <div class="cell">
@@ -944,10 +944,10 @@ Answer
 </section>
 <section id="sec-lda-estimation" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="sec-lda-estimation"><span class="header-section-number">3.5</span> Parameter Estimation Methods</h2>
-<section id="mrr-vs-mle" class="level3">
-<h3 class="anchored" data-anchor-id="mrr-vs-mle">MRR vs MLE</h3>
-<p><strong>Median Rank Regression (MRR)</strong> estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).</p>
-<p><strong>Maximum Likelihood Estimation (MLE)</strong> finds the parameters that make the observed data most probable: it maximizes the likelihood function.</p>
+<section id="mrr-vs.-mle" class="level3">
+<h3 class="anchored" data-anchor-id="mrr-vs.-mle">MRR vs.&nbsp;MLE</h3>
+<p><strong>Median rank regression (MRR)</strong> estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).</p>
+<p><strong>Maximum likelihood estimation (MLE)</strong> finds the parameters that make the observed data most probable: it maximizes the likelihood function.</p>
 <p>MRR is also called rank regression: it plots each failure at its median rank on the probability plot and fits a straight line through the points. In <code>wblr.fit()</code>, <code>method.fit = "rr"</code> selects MRR and <code>method.fit = "mle"</code> selects MLE. Comparing both methods on the pump data:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
@@ -970,7 +970,7 @@ Answer
 </section>
 <section id="sec-lda-gof" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-lda-gof"><span class="header-section-number">3.6</span> Goodness of Fit</h2>
-<p>After fitting a model, check how well it describes the data. WeibullR reports a different goodness of fit measure in the plot legend depending on the estimation method:</p>
+<p>After fitting a model, check how well it describes the data. WeibullR reports a different goodness-of-fit measure in the plot legend depending on the estimation method:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1048,7 +1048,7 @@ The Weibull fit has <span class="math inline">\(r^2 \approx 0.998\)</span> and t
 </section>
 <section id="sec-lda-choosing-distribution" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="sec-lda-choosing-distribution"><span class="header-section-number">3.7</span> Choosing a Distribution</h2>
-<p>The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The <strong>lognormal distribution</strong> (<a href="#sec-lda-lognormal" class="quarto-xref"><span>Section 3.2.3</span></a>) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time-to-failure is normally distributed.</p>
+<p>The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The <strong>lognormal distribution</strong> (<a href="#sec-lda-lognormal" class="quarto-xref"><span>Section 3.2.3</span></a>) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time to failure is normally distributed.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1091,7 +1091,7 @@ The Weibull fit has <span class="math inline">\(r^2 \approx 0.998\)</span> and t
 </div>
 </div>
 </div>
-<p>For the pump data, Weibull achieves <span class="math inline">\(r^2 \approx 0.953\)</span> vs.&nbsp;lognormal at <span class="math inline">\(r^2 \approx 0.915\)</span>; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.</p>
+<p>For the pump data, Weibull achieves <span class="math inline">\(r^2 \approx 0.953\)</span>, compared with <span class="math inline">\(r^2 \approx 0.915\)</span> for the lognormal; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1102,7 +1102,7 @@ The Weibull fit has <span class="math inline">\(r^2 \approx 0.998\)</span> and t
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Fit the 3-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?</p>
+<p>Fit the three-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>failures_3p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.47</span>, <span class="fl">3.73</span>, <span class="fl">4.05</span>, <span class="fl">4.63</span>, <span class="fl">4.82</span>, <span class="fl">5.85</span>, <span class="fl">5.89</span>, <span class="fl">5.89</span>,</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                 <span class="fl">8.17</span>, <span class="fl">10.03</span>, <span class="fl">10.06</span>, <span class="fl">10.50</span>, <span class="fl">11.11</span>, <span class="fl">11.87</span>, <span class="fl">12.21</span>)</span>
@@ -1131,7 +1131,7 @@ Solution
 </div>
 </div>
 </div>
-Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here the lognormal fit has <span class="math inline">\(r^2 \approx 0.928\)</span> against <span class="math inline">\(0.907\)</span> for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time-to-failure is approximately normally distributed.
+Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here the lognormal fit has <span class="math inline">\(r^2 \approx 0.928\)</span> against <span class="math inline">\(0.907\)</span> for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time to failure is approximately normally distributed.
 </details>
 </div>
 </div>
@@ -1192,13 +1192,13 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 </tr>
 </tbody>
 </table>
-<p>When fewer than 5 failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about <span class="math inline">\(\beta\)</span>.</p>
+<p>When fewer than five failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about <span class="math inline">\(\beta\)</span>.</p>
 </section>
 <section id="sec-lda-other-models" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="sec-lda-other-models"><span class="header-section-number">3.9</span> Other Weibull Models</h2>
 <section id="the-weibayes-model" class="level3">
 <h3 class="anchored" data-anchor-id="the-weibayes-model">The Weibayes Model</h3>
-<p>A <strong>Weibayes</strong> (one-parameter Weibull) has a fixed <span class="math inline">\(\beta\)</span> based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only <span class="math inline">\(\eta\)</span> from the data. This is appropriate when failure data are scarce: with very few failures, <span class="math inline">\(\beta\)</span> is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.</p>
+<p>A <strong>Weibayes</strong> (one-parameter Weibull) has a fixed <span class="math inline">\(\beta\)</span> based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only <span class="math inline">\(\eta\)</span> from the data. This is appropriate when failure data is scarce: with very few failures, <span class="math inline">\(\beta\)</span> is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>failures    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>suspensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">45</span>, <span class="dv">10</span>)</span>
@@ -1217,9 +1217,9 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <p>With <span class="math inline">\(\beta\)</span> fixed at 2, <span class="math inline">\(\hat\eta \approx 88.8\)</span> hours. Confidence bounds are not shown for Weibayes because <span class="math inline">\(\beta\)</span> is fixed by assumption.</p>
 <p>With <span class="math inline">\(\beta\)</span> fixed at 1, the Weibayes model is the exponential distribution, and <span class="math inline">\(\hat\eta\)</span> is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see <a href="https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html">How to Fit an Exponential Model and Put Confidence Bounds on the MTBF</a>.</p>
 </section>
-<section id="the-3-parameter-weibull" class="level3">
-<h3 class="anchored" data-anchor-id="the-3-parameter-weibull">The 3-Parameter Weibull</h3>
-<p>The <strong>3-parameter Weibull</strong> adds a failure-free period <span class="math inline">\(t_0\)</span>, the time before which no failures can occur:</p>
+<section id="the-three-parameter-weibull" class="level3">
+<h3 class="anchored" data-anchor-id="the-three-parameter-weibull">The Three-Parameter Weibull</h3>
+<p>The <strong>three-parameter Weibull</strong> adds a failure-free period <span class="math inline">\(t_0\)</span>, the time before which no failures can occur:</p>
 <p><span class="math display">\[R(t) = e^{-((t - t_0)/\eta)^\beta}\]</span></p>
 <p>This is appropriate for components that must age, wear, or fatigue before they can fail.</p>
 <div class="cell">
@@ -1241,7 +1241,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 </div>
 </div>
 </div>
-<p>This example, from <span class="citation" data-cites="Weibull">Abernethy (<a href="references.html#ref-Weibull" role="doc-biblioref">2004</a>)</span>, gives <span class="math inline">\(\hat t_0 \approx 3.3\)</span> time units, <span class="math inline">\(\hat\beta \approx 0.85\)</span>, and <span class="math inline">\(\hat\eta \approx 11.2\)</span>. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the 3-parameter fit straightens them by measuring time from <span class="math inline">\(t_0\)</span>.</p>
+<p>This example, from <span class="citation" data-cites="Weibull">Abernethy (<a href="references.html#ref-Weibull" role="doc-biblioref">2004</a>)</span>, gives <span class="math inline">\(\hat t_0 \approx 3.3\)</span> time units, <span class="math inline">\(\hat\beta \approx 0.85\)</span>, and <span class="math inline">\(\hat\eta \approx 11.2\)</span>. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the three-parameter fit straightens them by measuring time from <span class="math inline">\(t_0\)</span>.</p>
 </section>
 </section>
 <section id="sec-lda-multiplots" class="level2" data-number="3.10">
@@ -1263,7 +1263,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 </div>
 </div>
 </div>
-<p>The red model (without suspensions, <span class="math inline">\(\hat\beta \approx 2.2\)</span>, <span class="math inline">\(\hat\eta \approx 80\)</span>) has a higher beta and lower eta than the purple model (with suspensions, <span class="math inline">\(\hat\beta \approx 2.0\)</span>, <span class="math inline">\(\hat\eta \approx 95\)</span>). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</p>
+<p>The red model (without suspensions, <span class="math inline">\(\hat\beta \approx 2.2\)</span>, <span class="math inline">\(\hat\eta \approx 80\)</span>) has a higher <span class="math inline">\(\hat\beta\)</span> and lower <span class="math inline">\(\hat\eta\)</span> than the purple model (with suspensions, <span class="math inline">\(\hat\beta \approx 2.0\)</span>, <span class="math inline">\(\hat\eta \approx 95\)</span>). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</p>
 </section>
 <section id="sec-lda-competing-modes" class="level2" data-number="3.11">
 <h2 data-number="3.11" class="anchored" data-anchor-id="sec-lda-competing-modes"><span class="header-section-number">3.11</span> Competing Failure Modes</h2>
@@ -1306,7 +1306,7 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 </section>
 <section id="sec-lda-contours" class="level2" data-number="3.12">
 <h2 data-number="3.12" class="anchored" data-anchor-id="sec-lda-contours"><span class="header-section-number">3.12</span> Contour Plots</h2>
-<p>A <strong>contour plot</strong> shows the joint confidence region for <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\eta\)</span>: the combinations of the two parameters that are consistent with the data. It is computed from likelihood ratio bounds (<code>method.conf = "lrb"</code>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near <span class="math inline">\(\hat\beta \approx 3.2\)</span>, <span class="math inline">\(\hat\eta \approx 77.8\)</span>:</p>
+<p>A <strong>contour plot</strong> shows the joint confidence region for <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\eta\)</span>: the combinations of the two parameters that are consistent with the data. It is computed from likelihood-ratio bounds (<code>method.conf = "lrb"</code>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near <span class="math inline">\(\hat\beta \approx 3.2\)</span>, <span class="math inline">\(\hat\eta \approx 77.8\)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(</span>
@@ -1353,14 +1353,14 @@ Compare the <span class="math inline">\(r^2\)</span> values in the legend. Here 
 <h2 data-number="3.13" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.13</span> Summary</h2>
 <p><strong>Key takeaways:</strong></p>
 <ul>
-<li>The Weibull CDF: <span class="math inline">\(R(t) = e^{-(t/\eta)^\beta}\)</span>.</li>
+<li>The Weibull reliability function: <span class="math inline">\(R(t) = e^{-(t/\eta)^\beta}\)</span>.</li>
 <li><span class="math inline">\(\beta &lt; 1\)</span>: decreasing rate (infant mortality); <span class="math inline">\(\beta = 1\)</span>: constant (exponential); <span class="math inline">\(\beta &gt; 1\)</span>: increasing (wear-out).</li>
 <li>At <span class="math inline">\(t = \eta\)</span>: <span class="math inline">\(F(\eta) = 63.2\%\)</span> for any <span class="math inline">\(\beta\)</span>.</li>
 <li>Suspensions are units that did not fail; always include them in the analysis.</li>
 <li>MRR and MLE can give noticeably different fits; choose the method from the data (MLE for small or censored samples), not from a fit statistic.</li>
 <li>Goodness of fit: <span class="math inline">\(r^2\)</span> and prr for rank regression, log-likelihood for MLE; compare like with like, for example to choose between Weibull and lognormal.</li>
 <li>Weibayes is appropriate for scarce data with prior knowledge of <span class="math inline">\(\beta\)</span>.</li>
-<li>3-parameter Weibull handles failure-free periods.</li>
+<li>The three-parameter Weibull handles failure-free periods.</li>
 <li>Multi-plots and contour plots are powerful tools for comparing distributions.</li>
 </ul>
 
@@ -1972,7 +1972,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>**[Life Data Analysis]{.idx key="life data analysis"}** is the study of how systems function over time. Life data tells us how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, we can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model <span class="co">[</span><span class="ot">@Weibull</span><span class="co">]</span>.</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>**[Life data analysis]{.idx key="life data analysis"}** is the study of how systems function over time. Life data tells you how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, you can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model <span class="co">[</span><span class="ot">@Weibull</span><span class="co">]</span>.</span>
 <span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>The examples in this chapter follow a factory's fleet of pumps, the same scenario as the interactive tutorial.</span>
 <span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -2056,7 +2056,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-90"><a href="#cb27-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\mu$, the **[log-mean]{.idx key="lognormal distribution!log-mean"}**, sets the location. The **[median life]{.idx}** $t_{50} = e^{\mu}$ is the time by which half of the units fail, and it plays the role that $\eta$ plays for the Weibull.</span>
 <span id="cb27-91"><a href="#cb27-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\sigma$, the **[log-standard deviation]{.idx key="lognormal distribution!log-standard deviation"}**, sets the spread and the shape. A small $\sigma$ means lives cluster tightly around the median; a large $\sigma$ means a few units fail very early while others last many times longer.</span>
 <span id="cb27-92"><a href="#cb27-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-93"><a href="#cb27-93" aria-hidden="true" tabindex="-1"></a>WeibullR reports these as <span class="in">`Mulog`</span> and <span class="in">`Sigmalog`</span>, and R's <span class="in">`plnorm()`</span>, <span class="in">`qlnorm()`</span> and <span class="in">`dlnorm()`</span> take them as <span class="in">`meanlog`</span> and <span class="in">`sdlog`</span>.</span>
+<span id="cb27-93"><a href="#cb27-93" aria-hidden="true" tabindex="-1"></a>WeibullR reports these as <span class="in">`Mulog`</span> and <span class="in">`Sigmalog`</span>, and R's <span class="in">`plnorm()`</span>, <span class="in">`qlnorm()`</span>, and <span class="in">`dlnorm()`</span> take them as <span class="in">`meanlog`</span> and <span class="in">`sdlog`</span>.</span>
 <span id="cb27-94"><a href="#cb27-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-95"><a href="#cb27-95" aria-hidden="true" tabindex="-1"></a>The lognormal's failure rate behaves differently from the Weibull's. It starts at zero, rises to a peak, and then falls for the rest of life, however the parameters are set. The larger $\sigma$, the earlier the peak:</span>
 <span id="cb27-96"><a href="#cb27-96" aria-hidden="true" tabindex="-1"></a></span>
@@ -2107,7 +2107,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-147"><a href="#cb27-147" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-148"><a href="#cb27-148" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fitting a Weibull Model</span></span>
 <span id="cb27-149"><a href="#cb27-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-150"><a href="#cb27-150" aria-hidden="true" tabindex="-1"></a>Five pumps in the factory's fleet failed at 30, 49, 82, 90, and 96 hours. <span class="co">[</span><span class="ot">`MLEw2p()`</span><span class="co">]</span>{.idx} fits a 2-parameter Weibull model to them using Maximum Likelihood Estimation and displays the probability plot.</span>
+<span id="cb27-150"><a href="#cb27-150" aria-hidden="true" tabindex="-1"></a>Five pumps in the factory's fleet failed at 30, 49, 82, 90, and 96 hours. <span class="co">[</span><span class="ot">`MLEw2p()`</span><span class="co">]</span>{.idx} fits a two-parameter Weibull model to them using maximum likelihood estimation and displays the probability plot.</span>
 <span id="cb27-151"><a href="#cb27-151" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-154"><a href="#cb27-154" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb27-155"><a href="#cb27-155" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)</span>
@@ -2127,7 +2127,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-169"><a href="#cb27-169" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb27-170"><a href="#cb27-170" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb27-171"><a href="#cb27-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-172"><a href="#cb27-172" aria-hidden="true" tabindex="-1"></a>The pumps on the factory's second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use <span class="in">`MLEw2p()`</span> to fit a 2-parameter Weibull model.</span>
+<span id="cb27-172"><a href="#cb27-172" aria-hidden="true" tabindex="-1"></a>The pumps on the factory's second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use <span class="in">`MLEw2p()`</span> to fit a two-parameter Weibull model.</span>
 <span id="cb27-173"><a href="#cb27-173" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-174"><a href="#cb27-174" aria-hidden="true" tabindex="-1"></a>You can also try this interactively in the *Fit a Weibull Model* topic of the <span class="in">`lda()`</span> tutorial.</span>
 <span id="cb27-175"><a href="#cb27-175" aria-hidden="true" tabindex="-1"></a></span>
@@ -2152,7 +2152,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-198"><a href="#cb27-198" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-199"><a href="#cb27-199" aria-hidden="true" tabindex="-1"></a><span class="fu">### Right-Censored Data (Suspensions)</span></span>
 <span id="cb27-200"><a href="#cb27-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-201"><a href="#cb27-201" aria-hidden="true" tabindex="-1"></a>**[Right censoring]{.idx key="censoring!right"}** occurs when a unit has operated for a period of time without failing (a **[suspension]{.idx key="suspensions"}**). The unit was removed from service, or was still running when the data was collected, so we only know that its failure time is later than its last recorded time.</span>
+<span id="cb27-201"><a href="#cb27-201" aria-hidden="true" tabindex="-1"></a>**[Right censoring]{.idx key="censoring!right"}** occurs when a unit has operated for a period of time without failing (a **[suspension]{.idx key="suspensions"}**). The unit was removed from service, or was still running when the data was collected, so all that is known is that its failure time is later than its last recorded time.</span>
 <span id="cb27-202"><a href="#cb27-202" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-203"><a href="#cb27-203" aria-hidden="true" tabindex="-1"></a>Suspensions carry real information: every hour a unit runs without failing is evidence about its life. Leaving them out keeps only the units that failed, which biases the analysis toward short lives and makes the population look less reliable than it is.</span>
 <span id="cb27-204"><a href="#cb27-204" aria-hidden="true" tabindex="-1"></a></span>
@@ -2229,11 +2229,11 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-283"><a href="#cb27-283" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-284"><a href="#cb27-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameter Estimation Methods {#sec-lda-estimation}</span></span>
 <span id="cb27-285"><a href="#cb27-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-286"><a href="#cb27-286" aria-hidden="true" tabindex="-1"></a><span class="fu">### MRR vs MLE</span></span>
+<span id="cb27-286"><a href="#cb27-286" aria-hidden="true" tabindex="-1"></a><span class="fu">### MRR vs. MLE</span></span>
 <span id="cb27-287"><a href="#cb27-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-288"><a href="#cb27-288" aria-hidden="true" tabindex="-1"></a>**[Median Rank Regression (MRR)]{.idx key="parameter estimation!MRR"}** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).</span>
+<span id="cb27-288"><a href="#cb27-288" aria-hidden="true" tabindex="-1"></a>**[Median rank regression (MRR)]{.idx key="parameter estimation!MRR"}** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).</span>
 <span id="cb27-289"><a href="#cb27-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-290"><a href="#cb27-290" aria-hidden="true" tabindex="-1"></a>**[Maximum Likelihood Estimation (MLE)]{.idx key="parameter estimation!MLE"}** finds the parameters that make the observed data most probable: it maximizes the likelihood function.</span>
+<span id="cb27-290"><a href="#cb27-290" aria-hidden="true" tabindex="-1"></a>**[Maximum likelihood estimation (MLE)]{.idx key="parameter estimation!MLE"}** finds the parameters that make the observed data most probable: it maximizes the likelihood function.</span>
 <span id="cb27-291"><a href="#cb27-291" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-292"><a href="#cb27-292" aria-hidden="true" tabindex="-1"></a>MRR is also called <span class="co">[</span><span class="ot">rank regression</span><span class="co">]</span>{.idx key="parameter estimation!MRR"}: it plots each failure at its median rank on the probability plot and fits a straight line through the points. In <span class="in">`wblr.fit()`</span>, <span class="in">`method.fit = "rr"`</span> selects MRR and <span class="in">`method.fit = "mle"`</span> selects MLE. Comparing both methods on the pump data:</span>
 <span id="cb27-293"><a href="#cb27-293" aria-hidden="true" tabindex="-1"></a></span>
@@ -2252,7 +2252,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-308"><a href="#cb27-308" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-309"><a href="#cb27-309" aria-hidden="true" tabindex="-1"></a><span class="fu">## Goodness of Fit {#sec-lda-gof}</span></span>
 <span id="cb27-310"><a href="#cb27-310" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-311"><a href="#cb27-311" aria-hidden="true" tabindex="-1"></a>After fitting a model, check how well it describes the data. WeibullR reports a different <span class="co">[</span><span class="ot">goodness of fit</span><span class="co">]</span>{.idx} measure in the plot legend depending on the estimation method:</span>
+<span id="cb27-311"><a href="#cb27-311" aria-hidden="true" tabindex="-1"></a>After fitting a model, check how well it describes the data. WeibullR reports a different <span class="co">[</span><span class="ot">goodness-of-fit</span><span class="co">]</span>{.idx key="goodness of fit"} measure in the plot legend depending on the estimation method:</span>
 <span id="cb27-312"><a href="#cb27-312" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-313"><a href="#cb27-313" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Method <span class="pp">|</span> Legend shows <span class="pp">|</span> Meaning <span class="pp">|</span> Better when <span class="pp">|</span></span>
 <span id="cb27-314"><a href="#cb27-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
@@ -2289,7 +2289,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-349"><a href="#cb27-349" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-350"><a href="#cb27-350" aria-hidden="true" tabindex="-1"></a><span class="fu">## Choosing a Distribution {#sec-lda-choosing-distribution}</span></span>
 <span id="cb27-351"><a href="#cb27-351" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-352"><a href="#cb27-352" aria-hidden="true" tabindex="-1"></a>The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** (@sec-lda-lognormal) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time-to-failure is normally distributed.</span>
+<span id="cb27-352"><a href="#cb27-352" aria-hidden="true" tabindex="-1"></a>The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** (@sec-lda-lognormal) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time to failure is normally distributed.</span>
 <span id="cb27-353"><a href="#cb27-353" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-354"><a href="#cb27-354" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Distribution <span class="pp">|</span> When it tends to fit best <span class="pp">|</span></span>
 <span id="cb27-355"><a href="#cb27-355" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
@@ -2311,12 +2311,12 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-373"><a href="#cb27-373" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> <span class="st">"Weibull vs. Lognormal: Goodness-of-Fit Comparison"</span>)</span>
 <span id="cb27-374"><a href="#cb27-374" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb27-375"><a href="#cb27-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-376"><a href="#cb27-376" aria-hidden="true" tabindex="-1"></a>For the pump data, Weibull achieves $r^2 \approx 0.953$ vs. lognormal at $r^2 \approx 0.915$; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.</span>
+<span id="cb27-376"><a href="#cb27-376" aria-hidden="true" tabindex="-1"></a>For the pump data, Weibull achieves $r^2 \approx 0.953$, compared with $r^2 \approx 0.915$ for the lognormal; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.</span>
 <span id="cb27-377"><a href="#cb27-377" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-378"><a href="#cb27-378" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb27-379"><a href="#cb27-379" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb27-380"><a href="#cb27-380" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-381"><a href="#cb27-381" aria-hidden="true" tabindex="-1"></a>Fit the 3-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?</span>
+<span id="cb27-381"><a href="#cb27-381" aria-hidden="true" tabindex="-1"></a>Fit the three-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?</span>
 <span id="cb27-382"><a href="#cb27-382" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-385"><a href="#cb27-385" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb27-386"><a href="#cb27-386" aria-hidden="true" tabindex="-1"></a>failures_3p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.47</span>, <span class="fl">3.73</span>, <span class="fl">4.05</span>, <span class="fl">4.63</span>, <span class="fl">4.82</span>, <span class="fl">5.85</span>, <span class="fl">5.89</span>, <span class="fl">5.89</span>,</span>
@@ -2338,7 +2338,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-404"><a href="#cb27-404" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> <span class="st">"Weibull vs. Lognormal"</span>)</span>
 <span id="cb27-405"><a href="#cb27-405" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb27-406"><a href="#cb27-406" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-407"><a href="#cb27-407" aria-hidden="true" tabindex="-1"></a>Compare the $r^2$ values in the legend. Here the lognormal fit has $r^2 \approx 0.928$ against $0.907$ for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time-to-failure is approximately normally distributed.</span>
+<span id="cb27-407"><a href="#cb27-407" aria-hidden="true" tabindex="-1"></a>Compare the $r^2$ values in the legend. Here the lognormal fit has $r^2 \approx 0.928$ against $0.907$ for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time to failure is approximately normally distributed.</span>
 <span id="cb27-408"><a href="#cb27-408" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb27-409"><a href="#cb27-409" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb27-410"><a href="#cb27-410" aria-hidden="true" tabindex="-1"></a></span>
@@ -2373,13 +2373,13 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-441"><a href="#cb27-441" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10–20 <span class="pp">|</span> Acceptable for most engineering decisions <span class="pp">|</span></span>
 <span id="cb27-442"><a href="#cb27-442" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $&gt; 20$ <span class="pp">|</span> Reliable estimates; confidence bounds are tight <span class="pp">|</span></span>
 <span id="cb27-443"><a href="#cb27-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-444"><a href="#cb27-444" aria-hidden="true" tabindex="-1"></a>When fewer than 5 failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about $\beta$.</span>
+<span id="cb27-444"><a href="#cb27-444" aria-hidden="true" tabindex="-1"></a>When fewer than five failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about $\beta$.</span>
 <span id="cb27-445"><a href="#cb27-445" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-446"><a href="#cb27-446" aria-hidden="true" tabindex="-1"></a><span class="fu">## Other Weibull Models {#sec-lda-other-models}</span></span>
 <span id="cb27-447"><a href="#cb27-447" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-448"><a href="#cb27-448" aria-hidden="true" tabindex="-1"></a><span class="fu">### The Weibayes Model</span></span>
 <span id="cb27-449"><a href="#cb27-449" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-450"><a href="#cb27-450" aria-hidden="true" tabindex="-1"></a>A **[Weibayes]{.idx key="Weibayes model"}** (one-parameter Weibull) has a fixed $\beta$ based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only $\eta$ from the data. This is appropriate when failure data are scarce: with very few failures, $\beta$ is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.</span>
+<span id="cb27-450"><a href="#cb27-450" aria-hidden="true" tabindex="-1"></a>A **[Weibayes]{.idx key="Weibayes model"}** (one-parameter Weibull) has a fixed $\beta$ based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only $\eta$ from the data. This is appropriate when failure data is scarce: with very few failures, $\beta$ is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.</span>
 <span id="cb27-451"><a href="#cb27-451" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-454"><a href="#cb27-454" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb27-455"><a href="#cb27-455" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
@@ -2395,9 +2395,9 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-465"><a href="#cb27-465" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-466"><a href="#cb27-466" aria-hidden="true" tabindex="-1"></a>With $\beta$ fixed at 1, the Weibayes model is the <span class="co">[</span><span class="ot">exponential distribution</span><span class="co">]</span>{.idx}, and $\hat\eta$ is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see <span class="co">[</span><span class="ot">How to Fit an Exponential Model and Put Confidence Bounds on the MTBF</span><span class="co">](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html)</span>.</span>
 <span id="cb27-467"><a href="#cb27-467" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-468"><a href="#cb27-468" aria-hidden="true" tabindex="-1"></a><span class="fu">### The 3-Parameter Weibull</span></span>
+<span id="cb27-468"><a href="#cb27-468" aria-hidden="true" tabindex="-1"></a><span class="fu">### The Three-Parameter Weibull</span></span>
 <span id="cb27-469"><a href="#cb27-469" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-470"><a href="#cb27-470" aria-hidden="true" tabindex="-1"></a>The **[3-parameter Weibull]{.idx}** adds a <span class="co">[</span><span class="ot">failure-free period</span><span class="co">]</span>{.idx} $t_0$, the time before which no failures can occur:</span>
+<span id="cb27-470"><a href="#cb27-470" aria-hidden="true" tabindex="-1"></a>The **[three-parameter Weibull]{.idx}** adds a <span class="co">[</span><span class="ot">failure-free period</span><span class="co">]</span>{.idx} $t_0$, the time before which no failures can occur:</span>
 <span id="cb27-471"><a href="#cb27-471" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-472"><a href="#cb27-472" aria-hidden="true" tabindex="-1"></a>$$R(t) = e^{-((t - t_0)/\eta)^\beta}$$</span>
 <span id="cb27-473"><a href="#cb27-473" aria-hidden="true" tabindex="-1"></a></span>
@@ -2416,7 +2416,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-488"><a href="#cb27-488" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_3p)</span>
 <span id="cb27-489"><a href="#cb27-489" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb27-490"><a href="#cb27-490" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-491"><a href="#cb27-491" aria-hidden="true" tabindex="-1"></a>This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the 3-parameter fit straightens them by measuring time from $t_0$.</span>
+<span id="cb27-491"><a href="#cb27-491" aria-hidden="true" tabindex="-1"></a>This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the three-parameter fit straightens them by measuring time from $t_0$.</span>
 <span id="cb27-492"><a href="#cb27-492" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-493"><a href="#cb27-493" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Plots {#sec-lda-multiplots}</span></span>
 <span id="cb27-494"><a href="#cb27-494" aria-hidden="true" tabindex="-1"></a></span>
@@ -2432,7 +2432,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-506"><a href="#cb27-506" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.wblr</span>(<span class="fu">list</span>(obj1, obj2))</span>
 <span id="cb27-507"><a href="#cb27-507" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb27-508"><a href="#cb27-508" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-509"><a href="#cb27-509" aria-hidden="true" tabindex="-1"></a>The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher beta and lower eta than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</span>
+<span id="cb27-509"><a href="#cb27-509" aria-hidden="true" tabindex="-1"></a>The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher $\hat\beta$ and lower $\hat\eta$ than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.</span>
 <span id="cb27-510"><a href="#cb27-510" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-511"><a href="#cb27-511" aria-hidden="true" tabindex="-1"></a><span class="fu">## Competing Failure Modes {#sec-lda-competing-modes}</span></span>
 <span id="cb27-512"><a href="#cb27-512" aria-hidden="true" tabindex="-1"></a></span>
@@ -2473,7 +2473,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-549"><a href="#cb27-549" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-550"><a href="#cb27-550" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contour Plots {#sec-lda-contours}</span></span>
 <span id="cb27-551"><a href="#cb27-551" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-552"><a href="#cb27-552" aria-hidden="true" tabindex="-1"></a>A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from <span class="co">[</span><span class="ot">likelihood ratio bounds</span><span class="co">]</span>{.idx} (<span class="in">`method.conf = "lrb"`</span>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:</span>
+<span id="cb27-552"><a href="#cb27-552" aria-hidden="true" tabindex="-1"></a>A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from <span class="co">[</span><span class="ot">likelihood-ratio bounds</span><span class="co">]</span>{.idx} (<span class="in">`method.conf = "lrb"`</span>). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:</span>
 <span id="cb27-553"><a href="#cb27-553" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-556"><a href="#cb27-556" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb27-557"><a href="#cb27-557" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: hide</span></span>
@@ -2510,14 +2510,14 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb27-590"><a href="#cb27-590" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-591"><a href="#cb27-591" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
 <span id="cb27-592"><a href="#cb27-592" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-593"><a href="#cb27-593" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Weibull CDF: $R(t) = e^{-(t/\eta)^\beta}$.</span>
+<span id="cb27-593"><a href="#cb27-593" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Weibull reliability function: $R(t) = e^{-(t/\eta)^\beta}$.</span>
 <span id="cb27-594"><a href="#cb27-594" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &lt; 1$: decreasing rate (infant mortality); $\beta = 1$: constant (exponential); $\beta &gt; 1$: increasing (wear-out).</span>
 <span id="cb27-595"><a href="#cb27-595" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At $t = \eta$: $F(\eta) = 63.2\%$ for any $\beta$.</span>
 <span id="cb27-596"><a href="#cb27-596" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Suspensions are units that did not fail; always include them in the analysis.</span>
 <span id="cb27-597"><a href="#cb27-597" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>MRR and MLE can give noticeably different fits; choose the method from the data (MLE for small or censored samples), not from a fit statistic.</span>
 <span id="cb27-598"><a href="#cb27-598" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Goodness of fit: $r^2$ and prr for rank regression, log-likelihood for MLE; compare like with like, for example to choose between Weibull and lognormal.</span>
 <span id="cb27-599"><a href="#cb27-599" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Weibayes is appropriate for scarce data with prior knowledge of $\beta$.</span>
-<span id="cb27-600"><a href="#cb27-600" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3-parameter Weibull handles failure-free periods.</span>
+<span id="cb27-600"><a href="#cb27-600" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The three-parameter Weibull handles failure-free periods.</span>
 <span id="cb27-601"><a href="#cb27-601" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Multi-plots and contour plots are powerful tools for comparing distributions.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>

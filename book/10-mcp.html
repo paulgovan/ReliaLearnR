@@ -528,7 +528,7 @@ div.csl-indent {
 </header>
 
 
-<p>This guide shows how to let an AI assistant run reliability analyses for you: you describe the analysis in plain language, and the assistant calls your R functions, reports the results, and saves the plots. It does this by exposing <code>ReliaGrowR</code> <span class="citation" data-cites="ReliaGrowR">(<a href="references.html#ref-ReliaGrowR" role="doc-biblioref">Govan 2024</a>)</span> and <code>ReliaPlotR</code> <span class="citation" data-cites="ReliaPlotR">(<a href="references.html#ref-ReliaPlotR" role="doc-biblioref">Govan 2023</a>)</span> as a Model Context Protocol (MCP) server that Claude Desktop, Claude Code, or any other MCP-compatible client can connect to. MCP is an open standard for how an AI assistant discovers and calls external tools.</p>
+<p>This guide shows how to let an AI assistant run reliability analyses for you: you describe the analysis in plain language, and the assistant calls your R functions, reports the results, and saves the plots. It does this by exposing <code>ReliaGrowR</code> <span class="citation" data-cites="ReliaGrowR">(<a href="references.html#ref-ReliaGrowR" role="doc-biblioref">Govan 2024</a>)</span> and <code>ReliaPlotR</code> <span class="citation" data-cites="ReliaPlotR">(<a href="references.html#ref-ReliaPlotR" role="doc-biblioref">Govan 2026</a>)</span> as a Model Context Protocol (MCP) server that Claude Desktop, Claude Code, or any other MCP-compatible client can connect to. MCP is an open standard for how an AI assistant discovers and calls external tools.</p>
 <p>It assumes you are familiar with the reliability growth and repairable systems analyses in <a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a> and <a href="06-rs.html" class="quarto-xref"><span>Chapter 6</span></a>. For when to use an AI assistant rather than scripted R, see <a href="./index.html#sec-choosing-tool">Choosing a Tool</a>.</p>
 <section id="sec-mcp-install" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="sec-mcp-install"><span class="header-section-number">10.1</span> Install the Packages</h2>
@@ -768,11 +768,11 @@ div.csl-indent {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What happens inside each tool
+<span class="screen-reader-only">Note</span>What Happens inside Each Tool
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Each <code>tool()</code> call takes a handler function, a <code>name</code>, a <code>description</code> that the AI reads to decide when to call the tool, and an <code>arguments</code> list of type descriptors (<code>type_string()</code>, <code>type_number()</code>, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON. An argument marked <code>required = FALSE</code> may be left out, in which case the handler’s default is used.</p>
+<p>Each <code>tool()</code> call takes a handler function, a <code>name</code>, a <code>description</code> that the AI reads to decide when to call the tool, and an <code>arguments</code> list of type descriptors (<code>type_string()</code>, <code>type_number()</code>, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame—no raw R objects. The AI sees the returned value as structured JSON. An argument marked <code>required = FALSE</code> may be left out, in which case the handler’s default is used.</p>
 </div>
 </div>
 </section>
@@ -821,7 +821,7 @@ div.csl-indent {
 <span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
 <span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(<span class="fu">diff</span>(<span class="fu">c</span>(<span class="dv">0</span>, t)), f)  <span class="co"># duane() sums the period lengths itself</span></span>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_duane</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>,</span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>                            <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"duane_"</span>)</span>
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -838,7 +838,7 @@ div.csl-indent {
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f, <span class="at">times_type =</span> <span class="st">"cumulative_failure_times"</span>)</span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_rga</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>,</span>
 <span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>                          <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"rga_"</span>)</span>
 <span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -856,7 +856,7 @@ div.csl-indent {
 <span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        counts <span class="ot">&lt;-</span> <span class="fu">table</span>(ft)</span>
 <span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(counts)), <span class="at">event =</span> <span class="fu">as.integer</span>(counts))</span>
 <span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_nhpp</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>                           <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"nhpp_"</span>)</span>
 <span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -882,7 +882,7 @@ div.csl-indent {
 <span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev,</span>
 <span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>                      <span class="at">end_time =</span> <span class="fu">setNames</span>(et, <span class="fu">unique</span>(id)))</span>
 <span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>        p <span class="ot">&lt;-</span> <span class="fu">plotly_mcf</span>(result, <span class="at">main =</span> title,</span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>)</span>
 <span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"mcf_"</span>)</span>
 <span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -936,7 +936,7 @@ div.csl-indent {
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.</p>
+<p>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette, and Claude will call them automatically when relevant.</p>
 </section>
 <section id="sec-mcp-code" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="sec-mcp-code"><span class="header-section-number">10.6</span> Connect Claude Code</h2>
@@ -949,20 +949,20 @@ div.csl-indent {
 <section id="sec-mcp-examples" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="sec-mcp-examples"><span class="header-section-number">10.7</span> Ask for an Analysis</h2>
 <p>Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.</p>
-<p><strong>Example 1 — Crow-AMSAA fit and interpretation:</strong></p>
+<p><strong>Example 1: Crow-AMSAA fit and interpretation:</strong></p>
 <blockquote class="blockquote">
-<p><strong>You:</strong> I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400 and 500 cumulative hours, I’d seen 3, 2, 2, 1 and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</p>
+<p><strong>You:</strong> I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400, and 500 cumulative hours, I’d seen 3, 2, 2, 1, and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</p>
 <p><strong>Claude:</strong> <em>(calls <code>fit_crow_amsaa</code>)</em> The fitted model gives <strong>β = 0.69</strong> and <strong>λ = 0.126</strong>, so the growth rate is <strong>α = 1 − β = 0.31</strong>. Because β &lt; 1, cumulative failures are growing more slowly than linearly: reliability is <strong>improving</strong>. The corrective actions made during the test are working.</p>
 </blockquote>
-<p><strong>Example 2 — Forecasting and test-continuation decision:</strong></p>
+<p><strong>Example 2: Forecasting and test-continuation decision:</strong></p>
 <blockquote class="blockquote">
 <p><strong>You:</strong> Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.</p>
 <p><strong>Claude:</strong> <em>(calls <code>predict_growth</code>)</em> At 600 hours: <strong>10.7 failures</strong> (95% CI: 9.5–11.9). At 800 hours: <strong>13.0</strong> (CI: 11.3–15.0). At 1000 hours: <strong>15.2</strong> (CI: 12.9–17.9). Growth is still active (α = 0.31). If your target is no more than 18 cumulative failures at 1000 hours, you are on track even at the upper confidence bound. A target of 15 is not yet assured: the point forecast is just above it, so keep testing and refitting.</p>
 </blockquote>
-<p><strong>Example 3 — Interactive MCF plot for stakeholders:</strong></p>
+<p><strong>Example 3: Interactive MCF plot for stakeholders:</strong></p>
 <blockquote class="blockquote">
-<p><strong>You:</strong> I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</p>
-<p><strong>Claude:</strong> <em>(calls <code>plot_mcf</code>)</em> Done. The interactive MCF plot has been saved to <code>/var/folders/.../mcf_abc123.html</code>. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1,890 hours, and no pump failed between then and the end of observation at 3,000 hours. That’s no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.</p>
+<p><strong>You:</strong> I have a fleet of three pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</p>
+<p><strong>Claude:</strong> <em>(calls <code>plot_mcf</code>)</em> Done. The interactive MCF plot has been saved to <code>/var/folders/.../mcf_abc123.html</code>. Open that file in any web browser to explore it—hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1890 hours, and no pump failed between then and the end of observation at 3000 hours. That’s no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.</p>
 </blockquote>
 </section>
 <section id="getting-help" class="level2" data-number="10.8">
@@ -981,11 +981,11 @@ div.csl-indent {
 <!-- -->
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-ReliaPlotR" class="csl-entry" role="listitem">
-Govan, Paul. 2023. <em>ReliaPlotR: Interactive Reliability Analysis Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaPlotR">https://doi.org/10.32614/CRAN.package.ReliaPlotR</a>.
-</div>
 <div id="ref-ReliaGrowR" class="csl-entry" role="listitem">
 Govan, Paul. 2024. <em>ReliaGrowR: Reliability Growth Analysis</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaGrowR">https://doi.org/10.32614/CRAN.package.ReliaGrowR</a>.
+</div>
+<div id="ref-ReliaPlotR" class="csl-entry" role="listitem">
+Govan, Paul. 2026. <em>ReliaPlotR: Interactive Reliability Analysis Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaPlotR">https://doi.org/10.32614/CRAN.package.ReliaPlotR</a>.
 </div>
 <div id="ref-mcptools" class="csl-entry" role="listitem">
 Posit PBC. 2025. <em>Mcptools: Model Context Protocol Tools for r</em>. <a href="https://github.com/posit-dev/mcptools">https://github.com/posit-dev/mcptools</a>.
@@ -1832,9 +1832,9 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a><span class="fu">## What happens inside each tool</span></span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Happens inside Each Tool</span></span>
 <span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a>Each <span class="in">`tool()`</span> call takes a handler function, a <span class="in">`name`</span>, a <span class="in">`description`</span> that the AI reads to decide when to call the tool, and an <span class="in">`arguments`</span> list of type descriptors (<span class="in">`type_string()`</span>, <span class="in">`type_number()`</span>, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON. An argument marked <span class="in">`required = FALSE`</span> may be left out, in which case the handler's default is used.</span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a>Each <span class="in">`tool()`</span> call takes a handler function, a <span class="in">`name`</span>, a <span class="in">`description`</span> that the AI reads to decide when to call the tool, and an <span class="in">`arguments`</span> list of type descriptors (<span class="in">`type_string()`</span>, <span class="in">`type_number()`</span>, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame—no raw R objects. The AI sees the returned value as structured JSON. An argument marked <span class="in">`required = FALSE`</span> may be left out, in which case the handler's default is used.</span>
 <span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## Define the Plotting Tools {#sec-mcp-plot-tools}</span></span>
@@ -1884,7 +1884,7 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
 <span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">duane</span>(<span class="fu">diff</span>(<span class="fu">c</span>(<span class="dv">0</span>, t)), f)  <span class="co"># duane() sums the period lengths itself</span></span>
 <span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_duane</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a>                            <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>,</span>
 <span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a>                            <span class="at">ylab =</span> <span class="st">"Cumulative MTBF"</span>)</span>
 <span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"duane_"</span>)</span>
 <span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -1901,7 +1901,7 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a>        f   <span class="ot">&lt;-</span> <span class="fu">parse_vec</span>(failures)</span>
 <span id="cb10-324"><a href="#cb10-324" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">rga</span>(t, f, <span class="at">times_type =</span> <span class="st">"cumulative_failure_times"</span>)</span>
 <span id="cb10-325"><a href="#cb10-325" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_rga</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>,</span>
+<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a>                          <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>,</span>
 <span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a>                          <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"rga_"</span>)</span>
 <span id="cb10-329"><a href="#cb10-329" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -1919,7 +1919,7 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a>        counts <span class="ot">&lt;-</span> <span class="fu">table</span>(ft)</span>
 <span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a>        fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(counts)), <span class="at">event =</span> <span class="fu">as.integer</span>(counts))</span>
 <span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a>        p   <span class="ot">&lt;-</span> <span class="fu">plotly_nhpp</span>(fit, <span class="at">main =</span> title,</span>
-<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>                           <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a>                           <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"nhpp_"</span>)</span>
 <span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -1945,7 +1945,7 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>        result <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> t, <span class="at">event =</span> ev,</span>
 <span id="cb10-368"><a href="#cb10-368" aria-hidden="true" tabindex="-1"></a>                      <span class="at">end_time =</span> <span class="fu">setNames</span>(et, <span class="fu">unique</span>(id)))</span>
 <span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a>        p <span class="ot">&lt;-</span> <span class="fu">plotly_mcf</span>(result, <span class="at">main =</span> title,</span>
-<span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a>                        <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb10-371"><a href="#cb10-371" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>)</span>
 <span id="cb10-372"><a href="#cb10-372" aria-hidden="true" tabindex="-1"></a>        <span class="fu">save_plot</span>(p, <span class="st">"mcf_"</span>)</span>
 <span id="cb10-373"><a href="#cb10-373" aria-hidden="true" tabindex="-1"></a>      },</span>
@@ -2006,7 +2006,7 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-430"><a href="#cb10-430" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb10-431"><a href="#cb10-431" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb10-432"><a href="#cb10-432" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.</span>
+<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a>Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette, and Claude will call them automatically when relevant.</span>
 <span id="cb10-434"><a href="#cb10-434" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-435"><a href="#cb10-435" aria-hidden="true" tabindex="-1"></a><span class="fu">## Connect Claude Code {#sec-mcp-code}</span></span>
 <span id="cb10-436"><a href="#cb10-436" aria-hidden="true" tabindex="-1"></a></span>
@@ -2028,23 +2028,23 @@ Wickham, Hadley, and Joe Cheng. 2025. <em>Ellmer: Chat with Large Language Model
 <span id="cb10-452"><a href="#cb10-452" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-453"><a href="#cb10-453" aria-hidden="true" tabindex="-1"></a>Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.</span>
 <span id="cb10-454"><a href="#cb10-454" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-455"><a href="#cb10-455" aria-hidden="true" tabindex="-1"></a>**Example 1 — Crow-AMSAA fit and interpretation:**</span>
+<span id="cb10-455"><a href="#cb10-455" aria-hidden="true" tabindex="-1"></a>**Example 1: Crow-AMSAA fit and interpretation:**</span>
 <span id="cb10-456"><a href="#cb10-456" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-457"><a href="#cb10-457" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400 and 500 cumulative hours, I'd seen 3, 2, 2, 1 and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</span></span>
+<span id="cb10-457"><a href="#cb10-457" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400, and 500 cumulative hours, I'd seen 3, 2, 2, 1, and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.</span></span>
 <span id="cb10-458"><a href="#cb10-458" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
 <span id="cb10-459"><a href="#cb10-459" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.69** and **λ = 0.126**, so the growth rate is **α = 1 − β = 0.31**. Because β &lt; 1, cumulative failures are growing more slowly than linearly: reliability is **improving**. The corrective actions made during the test are working.</span></span>
 <span id="cb10-460"><a href="#cb10-460" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-461"><a href="#cb10-461" aria-hidden="true" tabindex="-1"></a>**Example 2 — Forecasting and test-continuation decision:**</span>
+<span id="cb10-461"><a href="#cb10-461" aria-hidden="true" tabindex="-1"></a>**Example 2: Forecasting and test-continuation decision:**</span>
 <span id="cb10-462"><a href="#cb10-462" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-463"><a href="#cb10-463" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.</span></span>
 <span id="cb10-464"><a href="#cb10-464" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
 <span id="cb10-465"><a href="#cb10-465" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `predict_growth`)* At 600 hours: **10.7 failures** (95% CI: 9.5–11.9). At 800 hours: **13.0** (CI: 11.3–15.0). At 1000 hours: **15.2** (CI: 12.9–17.9). Growth is still active (α = 0.31). If your target is no more than 18 cumulative failures at 1000 hours, you are on track even at the upper confidence bound. A target of 15 is not yet assured: the point forecast is just above it, so keep testing and refitting.</span></span>
 <span id="cb10-466"><a href="#cb10-466" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-467"><a href="#cb10-467" aria-hidden="true" tabindex="-1"></a>**Example 3 — Interactive MCF plot for stakeholders:**</span>
+<span id="cb10-467"><a href="#cb10-467" aria-hidden="true" tabindex="-1"></a>**Example 3: Interactive MCF plot for stakeholders:**</span>
 <span id="cb10-468"><a href="#cb10-468" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-469"><a href="#cb10-469" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</span></span>
+<span id="cb10-469"><a href="#cb10-469" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **You:** I have a fleet of three pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.</span></span>
 <span id="cb10-470"><a href="#cb10-470" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
-<span id="cb10-471"><a href="#cb10-471" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to </span><span class="in">`/var/folders/.../mcf_abc123.html`</span><span class="at">. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1,890 hours, and no pump failed between then and the end of observation at 3,000 hours. That's no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.</span></span>
+<span id="cb10-471"><a href="#cb10-471" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to </span><span class="in">`/var/folders/.../mcf_abc123.html`</span><span class="at">. Open that file in any web browser to explore it—hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1890 hours, and no pump failed between then and the end of observation at 3000 hours. That's no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.</span></span>
 <span id="cb10-472"><a href="#cb10-472" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-473"><a href="#cb10-473" aria-hidden="true" tabindex="-1"></a><span class="fu">## Getting Help</span></span>
 <span id="cb10-474"><a href="#cb10-474" aria-hidden="true" tabindex="-1"></a></span>

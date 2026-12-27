@@ -529,11 +529,11 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">2.1</span> Introduction</a></li>
-  <li><a href="#sec-rbd-what" id="toc-sec-rbd-what" class="nav-link" data-scroll-target="#sec-rbd-what"><span class="header-section-number">2.2</span> What is a Reliability Block Diagram?</a></li>
+  <li><a href="#sec-rbd-what" id="toc-sec-rbd-what" class="nav-link" data-scroll-target="#sec-rbd-what"><span class="header-section-number">2.2</span> What Is a Reliability Block Diagram?</a></li>
   <li><a href="#sec-rbd-series" id="toc-sec-rbd-series" class="nav-link" data-scroll-target="#sec-rbd-series"><span class="header-section-number">2.3</span> Series Systems</a></li>
   <li><a href="#sec-rbd-parallel" id="toc-sec-rbd-parallel" class="nav-link" data-scroll-target="#sec-rbd-parallel"><span class="header-section-number">2.4</span> Parallel Systems</a></li>
   <li><a href="#sec-rbd-mixed" id="toc-sec-rbd-mixed" class="nav-link" data-scroll-target="#sec-rbd-mixed"><span class="header-section-number">2.5</span> Mixed Systems</a></li>
-  <li><a href="#sec-rbd-koon" id="toc-sec-rbd-koon" class="nav-link" data-scroll-target="#sec-rbd-koon"><span class="header-section-number">2.6</span> k-out-of-n Systems</a></li>
+  <li><a href="#sec-rbd-koon" id="toc-sec-rbd-koon" class="nav-link" data-scroll-target="#sec-rbd-koon"><span class="header-section-number">2.6</span> <em>k</em>-out-of-<em>n</em> Systems</a></li>
   <li><a href="#sec-rbd-mttf" id="toc-sec-rbd-mttf" class="nav-link" data-scroll-target="#sec-rbd-mttf"><span class="header-section-number">2.7</span> System MTTF</a>
   <ul class="collapse">
   <li><a href="#active-and-standby-redundancy" id="toc-active-and-standby-redundancy" class="nav-link" data-scroll-target="#active-and-standby-redundancy">Active and Standby Redundancy</a></li>
@@ -575,7 +575,7 @@ window.Quarto = {
 <h2 data-number="2.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">2.1</span> Introduction</h2>
 <p><a href="01-ram.html#sec-ram-systems" class="quarto-xref"><span>Section 1.11</span></a> introduced the two simplest ways to combine components: in series and in parallel. Real systems mix the two, contain parts that are needed only in some number, and have parts that can fail together. This chapter builds the tools for all of these.</p>
 <p>A <strong>reliability block diagram (RBD)</strong> is a graphical model of how the reliabilities of a system’s parts combine into the reliability of the whole. RBDs are used throughout reliability engineering to evaluate designs, find the weakest parts, and decide where redundancy is worth its cost <span class="citation" data-cites="Billinton1992">(<a href="references.html#ref-Billinton1992" role="doc-biblioref">Billinton and Allan 1992</a>)</span>.</p>
-<p>The examples in this chapter follow the cooling-water system of the factory from <a href="01-ram.html" class="quarto-xref"><span>Chapter 1</span></a>, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans and a control loop. Unless stated otherwise, every reliability is the probability that a part survives <strong>one year</strong> of operation.</p>
+<p>The examples in this chapter follow the cooling-water system of the factory from <a href="01-ram.html" class="quarto-xref"><span>Chapter 1</span></a>, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans, and a control loop. Unless stated otherwise, every reliability is the probability that a part survives <strong>one year</strong> of operation.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -591,7 +591,7 @@ window.Quarto = {
 </div>
 </section>
 <section id="sec-rbd-what" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="sec-rbd-what"><span class="header-section-number">2.2</span> What is a Reliability Block Diagram?</h2>
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-rbd-what"><span class="header-section-number">2.2</span> What Is a Reliability Block Diagram?</h2>
 <p>An RBD draws each part of a system as a <strong>block</strong> with a known reliability <span class="math inline">\(R_i\)</span>. Lines between the blocks show which parts the system needs to work: the system works if there is at least one path from the input on the left to the output on the right that passes only through working blocks.</p>
 <p>An RBD is a diagram of <em>logic</em>, not of hardware. Two pumps piped one after the other are drawn in parallel if either one alone can move enough water; a pump and its power supply, side by side on the floor, are drawn in series because the pump needs both. Drawing the RBD forces the question that matters: <em>what does the system need in order to do its job?</em></p>
 <p>Each block’s reliability can come from any life model: the exponential model of <a href="01-ram.html#sec-ram-probability" class="quarto-xref"><span>Section 1.8</span></a>, or a Weibull fit from <a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a>. The block must state its time: a reliability without a mission time, here one year, has no meaning.</p>
@@ -611,12 +611,12 @@ window.Quarto = {
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-rbd-series"><span class="header-section-number">2.3</span> Series Systems</h2>
 <p>In a <strong>series system</strong>, every part must work for the system to work. Because the parts fail independently, the probability that all of them survive is the product of their reliabilities:</p>
 <p><span class="math display">\[R_{\text{sys}} = R_1 \times R_2 \times \cdots \times R_n = \prod_{i=1}^{n} R_i\]</span></p>
-<p>Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.</p>
+<p>Each pump train in the cooling system has a motor, a pump, and a control valve. The train delivers water only if all three work.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-678b13084efa36c9a6b8" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-678b13084efa36c9a6b8">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
-<p>Series RBD: one pump train needs its motor, pump and valve.</p>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-349d8fb690e2205525d6" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-349d8fb690e2205525d6">{"x":{"diagram":"digraph series { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#AED6F1\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Motor\\nR = 0.95\"]\n    B [label = \"Pump\\nR = 0.90\"]\n    C [label = \"Valve\\nR = 0.98\"]\n    I -> A -> B -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<p>Series RBD: one pump train needs its motor, pump, and valve.</p>
 </div>
 </div>
 <div class="cell">
@@ -646,7 +646,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94) and a check valve (0.97). Calculate the line’s reliability.</p>
+<p>The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94), and a check valve (0.97). Calculate the line’s reliability.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>R_line <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.98</span>, <span class="fl">0.96</span>, <span class="fl">0.99</span>, <span class="fl">0.94</span>, <span class="fl">0.97</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># prod(R_line)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -692,8 +692,8 @@ The <strong>least reliable</strong> part. It has the most room to improve, so th
 <p>This is the formula for <strong>active redundancy</strong>: all the parts run at the same time, and the system needs only one of them. The cooling system has two identical pump trains, both running, and either one alone can supply enough water.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-f1e88d41f152d16d1fc9" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-f1e88d41f152d16d1fc9">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-66ef83776e6ebf2ae677" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-66ef83776e6ebf2ae677">{"x":{"diagram":"digraph parallel { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#A9DFBF\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    A [label = \"Pump train 1\\nR = 0.838\"]\n    B [label = \"Pump train 2\\nR = 0.838\"]\n    I -> A -> O\n    I -> B -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Parallel RBD: either pump train can supply the water.</p>
 </div>
 </div>
@@ -764,8 +764,8 @@ About 0.998: the station fails only if all three pumps fail, with probability <s
 <p>The control loop has a temperature sensor and a transmitter in series, followed by two control valves in parallel. Either valve alone can regulate the flow.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-1d2dcf9b7f58d88ad6e4" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-1d2dcf9b7f58d88ad6e4">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-9b671da48ab01ea10688" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-9b671da48ab01ea10688">{"x":{"diagram":"digraph mixed { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#F9E79F\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    S  [label = \"Sensor\\nR = 0.95\"]\n    T  [label = \"Transmitter\\nR = 0.97\"]\n    V1 [label = \"Control valve 1\\nR = 0.90\"]\n    V2 [label = \"Control valve 2\\nR = 0.90\"]\n    I -> S -> T -> V1 -> O\n    T -> V2 -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Mixed RBD: the control loop’s sensor and transmitter in series with two redundant control valves.</p>
 </div>
 </div>
@@ -791,7 +791,7 @@ About 0.998: the station fails only if all three pumps fail, with probability <s
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Two parts in parallel (each R = 0.85) are in series with a single part (R = 0.92). What is the system reliability?</p>
+<p>Two parts in parallel (each <span class="math inline">\(R = 0.85\)</span>) are in series with a single part (<span class="math inline">\(R = 0.92\)</span>). What is the system reliability?</p>
 <details>
 <summary>
 Answer
@@ -802,11 +802,11 @@ The pair is <span class="math inline">\(1 - (1 - 0.85)^2 = 0.9775\)</span>, and 
 </div>
 </section>
 <section id="sec-rbd-koon" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="sec-rbd-koon"><span class="header-section-number">2.6</span> k-out-of-n Systems</h2>
-<p>A <strong>k-out-of-n system</strong> works if at least <span class="math inline">\(k\)</span> of its <span class="math inline">\(n\)</span> identical parts work. Series and parallel are its two extremes: <span class="math inline">\(k = n\)</span> is a series system and <span class="math inline">\(k = 1\)</span> is a parallel system. Between them are systems such as:</p>
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-rbd-koon"><span class="header-section-number">2.6</span> <em>k</em>-out-of-<em>n</em> Systems</h2>
+<p>A <strong><em>k</em>-out-of-<em>n</em> system</strong> works if at least <span class="math inline">\(k\)</span> of its <span class="math inline">\(n\)</span> identical parts work. Series and parallel are its two extremes: <span class="math inline">\(k = n\)</span> is a series system and <span class="math inline">\(k = 1\)</span> is a parallel system. Between them are systems such as:</p>
 <ul>
-<li>a plant that needs 2 of its 3 fans to carry its heat load, so it has one spare;</li>
-<li>a safety system that trips when 2 of its 3 sensors agree, a <strong>voting system</strong> that tolerates one failed sensor without tripping on a false signal from one.</li>
+<li>a plant that needs two of its three fans to carry its heat load, so it has one spare;</li>
+<li>a safety system that trips when two of its three sensors agree, a <strong>voting system</strong> that tolerates one failed sensor without tripping on a false signal from one.</li>
 </ul>
 <p>If each part has reliability <span class="math inline">\(p\)</span> and the parts fail independently, the number of working parts follows a <strong>binomial distribution</strong> with <span class="math inline">\(n\)</span> trials and success probability <span class="math inline">\(p\)</span>. The system works if <span class="math inline">\(k\)</span> or more parts work:</p>
 <p><span class="math display">\[R_{k/n} = \sum_{i=k}^{n} \binom{n}{i} p^i (1-p)^{n-i}\]</span></p>
@@ -814,9 +814,9 @@ The pair is <span class="math inline">\(1 - (1 - 0.85)^2 = 0.9775\)</span>, and 
 <p>The cooling tower has three fans, each with reliability 0.99, and needs at least two of them.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-14bb25ae6cb6da0d6910" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-14bb25ae6cb6da0d6910">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
-<p>k-out-of-n RBD: the cooling tower needs 2 of its 3 fans.</p>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-3fdcad9ea91b50aa8b11" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3fdcad9ea91b50aa8b11">{"x":{"diagram":"digraph koon { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D7BDE2\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    F1 [label = \"Fan 1\\nR = 0.99\"]\n    F2 [label = \"Fan 2\\nR = 0.99\"]\n    F3 [label = \"Fan 3\\nR = 0.99\"]\n    K  [label = \"2 of 3\", shape = circle, fillcolor = \"#F1948A\", fontsize = 11]\n    I -> F1 -> K\n    I -> F2 -> K\n    I -> F3 -> K\n    K -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<p><em>k</em>-out-of-<em>n</em> RBD: the cooling tower needs two of its three fans.</p>
 </div>
 </div>
 <div class="cell">
@@ -873,7 +873,7 @@ About 0.9988.
 <p>The reliabilities so far are for a fixed time, one year. The mean time to failure (MTTF, <a href="01-ram.html#sec-ram-mttf-mtbf" class="quarto-xref"><span>Section 1.6</span></a>) summarizes a system’s life without choosing a time.</p>
 <p>If every part has a constant failure rate, a series system fails at the first part failure, and its failure rate is the sum of its parts’ failure rates:</p>
 <p><span class="math display">\[\lambda_{\text{sys}} = \sum_{i=1}^{n} \lambda_i \qquad \text{MTTF}_{\text{sys}} = \frac{1}{\lambda_{\text{sys}}}\]</span></p>
-<p>Suppose the pump train’s motor, pump and valve have constant failure rates of 0.05, 0.10 and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90 and 0.98, the values used above.</p>
+<p>Suppose the pump train’s motor, pump, and valve have constant failure rates of 0.05, 0.10, and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90, and 0.98, the values used above.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>lambda_train <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">+</span> <span class="fl">0.10</span> <span class="sc">+</span> <span class="fl">0.02</span>   <span class="co"># failures per year</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">/</span> lambda_train                     <span class="co"># MTTF of one train, years</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -914,7 +914,7 @@ About 0.9988.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Three parts in series have constant failure rates of 0.02, 0.03 and 0.05 failures per year. What is the system MTTF?</p>
+<p>Three parts in series have constant failure rates of 0.02, 0.03, and 0.05 failures per year. What is the system MTTF?</p>
 <details>
 <summary>
 Answer
@@ -929,7 +929,7 @@ Answer
 <h2 data-number="2.8" class="anchored" data-anchor-id="sec-rbd-ccf"><span class="header-section-number">2.8</span> Common Cause Failure</h2>
 <p>Everything above assumes that parts fail independently. In practice, one event can fail several parts at once. This is a <strong>common cause failure (CCF)</strong>. Typical causes are:</p>
 <ul>
-<li>a shared environment, such as flooding, overheating, vibration or contamination;</li>
+<li>a shared environment, such as flooding, overheating, vibration, or contamination;</li>
 <li>a design flaw or a bad manufacturing batch shared by identical parts;</li>
 <li>a maintenance or calibration error repeated on every redundant unit.</li>
 </ul>
@@ -984,7 +984,7 @@ Answer
 </div>
 </div>
 </div>
-<p>Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.</p>
+<p>Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic, and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.</p>
 <p>The remedy for common cause failure is not more of the same part but <strong>diversity</strong> and <strong>separation</strong>: different designs or suppliers, separate rooms or power supplies, and staggered maintenance by different crews. Each lowers <span class="math inline">\(\beta\)</span>, which raises the ceiling.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1070,8 +1070,8 @@ A common cause event fails all the parts at once, however many there are. Redund
 <p>The cooling system loses its water supply if the filter clogs, or if both pump trains fail:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-13d726ca9aab4e8fcce2" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-13d726ca9aab4e8fcce2">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = triangle, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = house, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-2a21cf5e09024dd0e0d2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-2a21cf5e09024dd0e0d2">{"x":{"diagram":"digraph fta { rankdir = TB\n    graph [bgcolor = transparent]\n    node [fontname = \"sans-serif\", fontsize = 12, style = filled]\n    edge [arrowsize = 0.8, dir = none]\n    Top [label = \"Loss of\\ncooling water\", shape = rectangle,\n         fillcolor = \"#E74C3C\", fontcolor = white]\n    OR  [label = \"OR\", shape = triangle, fillcolor = \"#F39C12\"]\n    F   [label = \"Filter\\nclogs\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    AND [label = \"AND\", shape = house, fillcolor = \"#F39C12\"]\n    P1  [label = \"Pump train 1\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    P2  [label = \"Pump train 2\\nfails\", shape = ellipse, fillcolor = \"#AED6F1\"]\n    Top -> OR\n    OR  -> F\n    OR  -> AND\n    AND -> P1\n    AND -> P2 }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Fault tree: loss of cooling water if the filter clogs OR both pump trains fail.</p>
 </div>
 </div>
@@ -1115,8 +1115,8 @@ Answer
 <p>The cooling system works only if all four of its subsystems work, so at the top level they are in series:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-49cdec2dbd84273f142c" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-49cdec2dbd84273f142c">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-c35d25be644b19fd82b3" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-c35d25be644b19fd82b3">{"x":{"diagram":"digraph system { rankdir = LR\ngraph [bgcolor = transparent]\n  node [shape = rectangle, style = filled, fillcolor = \"#D5DBDB\",\n        fontname = \"sans-serif\", fontsize = 12, margin = \"0.2,0.1\"]\n  edge [arrowsize = 0.8]\n  I [shape = point, width = 0.15, fillcolor = black]\n  O [shape = point, width = 0.15, fillcolor = black]\n    P [label = \"Pump stage\\n2 trains in parallel\"]\n    F [label = \"Filter\\nR = 0.99\"]\n    T [label = \"Cooling tower\\n2 of 3 fans\"]\n    C [label = \"Control loop\\nmixed\"]\n    I -> P -> F -> T -> C -> O }","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>The cooling system: four subsystems in series.</p>
 </div>
 </div>
@@ -1203,7 +1203,7 @@ The filter is not where most of the unreliability is. The system is a series of 
 <li><strong>Series</strong>: <span class="math inline">\(R_{\text{sys}} = \prod R_i\)</span>. A series system is less reliable than its weakest part, and improving the weakest part pays most.</li>
 <li><strong>Parallel</strong> (active redundancy): <span class="math inline">\(R_{\text{sys}} = 1 - \prod(1 - R_i)\)</span>, with diminishing returns for each added part.</li>
 <li><strong>Mixed</strong> systems: replace series and parallel groups with single blocks, from the inside out.</li>
-<li><strong>k-out-of-n</strong>: <code>1 - pbinom(k - 1, n, p)</code>; series (<span class="math inline">\(k = n\)</span>) and parallel (<span class="math inline">\(k = 1\)</span>) are its extremes.</li>
+<li><strong><em>k</em>-out-of-<em>n</em></strong>: <code>1 - pbinom(k - 1, n, p)</code>; series (<span class="math inline">\(k = n\)</span>) and parallel (<span class="math inline">\(k = 1\)</span>) are its extremes.</li>
 <li><strong>Series MTTF</strong>: <span class="math inline">\(1/\sum\lambda_i\)</span>. <strong>Parallel MTTF</strong> of <span class="math inline">\(n\)</span> identical parts without repair: <span class="math inline">\((1/\lambda)\sum_{i=1}^{n} 1/i\)</span>. A standby spare gives more, if its switch works.</li>
 <li><strong>Common cause failure</strong>: redundancy assumes independent failures; with a beta factor <span class="math inline">\(\beta\)</span>, reliability can never exceed <span class="math inline">\(e^{-\beta\lambda t}\)</span>. Diversity and separation, not more identical parts, are the remedy.</li>
 <li><strong>Fault trees</strong> describe the same logic from the failure side: series ↔︎ OR gate, parallel ↔︎ AND gate.</li>
@@ -1823,7 +1823,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>A **[reliability block diagram (RBD)]{.idx key="reliability block diagram (RBD)"}** is a graphical model of how the reliabilities of a system's parts combine into the reliability of the whole. RBDs are used throughout reliability engineering to evaluate designs, find the weakest parts, and decide where redundancy is worth its cost <span class="co">[</span><span class="ot">@Billinton1992</span><span class="co">]</span>.</span>
 <span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>The examples in this chapter follow the cooling-water system of the factory from @sec-ram, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans and a control loop. Unless stated otherwise, every reliability is the probability that a part survives **one year** of operation.</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>The examples in this chapter follow the cooling-water system of the factory from @sec-ram, the same scenario as the interactive tutorial. The system has pumps, a filter, cooling-tower fans, and a control loop. Unless stated otherwise, every reliability is the probability that a part survives **one year** of operation.</span>
 <span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Interactive Tutorial</span></span>
@@ -1912,7 +1912,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-101"><a href="#cb45-101" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb45-102"><a href="#cb45-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-103"><a href="#cb45-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-104"><a href="#cb45-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is a Reliability Block Diagram? {#sec-rbd-what}</span></span>
+<span id="cb45-104"><a href="#cb45-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Is a Reliability Block Diagram? {#sec-rbd-what}</span></span>
 <span id="cb45-105"><a href="#cb45-105" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-106"><a href="#cb45-106" aria-hidden="true" tabindex="-1"></a>An RBD draws each part of a system as a **block** with a known reliability $R_i$. Lines between the blocks show which parts the system needs to work: the system works if there is at least one path from the input on the left to the output on the right that passes only through working blocks.</span>
 <span id="cb45-107"><a href="#cb45-107" aria-hidden="true" tabindex="-1"></a></span>
@@ -1941,11 +1941,11 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-132"><a href="#cb45-132" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-133"><a href="#cb45-133" aria-hidden="true" tabindex="-1"></a>$$R_{\text{sys}} = R_1 \times R_2 \times \cdots \times R_n = \prod_{i=1}^{n} R_i$$</span>
 <span id="cb45-134"><a href="#cb45-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-135"><a href="#cb45-135" aria-hidden="true" tabindex="-1"></a>Each pump train in the cooling system has a motor, a pump and a control valve. The train delivers water only if all three work.</span>
+<span id="cb45-135"><a href="#cb45-135" aria-hidden="true" tabindex="-1"></a>Each pump train in the cooling system has a motor, a pump, and a control valve. The train delivers water only if all three work.</span>
 <span id="cb45-136"><a href="#cb45-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-139"><a href="#cb45-139" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-140"><a href="#cb45-140" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb45-141"><a href="#cb45-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Series RBD: one pump train needs its motor, pump and valve."</span></span>
+<span id="cb45-141"><a href="#cb45-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Series RBD: one pump train needs its motor, pump, and valve."</span></span>
 <span id="cb45-142"><a href="#cb45-142" aria-hidden="true" tabindex="-1"></a><span class="fu">show_rbd</span>(<span class="st">"series"</span>)</span>
 <span id="cb45-143"><a href="#cb45-143" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-144"><a href="#cb45-144" aria-hidden="true" tabindex="-1"></a></span>
@@ -1968,7 +1968,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-163"><a href="#cb45-163" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb45-164"><a href="#cb45-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb45-165"><a href="#cb45-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-166"><a href="#cb45-166" aria-hidden="true" tabindex="-1"></a>The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94) and a check valve (0.97). Calculate the line's reliability.</span>
+<span id="cb45-166"><a href="#cb45-166" aria-hidden="true" tabindex="-1"></a>The heat-exchanger line has five parts in series: a strainer (0.98), the heat exchanger (0.96), a flow meter (0.99), a booster pump (0.94), and a check valve (0.97). Calculate the line's reliability.</span>
 <span id="cb45-167"><a href="#cb45-167" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-170"><a href="#cb45-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-171"><a href="#cb45-171" aria-hidden="true" tabindex="-1"></a>R_line <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.98</span>, <span class="fl">0.96</span>, <span class="fl">0.99</span>, <span class="fl">0.94</span>, <span class="fl">0.97</span>)</span>
@@ -2079,19 +2079,19 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-292"><a href="#cb45-292" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb45-293"><a href="#cb45-293" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb45-294"><a href="#cb45-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-295"><a href="#cb45-295" aria-hidden="true" tabindex="-1"></a>Two parts in parallel (each R = 0.85) are in series with a single part (R = 0.92). What is the system reliability?</span>
+<span id="cb45-295"><a href="#cb45-295" aria-hidden="true" tabindex="-1"></a>Two parts in parallel (each $R = 0.85$) are in series with a single part ($R = 0.92$). What is the system reliability?</span>
 <span id="cb45-296"><a href="#cb45-296" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-297"><a href="#cb45-297" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
 <span id="cb45-298"><a href="#cb45-298" aria-hidden="true" tabindex="-1"></a>The pair is $1 - (1 - 0.85)^2 = 0.9775$, and the system is $0.9775 \times 0.92 = 0.899$.</span>
 <span id="cb45-299"><a href="#cb45-299" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb45-300"><a href="#cb45-300" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb45-301"><a href="#cb45-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-302"><a href="#cb45-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## k-out-of-n Systems {#sec-rbd-koon}</span></span>
+<span id="cb45-302"><a href="#cb45-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## *k*-out-of-*n* Systems {#sec-rbd-koon}</span></span>
 <span id="cb45-303"><a href="#cb45-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-304"><a href="#cb45-304" aria-hidden="true" tabindex="-1"></a>A **[k-out-of-n system]{.idx}** works if at least $k$ of its $n$ identical parts work. Series and parallel are its two extremes: $k = n$ is a series system and $k = 1$ is a parallel system. Between them are systems such as:</span>
+<span id="cb45-304"><a href="#cb45-304" aria-hidden="true" tabindex="-1"></a>A **[*k*-out-of-*n* system]{.idx key="k-out-of-n system"}** works if at least $k$ of its $n$ identical parts work. Series and parallel are its two extremes: $k = n$ is a series system and $k = 1$ is a parallel system. Between them are systems such as:</span>
 <span id="cb45-305"><a href="#cb45-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-306"><a href="#cb45-306" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a plant that needs 2 of its 3 fans to carry its heat load, so it has one spare;</span>
-<span id="cb45-307"><a href="#cb45-307" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a safety system that trips when 2 of its 3 sensors agree, a **[voting system]{.idx key="k-out-of-n system!voting"}** that tolerates one failed sensor without tripping on a false signal from one.</span>
+<span id="cb45-306"><a href="#cb45-306" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a plant that needs two of its three fans to carry its heat load, so it has one spare;</span>
+<span id="cb45-307"><a href="#cb45-307" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a safety system that trips when two of its three sensors agree, a **[voting system]{.idx key="k-out-of-n system!voting"}** that tolerates one failed sensor without tripping on a false signal from one.</span>
 <span id="cb45-308"><a href="#cb45-308" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-309"><a href="#cb45-309" aria-hidden="true" tabindex="-1"></a>If each part has reliability $p$ and the parts fail independently, the number of working parts follows a **[binomial distribution]{.idx}** with $n$ trials and success probability $p$. The system works if $k$ or more parts work:</span>
 <span id="cb45-310"><a href="#cb45-310" aria-hidden="true" tabindex="-1"></a></span>
@@ -2103,7 +2103,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-316"><a href="#cb45-316" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-319"><a href="#cb45-319" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-320"><a href="#cb45-320" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb45-321"><a href="#cb45-321" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "k-out-of-n RBD: the cooling tower needs 2 of its 3 fans."</span></span>
+<span id="cb45-321"><a href="#cb45-321" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "*k*-out-of-*n* RBD: the cooling tower needs two of its three fans."</span></span>
 <span id="cb45-322"><a href="#cb45-322" aria-hidden="true" tabindex="-1"></a><span class="fu">show_rbd</span>(<span class="st">"koon"</span>)</span>
 <span id="cb45-323"><a href="#cb45-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-324"><a href="#cb45-324" aria-hidden="true" tabindex="-1"></a></span>
@@ -2151,7 +2151,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-372"><a href="#cb45-372" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-373"><a href="#cb45-373" aria-hidden="true" tabindex="-1"></a>$$\lambda_{\text{sys}} = \sum_{i=1}^{n} \lambda_i \qquad \text{MTTF}_{\text{sys}} = \frac{1}{\lambda_{\text{sys}}}$$</span>
 <span id="cb45-374"><a href="#cb45-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-375"><a href="#cb45-375" aria-hidden="true" tabindex="-1"></a>Suppose the pump train's motor, pump and valve have constant failure rates of 0.05, 0.10 and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90 and 0.98, the values used above.</span>
+<span id="cb45-375"><a href="#cb45-375" aria-hidden="true" tabindex="-1"></a>Suppose the pump train's motor, pump, and valve have constant failure rates of 0.05, 0.10, and 0.02 failures per year. Over one year, these give reliabilities of about 0.95, 0.90, and 0.98, the values used above.</span>
 <span id="cb45-376"><a href="#cb45-376" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-379"><a href="#cb45-379" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-380"><a href="#cb45-380" aria-hidden="true" tabindex="-1"></a>lambda_train <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">+</span> <span class="fl">0.10</span> <span class="sc">+</span> <span class="fl">0.02</span>   <span class="co"># failures per year</span></span>
@@ -2185,7 +2185,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-412"><a href="#cb45-412" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb45-413"><a href="#cb45-413" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb45-414"><a href="#cb45-414" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-415"><a href="#cb45-415" aria-hidden="true" tabindex="-1"></a>Three parts in series have constant failure rates of 0.02, 0.03 and 0.05 failures per year. What is the system MTTF?</span>
+<span id="cb45-415"><a href="#cb45-415" aria-hidden="true" tabindex="-1"></a>Three parts in series have constant failure rates of 0.02, 0.03, and 0.05 failures per year. What is the system MTTF?</span>
 <span id="cb45-416"><a href="#cb45-416" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-417"><a href="#cb45-417" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
 <span id="cb45-418"><a href="#cb45-418" aria-hidden="true" tabindex="-1"></a>$\lambda_{\text{sys}} = 0.02 + 0.03 + 0.05 = 0.10$ per year, so the MTTF is $1/0.10 = 10$ years.</span>
@@ -2196,7 +2196,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-423"><a href="#cb45-423" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-424"><a href="#cb45-424" aria-hidden="true" tabindex="-1"></a>Everything above assumes that parts fail independently. In practice, one event can fail several parts at once. This is a **[common cause failure (CCF)]{.idx key="common cause failure (CCF)"}**. Typical causes are:</span>
 <span id="cb45-425"><a href="#cb45-425" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-426"><a href="#cb45-426" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a shared environment, such as flooding, overheating, vibration or contamination;</span>
+<span id="cb45-426"><a href="#cb45-426" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a shared environment, such as flooding, overheating, vibration, or contamination;</span>
 <span id="cb45-427"><a href="#cb45-427" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a design flaw or a bad manufacturing batch shared by identical parts;</span>
 <span id="cb45-428"><a href="#cb45-428" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a maintenance or calibration error repeated on every redundant unit.</span>
 <span id="cb45-429"><a href="#cb45-429" aria-hidden="true" tabindex="-1"></a></span>
@@ -2246,7 +2246,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-477"><a href="#cb45-477" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">17</span>, <span class="cn">NA</span>), <span class="at">lwd =</span> <span class="dv">2</span>)</span>
 <span id="cb45-478"><a href="#cb45-478" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-479"><a href="#cb45-479" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-480"><a href="#cb45-480" aria-hidden="true" tabindex="-1"></a>Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.</span>
+<span id="cb45-480"><a href="#cb45-480" aria-hidden="true" tabindex="-1"></a>Beta factors are estimated from field experience. The functional safety standard IEC 61508 gives a method for estimating them for redundant sensors, logic, and actuators, with values from about 0.5% to 10% depending on how well the redundant units are separated and diversified. For nuclear plants, NUREG/CR-5497 estimates CCF parameters from US operating experience.</span>
 <span id="cb45-481"><a href="#cb45-481" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-482"><a href="#cb45-482" aria-hidden="true" tabindex="-1"></a>The remedy for common cause failure is not more of the same part but **[diversity]{.idx key="common cause failure (CCF)!diversity"}** and **separation**: different designs or suppliers, separate rooms or power supplies, and staggered maintenance by different crews. Each lowers $\beta$, which raises the ceiling.</span>
 <span id="cb45-483"><a href="#cb45-483" aria-hidden="true" tabindex="-1"></a></span>
@@ -2401,7 +2401,7 @@ Vesely, W., F. Goldberg, N. Roberts, and D. Haasl. 1981. <em>Fault Tree Handbook
 <span id="cb45-648"><a href="#cb45-648" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series**: $R_{\text{sys}} = \prod R_i$. A series system is less reliable than its weakest part, and improving the weakest part pays most.</span>
 <span id="cb45-649"><a href="#cb45-649" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Parallel** (active redundancy): $R_{\text{sys}} = 1 - \prod(1 - R_i)$, with diminishing returns for each added part.</span>
 <span id="cb45-650"><a href="#cb45-650" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mixed** systems: replace series and parallel groups with single blocks, from the inside out.</span>
-<span id="cb45-651"><a href="#cb45-651" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**k-out-of-n**: <span class="in">`1 - pbinom(k - 1, n, p)`</span>; series ($k = n$) and parallel ($k = 1$) are its extremes.</span>
+<span id="cb45-651"><a href="#cb45-651" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>***k*-out-of-*n***: <span class="in">`1 - pbinom(k - 1, n, p)`</span>; series ($k = n$) and parallel ($k = 1$) are its extremes.</span>
 <span id="cb45-652"><a href="#cb45-652" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Series MTTF**: $1/\sum\lambda_i$. **Parallel MTTF** of $n$ identical parts without repair: $(1/\lambda)\sum_{i=1}^{n} 1/i$. A standby spare gives more, if its switch works.</span>
 <span id="cb45-653"><a href="#cb45-653" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Common cause failure**: redundancy assumes independent failures; with a beta factor $\beta$, reliability can never exceed $e^{-\beta\lambda t}$. Diversity and separation, not more identical parts, are the remedy.</span>
 <span id="cb45-654"><a href="#cb45-654" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fault trees** describe the same logic from the failure side: series ↔ OR gate, parallel ↔ AND gate.</span>

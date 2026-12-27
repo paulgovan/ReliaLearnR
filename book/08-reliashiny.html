@@ -523,14 +523,18 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-reliashiny-launch" id="toc-sec-reliashiny-launch" class="nav-link active" data-scroll-target="#sec-reliashiny-launch"><span class="header-section-number">8.1</span> Install and Launch the App</a></li>
-  <li><a href="#sec-reliashiny-lda" id="toc-sec-reliashiny-lda" class="nav-link" data-scroll-target="#sec-reliashiny-lda"><span class="header-section-number">8.2</span> Fit a Weibull Model to Life Data</a></li>
+  <li><a href="#sec-reliashiny-launch" id="toc-sec-reliashiny-launch" class="nav-link active" data-scroll-target="#sec-reliashiny-launch"><span class="header-section-number">8.1</span> Install and Launch the App</a>
+  <ul class="collapse">
+  <li><a href="#find-your-way-around" id="toc-find-your-way-around" class="nav-link" data-scroll-target="#find-your-way-around">Find Your Way Around</a></li>
+  </ul></li>
+  <li><a href="#sec-reliashiny-lda" id="toc-sec-reliashiny-lda" class="nav-link" data-scroll-target="#sec-reliashiny-lda"><span class="header-section-number">8.2</span> Fit a Life Distribution</a></li>
   <li><a href="#sec-reliashiny-rga" id="toc-sec-reliashiny-rga" class="nav-link" data-scroll-target="#sec-reliashiny-rga"><span class="header-section-number">8.3</span> Fit a Reliability Growth Model</a></li>
   <li><a href="#sec-reliashiny-alt" id="toc-sec-reliashiny-alt" class="nav-link" data-scroll-target="#sec-reliashiny-alt"><span class="header-section-number">8.4</span> Fit an Accelerated Life Testing Model</a></li>
   <li><a href="#sec-reliashiny-rs" id="toc-sec-reliashiny-rs" class="nav-link" data-scroll-target="#sec-reliashiny-rs"><span class="header-section-number">8.5</span> Analyze a Repairable Fleet</a></li>
   <li><a href="#sec-reliashiny-upload" id="toc-sec-reliashiny-upload" class="nav-link" data-scroll-target="#sec-reliashiny-upload"><span class="header-section-number">8.6</span> Prepare Your Data for Upload</a></li>
-  <li><a href="#sec-reliashiny-download" id="toc-sec-reliashiny-download" class="nav-link" data-scroll-target="#sec-reliashiny-download"><span class="header-section-number">8.7</span> Download the Results</a></li>
-  <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help"><span class="header-section-number">8.8</span> Getting Help</a></li>
+  <li><a href="#sec-reliashiny-download" id="toc-sec-reliashiny-download" class="nav-link" data-scroll-target="#sec-reliashiny-download"><span class="header-section-number">8.7</span> Save the Results</a></li>
+  <li><a href="#sec-reliashiny-extract" id="toc-sec-reliashiny-extract" class="nav-link" data-scroll-target="#sec-reliashiny-extract"><span class="header-section-number">8.8</span> Get the Same Tables in R</a></li>
+  <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help"><span class="header-section-number">8.9</span> Getting Help</a></li>
   </ul>
 </nav>
     </div>
@@ -557,82 +561,303 @@ window.Quarto = {
 </header>
 
 
-<p>This guide shows how to run a reliability analysis without writing code, using ReliaShiny <span class="citation" data-cites="ReliaShiny">(<a href="references.html#ref-ReliaShiny" role="doc-biblioref">Govan 2023</a>)</span>, a point-and-click Shiny <span class="citation" data-cites="shiny">(<a href="references.html#ref-shiny" role="doc-biblioref">Chang et al. 2022</a>)</span> web app. It covers launching the app, running each of its four analysis modules on your own data, and downloading the results. You need R installed to launch the app, but no R programming. For when to use ReliaShiny rather than scripted R, see <a href="./index.html#sec-choosing-tool">Choosing a Tool</a>.</p>
+<p>This guide shows how to run a reliability analysis without writing code, using ReliaShiny <span class="citation" data-cites="ReliaShiny">(<a href="references.html#ref-ReliaShiny" role="doc-biblioref">Govan 2026a</a>)</span>, a point-and-click Shiny <span class="citation" data-cites="shiny">(<a href="references.html#ref-shiny" role="doc-biblioref">Chang et al. 2022</a>)</span> web app. It covers launching the app, running each of its four analysis modules on your own data, and downloading the results. You need no R programming, and you can also use the app <a href="https://govan.shinyapps.io/reliashiny/">online</a> without installing anything. For when to use ReliaShiny rather than scripted R, see <a href="./index.html#sec-choosing-tool">Choosing a Tool</a>.</p>
 <section id="sec-reliashiny-launch" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="sec-reliashiny-launch"><span class="header-section-number">8.1</span> Install and Launch the App</h2>
 <p>ReliaShiny is available on CRAN:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>To install the development version from GitHub instead:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"paulgovan/ReliaShiny"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Once installed, launch the app from the R console:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This opens the application in your default web browser. The app runs locally; no internet connection or account is required.</p>
-<p>When ReliaShiny opens, the left sidebar lists the analysis modules. Each one corresponds to a chapter in this book:</p>
+<p>This opens the application in your default web browser. The app runs on your own computer; no internet connection or account is required.</p>
+<p>To use the app without R, open <a href="https://govan.shinyapps.io/reliashiny/" class="uri">https://govan.shinyapps.io/reliashiny/</a> in a browser. Files you upload there go to a public web server, so run the app on your own computer for confidential data.</p>
+<section id="find-your-way-around" class="level3">
+<h3 class="anchored" data-anchor-id="find-your-way-around">Find Your Way Around</h3>
+<p>The app opens on the <strong>Landing</strong> page, which links to the project site, the source code, and the page for reporting bugs. To open a module, use the buttons at the bottom of the page or the sidebar on the left. Each module corresponds to a chapter in this book:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/Landing.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny web app with a left sidebar listing modules: Life Data Analysis, Reliability Growth, Accelerated Life Testing, and Repairable Systems."></p>
-<figcaption>ReliaShiny landing page showing the sidebar module list.</figcaption>
+<p><img src="images/Landing.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny landing page. The left sidebar lists Life Data, Reliability Growth, Repairable Systems, and Accelerated Life Testing, with a Bookmark button below. Boxes for the same four modules run along the bottom."></p>
+<figcaption>ReliaShiny landing page.</figcaption>
 </figure>
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 19%">
+<col style="width: 16%">
+<col style="width: 38%">
+<col style="width: 26%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Module</th>
-<th>Corresponding chapter</th>
-<th>Key capabilities</th>
+<th>Chapter</th>
+<th>Models</th>
+<th>Plots</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Life Data Analysis</strong></td>
+<td><strong>Life Data</strong></td>
 <td><a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a></td>
-<td>2-parameter, 3-parameter Weibull, Weibayes; MRR and MLE; right-censored data</td>
+<td>Two- and three-parameter Weibull, lognormal; MLE or rank regression</td>
+<td>Probability, contour</td>
 </tr>
 <tr class="even">
 <td><strong>Reliability Growth</strong></td>
 <td><a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a></td>
-<td>Duane and Crow-AMSAA model fitting; piecewise NHPP</td>
+<td>Crow-AMSAA; piecewise NHPP, with a known or detected change point</td>
+<td>Reliability growth, Duane</td>
 </tr>
 <tr class="odd">
 <td><strong>Accelerated Life Testing</strong></td>
 <td><a href="05-alt.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-<td>Arrhenius and Power Law models; relationship plots</td>
+<td>Weibull or lognormal, with an Arrhenius or power-law life-stress model</td>
+<td>ALT probability, life-stress relationship</td>
 </tr>
 <tr class="even">
 <td><strong>Repairable Systems</strong></td>
 <td><a href="06-rs.html" class="quarto-xref"><span>Chapter 6</span></a></td>
-<td>Power Law Process (NHPP); MCF; fleet exposure</td>
+<td>Power-law, log-linear, and piecewise NHPP</td>
+<td>NHPP, exposure, MCF</td>
 </tr>
 </tbody>
 </table>
-<p>Each module follows the same three steps: load or upload data in the <strong>Data</strong> sub-menu, choose a model in the <strong>Model</strong> sub-menu, then fit it and read the plots and estimates. Every module comes with a preloaded example dataset, so you can try the steps before uploading your own data.</p>
+<p>Every module works the same way:</p>
+<ol type="1">
+<li>On the <strong>Data</strong> page, choose a sample dataset or upload your own, then match the columns to the analysis. A table shows the data, and colored boxes count the events so that you can check that it was read correctly.</li>
+<li>On the <strong>Model</strong> page, choose the model in the <strong>Model Selection</strong> box. There is no button to press: the app fits the model right away and refits it every time you change a setting.</li>
+<li>Read the plot on each tab and, on the first tab, the table of estimates beside it.</li>
+<li>To change a plot’s colors, title, axis labels, or grid, click the red gear above it.</li>
+</ol>
+<p>Each module comes with two sample datasets, so you can try the steps before uploading your own data.</p>
+</section>
 </section>
 <section id="sec-reliashiny-lda" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="sec-reliashiny-lda"><span class="header-section-number">8.2</span> Fit a Weibull Model to Life Data</h2>
-<p>The life data analysis module fits Weibull models and produces probability and contour plots.</p>
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-reliashiny-lda"><span class="header-section-number">8.2</span> Fit a Life Distribution</h2>
+<p>The life data analysis module fits Weibull and lognormal distributions to times to failure.</p>
+<ol type="1">
+<li>In the sidebar, select <em>Life Data</em>, then <em>Data</em>.</li>
+<li>Choose a sample dataset: <em>End-of-Life Data</em> (200 failure times) or <em>Right Censored Data</em> (times with suspensions). To use your own, select <strong>Upload Data</strong> and choose a CSV file (see <a href="#sec-reliashiny-upload" class="quarto-xref"><span>Section 8.6</span></a>).</li>
+<li>Under <strong>Data Selection</strong>, tick the boxes that describe your data, then choose the matching columns:
+<ul>
+<li><em>My data table contains suspensions</em> adds an event column (1 = failure, 0 = suspension). <strong>If your data has suspensions, tick this box.</strong> Otherwise, the app counts every suspension as a failure.</li>
+<li><em>My data table contains intervals</em> replaces the time column with left and right columns, for interval-censored data.</li>
+<li><em>My data table contains groups</em> adds a column with the number of units in each row, for grouped data.</li>
+</ul></li>
+</ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/ProbPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny Life Data Analysis module with a Weibull probability plot in the main panel and parameter estimates in the sidebar."></p>
-<figcaption>LDA module showing a fitted Weibull probability plot.</figcaption>
+<p><img src="images/LifeData.png" class="img-fluid figure-img" style="width:100.0%" alt="Life Data module, Data page: data input and column selection on the left, the data table in the center, and boxes on the right counting 200 events, 200 failures, and 0 suspensions."></p>
+<figcaption>Life Data module, Data page.</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li>Select the <em>Life Data Analysis</em> tab in the sidebar.</li>
-<li>Open the <strong>Data</strong> sub-menu. The preloaded <em>Time-to-Failure</em> dataset is already loaded. To use your own data, upload a CSV with columns <code>time</code> and <code>event</code> (1 = failure, 0 = suspension), as shown below.</li>
-<li>Open the <strong>Model</strong> sub-menu. Select the distribution (2-parameter Weibull by default) and the estimation method (MRR or MLE).</li>
-<li>Click <strong>Fit Model</strong>. The Weibull probability plot appears in the main panel, with <span class="math inline">\(\hat{\beta}\)</span>, <span class="math inline">\(\hat{\eta}\)</span>, and a goodness of fit value: <span class="math inline">\(r^2\)</span> for MRR, the log-likelihood for MLE.</li>
-<li>For the joint confidence region of <span class="math inline">\(\hat{\beta}\)</span> and <span class="math inline">\(\hat{\eta}\)</span>, switch to the <strong>Contour Plot</strong> tab to see the likelihood ratio contour plot.</li>
-<li>Click <strong>Download Plot</strong> to save the current chart as a PNG.</li>
+<ol start="4" type="1">
+<li>Select <em>Model</em> in the sidebar, then choose:
+<ul>
+<li><strong>Distribution</strong>: Weibull 2P (the default), Weibull 3P, or Lognormal.</li>
+<li><strong>Estimation Method</strong>: Maximum Likelihood (MLE, the default) or Rank Regression XY (MRR).</li>
+<li><strong>Plotting Position Method</strong>: how the points are placed on the probability axis. The default, Median, uses median ranks.</li>
+<li><strong>Confidence Method</strong>: for MLE, LRB (likelihood-ratio bounds, the default), FM, or FMbounds (both based on the Fisher matrix); for rank regression, Pivotal-RR.</li>
+<li><strong>Confidence Level</strong>: 0.9 by default.</li>
+</ul></li>
+<li>Read the Weibull probability plot and the table beside it, which gives <span class="math inline">\(\hat{\beta}\)</span>, <span class="math inline">\(\hat{\eta}\)</span>, and the goodness of fit: the log-likelihood for MLE, <span class="math inline">\(r^2\)</span> for rank regression. A three-parameter Weibull adds <span class="math inline">\(\hat{\gamma}\)</span>, and a lognormal gives <code>Mulog</code> and <code>Sigmalog</code> instead.</li>
 </ol>
-<p>A CSV for upload looks like this:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ProbPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Life Data module with the model settings on the left, a Weibull probability plot in the center, and the table of estimates on the right."></p>
+<figcaption>Life Data module, Probability Plot tab.</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Open the <strong>Contour Plot</strong> tab for the joint confidence region of <span class="math inline">\(\hat{\beta}\)</span> and <span class="math inline">\(\hat{\eta}\)</span>. The contour plot needs Maximum Likelihood and LRB; with any other choice, the app shows a message instead of the plot.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ContPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Life Data module showing an elliptical likelihood-ratio contour of beta against eta, with the estimate marked by a cross near the center."></p>
+<figcaption>Life Data module, Contour Plot tab.</figcaption>
+</figure>
+</div>
+<p>For the same steps with the sample data, see the <a href="https://paulgovan.github.io/ReliaShiny/articles/LDA.html">Life Data Analysis article</a>.</p>
+</section>
+<section id="sec-reliashiny-rga" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-reliashiny-rga"><span class="header-section-number">8.3</span> Fit a Reliability Growth Model</h2>
+<p>The reliability growth module fits Crow-AMSAA and Duane models.</p>
+<ol type="1">
+<li>In the sidebar, select <em>Reliability Growth</em>, then <em>Data</em>.</li>
+<li>Choose a sample dataset (<em>Simple Data Set</em> or <em>Large Data Set</em>) or upload your own.</li>
+<li>Under <strong>Data Selection</strong>, choose the time column and the failure column.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Enter Period Lengths, Not Running Totals
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The app labels the first column “Cumulative Time”, but it adds the values up itself, as <code>rga()</code> does by default (<a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a>). Enter the test hours in each period, such as 100, 200, 300, not the running total, 100, 300, 600. Enter the failures in each period in the same way.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/GrowthData.png" class="img-fluid figure-img" style="width:100.0%" alt="Reliability Growth module, Data page: a table of five test periods with their times and failures, and boxes counting 9 cumulative failures and a time of 500."></p>
+<figcaption>Reliability Growth module, Data page.</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Select <em>Model</em> in the sidebar, then choose the model:
+<ul>
+<li><strong>Crow-AMSAA</strong> fits one curve to the whole test.</li>
+<li><strong>Piecewise Weibull NHPP</strong> fits a separate curve before and after a known design change. Enter the <strong>Breakpoint</strong> in cumulative time.</li>
+<li><strong>Piecewise Weibull NHPP with Change Point Detection</strong> finds the change point for you.</li>
+</ul></li>
+<li>Read the growth plot and the table beside it, which gives <span class="math inline">\(\hat{\beta}\)</span>, the growth rate <span class="math inline">\(1 - \hat{\beta}\)</span>, <span class="math inline">\(\hat{\lambda}\)</span>, and the log-likelihood, AIC, and BIC. A piecewise model has one set of estimates per segment. For the Crow-AMSAA model, <span class="math inline">\(\hat{\beta} &lt; 1\)</span> means that reliability is improving.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/GrowthPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Reliability Growth module showing cumulative failures against cumulative time with the Crow-AMSAA fit and its confidence bounds, and a table of estimates."></p>
+<figcaption>Reliability Growth module, Reliability Growth Plot tab.</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Open the <strong>Duane Plot</strong> tab to see the cumulative MTBF of the same data on log-log axes, with the fitted Duane model. A rising line means that reliability is improving.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/DuanePlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Reliability Growth module showing cumulative MTBF rising with cumulative time on log-log axes, with the Duane fit and its confidence bounds."></p>
+<figcaption>Reliability Growth module, Duane Plot tab.</figcaption>
+</figure>
+</div>
+<p>For the same steps with the sample data, see the <a href="https://paulgovan.github.io/ReliaShiny/articles/RGA.html">Reliability Growth Analysis article</a>.</p>
+</section>
+<section id="sec-reliashiny-alt" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-reliashiny-alt"><span class="header-section-number">8.4</span> Fit an Accelerated Life Testing Model</h2>
+<p>The accelerated life testing module fits Arrhenius and power-law models using the <code>WeibullR.ALT</code> package (see <a href="05-alt.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
+<ol type="1">
+<li>In the sidebar, select <em>Accelerated Life Testing</em>, then <em>Data</em>.</li>
+<li>Choose a sample dataset (<em>Nelson Data</em> or <em>Meeker Data</em>) or upload your own. You need at least two stress levels.</li>
+<li>Under <strong>Data Selection</strong>, choose the columns for the stress level, the time to failure, and the event indicator. If any unit survived its test, tick <em>My data contains suspensions</em>. Otherwise, the app ignores the event column and counts every unit as a failure.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ALTData.png" class="img-fluid figure-img" style="width:100.0%" alt="Accelerated Life Testing module, Data page: a table of failure times at stress levels 300, 350, and 400, and boxes counting 3 stress levels and 12 failures."></p>
+<figcaption>Accelerated Life Testing module, Data page.</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Select <em>Model</em> in the sidebar, then choose the <strong>Distribution</strong> (Weibull or Lognormal) and the <strong>ALT Model</strong> (Arrhenius for temperature, Power Law for voltage, load, or another nonthermal stress).</li>
+<li>Read the ALT probability plot, which has one color per stress level, and the table beside it. For a Weibull model, the table gives the shared <span class="math inline">\(\hat{\beta}\)</span>, <span class="math inline">\(\hat{\eta}\)</span> at each stress level, and the acceleration factor of each level relative to the lowest one. It also gives the <span class="math inline">\(R^2\)</span>, adjusted <span class="math inline">\(R^2\)</span>, log-likelihood, AIC, and BIC of the life-stress line. To hide the confidence bounds, click the red gear.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ALTPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Accelerated Life Testing module showing a probability plot with one line and confidence band for each of three stress levels, and a table of estimates."></p>
+<figcaption>Accelerated Life Testing module, ALT Probability Plot tab.</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Open the <strong>Life-Stress Relationship</strong> tab to see how life falls as stress rises. The life-stress relationship plot shows the life at each stress level (crosses), the fitted line, and a band from the 10th to the 90th percentile, with <span class="math inline">\(R^2\)</span> in the corner.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/RelationshipPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Accelerated Life Testing module showing time to failure falling as stress rises from 300 to 400, with the fitted line inside a shaded band from the 10th to the 90th percentile."></p>
+<figcaption>Accelerated Life Testing module, Life-Stress Relationship tab.</figcaption>
+</figure>
+</div>
+<p>For the same steps with the sample data, see the <a href="https://paulgovan.github.io/ReliaShiny/articles/ALT.html">Accelerated Life Testing article</a>.</p>
+</section>
+<section id="sec-reliashiny-rs" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-reliashiny-rs"><span class="header-section-number">8.5</span> Analyze a Repairable Fleet</h2>
+<p>The repairable systems module analyzes repeated failures across a fleet.</p>
+<ol type="1">
+<li>In the sidebar, select <em>Repairable Systems</em>, then <em>Data</em>.</li>
+<li>Choose a sample dataset (<em>Simple Data Set</em> or <em>Large Data Set</em>) or upload your own.</li>
+<li>Under <strong>Data Selection</strong>, choose the columns for the system ID, the event time, the event indicator, and the end time. The end time is when you stopped observing each system. It is optional, but without it the MCF treats each system as if you stopped watching at its last failure, which can make the fleet look worse than it is.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/RepairableData.png" class="img-fluid figure-img" style="width:100.0%" alt="Repairable Systems module, Data page: a table with id, time, event, and end_time columns, and boxes counting 5 systems and 20 failures."></p>
+<figcaption>Repairable Systems module, Data page.</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Select <em>Model</em> in the sidebar, then choose:
+<ul>
+<li><strong>Model</strong>: Power Law NHPP (the default), Log-Linear NHPP, or Piecewise NHPP, which needs a <strong>Breakpoint</strong>.</li>
+<li><strong>Estimation Method</strong>: MLE (the default) or Least Squares. A piecewise model needs Least Squares.</li>
+<li><strong>Confidence Level</strong>: 0.9 by default.</li>
+</ul></li>
+<li>Read the <strong>NHPP Plot</strong> tab, which shows the fleet’s cumulative failures with the fitted NHPP, and the table beside it. For the power-law model, the table gives <span class="math inline">\(\hat{\beta}\)</span> and <span class="math inline">\(\hat{\lambda}\)</span>; <span class="math inline">\(\hat{\beta} &gt; 1\)</span> means that failures are becoming more frequent.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/RepairablePlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Repairable Systems module showing the cumulative events of a fleet with the fitted power-law NHPP and its confidence bounds, and a table of estimates."></p>
+<figcaption>Repairable Systems module, NHPP Plot tab.</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Open the <strong>Exposure Plot</strong> tab to see the fleet’s event rate: cumulative failures divided by cumulative operating time (exposure). A flat or falling rate suggests a stable or improving fleet.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ExposurePlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Repairable Systems module showing the event rate as a step function that rises early and then falls slowly."></p>
+<figcaption>Repairable Systems module, Exposure Plot tab.</figcaption>
+</figure>
+</div>
+<ol start="7" type="1">
+<li>Open the <strong>MCF Plot</strong> tab to see the mean cumulative function, the average number of failures per system, with confidence bounds. It assumes no particular model.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/MCFPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="Repairable Systems module showing the mean cumulative function as a rising step function with a shaded confidence band."></p>
+<figcaption>Repairable Systems module, MCF Plot tab.</figcaption>
+</figure>
+</div>
+<p>For the same steps with the sample data, see the <a href="https://paulgovan.github.io/ReliaShiny/articles/RS.html">Repairable Systems Analysis article</a>.</p>
+</section>
+<section id="sec-reliashiny-upload" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-reliashiny-upload"><span class="header-section-number">8.6</span> Prepare Your Data for Upload</h2>
+<p>Save your data as a comma-separated CSV file with column names in the first row. The Life Data and Repairable Systems modules need the exact column names below, in lowercase. The other two accept any names, because you choose the columns in the app.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Life Data</td>
+<td><code>time</code>; add <code>event</code> for suspensions and <code>qty</code> for groups</td>
+</tr>
+<tr class="even">
+<td>Life Data, with intervals</td>
+<td><code>left</code>, <code>right</code>, <code>event</code>, <code>qty</code></td>
+</tr>
+<tr class="odd">
+<td>Reliability Growth</td>
+<td>Test time and failures in each period</td>
+</tr>
+<tr class="even">
+<td>Accelerated Life Testing</td>
+<td>Stress level, time, and event</td>
+</tr>
+<tr class="odd">
+<td>Repairable Systems</td>
+<td><code>id</code>, <code>time</code>, <code>event</code>, <code>end_time</code></td>
+</tr>
+</tbody>
+</table>
+<p>Life data with suspensions looks like this. A <code>0</code> in the <code>event</code> column marks a suspension (right-censored observation):</p>
 <pre><code>time,event
 30,1
 49,1
@@ -642,106 +867,116 @@ window.Quarto = {
 100,0
 45,0
 10,0</code></pre>
-<p>A <code>0</code> in the <code>event</code> column marks a suspension (right-censored observation).</p>
-<p>See the <a href="https://paulgovan.github.io/ReliaShiny/articles/LDA.html">Life Data Analysis article</a> for a full walkthrough.</p>
-</section>
-<section id="sec-reliashiny-rga" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="sec-reliashiny-rga"><span class="header-section-number">8.3</span> Fit a Reliability Growth Model</h2>
-<p>The reliability growth module fits Crow-AMSAA and Duane models. Its preloaded example dataset is called <em>Simple Data</em>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/GrowthPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny Reliability Growth module displaying a Crow-AMSAA cumulative failures plot with fitted model curve."></p>
-<figcaption>Reliability Growth module showing a fitted Crow-AMSAA cumulative failures plot.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li>Select <em>Reliability Growth</em> in the sidebar.</li>
-<li>Open the <strong>Data</strong> sub-menu. The preloaded <em>Simple Data</em> dataset is loaded. Designate the <strong>failures</strong> column as the failure indicator, or upload your own data.</li>
-<li>Open the <strong>Model</strong> sub-menu and choose the model settings.</li>
-<li>Click <strong>Fit</strong>. The Crow-AMSAA model cumulative failures plot appears with the fitted curve and <span class="math inline">\(\hat{\beta}\)</span>.</li>
-<li>For the log-log cumulative MTBF plot of the same data, switch to the <strong>Duane Plot</strong> tab to see the Duane model.</li>
-</ol>
-<p>See the <a href="https://paulgovan.github.io/ReliaShiny/articles/RGA.html">Reliability Growth Analysis article</a> for a full walkthrough.</p>
-</section>
-<section id="sec-reliashiny-alt" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="sec-reliashiny-alt"><span class="header-section-number">8.4</span> Fit an Accelerated Life Testing Model</h2>
-<p>The accelerated life testing module fits Arrhenius and Power Law models using the <code>WeibullR.ALT</code> package (see <a href="05-alt.html" class="quarto-xref"><span>Chapter 5</span></a>). Its preloaded example dataset is called <em>Nelson Data</em>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/ALTPlot.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny Accelerated Life Testing module showing an ALT probability plot with stress-level curves and a life-stress relationship plot."></p>
-<figcaption>ALT module showing a probability plot and life-stress relationship.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li>Select <em>Accelerated Life Testing</em> in the sidebar.</li>
-<li>Open the <strong>Data</strong> sub-menu. The preloaded <em>Nelson Data</em> is already loaded. Map the columns by selecting the <strong>Stress Level</strong>, <strong>Time to Failure</strong>, and <strong>Event Indicator</strong> columns from the dropdowns.</li>
-<li>Open the <strong>Model</strong> sub-menu. Choose the acceleration model (Arrhenius for temperature, Power Law for voltage or mechanical stress) and the distribution (Weibull or Lognormal).</li>
-<li>Click <strong>Fit ALT Model</strong>. The ALT probability plot appears, with one curve per stress level.</li>
-<li>To see how predicted life varies across the stress range, switch to the <strong>Life-Stress Relationship</strong> tab. It shows the life-stress relationship with percentile lines (P10, P63.2, P90).</li>
-</ol>
-<p>See the <a href="https://paulgovan.github.io/ReliaShiny/articles/ALT.html">Accelerated Life Testing article</a> for a full walkthrough.</p>
-</section>
-<section id="sec-reliashiny-rs" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="sec-reliashiny-rs"><span class="header-section-number">8.5</span> Analyze a Repairable Fleet</h2>
-<p>The repairable systems module fits the Power Law Process (Crow-AMSAA) and computes the MCF and exposure for fleet data. Its preloaded example dataset is called <em>Simple Data Set</em>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/RepairablePlot.png" class="img-fluid figure-img" style="width:100.0%" alt="ReliaShiny Repairable Systems module displaying an MCF cumulative failures curve with confidence bounds for a fleet of systems."></p>
-<figcaption>Repairable Systems module showing a Mean Cumulative Function plot.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li>Select <em>Repairable Systems</em> in the sidebar.</li>
-<li>Open the <strong>Data</strong> sub-menu. The preloaded <em>Simple Data Set</em> is loaded. Map the <strong>System ID</strong>, <strong>Event Time</strong>, and <strong>Event Indicator</strong> columns, or upload your own fleet data with columns <code>id</code>, <code>time</code>, and <code>event</code>, as shown below.</li>
-<li>Open the <strong>Model</strong> sub-menu and choose the model settings.</li>
-<li>Click <strong>Analyze</strong>. Three plots are produced:
+<p>Inspection data has one row per interval. For units that passed the last inspection, set <code>event</code> to <code>0</code> and both limits to the time of that inspection:</p>
+<pre><code>left,right,event,qty
+0,6.12,1,5
+6.12,19.92,1,16
+19.92,29.64,1,12
+29.64,29.64,0,73</code></pre>
+<p>Fleet data has one row per failure, with the end of each system’s observation in <code>end_time</code>:</p>
+<pre><code>id,time,event,end_time
+1,310,1,3000
+1,850,1,3000
+1,1620,1,3000
+2,420,1,3000
+2,1050,1,3000</code></pre>
+<p>Don’t add a row with <code>event = 0</code> for the end of observation, because the NHPP model accepts only failures. Use <code>end_time</code> instead.</p>
+<p>Before you upload, also check that:</p>
 <ul>
-<li><strong>NHPP Plot</strong>: the Crow-AMSAA Power Law NHPP fit, with the cumulative failures curve and <span class="math inline">\(\hat{\beta}\)</span>, <span class="math inline">\(\hat{\lambda}\)</span>.</li>
-<li><strong>Exposure Plot</strong>: the fleet-level event rate as a function of operating time (exposure).</li>
-<li><strong>MCF Plot</strong>: the non-parametric Mean Cumulative Function with confidence bounds.</li>
-</ul></li>
-</ol>
-<p>A fleet CSV for upload looks like this:</p>
-<pre><code>id,time,event
-1,310,1
-1,850,1
-1,1620,1
-2,420,1
-2,1050,1
-2,3000,0</code></pre>
-<p>The last row for system 2 (<code>event = 0</code>) indicates that system 2 was observed until hour 3,000 without a third failure.</p>
-<p>See the <a href="https://paulgovan.github.io/ReliaShiny/articles/RS.html">Repairable Systems Analysis article</a> for a full walkthrough.</p>
-</section>
-<section id="sec-reliashiny-upload" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="sec-reliashiny-upload"><span class="header-section-number">8.6</span> Prepare Your Data for Upload</h2>
-<p>Before uploading a CSV, check that it meets these requirements:</p>
-<ul>
-<li><strong>Column names</strong>: core column names (<code>time</code>, <code>event</code>, <code>id</code>, <code>qty</code>) are case-sensitive and must be <strong>lowercase</strong>. Stress column names (e.g., <code>TempC</code>, <code>Voltage</code>) may use any valid R name; they are selected in the app’s dropdown.</li>
-<li><strong>Missing values</strong>: rows with <code>NA</code> in the <code>time</code> column are automatically excluded.</li>
-<li><strong>Large datasets</strong>: the app handles datasets up to ~10,000 rows without performance issues.</li>
-<li><strong>Units</strong>: ReliaShiny is unit-agnostic; use hours, years, cycles, or any consistent unit. Label your outputs accordingly.</li>
+<li><strong>There are no blank cells or zeros in the time column.</strong> The app doesn’t skip them; it shows a message instead of the results.</li>
+<li><strong>The units are consistent.</strong> ReliaShiny doesn’t know your units. Use hours, years, or cycles throughout, and add the unit to the axis label with the red gear.</li>
+<li><strong>The file is under 5 MB</strong>, the default upload limit for Shiny apps.</li>
 </ul>
 </section>
 <section id="sec-reliashiny-download" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="sec-reliashiny-download"><span class="header-section-number">8.7</span> Download the Results</h2>
-<p>Every module has download buttons for:</p>
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-reliashiny-download"><span class="header-section-number">8.7</span> Save the Results</h2>
 <ul>
-<li><strong>Plot PNG</strong>: the current chart at screen resolution.</li>
-<li><strong>Results CSV</strong>: parameter estimates and summary statistics in tabular form.</li>
-<li><strong>Report HTML</strong>: a self-contained report combining the inputs, plot, and results (available in LDA and RT modules).</li>
+<li><strong>Plots</strong>: hover over a plot and click the camera icon in its toolbar to save it as a PNG file.</li>
+<li><strong>Estimates</strong>: click <strong>Export CSV</strong> below the table on a module’s first tab. On the other tabs, <strong>Export CSV</strong> saves the data you loaded, not the values in the plot.</li>
+<li><strong>Settings</strong>: click <strong>Bookmark</strong> in the sidebar for a link that reopens the app with the same settings. The link doesn’t include uploaded files, so you need to upload them again.</li>
 </ul>
+<p>For a complete report, use Quarto (<a href="09-quarto.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
 </section>
-<section id="getting-help" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="getting-help"><span class="header-section-number">8.8</span> Getting Help</h2>
-<p>Within the app, click the <strong>?</strong> icon on any panel for a tooltip explaining the inputs and outputs for that module.</p>
+<section id="sec-reliashiny-extract" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-reliashiny-extract"><span class="header-section-number">8.8</span> Get the Same Tables in R</h2>
+<p>When an analysis outgrows the app, you can move it to a script and keep the same tables. ReliaShiny exports the functions that build them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>extract_wblr_summ()</code></td>
+<td>A fitted <code>wblr</code> object from WeibullR</td>
+</tr>
+<tr class="even">
+<td><code>extract_rga_summ()</code></td>
+<td>An <code>rga</code> object from ReliaGrowR</td>
+</tr>
+<tr class="odd">
+<td><code>extract_alt_summ()</code></td>
+<td>An <code>alt</code> object from <code>alt.fit()</code> in WeibullR.ALT</td>
+</tr>
+<tr class="even">
+<td><code>extract_nhpp_summ()</code></td>
+<td>An <code>nhpp</code> object from ReliaGrowR</td>
+</tr>
+</tbody>
+</table>
+<p>For example, this gives the same estimates as the Life Data module with its default settings:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)), <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ReliaShiny<span class="sc">::</span><span class="fu">extract_wblr_summ</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              Param    Value
+1        Model Type  Weibull
+2      Total Events        5
+3    Total Failures        5
+4   Total Intervals        0
+5 Total Suspensions        0
+6              Beta   3.2012
+7               Eta  77.8117
+8    Log-likelihood -23.1816</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Known Limits of ReliaShiny 0.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Lognormal ALT models</strong>: the <code>Eta</code> rows hold the log of the median life, so the <code>AF</code> rows are not acceleration factors. To get the acceleration factor of a stress level, subtract its <code>Eta</code> from that of the lowest level and raise <span class="math inline">\(e\)</span> to the result.</li>
+<li><strong>Piecewise NHPP in the Repairable Systems module</strong>: the plot is correct, but the table shows an error. <em>Piecewise NHPP with Change Point Detection</em> fits an ordinary power-law model, with no change point. For both, use <code>nhpp()</code> in R (<a href="06-rs.html" class="quarto-xref"><span>Chapter 6</span></a>).</li>
+<li><strong>Exposure plot</strong>: it ignores the end time, so if systems ran on after their last failure, the later event rates are too high.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="getting-help" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="getting-help"><span class="header-section-number">8.9</span> Getting Help</h2>
 <p>From R:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaShiny"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaShiny"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Additional resources:</p>
 <ul>
 <li>CRAN page: <a href="https://CRAN.R-project.org/package=ReliaShiny" class="uri">https://CRAN.R-project.org/package=ReliaShiny</a></li>
-<li>Articles and walkthroughs: <a href="https://paulgovan.github.io/ReliaShiny/" class="uri">https://paulgovan.github.io/ReliaShiny/</a></li>
+<li>Project site, with a walkthrough of each module: <a href="https://paulgovan.github.io/ReliaShiny/" class="uri">https://paulgovan.github.io/ReliaShiny/</a></li>
+<li>Source code and issues: <a href="https://github.com/paulgovan/ReliaShiny" class="uri">https://github.com/paulgovan/ReliaShiny</a></li>
+<li>Article describing the app: <span class="citation" data-cites="Govan2026ReliaShiny">Govan (<a href="references.html#ref-Govan2026ReliaShiny" role="doc-biblioref">2026b</a>)</span></li>
 </ul>
 
 
@@ -752,7 +987,10 @@ window.Quarto = {
 Chang, Winston, Joe Cheng, JJ Allaire, et al. 2022. <em>Shiny: Web Application Framework for r</em>. <a href="https://doi.org/10.32614/CRAN.package.shiny">https://doi.org/10.32614/CRAN.package.shiny</a>.
 </div>
 <div id="ref-ReliaShiny" class="csl-entry" role="listitem">
-Govan, Paul. 2023. <em>ReliaShiny: A ’Shiny’ App for Reliability Analysis</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaShiny">https://doi.org/10.32614/CRAN.package.ReliaShiny</a>.
+Govan, Paul. 2026a. <em>ReliaShiny: A ’Shiny’ App for Reliability Analysis</em>. <a href="https://doi.org/10.32614/CRAN.package.ReliaShiny">https://doi.org/10.32614/CRAN.package.ReliaShiny</a>.
+</div>
+<div id="ref-Govan2026ReliaShiny" class="csl-entry" role="listitem">
+Govan, Paul. 2026b. <span>“<span>ReliaShiny</span>: A <span>Shiny</span> Application for Reliability Analysis.”</span> <em>IEEE Reliability Magazine</em> 3 (2): 30–38. <a href="https://doi.org/10.1109/MRL.2026.3669057">https://doi.org/10.1109/MRL.2026.3669057</a>.
 </div>
 </div>
 </section>
@@ -1345,163 +1583,282 @@ Govan, Paul. 2023. <em>ReliaShiny: A ’Shiny’ App for Reliability Analysis</e
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to Run an Analysis in ReliaShiny {#sec-reliashiny}</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>This guide shows how to run a reliability analysis without writing code, using <span class="co">[</span><span class="ot">ReliaShiny</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@ReliaShiny</span><span class="co">]</span>, a point-and-click <span class="co">[</span><span class="ot">Shiny</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@shiny</span><span class="co">]</span> web app. It covers launching the app, running each of its four analysis modules on your own data, and downloading the results. You need R installed to launch the app, but no R programming. For when to use ReliaShiny rather than scripted R, see <span class="co">[</span><span class="ot">Choosing a Tool</span><span class="co">](index.qmd#sec-choosing-tool)</span>.</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install and Launch the App {#sec-reliashiny-launch}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ReliaShiny is available on CRAN:</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>Once installed, launch the app from the R console:</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>This opens the application in your default web browser. The app runs locally; no internet connection or account is required.</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>When ReliaShiny opens, the left sidebar lists the analysis modules. Each one corresponds to a chapter in this book:</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="al">![ReliaShiny landing page showing the sidebar module list.](images/Landing.png)</span>{width=100% fig-alt="ReliaShiny web app with a left sidebar listing modules: Life Data Analysis, Reliability Growth, Accelerated Life Testing, and Repairable Systems."}</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Module <span class="pp">|</span> Corresponding chapter <span class="pp">|</span> Key capabilities <span class="pp">|</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Life Data Analysis** <span class="pp">|</span> @sec-lda <span class="pp">|</span> 2-parameter, 3-parameter Weibull, Weibayes; MRR and MLE; right-censored data <span class="pp">|</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Reliability Growth** <span class="pp">|</span> @sec-rt <span class="pp">|</span> Duane and Crow-AMSAA model fitting; piecewise NHPP <span class="pp">|</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Accelerated Life Testing** <span class="pp">|</span> @sec-alt <span class="pp">|</span> Arrhenius and Power Law models; relationship plots <span class="pp">|</span></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Repairable Systems** <span class="pp">|</span> @sec-rs <span class="pp">|</span> Power Law Process (NHPP); MCF; fleet exposure <span class="pp">|</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>Each module follows the same three steps: load or upload data in the **Data** sub-menu, choose a model in the **Model** sub-menu, then fit it and read the plots and estimates. Every module comes with a preloaded example dataset, so you can try the steps before uploading your own data.</span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit a Weibull Model to Life Data {#sec-reliashiny-lda}</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">life data analysis</span><span class="co">]</span>{.idx} module fits Weibull models and produces probability and contour plots.</span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="al">![LDA module showing a fitted Weibull probability plot.](images/ProbPlot.png)</span>{width=100% fig-alt="ReliaShiny Life Data Analysis module with a Weibull probability plot in the main panel and parameter estimates in the sidebar."}</span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Select the *Life Data Analysis* tab in the sidebar.</span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open the **Data** sub-menu. The preloaded *Time-to-Failure* dataset is already loaded. To use your own data, upload a CSV with columns <span class="in">`time`</span> and <span class="in">`event`</span> (1 = failure, 0 = suspension), as shown below.</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open the **Model** sub-menu. Select the distribution (2-parameter Weibull by default) and the estimation method (<span class="co">[</span><span class="ot">MRR</span><span class="co">]</span>{.idx key="parameter estimation!MRR"} or <span class="co">[</span><span class="ot">MLE</span><span class="co">]</span>{.idx key="parameter estimation!MLE"}).</span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Click **Fit Model**. The <span class="co">[</span><span class="ot">Weibull probability plot</span><span class="co">]</span>{.idx} appears in the main panel, with $\hat{\beta}$, $\hat{\eta}$, and a <span class="co">[</span><span class="ot">goodness of fit</span><span class="co">]</span>{.idx} value: $r^2$ for MRR, the log-likelihood for MLE.</span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>For the joint confidence region of $\hat{\beta}$ and $\hat{\eta}$, switch to the **Contour Plot** tab to see the likelihood ratio <span class="co">[</span><span class="ot">contour plot</span><span class="co">]</span>{.idx}.</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Click **Download Plot** to save the current chart as a PNG.</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>A CSV for upload looks like this:</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a><span class="in">time,event</span></span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="in">30,1</span></span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="in">49,1</span></span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="in">82,1</span></span>
-<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a><span class="in">90,1</span></span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a><span class="in">96,1</span></span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a><span class="in">100,0</span></span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a><span class="in">45,0</span></span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="in">10,0</span></span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>A <span class="in">`0`</span> in the <span class="in">`event`</span> column marks a <span class="co">[</span><span class="ot">suspension</span><span class="co">]</span>{.idx key="suspensions"} (right-censored observation).</span>
-<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>See the <span class="co">[</span><span class="ot">Life Data Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/LDA.html)</span> for a full walkthrough.</span>
-<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit a Reliability Growth Model {#sec-reliashiny-rga}</span></span>
-<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">reliability growth</span><span class="co">]</span>{.idx} module fits Crow-AMSAA and Duane models. Its preloaded example dataset is called *Simple Data*.</span>
-<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a><span class="al">![Reliability Growth module showing a fitted Crow-AMSAA cumulative failures plot.](images/GrowthPlot.png)</span>{width=100% fig-alt="ReliaShiny Reliability Growth module displaying a Crow-AMSAA cumulative failures plot with fitted model curve."}</span>
-<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Select *Reliability Growth* in the sidebar.</span>
-<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open the **Data** sub-menu. The preloaded *Simple Data* dataset is loaded. Designate the **failures** column as the failure indicator, or upload your own data.</span>
-<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open the **Model** sub-menu and choose the model settings.</span>
-<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Click **Fit**. The <span class="co">[</span><span class="ot">Crow-AMSAA model</span><span class="co">]</span>{.idx} cumulative failures plot appears with the fitted curve and $\hat{\beta}$.</span>
-<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>For the log-log cumulative MTBF plot of the same data, switch to the **Duane Plot** tab to see the <span class="co">[</span><span class="ot">Duane model</span><span class="co">]</span>{.idx}.</span>
-<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>See the <span class="co">[</span><span class="ot">Reliability Growth Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/RGA.html)</span> for a full walkthrough.</span>
-<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit an Accelerated Life Testing Model {#sec-reliashiny-alt}</span></span>
-<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">accelerated life testing</span><span class="co">]</span>{.idx} module fits Arrhenius and Power Law models using the <span class="in">`WeibullR.ALT`</span> package (see @sec-alt). Its preloaded example dataset is called *Nelson Data*.</span>
-<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a><span class="al">![ALT module showing a probability plot and life-stress relationship.](images/ALTPlot.png)</span>{width=100% fig-alt="ReliaShiny Accelerated Life Testing module showing an ALT probability plot with stress-level curves and a life-stress relationship plot."}</span>
-<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Select *Accelerated Life Testing* in the sidebar.</span>
-<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open the **Data** sub-menu. The preloaded *Nelson Data* is already loaded. Map the columns by selecting the **Stress Level**, **Time to Failure**, and **Event Indicator** columns from the dropdowns.</span>
-<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open the **Model** sub-menu. Choose the acceleration model (<span class="co">[</span><span class="ot">Arrhenius</span><span class="co">]</span>{.idx key="Arrhenius model"} for temperature, <span class="co">[</span><span class="ot">Power Law</span><span class="co">]</span>{.idx key="Power Law model"} for voltage or mechanical stress) and the distribution (Weibull or Lognormal).</span>
-<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Click **Fit ALT Model**. The ALT probability plot appears, with one curve per stress level.</span>
-<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>To see how predicted life varies across the stress range, switch to the **Life-Stress Relationship** tab. It shows the <span class="co">[</span><span class="ot">life-stress relationship</span><span class="co">]</span>{.idx} with percentile lines (P10, P63.2, P90).</span>
-<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>See the <span class="co">[</span><span class="ot">Accelerated Life Testing article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/ALT.html)</span> for a full walkthrough.</span>
-<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Analyze a Repairable Fleet {#sec-reliashiny-rs}</span></span>
-<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">repairable systems</span><span class="co">]</span>{.idx} module fits the Power Law Process (Crow-AMSAA) and computes the MCF and exposure for fleet data. Its preloaded example dataset is called *Simple Data Set*.</span>
-<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a><span class="al">![Repairable Systems module showing a Mean Cumulative Function plot.](images/RepairablePlot.png)</span>{width=100% fig-alt="ReliaShiny Repairable Systems module displaying an MCF cumulative failures curve with confidence bounds for a fleet of systems."}</span>
-<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Select *Repairable Systems* in the sidebar.</span>
-<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open the **Data** sub-menu. The preloaded *Simple Data Set* is loaded. Map the **System ID**, **Event Time**, and **Event Indicator** columns, or upload your own fleet data with columns <span class="in">`id`</span>, <span class="in">`time`</span>, and <span class="in">`event`</span>, as shown below.</span>
-<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Open the **Model** sub-menu and choose the model settings.</span>
-<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Click **Analyze**. Three plots are produced:</span>
-<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**NHPP Plot**: the Crow-AMSAA Power Law <span class="co">[</span><span class="ot">NHPP</span><span class="co">]</span>{.idx} fit, with the cumulative failures curve and $\hat{\beta}$, $\hat{\lambda}$.</span>
-<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Exposure Plot**: the fleet-level event rate as a function of operating time (<span class="co">[</span><span class="ot">exposure</span><span class="co">]</span>{.idx}).</span>
-<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**MCF Plot**: the non-parametric <span class="co">[</span><span class="ot">Mean Cumulative Function</span><span class="co">]</span>{.idx} with confidence bounds.</span>
-<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a>A fleet CSV for upload looks like this:</span>
-<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a><span class="in">id,time,event</span></span>
-<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a><span class="in">1,310,1</span></span>
-<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a><span class="in">1,850,1</span></span>
-<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="in">1,1620,1</span></span>
-<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="in">2,420,1</span></span>
-<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a><span class="in">2,1050,1</span></span>
-<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a><span class="in">2,3000,0</span></span>
-<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>The last row for system 2 (<span class="in">`event = 0`</span>) indicates that system 2 was observed until hour 3,000 without a third failure.</span>
-<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a>See the <span class="co">[</span><span class="ot">Repairable Systems Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/RS.html)</span> for a full walkthrough.</span>
-<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Prepare Your Data for Upload {#sec-reliashiny-upload}</span></span>
-<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a>Before uploading a CSV, check that it meets these requirements:</span>
-<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Column names**: core column names (`time`, `event`, `id`, `qty`) are case-sensitive and must be **lowercase**. Stress column names (e.g., <span class="in">`TempC`</span>, <span class="in">`Voltage`</span>) may use any valid R name; they are selected in the app's dropdown.</span>
-<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Missing values**: rows with <span class="in">`NA`</span> in the <span class="in">`time`</span> column are automatically excluded.</span>
-<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Large datasets**: the app handles datasets up to ~10,000 rows without performance issues.</span>
-<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Units**: ReliaShiny is unit-agnostic; use hours, years, cycles, or any consistent unit. Label your outputs accordingly.</span>
-<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Download the Results {#sec-reliashiny-download}</span></span>
-<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>Every module has download buttons for:</span>
-<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Plot PNG**: the current chart at screen resolution.</span>
-<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Results CSV**: parameter estimates and summary statistics in tabular form.</span>
-<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Report HTML**: a self-contained report combining the inputs, plot, and results (available in LDA and RT modules).</span>
-<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## Getting Help</span></span>
-<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>Within the app, click the **?** icon on any panel for a tooltip explaining the inputs and outputs for that module.</span>
-<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>From R:</span>
-<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaShiny"</span>)</span>
-<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a>Additional resources:</span>
-<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>CRAN page: <span class="ot">&lt;https://CRAN.R-project.org/package=ReliaShiny&gt;</span></span>
-<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Articles and walkthroughs: <span class="ot">&lt;https://paulgovan.github.io/ReliaShiny/&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to Run an Analysis in ReliaShiny {#sec-reliashiny}</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>This guide shows how to run a reliability analysis without writing code, using <span class="co">[</span><span class="ot">ReliaShiny</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@ReliaShiny</span><span class="co">]</span>, a point-and-click <span class="co">[</span><span class="ot">Shiny</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@shiny</span><span class="co">]</span> web app. It covers launching the app, running each of its four analysis modules on your own data, and downloading the results. You need no R programming, and you can also use the app <span class="co">[</span><span class="ot">online</span><span class="co">](https://govan.shinyapps.io/reliashiny/)</span> without installing anything. For when to use ReliaShiny rather than scripted R, see <span class="co">[</span><span class="ot">Choosing a Tool</span><span class="co">](index.qmd#sec-choosing-tool)</span>.</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install and Launch the App {#sec-reliashiny-launch}</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ReliaShiny is available on CRAN:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>To install the development version from GitHub instead:</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"paulgovan/ReliaShiny"</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>Once installed, launch the app from the R console:</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>This opens the application in your default web browser. The app runs on your own computer; no internet connection or account is required.</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>To use the app without R, open <span class="ot">&lt;https://govan.shinyapps.io/reliashiny/&gt;</span> in a browser. Files you upload there go to a public web server, so run the app on your own computer for confidential data.</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Find Your Way Around</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>The app opens on the **Landing** page, which links to the project site, the source code, and the page for reporting bugs. To open a module, use the buttons at the bottom of the page or the sidebar on the left. Each module corresponds to a chapter in this book:</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a><span class="al">![ReliaShiny landing page.](images/Landing.png)</span>{width=100% fig-alt="ReliaShiny landing page. The left sidebar lists Life Data, Reliability Growth, Repairable Systems, and Accelerated Life Testing, with a Bookmark button below. Boxes for the same four modules run along the bottom."}</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Module <span class="pp">|</span> Chapter <span class="pp">|</span> Models <span class="pp">|</span> Plots <span class="pp">|</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|--------|-------|----------------|-----------|</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Life Data** <span class="pp">|</span> @sec-lda <span class="pp">|</span> Two- and three-parameter Weibull, lognormal; MLE or rank regression <span class="pp">|</span> Probability, contour <span class="pp">|</span></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Reliability Growth** <span class="pp">|</span> @sec-rt <span class="pp">|</span> Crow-AMSAA; piecewise NHPP, with a known or detected change point <span class="pp">|</span> Reliability growth, Duane <span class="pp">|</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Accelerated Life Testing** <span class="pp">|</span> @sec-alt <span class="pp">|</span> Weibull or lognormal, with an Arrhenius or power-law life-stress model <span class="pp">|</span> ALT probability, life-stress relationship <span class="pp">|</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Repairable Systems** <span class="pp">|</span> @sec-rs <span class="pp">|</span> Power-law, log-linear, and piecewise NHPP <span class="pp">|</span> NHPP, exposure, MCF <span class="pp">|</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>Every module works the same way:</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>On the **Data** page, choose a sample dataset or upload your own, then match the columns to the analysis. A table shows the data, and colored boxes count the events so that you can check that it was read correctly.</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>On the **Model** page, choose the model in the **Model Selection** box. There is no button to press: the app fits the model right away and refits it every time you change a setting.</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Read the plot on each tab and, on the first tab, the table of estimates beside it.</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>To change a plot's colors, title, axis labels, or grid, click the red gear above it.</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>Each module comes with two sample datasets, so you can try the steps before uploading your own data.</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit a Life Distribution {#sec-reliashiny-lda}</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">life data analysis</span><span class="co">]</span>{.idx} module fits Weibull and lognormal distributions to times to failure.</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the sidebar, select *Life Data*, then *Data*.</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Choose a sample dataset: *End-of-Life Data* (200 failure times) or *Right Censored Data* (times with suspensions). To use your own, select **Upload Data** and choose a CSV file (see @sec-reliashiny-upload).</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Under **Data Selection**, tick the boxes that describe your data, then choose the matching columns:</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>*My data table contains suspensions* adds an event column (1 = failure, 0 = suspension). **If your data has [suspensions]{.idx}, tick this box.** Otherwise, the app counts every suspension as a failure.</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>*My data table contains intervals* replaces the time column with left and right columns, for <span class="co">[</span><span class="ot">interval-censored</span><span class="co">]</span>{.idx key="censoring!interval"} data.</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>*My data table contains groups* adds a column with the number of units in each row, for <span class="co">[</span><span class="ot">grouped data</span><span class="co">]</span>{.idx}.</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a><span class="al">![Life Data module, Data page.](images/LifeData.png)</span>{width=100% fig-alt="Life Data module, Data page: data input and column selection on the left, the data table in the center, and boxes on the right counting 200 events, 200 failures, and 0 suspensions."}</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Select *Model* in the sidebar, then choose:</span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Distribution**: Weibull 2P (the default), Weibull 3P, or Lognormal.</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Estimation Method**: Maximum Likelihood (<span class="co">[</span><span class="ot">MLE</span><span class="co">]</span>{.idx key="parameter estimation!MLE"}, the default) or Rank Regression XY (<span class="co">[</span><span class="ot">MRR</span><span class="co">]</span>{.idx key="parameter estimation!MRR"}).</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Plotting Position Method**: how the points are placed on the probability axis. The default, Median, uses median ranks.</span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Confidence Method**: for MLE, LRB (likelihood-ratio bounds, the default), FM, or FMbounds (both based on the Fisher matrix); for rank regression, Pivotal-RR.</span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Confidence Level**: 0.9 by default.</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Read the <span class="co">[</span><span class="ot">Weibull probability plot</span><span class="co">]</span>{.idx} and the table beside it, which gives $\hat{\beta}$, $\hat{\eta}$, and the <span class="co">[</span><span class="ot">goodness of fit</span><span class="co">]</span>{.idx key="goodness of fit"}: the log-likelihood for MLE, $r^2$ for rank regression. A three-parameter Weibull adds $\hat{\gamma}$, and a lognormal gives <span class="in">`Mulog`</span> and <span class="in">`Sigmalog`</span> instead.</span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a><span class="al">![Life Data module, Probability Plot tab.](images/ProbPlot.png)</span>{width=100% fig-alt="Life Data module with the model settings on the left, a Weibull probability plot in the center, and the table of estimates on the right."}</span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Open the **Contour Plot** tab for the joint confidence region of $\hat{\beta}$ and $\hat{\eta}$. The <span class="co">[</span><span class="ot">contour plot</span><span class="co">]</span>{.idx} needs Maximum Likelihood and LRB; with any other choice, the app shows a message instead of the plot.</span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a><span class="al">![Life Data module, Contour Plot tab.](images/ContPlot.png)</span>{width=100% fig-alt="Life Data module showing an elliptical likelihood-ratio contour of beta against eta, with the estimate marked by a cross near the center."}</span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>For the same steps with the sample data, see the <span class="co">[</span><span class="ot">Life Data Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/LDA.html)</span>.</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit a Reliability Growth Model {#sec-reliashiny-rga}</span></span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">reliability growth</span><span class="co">]</span>{.idx} module fits Crow-AMSAA and Duane models.</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the sidebar, select *Reliability Growth*, then *Data*.</span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Choose a sample dataset (*Simple Data Set* or *Large Data Set*) or upload your own.</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Under **Data Selection**, choose the time column and the failure column.</span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Enter Period Lengths, Not Running Totals</span></span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>The app labels the first column "Cumulative Time", but it adds the values up itself, as <span class="in">`rga()`</span> does by default (@sec-rt). Enter the test hours in each period, such as 100, 200, 300, not the running total, 100, 300, 600. Enter the failures in each period in the same way.</span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a><span class="al">![Reliability Growth module, Data page.](images/GrowthData.png)</span>{width=100% fig-alt="Reliability Growth module, Data page: a table of five test periods with their times and failures, and boxes counting 9 cumulative failures and a time of 500."}</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Select *Model* in the sidebar, then choose the model:</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Crow-AMSAA** fits one curve to the whole test.</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Piecewise Weibull NHPP** fits a separate curve before and after a known design change. Enter the **Breakpoint** in cumulative time.</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Piecewise Weibull NHPP with Change Point Detection** finds the <span class="co">[</span><span class="ot">change point</span><span class="co">]</span>{.idx} for you.</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Read the growth plot and the table beside it, which gives $\hat{\beta}$, the growth rate $1 - \hat{\beta}$, $\hat{\lambda}$, and the log-likelihood, AIC, and BIC. A piecewise model has one set of estimates per segment. For the <span class="co">[</span><span class="ot">Crow-AMSAA model</span><span class="co">]</span>{.idx}, $\hat{\beta} &lt; 1$ means that reliability is improving.</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a><span class="al">![Reliability Growth module, Reliability Growth Plot tab.](images/GrowthPlot.png)</span>{width=100% fig-alt="Reliability Growth module showing cumulative failures against cumulative time with the Crow-AMSAA fit and its confidence bounds, and a table of estimates."}</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Open the **Duane Plot** tab to see the cumulative MTBF of the same data on log-log axes, with the fitted <span class="co">[</span><span class="ot">Duane model</span><span class="co">]</span>{.idx}. A rising line means that reliability is improving.</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a><span class="al">![Reliability Growth module, Duane Plot tab.](images/DuanePlot.png)</span>{width=100% fig-alt="Reliability Growth module showing cumulative MTBF rising with cumulative time on log-log axes, with the Duane fit and its confidence bounds."}</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a>For the same steps with the sample data, see the <span class="co">[</span><span class="ot">Reliability Growth Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/RGA.html)</span>.</span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit an Accelerated Life Testing Model {#sec-reliashiny-alt}</span></span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">accelerated life testing</span><span class="co">]</span>{.idx} module fits Arrhenius and power-law models using the <span class="in">`WeibullR.ALT`</span> package (see @sec-alt).</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the sidebar, select *Accelerated Life Testing*, then *Data*.</span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Choose a sample dataset (*Nelson Data* or *Meeker Data*) or upload your own. You need at least two stress levels.</span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Under **Data Selection**, choose the columns for the stress level, the time to failure, and the event indicator. If any unit survived its test, tick *My data contains suspensions*. Otherwise, the app ignores the event column and counts every unit as a failure.</span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a><span class="al">![Accelerated Life Testing module, Data page.](images/ALTData.png)</span>{width=100% fig-alt="Accelerated Life Testing module, Data page: a table of failure times at stress levels 300, 350, and 400, and boxes counting 3 stress levels and 12 failures."}</span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Select *Model* in the sidebar, then choose the **Distribution** (Weibull or Lognormal) and the **ALT Model** (<span class="co">[</span><span class="ot">Arrhenius</span><span class="co">]</span>{.idx key="Arrhenius model"} for temperature, <span class="co">[</span><span class="ot">Power Law</span><span class="co">]</span>{.idx key="power-law model"} for voltage, load, or another nonthermal stress).</span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Read the ALT probability plot, which has one color per stress level, and the table beside it. For a Weibull model, the table gives the shared $\hat{\beta}$, $\hat{\eta}$ at each stress level, and the <span class="co">[</span><span class="ot">acceleration factor</span><span class="co">]</span>{.idx} of each level relative to the lowest one. It also gives the $R^2$, adjusted $R^2$, log-likelihood, AIC, and BIC of the life-stress line. To hide the confidence bounds, click the red gear.</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a><span class="al">![Accelerated Life Testing module, ALT Probability Plot tab.](images/ALTPlot.png)</span>{width=100% fig-alt="Accelerated Life Testing module showing a probability plot with one line and confidence band for each of three stress levels, and a table of estimates."}</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Open the **Life-Stress Relationship** tab to see how life falls as stress rises. The <span class="co">[</span><span class="ot">life-stress relationship</span><span class="co">]</span>{.idx} plot shows the life at each stress level (crosses), the fitted line, and a band from the 10th to the 90th percentile, with $R^2$ in the corner.</span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a><span class="al">![Accelerated Life Testing module, Life-Stress Relationship tab.](images/RelationshipPlot.png)</span>{width=100% fig-alt="Accelerated Life Testing module showing time to failure falling as stress rises from 300 to 400, with the fitted line inside a shaded band from the 10th to the 90th percentile."}</span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a>For the same steps with the sample data, see the <span class="co">[</span><span class="ot">Accelerated Life Testing article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/ALT.html)</span>.</span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## Analyze a Repairable Fleet {#sec-reliashiny-rs}</span></span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">repairable systems</span><span class="co">]</span>{.idx} module analyzes repeated failures across a fleet.</span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the sidebar, select *Repairable Systems*, then *Data*.</span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Choose a sample dataset (*Simple Data Set* or *Large Data Set*) or upload your own.</span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Under **Data Selection**, choose the columns for the system ID, the event time, the event indicator, and the end time. The end time is when you stopped observing each system. It is optional, but without it the MCF treats each system as if you stopped watching at its last failure, which can make the fleet look worse than it is.</span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a><span class="al">![Repairable Systems module, Data page.](images/RepairableData.png)</span>{width=100% fig-alt="Repairable Systems module, Data page: a table with id, time, event, and end_time columns, and boxes counting 5 systems and 20 failures."}</span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Select *Model* in the sidebar, then choose:</span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Model**: Power Law NHPP (the default), Log-Linear NHPP, or Piecewise NHPP, which needs a **Breakpoint**.</span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Estimation Method**: MLE (the default) or Least Squares. A piecewise model needs Least Squares.</span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Confidence Level**: 0.9 by default.</span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Read the **NHPP Plot** tab, which shows the fleet's cumulative failures with the fitted <span class="co">[</span><span class="ot">NHPP</span><span class="co">]</span>{.idx}, and the table beside it. For the power-law model, the table gives $\hat{\beta}$ and $\hat{\lambda}$; $\hat{\beta} &gt; 1$ means that failures are becoming more frequent.</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a><span class="al">![Repairable Systems module, NHPP Plot tab.](images/RepairablePlot.png)</span>{width=100% fig-alt="Repairable Systems module showing the cumulative events of a fleet with the fitted power-law NHPP and its confidence bounds, and a table of estimates."}</span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Open the **Exposure Plot** tab to see the fleet's event rate: cumulative failures divided by cumulative operating time (<span class="co">[</span><span class="ot">exposure</span><span class="co">]</span>{.idx}). A flat or falling rate suggests a stable or improving fleet.</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="al">![Repairable Systems module, Exposure Plot tab.](images/ExposurePlot.png)</span>{width=100% fig-alt="Repairable Systems module showing the event rate as a step function that rises early and then falls slowly."}</span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Open the **MCF Plot** tab to see the <span class="co">[</span><span class="ot">mean cumulative function</span><span class="co">]</span>{.idx}, the average number of failures per system, with confidence bounds. It assumes no particular model.</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a><span class="al">![Repairable Systems module, MCF Plot tab.](images/MCFPlot.png)</span>{width=100% fig-alt="Repairable Systems module showing the mean cumulative function as a rising step function with a shaded confidence band."}</span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>For the same steps with the sample data, see the <span class="co">[</span><span class="ot">Repairable Systems Analysis article</span><span class="co">](https://paulgovan.github.io/ReliaShiny/articles/RS.html)</span>.</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a><span class="fu">## Prepare Your Data for Upload {#sec-reliashiny-upload}</span></span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>Save your data as a comma-separated CSV file with column names in the first row. The Life Data and Repairable Systems modules need the exact column names below, in lowercase. The other two accept any names, because you choose the columns in the app.</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Module <span class="pp">|</span> Columns <span class="pp">|</span></span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Life Data <span class="pp">|</span> <span class="in">`time`</span>; add <span class="in">`event`</span> for suspensions and <span class="in">`qty`</span> for groups <span class="pp">|</span></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Life Data, with intervals <span class="pp">|</span> <span class="in">`left`</span>, <span class="in">`right`</span>, <span class="in">`event`</span>, <span class="in">`qty`</span> <span class="pp">|</span></span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Reliability Growth <span class="pp">|</span> Test time and failures in each period <span class="pp">|</span></span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Accelerated Life Testing <span class="pp">|</span> Stress level, time, and event <span class="pp">|</span></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Repairable Systems <span class="pp">|</span> <span class="in">`id`</span>, <span class="in">`time`</span>, <span class="in">`event`</span>, <span class="in">`end_time`</span> <span class="pp">|</span></span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a>Life data with suspensions looks like this. A <span class="in">`0`</span> in the <span class="in">`event`</span> column marks a <span class="co">[</span><span class="ot">suspension</span><span class="co">]</span>{.idx key="suspensions"} (right-censored observation):</span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a><span class="in">time,event</span></span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a><span class="in">30,1</span></span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a><span class="in">49,1</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a><span class="in">82,1</span></span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a><span class="in">90,1</span></span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a><span class="in">96,1</span></span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a><span class="in">100,0</span></span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a><span class="in">45,0</span></span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a><span class="in">10,0</span></span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a>Inspection data has one row per interval. For units that passed the last inspection, set <span class="in">`event`</span> to <span class="in">`0`</span> and both limits to the time of that inspection:</span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a><span class="in">left,right,event,qty</span></span>
+<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a><span class="in">0,6.12,1,5</span></span>
+<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a><span class="in">6.12,19.92,1,16</span></span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a><span class="in">19.92,29.64,1,12</span></span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a><span class="in">29.64,29.64,0,73</span></span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a>Fleet data has one row per failure, with the end of each system's observation in <span class="in">`end_time`</span>:</span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a><span class="in">id,time,event,end_time</span></span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a><span class="in">1,310,1,3000</span></span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a><span class="in">1,850,1,3000</span></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a><span class="in">1,1620,1,3000</span></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a><span class="in">2,420,1,3000</span></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a><span class="in">2,1050,1,3000</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>Don't add a row with <span class="in">`event = 0`</span> for the end of observation, because the NHPP model accepts only failures. Use <span class="in">`end_time`</span> instead.</span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a>Before you upload, also check that:</span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**There are no blank cells or zeros in the time column.** The app doesn't skip them; it shows a message instead of the results.</span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The units are consistent.** ReliaShiny doesn't know your units. Use hours, years, or cycles throughout, and add the unit to the axis label with the red gear.</span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The file is under 5 MB**, the default upload limit for Shiny apps.</span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a><span class="fu">## Save the Results {#sec-reliashiny-download}</span></span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Plots**: hover over a plot and click the camera icon in its toolbar to save it as a PNG file.</span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Estimates**: click **Export CSV** below the table on a module's first tab. On the other tabs, **Export CSV** saves the data you loaded, not the values in the plot.</span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Settings**: click **Bookmark** in the sidebar for a link that reopens the app with the same settings. The link doesn't include uploaded files, so you need to upload them again.</span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a>For a complete report, use Quarto (@sec-quarto).</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Same Tables in R {#sec-reliashiny-extract}</span></span>
+<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a>When an analysis outgrows the app, you can move it to a script and keep the same tables. ReliaShiny exports the functions that build them:</span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Input <span class="pp">|</span></span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|----------------|</span></span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`extract_wblr_summ()`</span><span class="co">]</span>{.idx} <span class="pp">|</span> A fitted <span class="in">`wblr`</span> object from WeibullR <span class="pp">|</span></span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`extract_rga_summ()`</span><span class="co">]</span>{.idx} <span class="pp">|</span> An <span class="in">`rga`</span> object from ReliaGrowR <span class="pp">|</span></span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`extract_alt_summ()`</span><span class="co">]</span>{.idx} <span class="pp">|</span> An <span class="in">`alt`</span> object from <span class="in">`alt.fit()`</span> in WeibullR.ALT <span class="pp">|</span></span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`extract_nhpp_summ()`</span><span class="co">]</span>{.idx} <span class="pp">|</span> An <span class="in">`nhpp`</span> object from ReliaGrowR <span class="pp">|</span></span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a>For example, this gives the same estimates as the Life Data module with its default settings:</span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR)</span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(<span class="fu">wblr</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">49</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">96</span>)), <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>ReliaShiny<span class="sc">::</span><span class="fu">extract_wblr_summ</span>(fit)</span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known Limits of ReliaShiny 0.5</span></span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lognormal ALT models**: the <span class="in">`Eta`</span> rows hold the log of the median life, so the <span class="in">`AF`</span> rows are not acceleration factors. To get the acceleration factor of a stress level, subtract its <span class="in">`Eta`</span> from that of the lowest level and raise $e$ to the result.</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Piecewise NHPP in the Repairable Systems module**: the plot is correct, but the table shows an error. *Piecewise NHPP with Change Point Detection* fits an ordinary power-law model, with no change point. For both, use <span class="in">`nhpp()`</span> in R (@sec-rs).</span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exposure plot**: it ignores the end time, so if systems ran on after their last failure, the later event rates are too high.</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a><span class="fu">## Getting Help</span></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>From R:</span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"ReliaShiny"</span>)</span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a>Additional resources:</span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>CRAN page: <span class="ot">&lt;https://CRAN.R-project.org/package=ReliaShiny&gt;</span></span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Project site, with a walkthrough of each module: <span class="ot">&lt;https://paulgovan.github.io/ReliaShiny/&gt;</span></span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Source code and issues: <span class="ot">&lt;https://github.com/paulgovan/ReliaShiny&gt;</span></span>
+<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Article describing the app: @Govan2026ReliaShiny</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

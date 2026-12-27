@@ -525,13 +525,13 @@ window.Quarto = {
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">6.1</span> Introduction</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</a></li>
-  <li><a href="#repairable-vs-non-repairable-systems" id="toc-repairable-vs-non-repairable-systems" class="nav-link" data-scroll-target="#repairable-vs-non-repairable-systems"><span class="header-section-number">6.3</span> Repairable vs Non-Repairable Systems</a></li>
+  <li><a href="#repairable-vs.-nonrepairable-systems" id="toc-repairable-vs.-nonrepairable-systems" class="nav-link" data-scroll-target="#repairable-vs.-nonrepairable-systems"><span class="header-section-number">6.3</span> Repairable vs.&nbsp;Nonrepairable Systems</a></li>
   <li><a href="#failure-processes-hpp-and-nhpp" id="toc-failure-processes-hpp-and-nhpp" class="nav-link" data-scroll-target="#failure-processes-hpp-and-nhpp"><span class="header-section-number">6.4</span> Failure Processes: HPP and NHPP</a>
   <ul class="collapse">
   <li><a href="#homogeneous-poisson-process-hpp" id="toc-homogeneous-poisson-process-hpp" class="nav-link" data-scroll-target="#homogeneous-poisson-process-hpp">Homogeneous Poisson Process (HPP)</a></li>
   <li><a href="#non-homogeneous-poisson-process-nhpp" id="toc-non-homogeneous-poisson-process-nhpp" class="nav-link" data-scroll-target="#non-homogeneous-poisson-process-nhpp">Non-Homogeneous Poisson Process (NHPP)</a></li>
   </ul></li>
-  <li><a href="#the-power-law-process" id="toc-the-power-law-process" class="nav-link" data-scroll-target="#the-power-law-process"><span class="header-section-number">6.5</span> The Power Law Process</a></li>
+  <li><a href="#the-power-law-process" id="toc-the-power-law-process" class="nav-link" data-scroll-target="#the-power-law-process"><span class="header-section-number">6.5</span> The Power-Law Process</a></li>
   <li><a href="#exposure-analysis" id="toc-exposure-analysis" class="nav-link" data-scroll-target="#exposure-analysis"><span class="header-section-number">6.6</span> Exposure Analysis</a></li>
   <li><a href="#mean-cumulative-function" id="toc-mean-cumulative-function" class="nav-link" data-scroll-target="#mean-cumulative-function"><span class="header-section-number">6.7</span> Mean Cumulative Function</a></li>
   <li><a href="#nhpp-analysis-with-nhpp" id="toc-nhpp-analysis-with-nhpp" class="nav-link" data-scroll-target="#nhpp-analysis-with-nhpp"><span class="header-section-number">6.8</span> NHPP Analysis with nhpp()</a></li>
@@ -539,7 +539,7 @@ window.Quarto = {
   <li><a href="#interpreting-results-and-predicting-future-failures" id="toc-interpreting-results-and-predicting-future-failures" class="nav-link" data-scroll-target="#interpreting-results-and-predicting-future-failures"><span class="header-section-number">6.10</span> Interpreting Results and Predicting Future Failures</a>
   <ul class="collapse">
   <li><a href="#reading-hatbeta" id="toc-reading-hatbeta" class="nav-link" data-scroll-target="#reading-hatbeta">Reading <span class="math inline">\(\hat{\beta}\)</span></a></li>
-  <li><a href="#cumulative-vs-instantaneous-mtbf" id="toc-cumulative-vs-instantaneous-mtbf" class="nav-link" data-scroll-target="#cumulative-vs-instantaneous-mtbf">Cumulative vs Instantaneous MTBF</a></li>
+  <li><a href="#cumulative-vs.-instantaneous-mtbf" id="toc-cumulative-vs.-instantaneous-mtbf" class="nav-link" data-scroll-target="#cumulative-vs.-instantaneous-mtbf">Cumulative vs.&nbsp;Instantaneous MTBF</a></li>
   <li><a href="#predicting-future-failures" id="toc-predicting-future-failures" class="nav-link" data-scroll-target="#predicting-future-failures">Predicting Future Failures</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.11</span> Summary</a></li>
@@ -571,29 +571,29 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">6.1</span> Introduction</h2>
-<p>Unlike life data analysis (<a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a>), which focuses on the <em>time to first failure</em> of non-repairable components, <strong>Repairable Systems Analysis</strong> <span class="citation" data-cites="Ascher1984 Meeker1998">(<a href="references.html#ref-Ascher1984" role="doc-biblioref">Ascher and Feingold 1984</a>; <a href="references.html#ref-Meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>)</span> models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the <code>ReliaGrowR</code> tools for fitting models, computing fleet-level exposure, and estimating the Mean Cumulative Function.</p>
+<p>Unlike life data analysis (<a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a>), which focuses on the <em>time to first failure</em> of nonrepairable components, <strong>repairable systems analysis</strong> <span class="citation" data-cites="Ascher1984 Meeker1998">(<a href="references.html#ref-Ascher1984" role="doc-biblioref">Ascher and Feingold 1984</a>; <a href="references.html#ref-Meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>)</span> models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the <code>ReliaGrowR</code> tools for fitting models, computing fleet-level exposure, and estimating the mean cumulative function.</p>
 </section>
 <section id="learning-objectives" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Define the distinction between repairable and non-repairable systems.</li>
-<li>Explain the Homogeneous Poisson Process (HPP) and Non-Homogeneous Poisson Process (NHPP).</li>
-<li>Describe the Power Law Process and its parameters.</li>
+<li>Define the distinction between repairable and nonrepairable systems.</li>
+<li>Explain the homogeneous Poisson process (HPP) and nonhomogeneous Poisson process (NHPP).</li>
+<li>Describe the power-law process and its parameters.</li>
 <li>Compute fleet-level exposure using <code>exposure()</code>.</li>
-<li>Estimate the Mean Cumulative Function (MCF) using <code>mcf()</code>.</li>
+<li>Estimate the mean cumulative function (MCF) using <code>mcf()</code>.</li>
 <li>Fit and interpret the Crow-AMSAA model using <code>nhpp()</code> from ReliaGrowR.</li>
-<li>Apply the Piecewise NHPP model to detect changes in failure behavior.</li>
-<li>Forecast future failure counts from a fitted Power Law model.</li>
+<li>Apply the piecewise NHPP model to detect changes in failure behavior.</li>
+<li>Forecast future failure counts from a fitted power-law model.</li>
 </ul>
 <p>The <code>ReliaGrowR</code> package <span class="citation" data-cites="ReliaGrowR">(<a href="references.html#ref-ReliaGrowR" role="doc-biblioref">Govan 2024</a>)</span> provides functions for repairable systems analysis in R.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="repairable-vs-non-repairable-systems" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="repairable-vs-non-repairable-systems"><span class="header-section-number">6.3</span> Repairable vs Non-Repairable Systems</h2>
-<p>A <strong>non-repairable system</strong> is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the <em>time to first failure</em>. Weibull analysis applies.</p>
+<section id="repairable-vs.-nonrepairable-systems" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="repairable-vs.-nonrepairable-systems"><span class="header-section-number">6.3</span> Repairable vs.&nbsp;Nonrepairable Systems</h2>
+<p>A <strong>nonrepairable system</strong> is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the <em>time to first failure</em>. Weibull analysis applies.</p>
 <p>A <strong>repairable system</strong> is restored to service after each failure and continues accumulating operating time. The unit of analysis is the <em>sequence of inter-failure times</em> or cumulative failure counts over the system’s life.</p>
 <p>Two repair assumptions are common:</p>
 <table class="caption-top table">
@@ -675,14 +675,14 @@ window.Quarto = {
 </section>
 </section>
 <section id="the-power-law-process" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="the-power-law-process"><span class="header-section-number">6.5</span> The Power Law Process</h2>
-<p>The <strong>Power Law Process</strong> is the most widely used NHPP for repairable systems:</p>
+<h2 data-number="6.5" class="anchored" data-anchor-id="the-power-law-process"><span class="header-section-number">6.5</span> The Power-Law Process</h2>
+<p>The <strong>power-law process</strong> is the most widely used NHPP for repairable systems:</p>
 <p><span class="math display">\[E[N(t)] = \lambda t^{\beta} \qquad \rho(t) = \lambda \beta t^{\beta-1}\]</span></p>
 <p><strong>Parameter interpretation:</strong></p>
 <ul>
 <li><span class="math inline">\(\lambda &gt; 0\)</span>, scale parameter; overall magnitude of the failure rate.</li>
 <li><span class="math inline">\(\beta &lt; 1\)</span>: decreasing intensity (system improving).</li>
-<li><span class="math inline">\(\beta = 1\)</span>: constant intensity = HPP.</li>
+<li><span class="math inline">\(\beta = 1\)</span>: constant intensity, which is an HPP.</li>
 <li><span class="math inline">\(\beta &gt; 1\)</span>: increasing intensity (system deteriorating).</li>
 </ul>
 <p>The <strong>instantaneous MTBF</strong> at time <span class="math inline">\(t\)</span>:</p>
@@ -704,7 +704,7 @@ window.Quarto = {
 <summary>
 Answer
 </summary>
-<strong>NHPP Power Law with <span class="math inline">\(\beta &gt; 1\)</span></strong>. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.
+<strong>A power-law NHPP with <span class="math inline">\(\beta &gt; 1\)</span></strong>. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.
 </details>
 </div>
 </div>
@@ -754,8 +754,8 @@ Without normalizing by exposure, a system observed for twice as long will appear
 </section>
 <section id="mean-cumulative-function" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="mean-cumulative-function"><span class="header-section-number">6.7</span> Mean Cumulative Function</h2>
-<p>The <strong>Mean Cumulative Function (MCF)</strong> is a non-parametric estimate of the expected cumulative number of failures <em>per system</em> as a function of time. It makes no distributional assumptions and handles systems with different observation periods.</p>
-<p>The <strong>Nelson-Aalen estimator</strong> is a non-parametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):</p>
+<p>The <strong>mean cumulative function (MCF)</strong> is a nonparametric estimate of the expected cumulative number of failures <em>per system</em> as a function of time. It makes no distributional assumptions and handles systems with different observation periods.</p>
+<p>The <strong>Nelson–Aalen estimator</strong> is a nonparametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):</p>
 <p><span class="math display">\[\hat{M}(t) = \sum_{t_j \leq t} \frac{d_j}{n_j}\]</span></p>
 <p>where <span class="math inline">\(d_j\)</span> is the number of failures at time <span class="math inline">\(t_j\)</span> and <span class="math inline">\(n_j\)</span> is the number of systems at risk at <span class="math inline">\(t_j\)</span>.</p>
 <p>Pass <code>end_time</code> to <code>mcf()</code> when systems were observed beyond their last recorded failure; otherwise the risk set is deflated too early, inflating the rate estimate.</p>
@@ -767,7 +767,7 @@ Without normalizing by exposure, a system observed for twice as long will appear
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">end_time =</span> end_times)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mcf_result,</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Mean Cumulative Function: Industrial Pump Fleet"</span>,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>,</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">legend_pos =</span> <span class="st">"bottomright"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -778,7 +778,7 @@ Without normalizing by exposure, a system observed for twice as long will appear
 </div>
 </div>
 </div>
-<p>The slope of the MCF reveals the recurrence trend: steepening = increasing failure rate; flattening = improving.</p>
+<p>The slope of the MCF reveals the recurrence trend: a steepening curve means an increasing failure rate, and a flattening one means improvement.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -808,7 +808,7 @@ Solution
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>event <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">9</span>)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>end_times2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"1"</span> <span class="ot">=</span> <span class="dv">2000</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="dv">2000</span>, <span class="st">"3"</span> <span class="ot">=</span> <span class="dv">2000</span>)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> time, <span class="at">event =</span> event, <span class="at">end_time =</span> end_times2)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"MCF Example"</span>, <span class="at">xlab =</span> <span class="st">"Time (hours)"</span>, <span class="at">ylab =</span> <span class="st">"MCF"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"MCF Example"</span>, <span class="at">xlab =</span> <span class="st">"Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"MCF"</span>,</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">legend_pos =</span> <span class="st">"right"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -824,7 +824,7 @@ Solution
 </section>
 <section id="nhpp-analysis-with-nhpp" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="nhpp-analysis-with-nhpp"><span class="header-section-number">6.8</span> NHPP Analysis with nhpp()</h2>
-<p>The <code>nhpp()</code> function fits the Power Law Process (Crow-AMSAA model) <span class="citation" data-cites="Crow1975">(<a href="references.html#ref-Crow1975" role="doc-biblioref">Crow 1975</a>)</span> to individual failure event data by maximum likelihood, returning estimates of <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\beta\)</span>.</p>
+<p>The <code>nhpp()</code> function fits the power-law process (Crow-AMSAA model) <span class="citation" data-cites="Crow1975">(<a href="references.html#ref-Crow1975" role="doc-biblioref">Crow 1975</a>)</span> to individual failure event data by maximum likelihood, returning estimates of <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\beta\)</span>.</p>
 <p>A curve that bends downward (concave) indicates <span class="math inline">\(\hat{\beta} &lt; 1\)</span>, an improving system. Upward bending (convex) indicates <span class="math inline">\(\hat{\beta} &gt; 1\)</span>, a deteriorating system.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pump_data defined above in the Exposure section</span></span>
@@ -833,7 +833,7 @@ Solution
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> failure_times, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(failure_times)))</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit,</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Crow-AMSAA Model: Industrial Pump Fleet"</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -845,7 +845,7 @@ Solution
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>beta_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>params<span class="sc">$</span>beta</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>beta_se  <span class="ot">&lt;-</span> fit<span class="sc">$</span>params_se<span class="sc">$</span>beta_se</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Here <span class="math inline">\(\hat{\beta}\)</span> = 1.00, with a standard error of 0.13. The approximate 95% interval, <span class="math inline">\(\hat{\beta} \pm 1.96\,\text{SE}\)</span>, runs from 0.75 to 1.25 and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet’s failure rate is roughly constant, so an HPP describes it about as well as the Power Law. Detecting a modest improvement or deterioration would take more failures or a longer observation period.</p>
+<p>Here <span class="math inline">\(\hat{\beta}\)</span> = 1.00, with a standard error of 0.13. The approximate 95% interval, <span class="math inline">\(\hat{\beta} \pm 1.96\,\text{SE}\)</span>, runs from 0.75 to 1.25 and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet’s failure rate is roughly constant, so an HPP describes it about as well as the power-law model. Detecting a modest improvement or deterioration would take more failures or a longer observation period.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -856,7 +856,7 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A compressor fleet recorded individual failure times across five systems. Fit a Power Law model using <code>nhpp()</code> with <code>method = "LS"</code>.</p>
+<p>A compressor fleet recorded individual failure times across five systems. Fit a power-law model using <code>nhpp()</code> with <code>method = "LS"</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>comp_times <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">250</span>, <span class="dv">800</span>, <span class="dv">1400</span>, <span class="dv">550</span>, <span class="dv">1100</span>, <span class="dv">1900</span>, <span class="dv">700</span>, <span class="dv">1350</span>, <span class="dv">420</span>, <span class="dv">1050</span>, <span class="dv">1800</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># fit &lt;- nhpp(time = comp_times, event = rep(1, length(comp_times)), method = "LS")</span></span>
@@ -871,7 +871,7 @@ Solution
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> <span class="fu">sort</span>(comp_times),</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(comp_times)), <span class="at">method =</span> <span class="st">"LS"</span>)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Compressor Fleet"</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -886,7 +886,7 @@ Solution
 </section>
 <section id="piecewise-nhpp" class="level2" data-number="6.9">
 <h2 data-number="6.9" class="anchored" data-anchor-id="piecewise-nhpp"><span class="header-section-number">6.9</span> Piecewise NHPP</h2>
-<p>The <strong>Piecewise NHPP</strong> <span class="citation" data-cites="Guo2010">(<a href="references.html#ref-Guo2010" role="doc-biblioref">Guo et al. 2010</a>)</span> fits a separate Power Law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):</p>
+<p>The <strong>piecewise NHPP</strong> <span class="citation" data-cites="Guo2010">(<a href="references.html#ref-Guo2010" role="doc-biblioref">Guo et al. 2010</a>)</span> fits a separate power law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):</p>
 <p><span class="math display">\[E[N(t)] = \begin{cases} \lambda_1 t^{\beta_1} &amp; 0 &lt; t \leq \tau \\ E[N(\tau)] + \lambda_2(t-\tau)^{\beta_2} &amp; t &gt; \tau \end{cases}\]</span></p>
 <p>Pass a breakpoint estimate via the <code>breaks</code> argument. The <code>segmented</code> algorithm then optimizes the breakpoint location from the data.</p>
 <div class="cell">
@@ -897,7 +897,7 @@ Solution
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>fit_pw <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> times2, <span class="at">event =</span> failures2, <span class="at">breaks =</span> <span class="dv">8000</span>, <span class="at">method =</span> <span class="st">"LS"</span>)</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_pw,</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Piecewise NHPP: Fleet Overhaul at Hour 8000"</span>,</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Operating Hours"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Operating Time (h)"</span>,</span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -907,7 +907,7 @@ Solution
 </div>
 </div>
 </div>
-<p>The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9,820.</p>
+<p>The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9820.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -918,7 +918,7 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>What is the primary reason to use a Piecewise NHPP instead of a single Crow-AMSAA model?</p>
+<p>What is the primary reason to use a piecewise NHPP instead of a single Crow-AMSAA model?</p>
 <details>
 <summary>
 Answer
@@ -964,8 +964,8 @@ To account for a <strong>known or suspected structural change</strong> in the fa
 </tbody>
 </table>
 </section>
-<section id="cumulative-vs-instantaneous-mtbf" class="level3">
-<h3 class="anchored" data-anchor-id="cumulative-vs-instantaneous-mtbf">Cumulative vs Instantaneous MTBF</h3>
+<section id="cumulative-vs.-instantaneous-mtbf" class="level3">
+<h3 class="anchored" data-anchor-id="cumulative-vs.-instantaneous-mtbf">Cumulative vs.&nbsp;Instantaneous MTBF</h3>
 <ul>
 <li><strong>Cumulative MTBF</strong> = <span class="math inline">\(T / N(T)\)</span>, the historical average over all observed failures.</li>
 <li><strong>Instantaneous MTBF</strong> at time <span class="math inline">\(t\)</span> = <span class="math inline">\(1/\rho(t) = 1/(\hat{\lambda}\hat{\beta}\,t^{\hat{\beta}-1})\)</span>, the expected time to the <em>next</em> failure.</li>
@@ -998,7 +998,7 @@ To account for a <strong>known or suspected structural change</strong> in the fa
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A system has been operating for 5,000 hours. A Power Law fit yielded <span class="math inline">\(\lambda = 0.0005\)</span> and <span class="math inline">\(\beta = 1.2\)</span>. Calculate the expected additional failures in the next 1,000 hours.</p>
+<p>A system has been operating for 5000 hours. A power-law fit yielded <span class="math inline">\(\lambda = 0.0005\)</span> and <span class="math inline">\(\beta = 1.2\)</span>. Calculate the expected additional failures in the next 1000 hours.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>lambda    <span class="ot">&lt;-</span> <span class="fl">0.0005</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>beta      <span class="ot">&lt;-</span> <span class="fl">1.2</span></span>
@@ -1034,7 +1034,7 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A system has a fitted Power Law model with <span class="math inline">\(\beta = 1.35\)</span>. What is the operational implication?</p>
+<p>A system has a fitted power-law model with <span class="math inline">\(\beta = 1.35\)</span>. What is the operational implication?</p>
 <details>
 <summary>
 Answer
@@ -1050,10 +1050,10 @@ The failure rate is <strong>increasing</strong>; wear-out or aging is occurring.
 <p><strong>Key takeaways:</strong></p>
 <ul>
 <li>Repairable systems analysis models the <em>sequence</em> of recurring failures, not just the first failure.</li>
-<li>The <strong>Power Law Process</strong> (<span class="math inline">\(E[N(t)] = \lambda t^\beta\)</span>) is the standard NHPP for repairable systems.</li>
+<li>The <strong>power-law process</strong> (<span class="math inline">\(E[N(t)] = \lambda t^\beta\)</span>) is the standard NHPP for repairable systems.</li>
 <li><span class="math inline">\(\hat{\beta}\)</span> determines whether the failure rate is improving (<span class="math inline">\(&lt; 1\)</span>), stable (<span class="math inline">\(= 1\)</span>), or worsening (<span class="math inline">\(&gt; 1\)</span>).</li>
 <li><code>exposure()</code> computes fleet-level operating time at risk.</li>
-<li><code>mcf()</code> estimates cumulative failures per system non-parametrically (no distributional assumption).</li>
+<li><code>mcf()</code> estimates cumulative failures per system nonparametrically (no distributional assumption).</li>
 <li><code>nhpp()</code> fits the Crow-AMSAA model from individual failure times; add <code>breaks</code> for piecewise fitting.</li>
 <li>Future failure counts: <span class="math inline">\(E[\Delta N] = \hat{\lambda}(T + \Delta t)^{\hat{\beta}} - \hat{\lambda}\,T^{\hat{\beta}}\)</span>.</li>
 </ul>
@@ -1672,20 +1672,20 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of non-repairable components, **[Repairable Systems Analysis]{.idx key="repairable systems"}** <span class="co">[</span><span class="ot">@Ascher1984; @Meeker1998</span><span class="co">]</span> models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the <span class="in">`ReliaGrowR`</span> tools for fitting models, computing fleet-level exposure, and estimating the Mean Cumulative Function.</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of nonrepairable components, **[repairable systems analysis]{.idx key="repairable systems"}** <span class="co">[</span><span class="ot">@Ascher1984; @Meeker1998</span><span class="co">]</span> models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the <span class="in">`ReliaGrowR`</span> tools for fitting models, computing fleet-level exposure, and estimating the mean cumulative function.</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Objectives</span></span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>By the end of this chapter, you will be able to:</span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Define the distinction between repairable and non-repairable systems.</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explain the Homogeneous Poisson Process (HPP) and Non-Homogeneous Poisson Process (NHPP).</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Describe the Power Law Process and its parameters.</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Define the distinction between repairable and nonrepairable systems.</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explain the homogeneous Poisson process (HPP) and nonhomogeneous Poisson process (NHPP).</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Describe the power-law process and its parameters.</span>
 <span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compute fleet-level exposure using <span class="in">`exposure()`</span>.</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimate the Mean Cumulative Function (MCF) using <span class="in">`mcf()`</span>.</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimate the mean cumulative function (MCF) using <span class="in">`mcf()`</span>.</span>
 <span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fit and interpret the Crow-AMSAA model using <span class="in">`nhpp()`</span> from ReliaGrowR.</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Apply the Piecewise NHPP model to detect changes in failure behavior.</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Forecast future failure counts from a fitted Power Law model.</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Apply the piecewise NHPP model to detect changes in failure behavior.</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Forecast future failure counts from a fitted power-law model.</span>
 <span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>The <span class="in">`ReliaGrowR`</span> package <span class="co">[</span><span class="ot">@ReliaGrowR</span><span class="co">]</span> provides functions for repairable systems analysis in R.</span>
 <span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
@@ -1694,9 +1694,9 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span>
 <span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Repairable vs Non-Repairable Systems</span></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Repairable vs. Nonrepairable Systems</span></span>
 <span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>A **non-repairable system** is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the *time to first failure*. Weibull analysis applies.</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>A **nonrepairable system** is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the *time to first failure*. Weibull analysis applies.</span>
 <span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>A **repairable system** is restored to service after each failure and continues accumulating operating time. The unit of analysis is the *sequence of inter-failure times* or cumulative failure counts over the system's life.</span>
 <span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a></span>
@@ -1758,9 +1758,9 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-92"><a href="#cb17-92" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>))</span>
 <span id="cb17-93"><a href="#cb17-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-94"><a href="#cb17-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-95"><a href="#cb17-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Power Law Process</span></span>
+<span id="cb17-95"><a href="#cb17-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Power-Law Process</span></span>
 <span id="cb17-96"><a href="#cb17-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-97"><a href="#cb17-97" aria-hidden="true" tabindex="-1"></a>The **Power Law Process** is the most widely used NHPP for repairable systems:</span>
+<span id="cb17-97"><a href="#cb17-97" aria-hidden="true" tabindex="-1"></a>The **power-law process** is the most widely used NHPP for repairable systems:</span>
 <span id="cb17-98"><a href="#cb17-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-99"><a href="#cb17-99" aria-hidden="true" tabindex="-1"></a>$$E<span class="co">[</span><span class="ot">N(t)</span><span class="co">]</span> = \lambda t^{\beta} \qquad \rho(t) = \lambda \beta t^{\beta-1}$$</span>
 <span id="cb17-100"><a href="#cb17-100" aria-hidden="true" tabindex="-1"></a></span>
@@ -1768,7 +1768,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-102"><a href="#cb17-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-103"><a href="#cb17-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\lambda &gt; 0$, scale parameter; overall magnitude of the failure rate.</span>
 <span id="cb17-104"><a href="#cb17-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &lt; 1$: decreasing intensity (system improving).</span>
-<span id="cb17-105"><a href="#cb17-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta = 1$: constant intensity = HPP.</span>
+<span id="cb17-105"><a href="#cb17-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta = 1$: constant intensity, which is an HPP.</span>
 <span id="cb17-106"><a href="#cb17-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &gt; 1$: increasing intensity (system deteriorating).</span>
 <span id="cb17-107"><a href="#cb17-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-108"><a href="#cb17-108" aria-hidden="true" tabindex="-1"></a>The **instantaneous MTBF** at time $t$:</span>
@@ -1785,7 +1785,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-119"><a href="#cb17-119" aria-hidden="true" tabindex="-1"></a>A repairable system is observed to have an increasing failure rate over time. Which model is most appropriate?</span>
 <span id="cb17-120"><a href="#cb17-120" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-121"><a href="#cb17-121" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb17-122"><a href="#cb17-122" aria-hidden="true" tabindex="-1"></a>**NHPP Power Law with $\beta &gt; 1$**. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.</span>
+<span id="cb17-122"><a href="#cb17-122" aria-hidden="true" tabindex="-1"></a>**A power-law NHPP with $\beta &gt; 1$**. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.</span>
 <span id="cb17-123"><a href="#cb17-123" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb17-124"><a href="#cb17-124" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb17-125"><a href="#cb17-125" aria-hidden="true" tabindex="-1"></a></span>
@@ -1824,9 +1824,9 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-160"><a href="#cb17-160" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-161"><a href="#cb17-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mean Cumulative Function</span></span>
 <span id="cb17-162"><a href="#cb17-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-163"><a href="#cb17-163" aria-hidden="true" tabindex="-1"></a>The **[Mean Cumulative Function (MCF)]{.idx key="Mean Cumulative Function"}** is a non-parametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.</span>
+<span id="cb17-163"><a href="#cb17-163" aria-hidden="true" tabindex="-1"></a>The **[mean cumulative function (MCF)]{.idx key="mean cumulative function"}** is a nonparametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.</span>
 <span id="cb17-164"><a href="#cb17-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-165"><a href="#cb17-165" aria-hidden="true" tabindex="-1"></a>The **Nelson-Aalen estimator** is a non-parametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):</span>
+<span id="cb17-165"><a href="#cb17-165" aria-hidden="true" tabindex="-1"></a>The **Nelson–Aalen estimator** is a nonparametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):</span>
 <span id="cb17-166"><a href="#cb17-166" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-167"><a href="#cb17-167" aria-hidden="true" tabindex="-1"></a>$$\hat{M}(t) = \sum_{t_j \leq t} \frac{d_j}{n_j}$$</span>
 <span id="cb17-168"><a href="#cb17-168" aria-hidden="true" tabindex="-1"></a></span>
@@ -1842,12 +1842,12 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-180"><a href="#cb17-180" aria-hidden="true" tabindex="-1"></a>                  <span class="at">end_time =</span> end_times)</span>
 <span id="cb17-181"><a href="#cb17-181" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mcf_result,</span>
 <span id="cb17-182"><a href="#cb17-182" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Mean Cumulative Function: Industrial Pump Fleet"</span>,</span>
-<span id="cb17-183"><a href="#cb17-183" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb17-183"><a href="#cb17-183" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb17-184"><a href="#cb17-184" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Expected Cumulative Failures per System"</span>,</span>
 <span id="cb17-185"><a href="#cb17-185" aria-hidden="true" tabindex="-1"></a>     <span class="at">legend_pos =</span> <span class="st">"bottomright"</span>)</span>
 <span id="cb17-186"><a href="#cb17-186" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-187"><a href="#cb17-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-188"><a href="#cb17-188" aria-hidden="true" tabindex="-1"></a>The slope of the MCF reveals the recurrence trend: steepening = increasing failure rate; flattening = improving.</span>
+<span id="cb17-188"><a href="#cb17-188" aria-hidden="true" tabindex="-1"></a>The slope of the MCF reveals the recurrence trend: a steepening curve means an increasing failure rate, and a flattening one means improvement.</span>
 <span id="cb17-189"><a href="#cb17-189" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-190"><a href="#cb17-190" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb17-191"><a href="#cb17-191" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
@@ -1870,7 +1870,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-212"><a href="#cb17-212" aria-hidden="true" tabindex="-1"></a>event <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">9</span>)</span>
 <span id="cb17-213"><a href="#cb17-213" aria-hidden="true" tabindex="-1"></a>end_times2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"1"</span> <span class="ot">=</span> <span class="dv">2000</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="dv">2000</span>, <span class="st">"3"</span> <span class="ot">=</span> <span class="dv">2000</span>)</span>
 <span id="cb17-214"><a href="#cb17-214" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">mcf</span>(<span class="at">id =</span> id, <span class="at">time =</span> time, <span class="at">event =</span> event, <span class="at">end_time =</span> end_times2)</span>
-<span id="cb17-215"><a href="#cb17-215" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"MCF Example"</span>, <span class="at">xlab =</span> <span class="st">"Time (hours)"</span>, <span class="at">ylab =</span> <span class="st">"MCF"</span>,</span>
+<span id="cb17-215"><a href="#cb17-215" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"MCF Example"</span>, <span class="at">xlab =</span> <span class="st">"Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"MCF"</span>,</span>
 <span id="cb17-216"><a href="#cb17-216" aria-hidden="true" tabindex="-1"></a>     <span class="at">legend_pos =</span> <span class="st">"right"</span>)</span>
 <span id="cb17-217"><a href="#cb17-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-218"><a href="#cb17-218" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
@@ -1878,7 +1878,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-220"><a href="#cb17-220" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-221"><a href="#cb17-221" aria-hidden="true" tabindex="-1"></a><span class="fu">## NHPP Analysis with nhpp()</span></span>
 <span id="cb17-222"><a href="#cb17-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-223"><a href="#cb17-223" aria-hidden="true" tabindex="-1"></a>The <span class="in">`nhpp()`</span> function fits the Power Law Process (Crow-AMSAA model) <span class="co">[</span><span class="ot">@Crow1975</span><span class="co">]</span> to individual failure event data by maximum likelihood, returning estimates of $\lambda$ and $\beta$.</span>
+<span id="cb17-223"><a href="#cb17-223" aria-hidden="true" tabindex="-1"></a>The <span class="in">`nhpp()`</span> function fits the power-law process (Crow-AMSAA model) <span class="co">[</span><span class="ot">@Crow1975</span><span class="co">]</span> to individual failure event data by maximum likelihood, returning estimates of $\lambda$ and $\beta$.</span>
 <span id="cb17-224"><a href="#cb17-224" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-225"><a href="#cb17-225" aria-hidden="true" tabindex="-1"></a>A curve that bends downward (concave) indicates $\hat{\beta} &lt; 1$, an improving system. Upward bending (convex) indicates $\hat{\beta} &gt; 1$, a deteriorating system.</span>
 <span id="cb17-226"><a href="#cb17-226" aria-hidden="true" tabindex="-1"></a></span>
@@ -1889,19 +1889,19 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-233"><a href="#cb17-233" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> failure_times, <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(failure_times)))</span>
 <span id="cb17-234"><a href="#cb17-234" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit,</span>
 <span id="cb17-235"><a href="#cb17-235" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Crow-AMSAA Model: Industrial Pump Fleet"</span>,</span>
-<span id="cb17-236"><a href="#cb17-236" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>,</span>
+<span id="cb17-236"><a href="#cb17-236" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>,</span>
 <span id="cb17-237"><a href="#cb17-237" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb17-238"><a href="#cb17-238" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-239"><a href="#cb17-239" aria-hidden="true" tabindex="-1"></a>beta_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>params<span class="sc">$</span>beta</span>
 <span id="cb17-240"><a href="#cb17-240" aria-hidden="true" tabindex="-1"></a>beta_se  <span class="ot">&lt;-</span> fit<span class="sc">$</span>params_se<span class="sc">$</span>beta_se</span>
 <span id="cb17-241"><a href="#cb17-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-242"><a href="#cb17-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-243"><a href="#cb17-243" aria-hidden="true" tabindex="-1"></a>Here $\hat{\beta}$ = <span class="in">`r sprintf("%.2f", beta_hat)`</span>, with a standard error of <span class="in">`r sprintf("%.2f", beta_se)`</span>. The approximate 95% interval, $\hat{\beta} \pm 1.96\,\text{SE}$, runs from <span class="in">`r sprintf("%.2f", beta_hat - 1.96 * beta_se)`</span> to <span class="in">`r sprintf("%.2f", beta_hat + 1.96 * beta_se)`</span> and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet's failure rate is roughly constant, so an HPP describes it about as well as the Power Law. Detecting a modest improvement or deterioration would take more failures or a longer observation period.</span>
+<span id="cb17-243"><a href="#cb17-243" aria-hidden="true" tabindex="-1"></a>Here $\hat{\beta}$ = <span class="in">`r sprintf("%.2f", beta_hat)`</span>, with a standard error of <span class="in">`r sprintf("%.2f", beta_se)`</span>. The approximate 95% interval, $\hat{\beta} \pm 1.96\,\text{SE}$, runs from <span class="in">`r sprintf("%.2f", beta_hat - 1.96 * beta_se)`</span> to <span class="in">`r sprintf("%.2f", beta_hat + 1.96 * beta_se)`</span> and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet's failure rate is roughly constant, so an HPP describes it about as well as the power-law model. Detecting a modest improvement or deterioration would take more failures or a longer observation period.</span>
 <span id="cb17-244"><a href="#cb17-244" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-245"><a href="#cb17-245" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb17-246"><a href="#cb17-246" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb17-247"><a href="#cb17-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-248"><a href="#cb17-248" aria-hidden="true" tabindex="-1"></a>A compressor fleet recorded individual failure times across five systems. Fit a Power Law model using <span class="in">`nhpp()`</span> with <span class="in">`method = "LS"`</span>.</span>
+<span id="cb17-248"><a href="#cb17-248" aria-hidden="true" tabindex="-1"></a>A compressor fleet recorded individual failure times across five systems. Fit a power-law model using <span class="in">`nhpp()`</span> with <span class="in">`method = "LS"`</span>.</span>
 <span id="cb17-249"><a href="#cb17-249" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-252"><a href="#cb17-252" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb17-253"><a href="#cb17-253" aria-hidden="true" tabindex="-1"></a>comp_times <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">250</span>, <span class="dv">800</span>, <span class="dv">1400</span>, <span class="dv">550</span>, <span class="dv">1100</span>, <span class="dv">1900</span>, <span class="dv">700</span>, <span class="dv">1350</span>, <span class="dv">420</span>, <span class="dv">1050</span>, <span class="dv">1800</span>)</span>
@@ -1915,14 +1915,14 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-263"><a href="#cb17-263" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> <span class="fu">sort</span>(comp_times),</span>
 <span id="cb17-264"><a href="#cb17-264" aria-hidden="true" tabindex="-1"></a>            <span class="at">event =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(comp_times)), <span class="at">method =</span> <span class="st">"LS"</span>)</span>
 <span id="cb17-265"><a href="#cb17-265" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">main =</span> <span class="st">"Crow-AMSAA: Compressor Fleet"</span>,</span>
-<span id="cb17-266"><a href="#cb17-266" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Hours"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb17-266"><a href="#cb17-266" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Operating Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb17-267"><a href="#cb17-267" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-268"><a href="#cb17-268" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb17-269"><a href="#cb17-269" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb17-270"><a href="#cb17-270" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-271"><a href="#cb17-271" aria-hidden="true" tabindex="-1"></a><span class="fu">## Piecewise NHPP</span></span>
 <span id="cb17-272"><a href="#cb17-272" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-273"><a href="#cb17-273" aria-hidden="true" tabindex="-1"></a>The **Piecewise NHPP** <span class="co">[</span><span class="ot">@Guo2010</span><span class="co">]</span> fits a separate Power Law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):</span>
+<span id="cb17-273"><a href="#cb17-273" aria-hidden="true" tabindex="-1"></a>The **piecewise NHPP** <span class="co">[</span><span class="ot">@Guo2010</span><span class="co">]</span> fits a separate power law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):</span>
 <span id="cb17-274"><a href="#cb17-274" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-275"><a href="#cb17-275" aria-hidden="true" tabindex="-1"></a>$$E<span class="co">[</span><span class="ot">N(t)</span><span class="co">]</span> = \begin{cases} \lambda_1 t^{\beta_1} &amp; 0 &lt; t \leq \tau <span class="sc">\\</span> E<span class="co">[</span><span class="ot">N(\tau)</span><span class="co">]</span> + \lambda_2(t-\tau)^{\beta_2} &amp; t &gt; \tau \end{cases}$$</span>
 <span id="cb17-276"><a href="#cb17-276" aria-hidden="true" tabindex="-1"></a></span>
@@ -1936,16 +1936,16 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-286"><a href="#cb17-286" aria-hidden="true" tabindex="-1"></a>fit_pw <span class="ot">&lt;-</span> <span class="fu">nhpp</span>(<span class="at">time =</span> times2, <span class="at">event =</span> failures2, <span class="at">breaks =</span> <span class="dv">8000</span>, <span class="at">method =</span> <span class="st">"LS"</span>)</span>
 <span id="cb17-287"><a href="#cb17-287" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_pw,</span>
 <span id="cb17-288"><a href="#cb17-288" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Piecewise NHPP: Fleet Overhaul at Hour 8000"</span>,</span>
-<span id="cb17-289"><a href="#cb17-289" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Operating Hours"</span>,</span>
+<span id="cb17-289"><a href="#cb17-289" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Cumulative Operating Time (h)"</span>,</span>
 <span id="cb17-290"><a href="#cb17-290" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb17-291"><a href="#cb17-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb17-292"><a href="#cb17-292" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-293"><a href="#cb17-293" aria-hidden="true" tabindex="-1"></a>The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9,820.</span>
+<span id="cb17-293"><a href="#cb17-293" aria-hidden="true" tabindex="-1"></a>The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9820.</span>
 <span id="cb17-294"><a href="#cb17-294" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-295"><a href="#cb17-295" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb17-296"><a href="#cb17-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb17-297"><a href="#cb17-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-298"><a href="#cb17-298" aria-hidden="true" tabindex="-1"></a>What is the primary reason to use a Piecewise NHPP instead of a single Crow-AMSAA model?</span>
+<span id="cb17-298"><a href="#cb17-298" aria-hidden="true" tabindex="-1"></a>What is the primary reason to use a piecewise NHPP instead of a single Crow-AMSAA model?</span>
 <span id="cb17-299"><a href="#cb17-299" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-300"><a href="#cb17-300" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
 <span id="cb17-301"><a href="#cb17-301" aria-hidden="true" tabindex="-1"></a>To account for a **known or suspected structural change** in the failure process (overhaul, design change, operational change). A piecewise model fits each segment independently, capturing the change in failure behavior.</span>
@@ -1962,7 +1962,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-312"><a href="#cb17-312" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $= 1$ <span class="pp">|</span> Constant failure rate <span class="pp">|</span> Random external shocks <span class="pp">|</span></span>
 <span id="cb17-313"><a href="#cb17-313" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $&gt; 1$ <span class="pp">|</span> Increasing failure rate <span class="pp">|</span> Wear-out, accumulating damage, aging <span class="pp">|</span></span>
 <span id="cb17-314"><a href="#cb17-314" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-315"><a href="#cb17-315" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cumulative vs Instantaneous MTBF</span></span>
+<span id="cb17-315"><a href="#cb17-315" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cumulative vs. Instantaneous MTBF</span></span>
 <span id="cb17-316"><a href="#cb17-316" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-317"><a href="#cb17-317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cumulative MTBF** = $T / N(T)$, the historical average over all observed failures.</span>
 <span id="cb17-318"><a href="#cb17-318" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Instantaneous MTBF** at time $t$ = $1/\rho(t) = 1/(\hat{\lambda}\hat{\beta}\,t^{\hat{\beta}-1})$, the expected time to the *next* failure.</span>
@@ -1988,7 +1988,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-340"><a href="#cb17-340" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
 <span id="cb17-341"><a href="#cb17-341" aria-hidden="true" tabindex="-1"></a><span class="fu">## Try It</span></span>
 <span id="cb17-342"><a href="#cb17-342" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-343"><a href="#cb17-343" aria-hidden="true" tabindex="-1"></a>A system has been operating for 5,000 hours. A Power Law fit yielded $\lambda = 0.0005$ and $\beta = 1.2$. Calculate the expected additional failures in the next 1,000 hours.</span>
+<span id="cb17-343"><a href="#cb17-343" aria-hidden="true" tabindex="-1"></a>A system has been operating for 5000 hours. A power-law fit yielded $\lambda = 0.0005$ and $\beta = 1.2$. Calculate the expected additional failures in the next 1000 hours.</span>
 <span id="cb17-344"><a href="#cb17-344" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-347"><a href="#cb17-347" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb17-348"><a href="#cb17-348" aria-hidden="true" tabindex="-1"></a>lambda    <span class="ot">&lt;-</span> <span class="fl">0.0005</span></span>
@@ -2013,7 +2013,7 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-369"><a href="#cb17-369" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb17-370"><a href="#cb17-370" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review</span></span>
 <span id="cb17-371"><a href="#cb17-371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-372"><a href="#cb17-372" aria-hidden="true" tabindex="-1"></a>A system has a fitted Power Law model with $\beta = 1.35$. What is the operational implication?</span>
+<span id="cb17-372"><a href="#cb17-372" aria-hidden="true" tabindex="-1"></a>A system has a fitted power-law model with $\beta = 1.35$. What is the operational implication?</span>
 <span id="cb17-373"><a href="#cb17-373" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-374"><a href="#cb17-374" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
 <span id="cb17-375"><a href="#cb17-375" aria-hidden="true" tabindex="-1"></a>The failure rate is **increasing**; wear-out or aging is occurring. The system may be approaching a major overhaul threshold. The instantaneous MTBF is below the cumulative historical average.</span>
@@ -2025,10 +2025,10 @@ Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Relia
 <span id="cb17-381"><a href="#cb17-381" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
 <span id="cb17-382"><a href="#cb17-382" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-383"><a href="#cb17-383" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Repairable systems analysis models the *sequence* of recurring failures, not just the first failure.</span>
-<span id="cb17-384"><a href="#cb17-384" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The **Power Law Process** ($E<span class="co">[</span><span class="ot">N(t)</span><span class="co">]</span> = \lambda t^\beta$) is the standard NHPP for repairable systems.</span>
+<span id="cb17-384"><a href="#cb17-384" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The **power-law process** ($E<span class="co">[</span><span class="ot">N(t)</span><span class="co">]</span> = \lambda t^\beta$) is the standard NHPP for repairable systems.</span>
 <span id="cb17-385"><a href="#cb17-385" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\hat{\beta}$ determines whether the failure rate is improving ($&lt; 1$), stable ($= 1$), or worsening ($&gt; 1$).</span>
 <span id="cb17-386"><a href="#cb17-386" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`exposure()`</span> computes fleet-level operating time at risk.</span>
-<span id="cb17-387"><a href="#cb17-387" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mcf()`</span> estimates cumulative failures per system non-parametrically (no distributional assumption).</span>
+<span id="cb17-387"><a href="#cb17-387" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mcf()`</span> estimates cumulative failures per system nonparametrically (no distributional assumption).</span>
 <span id="cb17-388"><a href="#cb17-388" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`nhpp()`</span> fits the Crow-AMSAA model from individual failure times; add <span class="in">`breaks`</span> for piecewise fitting.</span>
 <span id="cb17-389"><a href="#cb17-389" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Future failure counts: $E<span class="co">[</span><span class="ot">\Delta N</span><span class="co">]</span> = \hat{\lambda}(T + \Delta t)^{\hat{\beta}} - \hat{\lambda}\,T^{\hat{\beta}}$.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>

@@ -539,7 +539,7 @@ div.csl-indent {
 </header>
 
 
-<p>This guide shows how to turn a reliability analysis into a Quarto <span class="citation" data-cites="Quarto">(<a href="references.html#ref-Quarto" role="doc-biblioref">Allaire et al. 2024</a>)</span> report that re-runs the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in <a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a> and <a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a> in R.</p>
+<p>This guide shows how to turn a reliability analysis into a Quarto <span class="citation" data-cites="Quarto">(<a href="references.html#ref-Quarto" role="doc-biblioref">Allaire et al. 2024</a>)</span> report that reruns the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in <a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a> and <a href="04-rt.html" class="quarto-xref"><span>Chapter 4</span></a> in R.</p>
 <p>For why reproducibility matters in reliability work, see <a href="./index.html#sec-quarto-repro">Why Reproducibility Matters</a>. For when to choose Quarto over ReliaShiny or an AI assistant, see <a href="./index.html#sec-choosing-tool">Choosing a Tool</a>.</p>
 <section id="sec-quarto-install" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-quarto-install"><span class="header-section-number">9.1</span> Install Quarto</h2>
@@ -575,7 +575,7 @@ div.csl-indent {
 </tr>
 <tr class="even">
 <td>Chunk option</td>
-<td><code>#|</code>-prefixed line controlling chunk behaviour (<code>eval</code>, <code>echo</code>, <code>fig-cap</code>)</td>
+<td><code>#|</code>-prefixed line controlling chunk behavior (<code>eval</code>, <code>echo</code>, <code>fig-cap</code>)</td>
 </tr>
 <tr class="odd">
 <td>Render</td>
@@ -652,7 +652,7 @@ div.csl-indent {
 <img src="09-quarto_files/figure-html/fig-weibull-basic-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weibull-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Weibull probability plot for pump fleet failures with MLE fit and likelihood ratio confidence bounds.
+Figure&nbsp;9.1: Weibull probability plot for pump fleet failures with MLE fit and likelihood-ratio confidence bounds.
 </figcaption>
 </figure>
 </div>
@@ -689,7 +689,7 @@ Figure&nbsp;9.1: Weibull probability plot for pump fleet failures with MLE fit a
 </tr>
 <tr class="odd">
 <td><code>#\| fig-width: 6</code></td>
-<td>Set output figure width in inches</td>
+<td>Set output figure width in inches (1 in = 2.54 cm)</td>
 </tr>
 <tr class="even">
 <td><code>#\| label: fig-xxx</code></td>
@@ -697,7 +697,7 @@ Figure&nbsp;9.1: Weibull probability plot for pump fleet failures with MLE fit a
 </tr>
 <tr class="odd">
 <td><code>#\| cache: true</code></td>
-<td>Cache the result; re-run only when the chunk changes</td>
+<td>Cache the result; rerun only when the chunk changes</td>
 </tr>
 </tbody>
 </table>
@@ -809,7 +809,7 @@ Figure&nbsp;9.2: Weibull probability plot with MLE fit and confidence bounds.
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">9.2</span>, <span class="dv">25</span>, <span class="fl">61.5</span>, <span class="dv">260</span>, <span class="dv">300</span>, <span class="dv">710</span>, <span class="dv">916</span>, <span class="dv">1010</span>, <span class="dv">1220</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(times))</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>rga_fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(rga_fit, <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(rga_fit, <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-rga-qmd" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -869,7 +869,7 @@ Figure&nbsp;9.3: Crow-AMSAA reliability growth fit.
 <section id="sec-quarto-books" class="level2" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="sec-quarto-books"><span class="header-section-number">9.6</span> Build a Multi-Chapter Book</h2>
 <p>To combine several analyses into one document, such as a reliability handbook, create a Quarto book: a <code>type: book</code> project in which <code>_quarto.yml</code> controls the chapter order, sidebar search, bibliography, HTML theme, PDF layout, and global execution options. To add a chapter, create a <code>.qmd</code> file and add one line to the chapters list.</p>
-<p>The global <code>execute:</code> block in <code>_quarto.yml</code> sets default chunk behaviour across all chapters:</p>
+<p>The global <code>execute:</code> block in <code>_quarto.yml</code> sets default chunk behavior across all chapters:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
@@ -1499,7 +1499,7 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to Produce Reproducible Reliability Reports with Quarto {#sec-quarto}</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>This guide shows how to turn a reliability analysis into a <span class="co">[</span><span class="ot">Quarto</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@Quarto</span><span class="co">]</span> report that re-runs the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in @sec-lda and @sec-rt in R.</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>This guide shows how to turn a reliability analysis into a <span class="co">[</span><span class="ot">Quarto</span><span class="co">]</span>{.idx} <span class="co">[</span><span class="ot">@Quarto</span><span class="co">]</span> report that reruns the analysis every time it is rendered, so every number, table, and plot can be traced back to the data and code. It covers creating a report, rendering it to HTML, PDF, or Word, producing one report per component from a single template, and including results from the reliability packages used in this book. It assumes you can run the analyses in @sec-lda and @sec-rt in R.</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>For why <span class="co">[</span><span class="ot">reproducibility</span><span class="co">]</span>{.idx} matters in reliability work, see <span class="co">[</span><span class="ot">Why Reproducibility Matters</span><span class="co">](index.qmd#sec-quarto-repro)</span>. For when to choose Quarto over ReliaShiny or an AI assistant, see <span class="co">[</span><span class="ot">Choosing a Tool</span><span class="co">](index.qmd#sec-choosing-tool)</span>.</span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -1520,7 +1520,7 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 <span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`.qmd`</span> <span class="pp">|</span> Quarto Markdown source file <span class="pp">|</span></span>
 <span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> YAML front matter <span class="pp">|</span> Document metadata block delimited by <span class="in">`---`</span> <span class="pp">|</span></span>
 <span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Code chunk <span class="pp">|</span> Fenced block (` ``<span class="in">`{r} `</span>) containing executable R code <span class="pp">|</span></span>
-<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chunk option <span class="pp">|</span> <span class="in">`#|`</span>-prefixed line controlling chunk behaviour (<span class="in">`eval`</span>, <span class="in">`echo`</span>, <span class="in">`fig-cap`</span>) <span class="pp">|</span></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chunk option <span class="pp">|</span> <span class="in">`#|`</span>-prefixed line controlling chunk behavior (<span class="in">`eval`</span>, <span class="in">`echo`</span>, <span class="in">`fig-cap`</span>) <span class="pp">|</span></span>
 <span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Render <span class="pp">|</span> Convert the <span class="in">`.qmd`</span> to its target format <span class="pp">|</span></span>
 <span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`_quarto.yml`</span> <span class="pp">|</span> Project-level configuration for multi-file books and websites <span class="pp">|</span></span>
 <span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
@@ -1582,7 +1582,7 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 <span id="cb26-85"><a href="#cb26-85" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-88"><a href="#cb26-88" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb26-89"><a href="#cb26-89" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb26-90"><a href="#cb26-90" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Weibull probability plot for pump fleet failures with MLE fit and likelihood ratio confidence bounds."</span></span>
+<span id="cb26-90"><a href="#cb26-90" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Weibull probability plot for pump fleet failures with MLE fit and likelihood-ratio confidence bounds."</span></span>
 <span id="cb26-91"><a href="#cb26-91" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-weibull-basic</span></span>
 <span id="cb26-92"><a href="#cb26-92" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR)</span>
 <span id="cb26-93"><a href="#cb26-93" aria-hidden="true" tabindex="-1"></a></span>
@@ -1603,9 +1603,9 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 <span id="cb26-108"><a href="#cb26-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| echo: false`</span> <span class="pp">|</span> Run code but hide the source block <span class="pp">|</span></span>
 <span id="cb26-109"><a href="#cb26-109" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| include: false`</span> <span class="pp">|</span> Run code, hide both code and output <span class="pp">|</span></span>
 <span id="cb26-110"><a href="#cb26-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| fig-cap: "..."`</span> <span class="pp">|</span> Add a figure caption <span class="pp">|</span></span>
-<span id="cb26-111"><a href="#cb26-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| fig-width: 6`</span> <span class="pp">|</span> Set output figure width in inches <span class="pp">|</span></span>
+<span id="cb26-111"><a href="#cb26-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| fig-width: 6`</span> <span class="pp">|</span> Set output figure width in inches (1 in = 2.54 cm) <span class="pp">|</span></span>
 <span id="cb26-112"><a href="#cb26-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| label: fig-xxx`</span> <span class="pp">|</span> Enable cross-referencing with <span class="in">`@fig-xxx`</span> <span class="pp">|</span></span>
-<span id="cb26-113"><a href="#cb26-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| cache: true`</span> <span class="pp">|</span> Cache the result; re-run only when the chunk changes <span class="pp">|</span></span>
+<span id="cb26-113"><a href="#cb26-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#\| cache: true`</span> <span class="pp">|</span> Cache the result; rerun only when the chunk changes <span class="pp">|</span></span>
 <span id="cb26-114"><a href="#cb26-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-115"><a href="#cb26-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### Report Computed Values in the Text</span></span>
 <span id="cb26-116"><a href="#cb26-116" aria-hidden="true" tabindex="-1"></a></span>
@@ -1734,7 +1734,7 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 <span id="cb26-251"><a href="#cb26-251" aria-hidden="true" tabindex="-1"></a>times    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">9.2</span>, <span class="dv">25</span>, <span class="fl">61.5</span>, <span class="dv">260</span>, <span class="dv">300</span>, <span class="dv">710</span>, <span class="dv">916</span>, <span class="dv">1010</span>, <span class="dv">1220</span>)</span>
 <span id="cb26-252"><a href="#cb26-252" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(times))</span>
 <span id="cb26-253"><a href="#cb26-253" aria-hidden="true" tabindex="-1"></a>rga_fit  <span class="ot">&lt;-</span> <span class="fu">rga</span>(times, failures)</span>
-<span id="cb26-254"><a href="#cb26-254" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(rga_fit, <span class="at">xlab =</span> <span class="st">"Cumulative Time"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
+<span id="cb26-254"><a href="#cb26-254" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(rga_fit, <span class="at">xlab =</span> <span class="st">"Cumulative Time (h)"</span>, <span class="at">ylab =</span> <span class="st">"Cumulative Failures"</span>)</span>
 <span id="cb26-255"><a href="#cb26-255" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb26-256"><a href="#cb26-256" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-257"><a href="#cb26-257" aria-hidden="true" tabindex="-1"></a><span class="fu">### ReliaLearnR: RAM Metrics</span></span>
@@ -1780,7 +1780,7 @@ Allaire, JJ, Charles Teague, Carlos Scheidegger, Yihui Xie, and Christophe Dervi
 <span id="cb26-303"><a href="#cb26-303" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-304"><a href="#cb26-304" aria-hidden="true" tabindex="-1"></a>To combine several analyses into one document, such as a reliability handbook, create a <span class="co">[</span><span class="ot">Quarto book</span><span class="co">]</span>{.idx}: a <span class="in">`type: book`</span> project in which <span class="co">[</span><span class="ot">`_quarto.yml`</span><span class="co">]</span>{.idx} controls the chapter order, sidebar search, bibliography, HTML theme, PDF layout, and global execution options. To add a chapter, create a <span class="in">`.qmd`</span> file and add one line to the chapters list.</span>
 <span id="cb26-305"><a href="#cb26-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-306"><a href="#cb26-306" aria-hidden="true" tabindex="-1"></a>The global <span class="in">`execute:`</span> block in <span class="in">`_quarto.yml`</span> sets default chunk behaviour across all chapters:</span>
+<span id="cb26-306"><a href="#cb26-306" aria-hidden="true" tabindex="-1"></a>The global <span class="in">`execute:`</span> block in <span class="in">`_quarto.yml`</span> sets default chunk behavior across all chapters:</span>
 <span id="cb26-307"><a href="#cb26-307" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-308"><a href="#cb26-308" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
 <span id="cb26-309"><a href="#cb26-309" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>

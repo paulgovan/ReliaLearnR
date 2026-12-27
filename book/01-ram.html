@@ -524,7 +524,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
-  <li><a href="#sec-ram-definitions" id="toc-sec-ram-definitions" class="nav-link" data-scroll-target="#sec-ram-definitions"><span class="header-section-number">1.2</span> What is RAM?</a></li>
+  <li><a href="#sec-ram-definitions" id="toc-sec-ram-definitions" class="nav-link" data-scroll-target="#sec-ram-definitions"><span class="header-section-number">1.2</span> What Is RAM?</a></li>
   <li><a href="#sec-ram-reliability" id="toc-sec-ram-reliability" class="nav-link" data-scroll-target="#sec-ram-reliability"><span class="header-section-number">1.3</span> Time-Based Reliability</a></li>
   <li><a href="#sec-ram-availability" id="toc-sec-ram-availability" class="nav-link" data-scroll-target="#sec-ram-availability"><span class="header-section-number">1.4</span> Availability</a></li>
   <li><a href="#sec-ram-mttr" id="toc-sec-ram-mttr" class="nav-link" data-scroll-target="#sec-ram-mttr"><span class="header-section-number">1.5</span> Mean Time to Repair (MTTR)</a></li>
@@ -578,7 +578,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1.1</span> Introduction</h2>
-<p><strong>Reliability, Availability, and Maintainability (RAM)</strong> are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.</p>
+<p><strong>Reliability, availability, and maintainability (RAM)</strong> are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.</p>
 <p>The examples in this chapter follow a factory’s fleet of pumps, the same scenario as the interactive tutorial.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -599,7 +599,7 @@ window.Quarto = {
 </div>
 </section>
 <section id="sec-ram-definitions" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="sec-ram-definitions"><span class="header-section-number">1.2</span> What is RAM?</h2>
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-ram-definitions"><span class="header-section-number">1.2</span> What Is RAM?</h2>
 <p><strong>Reliability</strong>: the ability of an item to perform its function without failure, under stated conditions, for a stated period.</p>
 <p><strong>Availability</strong>: the proportion of time an item is able to perform its function.</p>
 <p><strong>Maintainability</strong>: the ease and speed with which an item can be restored to service after a failure.</p>
@@ -609,7 +609,7 @@ window.Quarto = {
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-ram-reliability"><span class="header-section-number">1.3</span> Time-Based Reliability</h2>
 <p>The word <em>reliability</em> has two meanings in practice. Operations teams, for example in power generation, often report it as the fraction of time an item was <em>not</em> in a forced outage, out of service because it failed:</p>
 <p><span class="math display">\[\text{Reliability} = 1 - \frac{\text{Forced outage time}}{\text{Total time}}\]</span></p>
-<p>This time-based reliability describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function <span class="math inline">\(R(t)\)</span> of <a href="#sec-ram-probability" class="quarto-xref"><span>Section 1.8</span></a>. The two answer different questions: “how much of the time did it work?” and “how likely is it to keep working?”</p>
+<p>This time-based reliability describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function <span class="math inline">\(R(t)\)</span> of <a href="#sec-ram-probability" class="quarto-xref"><span>Section 1.8</span></a>. The two answer different questions: “How much of the time did it work?” and “How likely is it to keep working?”</p>
 <p><strong>Example</strong>: pump P-101 has been in service for 2 years (730 days) and was in forced outage for 15 days.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rel</span>(<span class="at">outageTime =</span> <span class="dv">15</span>, <span class="at">totalTime =</span> <span class="dv">730</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -710,7 +710,7 @@ Availability counts planned maintenance as unavailable time; time-based reliabil
 </section>
 <section id="sec-ram-mttr" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="sec-ram-mttr"><span class="header-section-number">1.5</span> Mean Time to Repair (MTTR)</h2>
-<p>The <strong>Mean Time to Repair (MTTR)</strong> measures maintainability: the average time it takes to restore a failed item to service.</p>
+<p>The <strong>mean time to repair (MTTR)</strong> measures maintainability: the average time it takes to restore a failed item to service.</p>
 <p><span class="math display">\[\text{MTTR} = \frac{\sum_{i=1}^{n} \text{Repair time}_i}{\text{Number of repairs}}\]</span></p>
 <p><strong>Example</strong>: pump P-101’s last five repairs took 5, 10, 15, 8, and 12 hours.</p>
 <div class="cell">
@@ -725,7 +725,7 @@ Availability counts planned maintenance as unavailable time; time-based reliabil
 <h2 data-number="1.6" class="anchored" data-anchor-id="sec-ram-mttf-mtbf"><span class="header-section-number">1.6</span> MTTF and MTBF</h2>
 <section id="mean-time-to-failure-mttf" class="level3">
 <h3 class="anchored" data-anchor-id="mean-time-to-failure-mttf">Mean Time to Failure (MTTF)</h3>
-<p>The <strong>Mean Time to Failure (MTTF)</strong> measures the reliability of <em>non-repairable</em> items, which are replaced rather than repaired when they fail.</p>
+<p>The <strong>mean time to failure (MTTF)</strong> measures the reliability of <em>nonrepairable</em> items, which are replaced rather than repaired when they fail.</p>
 <p><span class="math display">\[\text{MTTF} = \frac{\text{Total operating time}}{\text{Number of failures}}\]</span></p>
 <p>The total operating time adds up the hours run by every item, including the ones that failed (up to the time they failed) and the ones still running.</p>
 <p><strong>Example</strong>: the fleet’s 40 pump seals have run a combined 12,000 hours, and 8 have failed.</p>
@@ -739,10 +739,10 @@ Availability counts planned maintenance as unavailable time; time-based reliabil
 </section>
 <section id="mean-time-between-failures-mtbf" class="level3">
 <h3 class="anchored" data-anchor-id="mean-time-between-failures-mtbf">Mean Time Between Failures (MTBF)</h3>
-<p>The <strong>Mean Time Between Failures (MTBF)</strong> measures the reliability of <em>repairable</em> items, which are restored to service after each failure and so can fail many times.</p>
+<p>The <strong>mean time between failures (MTBF)</strong> measures the reliability of <em>repairable</em> items, which are restored to service after each failure and so can fail many times.</p>
 <p><span class="math display">\[\text{MTBF} = \frac{\text{Total operating time}}{\text{Number of failures}}\]</span></p>
 <p>The formula is the same as for MTTF; the difference is what it describes: the average time <em>between</em> successive failures of the same item.</p>
-<p><strong>Example</strong>: pump P-101 failed 5 times in 10,000 operating hours.</p>
+<p><strong>Example</strong>: pump P-101 failed five times in 10,000 operating hours.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mtbf</span>(<span class="at">failures =</span> <span class="dv">5</span>, <span class="at">totalTime =</span> <span class="dv">10000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -803,7 +803,7 @@ The MTBF is 20 years: across the fleet, a pump runs 20 years between failures on
 <summary>
 Answer
 </summary>
-MTTF is for <strong>non-repairable</strong> items (replaced after failure); MTBF is for <strong>repairable</strong> items (restored to service after failure). Both use the same formula, but MTBF is the average time <em>between</em> successive failures of the same item.
+MTTF is for <strong>nonrepairable</strong> items (replaced after failure); MTBF is for <strong>repairable</strong> items (restored to service after failure). Both use the same formula, but MTBF is the average time <em>between</em> successive failures of the same item.
 </details>
 </div>
 </div>
@@ -845,7 +845,7 @@ MTTF is for <strong>non-repairable</strong> items (replaced after failure); MTBF
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.05</span> <span class="sc">*</span> t), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Time"</span>, <span class="at">ylab =</span> <span class="st">"Reliability R(t)"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Time (years)"</span>, <span class="at">ylab =</span> <span class="st">"Reliability R(t)"</span>,</span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Exponential Reliability for Different Failure Rates"</span>,</span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.1</span> <span class="sc">*</span> t),  <span class="at">col =</span> <span class="st">"red"</span>,       <span class="at">lwd =</span> <span class="dv">2</span>)</span>
@@ -1185,7 +1185,7 @@ Series: <span class="math inline">\(0.8^3 = 0.512\)</span>. Parallel: <span clas
 <p><strong>Key takeaways:</strong></p>
 <ul>
 <li><strong>Time-based reliability</strong> and <strong>availability</strong> measure the fraction of time an item worked or could be used; availability also counts planned maintenance, so it is never higher.</li>
-<li><strong>MTTR</strong> measures maintainability; <strong>MTTF</strong> (non-repairable) and <strong>MTBF</strong> (repairable) measure reliability; inherent availability is <span class="math inline">\(\text{MTBF}/(\text{MTBF} + \text{MTTR})\)</span>.</li>
+<li><strong>MTTR</strong> measures maintainability; <strong>MTTF</strong> (nonrepairable) and <strong>MTBF</strong> (repairable) measure reliability; inherent availability is <span class="math inline">\(\text{MTBF}/(\text{MTBF} + \text{MTTR})\)</span>.</li>
 <li>The <strong>failure rate</strong> <span class="math inline">\(\lambda = 1/\text{MTBF}\)</span>; treating it as a single number assumes it is constant.</li>
 <li>Under a constant failure rate, <span class="math inline">\(R(t) = e^{-\lambda t}\)</span>; about 63% of items fail before the MTBF, and <span class="math inline">\(B_n = -\ln(1 - n/100)/\lambda\)</span>.</li>
 <li>When the failure rate changes with age, use the <strong>Weibull distribution</strong>: <span class="math inline">\(\beta &lt; 1\)</span> infant mortality, <span class="math inline">\(\beta = 1\)</span> random, <span class="math inline">\(\beta &gt; 1\)</span> wear-out (see <a href="03-lda.html" class="quarto-xref"><span>Chapter 3</span></a>).</li>
@@ -1797,7 +1797,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>**[Reliability, Availability, and Maintainability (RAM)]{.idx key="RAM"}** are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>**[Reliability, availability, and maintainability (RAM)]{.idx key="RAM"}** are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.</span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>The examples in this chapter follow a factory's fleet of pumps, the same scenario as the interactive tutorial.</span>
 <span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -1814,7 +1814,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaLearnR)</span>
 <span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is RAM? {#sec-ram-definitions}</span></span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Is RAM? {#sec-ram-definitions}</span></span>
 <span id="cb45-25"><a href="#cb45-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-26"><a href="#cb45-26" aria-hidden="true" tabindex="-1"></a>**[Reliability]{.idx key="reliability"}**: the ability of an item to perform its function without failure, under stated conditions, for a stated period.</span>
 <span id="cb45-27"><a href="#cb45-27" aria-hidden="true" tabindex="-1"></a></span>
@@ -1830,7 +1830,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-37"><a href="#cb45-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-38"><a href="#cb45-38" aria-hidden="true" tabindex="-1"></a>$$\text{Reliability} = 1 - \frac{\text{Forced outage time}}{\text{Total time}}$$</span>
 <span id="cb45-39"><a href="#cb45-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-40"><a href="#cb45-40" aria-hidden="true" tabindex="-1"></a>This <span class="co">[</span><span class="ot">time-based reliability</span><span class="co">]</span>{.idx key="reliability!time-based"} describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function $R(t)$ of @sec-ram-probability. The two answer different questions: "how much of the time did it work?" and "how likely is it to keep working?"</span>
+<span id="cb45-40"><a href="#cb45-40" aria-hidden="true" tabindex="-1"></a>This <span class="co">[</span><span class="ot">time-based reliability</span><span class="co">]</span>{.idx key="reliability!time-based"} describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function $R(t)$ of @sec-ram-probability. The two answer different questions: "How much of the time did it work?" and "How likely is it to keep working?"</span>
 <span id="cb45-41"><a href="#cb45-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-42"><a href="#cb45-42" aria-hidden="true" tabindex="-1"></a>**Example**: pump P-101 has been in service for 2 years (730 days) and was in forced outage for 15 days.</span>
 <span id="cb45-43"><a href="#cb45-43" aria-hidden="true" tabindex="-1"></a></span>
@@ -1903,7 +1903,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-118"><a href="#cb45-118" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-119"><a href="#cb45-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mean Time to Repair (MTTR) {#sec-ram-mttr}</span></span>
 <span id="cb45-120"><a href="#cb45-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-121"><a href="#cb45-121" aria-hidden="true" tabindex="-1"></a>The **[Mean Time to Repair (MTTR)]{.idx key="MTTR"}** measures maintainability: the average time it takes to restore a failed item to service.</span>
+<span id="cb45-121"><a href="#cb45-121" aria-hidden="true" tabindex="-1"></a>The **[mean time to repair (MTTR)]{.idx key="MTTR"}** measures maintainability: the average time it takes to restore a failed item to service.</span>
 <span id="cb45-122"><a href="#cb45-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-123"><a href="#cb45-123" aria-hidden="true" tabindex="-1"></a>$$\text{MTTR} = \frac{\sum_{i=1}^{n} \text{Repair time}_i}{\text{Number of repairs}}$$</span>
 <span id="cb45-124"><a href="#cb45-124" aria-hidden="true" tabindex="-1"></a></span>
@@ -1919,7 +1919,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-136"><a href="#cb45-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-137"><a href="#cb45-137" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Time to Failure (MTTF)</span></span>
 <span id="cb45-138"><a href="#cb45-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-139"><a href="#cb45-139" aria-hidden="true" tabindex="-1"></a>The **[Mean Time to Failure (MTTF)]{.idx key="MTTF"}** measures the reliability of *non-repairable* items, which are replaced rather than repaired when they fail.</span>
+<span id="cb45-139"><a href="#cb45-139" aria-hidden="true" tabindex="-1"></a>The **[mean time to failure (MTTF)]{.idx key="MTTF"}** measures the reliability of *nonrepairable* items, which are replaced rather than repaired when they fail.</span>
 <span id="cb45-140"><a href="#cb45-140" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-141"><a href="#cb45-141" aria-hidden="true" tabindex="-1"></a>$$\text{MTTF} = \frac{\text{Total operating time}}{\text{Number of failures}}$$</span>
 <span id="cb45-142"><a href="#cb45-142" aria-hidden="true" tabindex="-1"></a></span>
@@ -1935,13 +1935,13 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-154"><a href="#cb45-154" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-155"><a href="#cb45-155" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Time Between Failures (MTBF)</span></span>
 <span id="cb45-156"><a href="#cb45-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-157"><a href="#cb45-157" aria-hidden="true" tabindex="-1"></a>The **[Mean Time Between Failures (MTBF)]{.idx key="MTBF"}** measures the reliability of *repairable* items, which are restored to service after each failure and so can fail many times.</span>
+<span id="cb45-157"><a href="#cb45-157" aria-hidden="true" tabindex="-1"></a>The **[mean time between failures (MTBF)]{.idx key="MTBF"}** measures the reliability of *repairable* items, which are restored to service after each failure and so can fail many times.</span>
 <span id="cb45-158"><a href="#cb45-158" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-159"><a href="#cb45-159" aria-hidden="true" tabindex="-1"></a>$$\text{MTBF} = \frac{\text{Total operating time}}{\text{Number of failures}}$$</span>
 <span id="cb45-160"><a href="#cb45-160" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-161"><a href="#cb45-161" aria-hidden="true" tabindex="-1"></a>The formula is the same as for MTTF; the difference is what it describes: the average time *between* successive failures of the same item.</span>
 <span id="cb45-162"><a href="#cb45-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-163"><a href="#cb45-163" aria-hidden="true" tabindex="-1"></a>**Example**: pump P-101 failed 5 times in 10,000 operating hours.</span>
+<span id="cb45-163"><a href="#cb45-163" aria-hidden="true" tabindex="-1"></a>**Example**: pump P-101 failed five times in 10,000 operating hours.</span>
 <span id="cb45-164"><a href="#cb45-164" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-167"><a href="#cb45-167" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb45-168"><a href="#cb45-168" aria-hidden="true" tabindex="-1"></a><span class="fu">mtbf</span>(<span class="at">failures =</span> <span class="dv">5</span>, <span class="at">totalTime =</span> <span class="dv">10000</span>)</span>
@@ -1986,7 +1986,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-211"><a href="#cb45-211" aria-hidden="true" tabindex="-1"></a>What is the difference between MTTF and MTBF?</span>
 <span id="cb45-212"><a href="#cb45-212" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-213"><a href="#cb45-213" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Answer<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb45-214"><a href="#cb45-214" aria-hidden="true" tabindex="-1"></a>MTTF is for **non-repairable** items (replaced after failure); MTBF is for **repairable** items (restored to service after failure). Both use the same formula, but MTBF is the average time *between* successive failures of the same item.</span>
+<span id="cb45-214"><a href="#cb45-214" aria-hidden="true" tabindex="-1"></a>MTTF is for **nonrepairable** items (replaced after failure); MTBF is for **repairable** items (restored to service after failure). Both use the same formula, but MTBF is the average time *between* successive failures of the same item.</span>
 <span id="cb45-215"><a href="#cb45-215" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb45-216"><a href="#cb45-216" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb45-217"><a href="#cb45-217" aria-hidden="true" tabindex="-1"></a></span>
@@ -2034,7 +2034,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-265"><a href="#cb45-265" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb45-266"><a href="#cb45-266" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-267"><a href="#cb45-267" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.05</span> <span class="sc">*</span> t), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb45-268"><a href="#cb45-268" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Time"</span>, <span class="at">ylab =</span> <span class="st">"Reliability R(t)"</span>,</span>
+<span id="cb45-268"><a href="#cb45-268" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Time (years)"</span>, <span class="at">ylab =</span> <span class="st">"Reliability R(t)"</span>,</span>
 <span id="cb45-269"><a href="#cb45-269" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Exponential Reliability for Different Failure Rates"</span>,</span>
 <span id="cb45-270"><a href="#cb45-270" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
 <span id="cb45-271"><a href="#cb45-271" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.1</span> <span class="sc">*</span> t),  <span class="at">col =</span> <span class="st">"red"</span>,       <span class="at">lwd =</span> <span class="dv">2</span>)</span>
@@ -2282,7 +2282,7 @@ Silkworth, David, and Jurgen Symynck. 2022. <em>WeibullR: Weibull Analysis for R
 <span id="cb45-537"><a href="#cb45-537" aria-hidden="true" tabindex="-1"></a>**Key takeaways:**</span>
 <span id="cb45-538"><a href="#cb45-538" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-539"><a href="#cb45-539" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Time-based reliability** and **availability** measure the fraction of time an item worked or could be used; availability also counts planned maintenance, so it is never higher.</span>
-<span id="cb45-540"><a href="#cb45-540" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MTTR** measures maintainability; **MTTF** (non-repairable) and **MTBF** (repairable) measure reliability; inherent availability is $\text{MTBF}/(\text{MTBF} + \text{MTTR})$.</span>
+<span id="cb45-540"><a href="#cb45-540" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**MTTR** measures maintainability; **MTTF** (nonrepairable) and **MTBF** (repairable) measure reliability; inherent availability is $\text{MTBF}/(\text{MTBF} + \text{MTTR})$.</span>
 <span id="cb45-541"><a href="#cb45-541" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The **failure rate** $\lambda = 1/\text{MTBF}$; treating it as a single number assumes it is constant.</span>
 <span id="cb45-542"><a href="#cb45-542" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Under a constant failure rate, $R(t) = e^{-\lambda t}$; about 63% of items fail before the MTBF, and $B_n = -\ln(1 - n/100)/\lambda$.</span>
 <span id="cb45-543"><a href="#cb45-543" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When the failure rate changes with age, use the **Weibull distribution**: $\beta &lt; 1$ infant mortality, $\beta = 1$ random, $\beta &gt; 1$ wear-out (see @sec-lda).</span>

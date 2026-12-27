@@ -553,7 +553,7 @@ window.Quarto = {
 <hr>
 <section id="relialearnr" class="level2">
 <h2 class="anchored" data-anchor-id="relialearnr">ReliaLearnR</h2>
-<p>RAM (Reliability, Availability, and Maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.</p>
+<p>RAM (reliability, availability, and maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaLearnR"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaLearnR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -584,12 +584,12 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><code>mttf(failures, totalTime)</code></td>
-<td>Mean Time to Failure for non-repairable items</td>
+<td>Mean time to failure for nonrepairable items</td>
 <td>Ch. 1</td>
 </tr>
 <tr class="even">
 <td><code>mtbf(failures, totalTime)</code></td>
-<td>Mean Time Between Failures for repairable systems</td>
+<td>Mean time between failures for repairable systems</td>
 <td>Ch. 1</td>
 </tr>
 <tr class="odd">
@@ -664,12 +664,12 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><code>MLEw2p(...)</code></td>
-<td>Fit a 2-parameter Weibull distribution via MLE directly</td>
+<td>Fit a two-parameter Weibull distribution via MLE directly</td>
 <td>Ch. 3</td>
 </tr>
 <tr class="odd">
 <td><code>plot_contour(obj)</code></td>
-<td>Static likelihood ratio contour plot</td>
+<td>Static likelihood-ratio contour plot</td>
 <td>Ch. 3</td>
 </tr>
 </tbody>
@@ -688,7 +688,7 @@ window.Quarto = {
 </section>
 <section id="weibullr.alt" class="level2">
 <h2 class="anchored" data-anchor-id="weibullr.alt">WeibullR.ALT</h2>
-<p>Accelerated Life Testing (ALT): fit Arrhenius (temperature) and Power Law (non-thermal stress) life-stress relationships to data from tests at several stress levels.</p>
+<p>Accelerated life testing (ALT): fit Arrhenius (temperature) and power-law (nonthermal stress) life-stress relationships to data from tests at several stress levels.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"WeibullR.ALT"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR.ALT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -749,7 +749,7 @@ window.Quarto = {
 </section>
 <section id="reliagrowr" class="level2">
 <h2 class="anchored" data-anchor-id="reliagrowr">ReliaGrowR</h2>
-<p>Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, Power Law Process, and Mean Cumulative Function.</p>
+<p>Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, power-law process, and mean cumulative function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaGrowR"</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaGrowR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -770,17 +770,17 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><code>rdt(...)</code></td>
-<td>Plan a Reliability Demonstration Test</td>
+<td>Plan a reliability demonstration test</td>
 <td>Ch. 4</td>
 </tr>
 <tr class="even">
 <td><code>rga(times, ...)</code></td>
-<td>Fit a Crow-AMSAA (NHPP Power Law) reliability growth model</td>
+<td>Fit a Crow-AMSAA (power-law NHPP) reliability growth model</td>
 <td>Ch. 4, 7</td>
 </tr>
 <tr class="odd">
 <td><code>predict_rga(obj, ...)</code></td>
-<td>Forecast cumulative failures from a <code>rga</code> object</td>
+<td>Forecast cumulative failures from an <code>rga</code> object</td>
 <td>Ch. 4</td>
 </tr>
 <tr class="even">
@@ -790,12 +790,12 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><code>nhpp(...)</code></td>
-<td>Fit a Power Law Process to repairable systems data</td>
+<td>Fit a power-law process to repairable systems data</td>
 <td>Ch. 6, 7</td>
 </tr>
 <tr class="even">
 <td><code>mcf(...)</code></td>
-<td>Estimate the Mean Cumulative Function (Nelson-Aalen)</td>
+<td>Estimate the mean cumulative function (Nelson–Aalen)</td>
 <td>Ch. 6, 7</td>
 </tr>
 <tr class="odd">
@@ -823,7 +823,7 @@ window.Quarto = {
 </section>
 <section id="diagrammer" class="level2">
 <h2 class="anchored" data-anchor-id="diagrammer">DiagrammeR</h2>
-<p>Graph and diagram visualisation: render Graphviz DOT diagrams for reliability block diagrams and fault trees.</p>
+<p>Graph and diagram visualization: render Graphviz DOT diagrams for reliability block diagrams and fault trees.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"DiagrammeR"</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DiagrammeR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -865,7 +865,7 @@ window.Quarto = {
 </section>
 <section id="reliaplotr" class="level2">
 <h2 class="anchored" data-anchor-id="reliaplotr">ReliaPlotR</h2>
-<p>Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Drop-in replacements that return <code>plotly</code> objects embeddable in Quarto documents and Shiny apps.</p>
+<p>Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Each <code>plotly_*</code> function returns a <code>plotly</code> object that you can embed in Quarto documents and Shiny apps; each <code>tidy_*</code> function returns the results as data frames.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaPlotR"</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -891,7 +891,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><code>plotly_contour(obj)</code></td>
-<td>Interactive likelihood ratio contour plot</td>
+<td>Interactive likelihood-ratio contour plot</td>
 <td>Ch. 7</td>
 </tr>
 <tr class="odd">
@@ -916,17 +916,37 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><code>plotly_nhpp(obj)</code></td>
-<td>Interactive NHPP intensity (recurrence rate) plot</td>
+<td>Interactive NHPP plot of cumulative failures with the fitted model</td>
 <td>Ch. 7</td>
 </tr>
 <tr class="even">
 <td><code>plotly_mcf(obj)</code></td>
-<td>Interactive Mean Cumulative Function plot</td>
+<td>Interactive mean cumulative function plot</td>
 <td>Ch. 7</td>
 </tr>
 <tr class="odd">
 <td><code>plotly_exposure(obj)</code></td>
 <td>Interactive fleet exposure plot</td>
+<td>Ch. 7</td>
+</tr>
+<tr class="even">
+<td><code>tidy_wblr(obj)</code></td>
+<td>Estimates, goodness of fit, and confidence bounds of a life data model</td>
+<td>Ch. 7</td>
+</tr>
+<tr class="odd">
+<td><code>tidy_rga(obj)</code></td>
+<td>Fitted values, bounds, and parameters of a Crow-AMSAA model</td>
+<td>Ch. 7</td>
+</tr>
+<tr class="even">
+<td><code>tidy_alt(obj)</code></td>
+<td>Estimates by stress level and life-stress coefficients of an ALT model</td>
+<td>Ch. 7</td>
+</tr>
+<tr class="odd">
+<td><code>reliapltr_mcp_server()</code></td>
+<td>Start an MCP server for life data, ALT, and growth plots</td>
 <td>Ch. 7</td>
 </tr>
 </tbody>
@@ -945,7 +965,7 @@ window.Quarto = {
 </section>
 <section id="reliashiny" class="level2">
 <h2 class="anchored" data-anchor-id="reliashiny">ReliaShiny</h2>
-<p>A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Modules cover RAM, Life Data Analysis, Reliability Growth, ALT, Repairable Systems, and RBD.</p>
+<p>A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Its four modules cover life data analysis, reliability growth, accelerated life testing, and repairable systems.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -967,6 +987,26 @@ window.Quarto = {
 <tr class="odd">
 <td><code>ReliaShiny()</code></td>
 <td>Launch the ReliaShiny web application in the default browser</td>
+<td>Ch. 8</td>
+</tr>
+<tr class="even">
+<td><code>extract_wblr_summ(obj)</code></td>
+<td>Summary table of a life data model</td>
+<td>Ch. 8</td>
+</tr>
+<tr class="odd">
+<td><code>extract_rga_summ(obj)</code></td>
+<td>Summary table of a reliability growth model</td>
+<td>Ch. 8</td>
+</tr>
+<tr class="even">
+<td><code>extract_alt_summ(obj)</code></td>
+<td>Summary table of an ALT model</td>
+<td>Ch. 8</td>
+</tr>
+<tr class="odd">
+<td><code>extract_nhpp_summ(obj)</code></td>
+<td>Summary table of an NHPP model</td>
 <td>Ch. 8</td>
 </tr>
 </tbody>
@@ -1593,7 +1633,7 @@ window.Quarto = {
 <span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## ReliaLearnR</span></span>
 <span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>RAM (Reliability, Availability, and Maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>RAM (reliability, availability, and maintainability) calculation helpers. All five functions accept scalar or vector inputs and return a single numeric scalar.</span>
 <span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
@@ -1605,8 +1645,8 @@ window.Quarto = {
 <span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
 <span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rel(outageTime, totalTime)`</span> <span class="pp">|</span> Reliability: $1 - \text{outage} / \text{total}$ <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
 <span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`avail(unavailTime, totalTime)`</span> <span class="pp">|</span> Availability: $1 - \text{unavailable} / \text{total}$ (failures + maintenance) <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
-<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mttf(failures, totalTime)`</span> <span class="pp">|</span> Mean Time to Failure for non-repairable items <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
-<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mtbf(failures, totalTime)`</span> <span class="pp">|</span> Mean Time Between Failures for repairable systems <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mttf(failures, totalTime)`</span> <span class="pp">|</span> Mean time to failure for nonrepairable items <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mtbf(failures, totalTime)`</span> <span class="pp">|</span> Mean time between failures for repairable systems <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
 <span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fr(failures, totalTime)`</span> <span class="pp">|</span> Failure rate $\lambda = \text{failures} / \text{total time}$ <span class="pp">|</span> Ch. 1 <span class="pp">|</span></span>
 <span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
@@ -1638,8 +1678,8 @@ window.Quarto = {
 <span id="cb25-74"><a href="#cb25-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`wblr(...)`</span> <span class="pp">|</span> Create a Weibull object from time/event data <span class="pp">|</span> Ch. 3, 7 <span class="pp">|</span></span>
 <span id="cb25-75"><a href="#cb25-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`wblr.fit(obj, ...)`</span> <span class="pp">|</span> Fit a distribution (MLE or MRR) to a <span class="in">`wblr`</span> object <span class="pp">|</span> Ch. 3, 7 <span class="pp">|</span></span>
 <span id="cb25-76"><a href="#cb25-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`wblr.conf(obj, ...)`</span> <span class="pp">|</span> Compute confidence bounds on a fitted <span class="in">`wblr`</span> object <span class="pp">|</span> Ch. 3, 7 <span class="pp">|</span></span>
-<span id="cb25-77"><a href="#cb25-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`MLEw2p(...)`</span> <span class="pp">|</span> Fit a 2-parameter Weibull distribution via MLE directly <span class="pp">|</span> Ch. 3 <span class="pp">|</span></span>
-<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot_contour(obj)`</span> <span class="pp">|</span> Static likelihood ratio contour plot <span class="pp">|</span> Ch. 3 <span class="pp">|</span></span>
+<span id="cb25-77"><a href="#cb25-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`MLEw2p(...)`</span> <span class="pp">|</span> Fit a two-parameter Weibull distribution via MLE directly <span class="pp">|</span> Ch. 3 <span class="pp">|</span></span>
+<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot_contour(obj)`</span> <span class="pp">|</span> Static likelihood-ratio contour plot <span class="pp">|</span> Ch. 3 <span class="pp">|</span></span>
 <span id="cb25-79"><a href="#cb25-79" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-80"><a href="#cb25-80" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
 <span id="cb25-81"><a href="#cb25-81" aria-hidden="true" tabindex="-1"></a></span>
@@ -1658,7 +1698,7 @@ window.Quarto = {
 <span id="cb25-96"><a href="#cb25-96" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-97"><a href="#cb25-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## WeibullR.ALT</span></span>
 <span id="cb25-98"><a href="#cb25-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-99"><a href="#cb25-99" aria-hidden="true" tabindex="-1"></a>Accelerated Life Testing (ALT): fit Arrhenius (temperature) and Power Law (non-thermal stress) life-stress relationships to data from tests at several stress levels.</span>
+<span id="cb25-99"><a href="#cb25-99" aria-hidden="true" tabindex="-1"></a>Accelerated life testing (ALT): fit Arrhenius (temperature) and power-law (nonthermal stress) life-stress relationships to data from tests at several stress levels.</span>
 <span id="cb25-100"><a href="#cb25-100" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-103"><a href="#cb25-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb25-104"><a href="#cb25-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
@@ -1692,7 +1732,7 @@ window.Quarto = {
 <span id="cb25-134"><a href="#cb25-134" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-135"><a href="#cb25-135" aria-hidden="true" tabindex="-1"></a><span class="fu">## ReliaGrowR</span></span>
 <span id="cb25-136"><a href="#cb25-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-137"><a href="#cb25-137" aria-hidden="true" tabindex="-1"></a>Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, Power Law Process, and Mean Cumulative Function.</span>
+<span id="cb25-137"><a href="#cb25-137" aria-hidden="true" tabindex="-1"></a>Reliability growth testing and repairable systems analysis: Crow-AMSAA, Duane, power-law process, and mean cumulative function.</span>
 <span id="cb25-138"><a href="#cb25-138" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-141"><a href="#cb25-141" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb25-142"><a href="#cb25-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
@@ -1702,12 +1742,12 @@ window.Quarto = {
 <span id="cb25-146"><a href="#cb25-146" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-147"><a href="#cb25-147" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Description <span class="pp">|</span> Chapter <span class="pp">|</span></span>
 <span id="cb25-148"><a href="#cb25-148" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb25-149"><a href="#cb25-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rdt(...)`</span> <span class="pp">|</span> Plan a Reliability Demonstration Test <span class="pp">|</span> Ch. 4 <span class="pp">|</span></span>
-<span id="cb25-150"><a href="#cb25-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rga(times, ...)`</span> <span class="pp">|</span> Fit a Crow-AMSAA (NHPP Power Law) reliability growth model <span class="pp">|</span> Ch. 4, 7 <span class="pp">|</span></span>
-<span id="cb25-151"><a href="#cb25-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`predict_rga(obj, ...)`</span> <span class="pp">|</span> Forecast cumulative failures from a <span class="in">`rga`</span> object <span class="pp">|</span> Ch. 4 <span class="pp">|</span></span>
+<span id="cb25-149"><a href="#cb25-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rdt(...)`</span> <span class="pp">|</span> Plan a reliability demonstration test <span class="pp">|</span> Ch. 4 <span class="pp">|</span></span>
+<span id="cb25-150"><a href="#cb25-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rga(times, ...)`</span> <span class="pp">|</span> Fit a Crow-AMSAA (power-law NHPP) reliability growth model <span class="pp">|</span> Ch. 4, 7 <span class="pp">|</span></span>
+<span id="cb25-151"><a href="#cb25-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`predict_rga(obj, ...)`</span> <span class="pp">|</span> Forecast cumulative failures from an <span class="in">`rga`</span> object <span class="pp">|</span> Ch. 4 <span class="pp">|</span></span>
 <span id="cb25-152"><a href="#cb25-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`duane(times, ...)`</span> <span class="pp">|</span> Fit a Duane reliability growth model <span class="pp">|</span> Ch. 4, 7 <span class="pp">|</span></span>
-<span id="cb25-153"><a href="#cb25-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nhpp(...)`</span> <span class="pp">|</span> Fit a Power Law Process to repairable systems data <span class="pp">|</span> Ch. 6, 7 <span class="pp">|</span></span>
-<span id="cb25-154"><a href="#cb25-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mcf(...)`</span> <span class="pp">|</span> Estimate the Mean Cumulative Function (Nelson-Aalen) <span class="pp">|</span> Ch. 6, 7 <span class="pp">|</span></span>
+<span id="cb25-153"><a href="#cb25-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nhpp(...)`</span> <span class="pp">|</span> Fit a power-law process to repairable systems data <span class="pp">|</span> Ch. 6, 7 <span class="pp">|</span></span>
+<span id="cb25-154"><a href="#cb25-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mcf(...)`</span> <span class="pp">|</span> Estimate the mean cumulative function (Nelson–Aalen) <span class="pp">|</span> Ch. 6, 7 <span class="pp">|</span></span>
 <span id="cb25-155"><a href="#cb25-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`exposure(...)`</span> <span class="pp">|</span> Compute fleet exposure from multi-system event data <span class="pp">|</span> Ch. 6, 7 <span class="pp">|</span></span>
 <span id="cb25-156"><a href="#cb25-156" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-157"><a href="#cb25-157" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
@@ -1731,7 +1771,7 @@ window.Quarto = {
 <span id="cb25-177"><a href="#cb25-177" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-178"><a href="#cb25-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## DiagrammeR</span></span>
 <span id="cb25-179"><a href="#cb25-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-180"><a href="#cb25-180" aria-hidden="true" tabindex="-1"></a>Graph and diagram visualisation: render Graphviz DOT diagrams for reliability block diagrams and fault trees.</span>
+<span id="cb25-180"><a href="#cb25-180" aria-hidden="true" tabindex="-1"></a>Graph and diagram visualization: render Graphviz DOT diagrams for reliability block diagrams and fault trees.</span>
 <span id="cb25-181"><a href="#cb25-181" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-184"><a href="#cb25-184" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb25-185"><a href="#cb25-185" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
@@ -1762,7 +1802,7 @@ window.Quarto = {
 <span id="cb25-212"><a href="#cb25-212" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-213"><a href="#cb25-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## ReliaPlotR</span></span>
 <span id="cb25-214"><a href="#cb25-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-215"><a href="#cb25-215" aria-hidden="true" tabindex="-1"></a>Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Drop-in replacements that return <span class="in">`plotly`</span> objects embeddable in Quarto documents and Shiny apps.</span>
+<span id="cb25-215"><a href="#cb25-215" aria-hidden="true" tabindex="-1"></a>Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Each <span class="in">`plotly_*`</span> function returns a <span class="in">`plotly`</span> object that you can embed in Quarto documents and Shiny apps; each <span class="in">`tidy_*`</span> function returns the results as data frames.</span>
 <span id="cb25-216"><a href="#cb25-216" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-219"><a href="#cb25-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb25-220"><a href="#cb25-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
@@ -1773,51 +1813,59 @@ window.Quarto = {
 <span id="cb25-225"><a href="#cb25-225" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Description <span class="pp">|</span> Chapter <span class="pp">|</span></span>
 <span id="cb25-226"><a href="#cb25-226" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
 <span id="cb25-227"><a href="#cb25-227" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_wblr(obj)`</span> <span class="pp">|</span> Interactive Weibull probability plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
-<span id="cb25-228"><a href="#cb25-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_contour(obj)`</span> <span class="pp">|</span> Interactive likelihood ratio contour plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-228"><a href="#cb25-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_contour(obj)`</span> <span class="pp">|</span> Interactive likelihood-ratio contour plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
 <span id="cb25-229"><a href="#cb25-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_duane(obj)`</span> <span class="pp">|</span> Interactive Duane reliability growth plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
 <span id="cb25-230"><a href="#cb25-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_rga(obj)`</span> <span class="pp">|</span> Interactive Crow-AMSAA plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
 <span id="cb25-231"><a href="#cb25-231" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_alt(obj)`</span> <span class="pp">|</span> Interactive ALT probability plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
 <span id="cb25-232"><a href="#cb25-232" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_rel(obj)`</span> <span class="pp">|</span> Interactive life-stress relationship plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
-<span id="cb25-233"><a href="#cb25-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_nhpp(obj)`</span> <span class="pp">|</span> Interactive NHPP intensity (recurrence rate) plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
-<span id="cb25-234"><a href="#cb25-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_mcf(obj)`</span> <span class="pp">|</span> Interactive Mean Cumulative Function plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-233"><a href="#cb25-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_nhpp(obj)`</span> <span class="pp">|</span> Interactive NHPP plot of cumulative failures with the fitted model <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-234"><a href="#cb25-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_mcf(obj)`</span> <span class="pp">|</span> Interactive mean cumulative function plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
 <span id="cb25-235"><a href="#cb25-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plotly_exposure(obj)`</span> <span class="pp">|</span> Interactive fleet exposure plot <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
-<span id="cb25-236"><a href="#cb25-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-237"><a href="#cb25-237" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
-<span id="cb25-238"><a href="#cb25-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-241"><a href="#cb25-241" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-242"><a href="#cb25-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb25-243"><a href="#cb25-243" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
-<span id="cb25-244"><a href="#cb25-244" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR)</span>
-<span id="cb25-245"><a href="#cb25-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-246"><a href="#cb25-246" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">500</span>, <span class="dv">1200</span>, <span class="dv">900</span>, <span class="dv">1500</span>, <span class="dv">750</span>))</span>
-<span id="cb25-247"><a href="#cb25-247" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(da, <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span>
-<span id="cb25-248"><a href="#cb25-248" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(da, <span class="at">method.conf =</span> <span class="st">"lrb"</span>)</span>
-<span id="cb25-249"><a href="#cb25-249" aria-hidden="true" tabindex="-1"></a><span class="fu">plotly_wblr</span>(da)   <span class="co"># interactive version of plot(da)</span></span>
-<span id="cb25-250"><a href="#cb25-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-251"><a href="#cb25-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-252"><a href="#cb25-252" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb25-253"><a href="#cb25-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-254"><a href="#cb25-254" aria-hidden="true" tabindex="-1"></a><span class="fu">## ReliaShiny</span></span>
+<span id="cb25-236"><a href="#cb25-236" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`tidy_wblr(obj)`</span> <span class="pp">|</span> Estimates, goodness of fit, and confidence bounds of a life data model <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-237"><a href="#cb25-237" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`tidy_rga(obj)`</span> <span class="pp">|</span> Fitted values, bounds, and parameters of a Crow-AMSAA model <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-238"><a href="#cb25-238" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`tidy_alt(obj)`</span> <span class="pp">|</span> Estimates by stress level and life-stress coefficients of an ALT model <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-239"><a href="#cb25-239" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`reliapltr_mcp_server()`</span> <span class="pp">|</span> Start an MCP server for life data, ALT, and growth plots <span class="pp">|</span> Ch. 7 <span class="pp">|</span></span>
+<span id="cb25-240"><a href="#cb25-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-241"><a href="#cb25-241" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
+<span id="cb25-242"><a href="#cb25-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-245"><a href="#cb25-245" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-246"><a href="#cb25-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb25-247"><a href="#cb25-247" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaPlotR)</span>
+<span id="cb25-248"><a href="#cb25-248" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WeibullR)</span>
+<span id="cb25-249"><a href="#cb25-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-250"><a href="#cb25-250" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">500</span>, <span class="dv">1200</span>, <span class="dv">900</span>, <span class="dv">1500</span>, <span class="dv">750</span>))</span>
+<span id="cb25-251"><a href="#cb25-251" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr.fit</span>(da, <span class="at">method.fit =</span> <span class="st">"mle"</span>)</span>
+<span id="cb25-252"><a href="#cb25-252" aria-hidden="true" tabindex="-1"></a>da <span class="ot">&lt;-</span> <span class="fu">wblr.conf</span>(da, <span class="at">method.conf =</span> <span class="st">"lrb"</span>)</span>
+<span id="cb25-253"><a href="#cb25-253" aria-hidden="true" tabindex="-1"></a><span class="fu">plotly_wblr</span>(da)   <span class="co"># interactive version of plot(da)</span></span>
+<span id="cb25-254"><a href="#cb25-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb25-255"><a href="#cb25-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-256"><a href="#cb25-256" aria-hidden="true" tabindex="-1"></a>A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Modules cover RAM, Life Data Analysis, Reliability Growth, ALT, Repairable Systems, and RBD.</span>
+<span id="cb25-256"><a href="#cb25-256" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb25-257"><a href="#cb25-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-260"><a href="#cb25-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-261"><a href="#cb25-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb25-262"><a href="#cb25-262" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span>
-<span id="cb25-263"><a href="#cb25-263" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
-<span id="cb25-264"><a href="#cb25-264" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb25-265"><a href="#cb25-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-266"><a href="#cb25-266" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Description <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb25-267"><a href="#cb25-267" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb25-268"><a href="#cb25-268" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ReliaShiny()`</span> <span class="pp">|</span> Launch the ReliaShiny web application in the default browser <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-258"><a href="#cb25-258" aria-hidden="true" tabindex="-1"></a><span class="fu">## ReliaShiny</span></span>
+<span id="cb25-259"><a href="#cb25-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-260"><a href="#cb25-260" aria-hidden="true" tabindex="-1"></a>A point-and-click Shiny web application that wraps all of the above analyses in a browser-based UI; no coding required. Its four modules cover life data analysis, reliability growth, accelerated life testing, and repairable systems.</span>
+<span id="cb25-261"><a href="#cb25-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-264"><a href="#cb25-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-265"><a href="#cb25-265" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb25-266"><a href="#cb25-266" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ReliaShiny"</span>)</span>
+<span id="cb25-267"><a href="#cb25-267" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
+<span id="cb25-268"><a href="#cb25-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb25-269"><a href="#cb25-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-270"><a href="#cb25-270" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
-<span id="cb25-271"><a href="#cb25-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-274"><a href="#cb25-274" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb25-275"><a href="#cb25-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb25-276"><a href="#cb25-276" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
-<span id="cb25-277"><a href="#cb25-277" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span>
-<span id="cb25-278"><a href="#cb25-278" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-270"><a href="#cb25-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Description <span class="pp">|</span> Chapter <span class="pp">|</span></span>
+<span id="cb25-271"><a href="#cb25-271" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb25-272"><a href="#cb25-272" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ReliaShiny()`</span> <span class="pp">|</span> Launch the ReliaShiny web application in the default browser <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-273"><a href="#cb25-273" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`extract_wblr_summ(obj)`</span> <span class="pp">|</span> Summary table of a life data model <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-274"><a href="#cb25-274" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`extract_rga_summ(obj)`</span> <span class="pp">|</span> Summary table of a reliability growth model <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-275"><a href="#cb25-275" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`extract_alt_summ(obj)`</span> <span class="pp">|</span> Summary table of an ALT model <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-276"><a href="#cb25-276" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`extract_nhpp_summ(obj)`</span> <span class="pp">|</span> Summary table of an NHPP model <span class="pp">|</span> Ch. 8 <span class="pp">|</span></span>
+<span id="cb25-277"><a href="#cb25-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-278"><a href="#cb25-278" aria-hidden="true" tabindex="-1"></a>**Example usage:**</span>
+<span id="cb25-279"><a href="#cb25-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-282"><a href="#cb25-282" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-283"><a href="#cb25-283" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb25-284"><a href="#cb25-284" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ReliaShiny)</span>
+<span id="cb25-285"><a href="#cb25-285" aria-hidden="true" tabindex="-1"></a><span class="fu">ReliaShiny</span>()</span>
+<span id="cb25-286"><a href="#cb25-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
