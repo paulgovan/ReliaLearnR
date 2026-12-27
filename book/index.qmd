@@ -4,7 +4,7 @@ This book is a companion reference guide to the **ReliaLearnR** interactive lear
 
 ## Scope of This Book {#sec-scope}
 
-This book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.
+This book is an introduction to reliability methods. It is written for engineers who are new to reliability analysis, new to doing it in R, or both, and it covers the methods most often needed in practice: reliability, availability, and maintainability metrics, reliability block diagrams and fault trees, life data analysis, reliability growth, accelerated life testing, and repairable systems. Each method is taken as far as you need to apply it correctly: when to use it, how to run it in R, how to read the output, and which assumptions to check before trusting the result. Derivations and proofs are kept to a minimum.
 
 The book is introductory by design, not by omission. Reliability engineering has many more advanced methods than one book can teach well, and covering them all would bury the basics that every analysis depends on. Where a chapter reaches the edge of its scope, it points to the specialist texts that go further, and the full list is in the References. For example, @Meeker1998 covers degradation data and Bayesian methods, @Nelson1990 covers the planning of accelerated tests, @Billinton1992 covers systems that cannot be reduced to series and parallel blocks, as well as Markov models, and @Ascher1984 treats repairable systems in depth. Short how-to guides on the [package website](https://paulgovan.github.io/ReliaLearnR/) extend some chapters with related tasks, such as confidence bounds on an MTBF, zero-failure test plans, nonparametric (Kaplanâ€“Meier) estimates, and optimal preventive replacement intervals.
 
@@ -27,11 +27,11 @@ The interactive tutorials and this book cover the same core content but serve di
 | Instant code feedback | Yes | No |
 | Quiz questions | Yes | Review questions |
 | Interactive sliders | Yes | Static equivalents |
-| Searchable / printable | No | Yes |
+| Searchable/printable | No | Yes |
 | Copy-paste code | Limited | Full |
 | How-to guides (ReliaPlotR, ReliaShiny, Quarto, MCP) | No | Yes |
 
-**Recommended workflow**: Read a chapter here first to understand the concepts and see the code, then open the corresponding tutorial to practice. The chapter order mirrors the tutorial progression.
+**Recommended workflow.** Read a chapter here first to understand the concepts and see the code, then open the corresponding tutorial to practice. The chapter order mirrors the tutorial progression.
 
 ## The ReliaLearnR Ecosystem
 
@@ -71,19 +71,19 @@ The book is in three parts.
 
 **Understanding Reliability Analysis** explains the methods, with worked examples and practice exercises:
 
-1. **RAM**: Foundational reliability, availability, and maintainability metrics.
-2. **Reliability Block Diagrams**: Series, parallel, mixed, k-out-of-n systems, and fault tree analysis.
+1. **RAM**: foundational reliability, availability, and maintainability metrics.
+2. **Reliability Block Diagrams**: series, parallel, mixed, and *k*-out-of-*n* systems; fault tree analysis.
 3. **Life Data Analysis**: Weibull distribution, censoring, MRR vs. MLE, and contour plots.
 4. **Reliability Growth Analysis**: Duane and Crow-AMSAA growth models, test planning, and forecasting.
-5. **Accelerated Life Testing**: Arrhenius and Power Law acceleration models for compressed test time.
-6. **Repairable Systems**: Power Law Process, MCF, and fleet-level analysis.
+5. **Accelerated Life Testing**: Arrhenius and power-law acceleration models for compressed test time.
+6. **Repairable Systems**: the power-law process, MCF, and fleet-level analysis.
 
 **How-To Guides** give the steps for specific tasks once you know the methods:
 
-7. **How to Create Interactive Plots with ReliaPlotR**: Turn fitted models into interactive charts and embed them in reports and apps.
-8. **How to Run an Analysis in ReliaShiny**: Run each kind of analysis in a point-and-click app, without writing code.
-9. **How to Produce Reproducible Reliability Reports with Quarto**: Create, render, and parameterize reports that re-run the analysis.
-10. **How to Run Reliability Analyses with an AI Assistant (MCP)**: Let an AI assistant call reliability functions during a conversation.
+7. **How to Create Interactive Plots with ReliaPlotR**: turn fitted models into interactive charts and embed them in reports and apps.
+8. **How to Run an Analysis in ReliaShiny**: run each kind of analysis in a point-and-click app, without writing code.
+9. **How to Produce Reproducible Reliability Reports with Quarto**: create, render, and parameterize reports that rerun the analysis.
+10. **How to Run Reliability Analyses with an AI Assistant (MCP)**: let an AI assistant call reliability functions during a conversation.
 
 **Reference** collects material to look up while you work: an **Appendix** (R function reference), a **Glossary** (key symbols and formulas), and an **Index** of terms.
 
@@ -97,7 +97,7 @@ This book shows four ways to run a reliability analysis: scripted R (chapters 1â
 | Sharing an analysis with people who don't use R | ReliaShiny, or an HTML report made with Quarto and ReliaPlotR |
 | Teaching or a live demonstration | ReliaShiny or an AI assistant |
 | Asking about results in plain language and iterating on model choice | An AI assistant |
-| Explaining results to a non-technical audience | ReliaShiny or an AI assistant |
+| Explaining results to a nontechnical audience | ReliaShiny or an AI assistant |
 | Automating repeated or batch analyses | Scripted R, or parameterized Quarto reports |
 | A reproducible, version-controlled, auditable analysis | Quarto |
 | Embedding results in a report, book, or paper | Quarto |
@@ -112,9 +112,9 @@ The base plots from WeibullR and ReliaGrowR suit quick exploratory work in a scr
 
 ### Why Reproducibility Matters {#sec-quarto-repro}
 
-**Audits and regulatory compliance.** Defence, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an `renv.lock` package snapshot provides an exact, time-stamped audit trail. Regulators can re-run the analysis years later and confirm the results.
+**Audits and regulatory compliance.** Defense, aerospace, nuclear, and medical-device industries require that every reliability analysis be traceable, including the data, the method, and the software version. A Quarto document combined with an `renv.lock` package snapshot provides an exact, time-stamped audit trail. Regulators can rerun the analysis years later and confirm the results.
 
-**Re-analysis and collaboration.** A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A `.qmd` file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, re-running the document updates every table, plot, and inline number automatically.
+**Reanalysis and collaboration.** A colleague inheriting a folder of PNG plots and a spreadsheet cannot reproduce the analysis. A `.qmd` file is self-contained: every assumption, model choice, and filtering step is visible in the code. When field data is updated, rerunning the document updates every table, plot, and inline number automatically.
 
 **Version control.** Quarto source files are plain text. They can be committed to Git alongside data, line-diffed, and reviewed in pull requests. Changes to an analysis are visible as diffs, which is not possible with binary spreadsheets or saved Shiny sessions.
 
@@ -130,4 +130,4 @@ For anything larger than a small fix, please open an issue first at <https://git
 
 ## About the Author
 
-Paul Govan is a Senior Engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a Ph.D. in Civil Engineering from Texas A&M University and is a licensed Professional Engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.
+Paul Govan is a senior engineer at GE Aerospace, where he works on engineering analysis and software tools. He holds a PhD in civil engineering from Texas A&M University and is a licensed professional engineer. Paul has written academic papers on risk and reliability, and built several free, open-source software packages used by engineers around the world. He enjoys making technical topics more accessible and writing tools that help people do more with their data.

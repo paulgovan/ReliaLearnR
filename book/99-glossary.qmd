@@ -9,20 +9,20 @@ A quick-reference guide to the key symbols and formulas used throughout this boo
 | $\beta$ | Shape parameter | Controls whether the failure rate increases, decreases, or stays constant over time | @sec-ram |
 | $\eta$ | Scale parameter (characteristic life) | Time at which $F(t) = 63.2\%$ for any $\beta$ | @sec-lda |
 | $\lambda$ | Failure rate | Failures per unit time (constant rate, exponential model) | @sec-ram |
-| $\rho(t)$ | Intensity / recurrence rate | Time-varying failure rate for repairable systems | @sec-rs |
+| $\rho(t)$ | Intensity/recurrence rate | Time-varying failure rate for repairable systems | @sec-rs |
 | $R(t)$ | Reliability function | Probability of survival to time $t$ | @sec-ram |
 | $F(t)$ | Cumulative distribution function | Probability of failure by time $t$; $F(t) = 1 - R(t)$ | @sec-lda |
-| MTTF | Mean Time To Failure | Expected life for non-repairable items | @sec-ram |
-| MTBF | Mean Time Between Failures | Expected time between failures for repairable systems | @sec-ram |
-| MTTR | Mean Time To Repair | Expected time to restore a failed system | @sec-ram |
+| MTTF | Mean time to failure | Expected life for nonrepairable items | @sec-ram |
+| MTBF | Mean time between failures | Expected time between failures for repairable systems | @sec-ram |
+| MTTR | Mean time to repair | Expected time to restore a failed system | @sec-ram |
 | $\alpha$ | Growth rate | Slope of the Duane plot; $\alpha > 0$ means reliability is improving, and $\alpha = 1 - \beta$ for the Crow-AMSAA $\beta$ | @sec-rt |
-| $AF$ | Acceleration Factor | Ratio of life at use conditions to life at elevated stress | @sec-alt |
+| $AF$ | Acceleration factor | Ratio of life at use conditions to life at elevated stress | @sec-alt |
 | $E_a$ | Activation energy | Energy barrier for thermally activated failure (eV) | @sec-alt |
 | $k$ | Boltzmann constant | $8.617 \times 10^{-5}$ eV/K | @sec-alt |
-| $n$ | Stress exponent | Sensitivity of life to non-thermal stress (Power Law) | @sec-alt |
-| $t_0$ | Failure-free period | Minimum time before any failure can occur (3-parameter Weibull) | @sec-lda |
+| $n$ | Stress exponent | Sensitivity of life to nonthermal stress (power law) | @sec-alt |
+| $t_0$ | Failure-free period | Minimum time before any failure can occur (three-parameter Weibull) | @sec-lda |
 | $r^2$ | Coefficient of determination | Goodness of fit for rank regression (MRR); closer to 1 indicates a better fit | @sec-lda |
-| MCF | Mean Cumulative Function | Expected cumulative failures per system over time (non-parametric) | @sec-rs |
+| MCF | Mean cumulative function | Expected cumulative failures per system over time (nonparametric) | @sec-rs |
 | $\beta_{\text{CCF}}$ | CCF beta-factor | Fraction of total failure rate attributable to common cause failures | @sec-rbd |
 
 ## Key Formulas
@@ -51,7 +51,7 @@ $$R(t) = \exp\!\left[-\left(\frac{t}{\eta}\right)^{\!\beta}\right], \qquad F(t) 
 
 $$F(\eta) = 1 - e^{-1} \approx 63.2\% \quad \text{for any } \beta$$
 
-3-parameter Weibull with failure-free period $t_0$:
+Three-parameter Weibull with failure-free period $t_0$:
 
 $$R(t) = \exp\!\left[-\left(\frac{t - t_0}{\eta}\right)^{\!\beta}\right]$$
 
@@ -77,7 +77,7 @@ Arrhenius (temperature):
 
 $$AF = \exp\!\left[\frac{E_a}{k}\left(\frac{1}{T_{\text{use}}} - \frac{1}{T_{\text{stress}}}\right)\right]$$
 
-Power Law (non-thermal stress):
+Power law (nonthermal stress):
 
 $$AF = \left(\frac{S_{\text{stress}}}{S_{\text{use}}}\right)^{n}$$
 
@@ -109,7 +109,7 @@ $$N(t) = \lambda \cdot t^{\beta}$$
 
 ### Repairable Systems (@sec-rs)
 
-Power Law intensity (recurrence rate):
+Power-law intensity (recurrence rate):
 
 $$\rho(t) = \lambda \beta t^{\beta - 1}$$
 

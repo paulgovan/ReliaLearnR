@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**[Reliability, Availability, and Maintainability (RAM)]{.idx key="RAM"}** are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.
+**[Reliability, availability, and maintainability (RAM)]{.idx key="RAM"}** are the basic measures of reliability engineering. They describe how often equipment fails, how much of the time it can be used, and how quickly it can be restored when it fails. Every later chapter builds on them: life data analysis refines the failure rate, reliability block diagrams combine component reliabilities into system reliability, and growth and repairable-system models track how failure rates change over time.
 
 The examples in this chapter follow a factory's fleet of pumps, the same scenario as the interactive tutorial.
 
@@ -19,7 +19,7 @@ The `ReliaLearnR` package includes helper functions for the basic RAM calculatio
 library(ReliaLearnR)
 ```
 
-## What is RAM? {#sec-ram-definitions}
+## What Is RAM? {#sec-ram-definitions}
 
 **[Reliability]{.idx key="reliability"}**: the ability of an item to perform its function without failure, under stated conditions, for a stated period.
 
@@ -35,7 +35,7 @@ The word *reliability* has two meanings in practice. Operations teams, for examp
 
 $$\text{Reliability} = 1 - \frac{\text{Forced outage time}}{\text{Total time}}$$
 
-This [time-based reliability]{.idx key="reliability!time-based"} describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function $R(t)$ of @sec-ram-probability. The two answer different questions: "how much of the time did it work?" and "how likely is it to keep working?"
+This [time-based reliability]{.idx key="reliability!time-based"} describes past performance. The second meaning, used in the rest of this book, is the probability that an item survives to a given time without failing: the reliability function $R(t)$ of @sec-ram-probability. The two answer different questions: "How much of the time did it work?" and "How likely is it to keep working?"
 
 **Example**: pump P-101 has been in service for 2 years (730 days) and was in forced outage for 15 days.
 
@@ -108,7 +108,7 @@ Availability counts planned maintenance as unavailable time; time-based reliabil
 
 ## Mean Time to Repair (MTTR) {#sec-ram-mttr}
 
-The **[Mean Time to Repair (MTTR)]{.idx key="MTTR"}** measures maintainability: the average time it takes to restore a failed item to service.
+The **[mean time to repair (MTTR)]{.idx key="MTTR"}** measures maintainability: the average time it takes to restore a failed item to service.
 
 $$\text{MTTR} = \frac{\sum_{i=1}^{n} \text{Repair time}_i}{\text{Number of repairs}}$$
 
@@ -124,7 +124,7 @@ The MTTR is 10 hours. MTTR depends on more than the repair itself: diagnosis, wa
 
 ### Mean Time to Failure (MTTF)
 
-The **[Mean Time to Failure (MTTF)]{.idx key="MTTF"}** measures the reliability of *non-repairable* items, which are replaced rather than repaired when they fail.
+The **[mean time to failure (MTTF)]{.idx key="MTTF"}** measures the reliability of *nonrepairable* items, which are replaced rather than repaired when they fail.
 
 $$\text{MTTF} = \frac{\text{Total operating time}}{\text{Number of failures}}$$
 
@@ -140,13 +140,13 @@ The MTTF is 1500 hours. Dividing total time by failures is the best estimate of 
 
 ### Mean Time Between Failures (MTBF)
 
-The **[Mean Time Between Failures (MTBF)]{.idx key="MTBF"}** measures the reliability of *repairable* items, which are restored to service after each failure and so can fail many times.
+The **[mean time between failures (MTBF)]{.idx key="MTBF"}** measures the reliability of *repairable* items, which are restored to service after each failure and so can fail many times.
 
 $$\text{MTBF} = \frac{\text{Total operating time}}{\text{Number of failures}}$$
 
 The formula is the same as for MTTF; the difference is what it describes: the average time *between* successive failures of the same item.
 
-**Example**: pump P-101 failed 5 times in 10,000 operating hours.
+**Example**: pump P-101 failed five times in 10,000 operating hours.
 
 ```{r}
 mtbf(failures = 5, totalTime = 10000)
@@ -191,7 +191,7 @@ The MTBF is 20 years: across the fleet, a pump runs 20 years between failures on
 What is the difference between MTTF and MTBF?
 
 <details><summary>Answer</summary>
-MTTF is for **non-repairable** items (replaced after failure); MTBF is for **repairable** items (restored to service after failure). Both use the same formula, but MTBF is the average time *between* successive failures of the same item.
+MTTF is for **nonrepairable** items (replaced after failure); MTBF is for **repairable** items (restored to service after failure). Both use the same formula, but MTBF is the average time *between* successive failures of the same item.
 </details>
 :::
 
@@ -239,7 +239,7 @@ The shape of $R(t) = e^{-\lambda t}$ depends only on $\lambda$:
 t <- seq(0, 30, by = 0.1)
 
 plot(t, exp(-0.05 * t), type = "l", col = "blue", lwd = 2,
-     xlab = "Time", ylab = "Reliability R(t)",
+     xlab = "Time (years)", ylab = "Reliability R(t)",
      main = "Exponential Reliability for Different Failure Rates",
      ylim = c(0, 1))
 lines(t, exp(-0.1 * t),  col = "red",       lwd = 2)
@@ -487,7 +487,7 @@ Series: $0.8^3 = 0.512$. Parallel: $1 - 0.2^3 = 0.992$.
 **Key takeaways:**
 
 - **Time-based reliability** and **availability** measure the fraction of time an item worked or could be used; availability also counts planned maintenance, so it is never higher.
-- **MTTR** measures maintainability; **MTTF** (non-repairable) and **MTBF** (repairable) measure reliability; inherent availability is $\text{MTBF}/(\text{MTBF} + \text{MTTR})$.
+- **MTTR** measures maintainability; **MTTF** (nonrepairable) and **MTBF** (repairable) measure reliability; inherent availability is $\text{MTBF}/(\text{MTBF} + \text{MTTR})$.
 - The **failure rate** $\lambda = 1/\text{MTBF}$; treating it as a single number assumes it is constant.
 - Under a constant failure rate, $R(t) = e^{-\lambda t}$; about 63% of items fail before the MTBF, and $B_n = -\ln(1 - n/100)/\lambda$.
 - When the failure rate changes with age, use the **Weibull distribution**: $\beta < 1$ infant mortality, $\beta = 1$ random, $\beta > 1$ wear-out (see @sec-lda).

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**[Life Data Analysis]{.idx key="life data analysis"}** is the study of how systems function over time. Life data tells us how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, we can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model [@Weibull].
+**[Life data analysis]{.idx key="life data analysis"}** is the study of how systems function over time. Life data tells you how long a system will last, when it will likely fail, and how often it will need maintenance. By modeling the times at which units fail, or survive, you can predict how long the rest will last and plan maintenance, spares, and replacements before failures cause downtime. In reliability engineering it is often called **Weibull analysis** because the Weibull distribution is the dominant model [@Weibull].
 
 The examples in this chapter follow a factory's fleet of pumps, the same scenario as the interactive tutorial.
 
@@ -86,7 +86,7 @@ where $\Phi$ is the standard normal CDF. The two parameters describe the logarit
 - $\mu$, the **[log-mean]{.idx key="lognormal distribution!log-mean"}**, sets the location. The **[median life]{.idx}** $t_{50} = e^{\mu}$ is the time by which half of the units fail, and it plays the role that $\eta$ plays for the Weibull.
 - $\sigma$, the **[log-standard deviation]{.idx key="lognormal distribution!log-standard deviation"}**, sets the spread and the shape. A small $\sigma$ means lives cluster tightly around the median; a large $\sigma$ means a few units fail very early while others last many times longer.
 
-WeibullR reports these as `Mulog` and `Sigmalog`, and R's `plnorm()`, `qlnorm()` and `dlnorm()` take them as `meanlog` and `sdlog`.
+WeibullR reports these as `Mulog` and `Sigmalog`, and R's `plnorm()`, `qlnorm()`, and `dlnorm()` take them as `meanlog` and `sdlog`.
 
 The lognormal's failure rate behaves differently from the Weibull's. It starts at zero, rises to a peak, and then falls for the rest of life, however the parameters are set. The larger $\sigma$, the earlier the peak:
 
@@ -137,7 +137,7 @@ library(WeibullR)
 
 ### Fitting a Weibull Model
 
-Five pumps in the factory's fleet failed at 30, 49, 82, 90, and 96 hours. [`MLEw2p()`]{.idx} fits a 2-parameter Weibull model to them using Maximum Likelihood Estimation and displays the probability plot.
+Five pumps in the factory's fleet failed at 30, 49, 82, 90, and 96 hours. [`MLEw2p()`]{.idx} fits a two-parameter Weibull model to them using maximum likelihood estimation and displays the probability plot.
 
 ```{r}
 failures <- c(30, 49, 82, 90, 96)
@@ -157,7 +157,7 @@ The **[Weibull probability plot]{.idx}** shows time on the horizontal axis (log 
 ::: {.callout-note}
 ## Try It
 
-The pumps on the factory's second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use `MLEw2p()` to fit a 2-parameter Weibull model.
+The pumps on the factory's second production line failed at the following times (hours): 120, 205, 310, 445, 590, 780. Use `MLEw2p()` to fit a two-parameter Weibull model.
 
 You can also try this interactively in the *Fit a Weibull Model* topic of the `lda()` tutorial.
 
@@ -182,7 +182,7 @@ In life data analysis, data is often **[censored]{.idx key="censoring"}**: the e
 
 ### Right-Censored Data (Suspensions)
 
-**[Right censoring]{.idx key="censoring!right"}** occurs when a unit has operated for a period of time without failing (a **[suspension]{.idx key="suspensions"}**). The unit was removed from service, or was still running when the data was collected, so we only know that its failure time is later than its last recorded time.
+**[Right censoring]{.idx key="censoring!right"}** occurs when a unit has operated for a period of time without failing (a **[suspension]{.idx key="suspensions"}**). The unit was removed from service, or was still running when the data was collected, so all that is known is that its failure time is later than its last recorded time.
 
 Suspensions carry real information: every hour a unit runs without failing is evidence about its life. Leaving them out keeps only the units that failed, which biases the analysis toward short lives and makes the population look less reliable than it is.
 
@@ -259,11 +259,11 @@ $5 + 16 + 12 + 18 + 18 + 2 + 6 + 17 = 94$ failures. The 73 suspensions were unit
 
 ## Parameter Estimation Methods {#sec-lda-estimation}
 
-### MRR vs MLE
+### MRR vs. MLE
 
-**[Median Rank Regression (MRR)]{.idx key="parameter estimation!MRR"}** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).
+**[Median rank regression (MRR)]{.idx key="parameter estimation!MRR"}** estimates parameters by minimizing the sum of squared errors between observed and predicted values (least squares).
 
-**[Maximum Likelihood Estimation (MLE)]{.idx key="parameter estimation!MLE"}** finds the parameters that make the observed data most probable: it maximizes the likelihood function.
+**[Maximum likelihood estimation (MLE)]{.idx key="parameter estimation!MLE"}** finds the parameters that make the observed data most probable: it maximizes the likelihood function.
 
 MRR is also called [rank regression]{.idx key="parameter estimation!MRR"}: it plots each failure at its median rank on the probability plot and fits a straight line through the points. In `wblr.fit()`, `method.fit = "rr"` selects MRR and `method.fit = "mle"` selects MLE. Comparing both methods on the pump data:
 
@@ -282,7 +282,7 @@ There is no goodness-of-fit statistic that settles which method is right, becaus
 
 ## Goodness of Fit {#sec-lda-gof}
 
-After fitting a model, check how well it describes the data. WeibullR reports a different [goodness of fit]{.idx} measure in the plot legend depending on the estimation method:
+After fitting a model, check how well it describes the data. WeibullR reports a different [goodness-of-fit]{.idx key="goodness of fit"} measure in the plot legend depending on the estimation method:
 
 | Method | Legend shows | Meaning | Better when |
 |---|---|---|---|
@@ -319,7 +319,7 @@ The Weibull fit has $r^2 \approx 0.998$ and the lognormal fit $r^2 \approx 0.977
 
 ## Choosing a Distribution {#sec-lda-choosing-distribution}
 
-The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** (@sec-lda-lognormal) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time-to-failure is normally distributed.
+The Weibull distribution is the default in reliability engineering, but it is not always the best fit. The **[lognormal distribution]{.idx}** (@sec-lda-lognormal) often fits failure data driven by fatigue crack growth, corrosion, or cumulative damage, mechanisms where the logarithm of time to failure is normally distributed.
 
 | Distribution | When it tends to fit best |
 |---|---|
@@ -341,12 +341,12 @@ plot.wblr(list(obj_wb, obj_ln),
           main = "Weibull vs. Lognormal: Goodness-of-Fit Comparison")
 ```
 
-For the pump data, Weibull achieves $r^2 \approx 0.953$ vs. lognormal at $r^2 \approx 0.915$; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.
+For the pump data, Weibull achieves $r^2 \approx 0.953$, compared with $r^2 \approx 0.915$ for the lognormal; Weibull fits better. The choice should be driven by the data and the failure mechanism, not by habit.
 
 ::: {.callout-note}
 ## Try It
 
-Fit the 3-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?
+Fit the three-parameter Weibull failure dataset below with both Weibull and lognormal distributions. Which fits better?
 
 ```{r}
 failures_3p <- c(3.47, 3.73, 4.05, 4.63, 4.82, 5.85, 5.89, 5.89,
@@ -368,7 +368,7 @@ plot.wblr(list(obj_wb, obj_ln),
           main = "Weibull vs. Lognormal")
 ```
 
-Compare the $r^2$ values in the legend. Here the lognormal fit has $r^2 \approx 0.928$ against $0.907$ for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time-to-failure is approximately normally distributed.
+Compare the $r^2$ values in the legend. Here the lognormal fit has $r^2 \approx 0.928$ against $0.907$ for the Weibull, suggesting cumulative-damage behavior, where the logarithm of time to failure is approximately normally distributed.
 </details>
 :::
 
@@ -403,13 +403,13 @@ With only 5 failures the confidence bounds span most of the probability axis. At
 | 10–20 | Acceptable for most engineering decisions |
 | $> 20$ | Reliable estimates; confidence bounds are tight |
 
-When fewer than 5 failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about $\beta$.
+When fewer than five failures are available, the Weibayes model (next section) provides a structured way to incorporate prior knowledge about $\beta$.
 
 ## Other Weibull Models {#sec-lda-other-models}
 
 ### The Weibayes Model
 
-A **[Weibayes]{.idx key="Weibayes model"}** (one-parameter Weibull) has a fixed $\beta$ based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only $\eta$ from the data. This is appropriate when failure data are scarce: with very few failures, $\beta$ is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.
+A **[Weibayes]{.idx key="Weibayes model"}** (one-parameter Weibull) has a fixed $\beta$ based on prior knowledge or experience, for example from earlier tests of similar parts, and estimates only $\eta$ from the data. This is appropriate when failure data is scarce: with very few failures, $\beta$ is the parameter the data pins down least, so borrowing it from experience gives far more stable predictions.
 
 ```{r}
 #| warning: false
@@ -425,9 +425,9 @@ With $\beta$ fixed at 2, $\hat\eta \approx 88.8$ hours. Confidence bounds are no
 
 With $\beta$ fixed at 1, the Weibayes model is the [exponential distribution]{.idx}, and $\hat\eta$ is the maximum likelihood estimate of the MTBF: the total operating time of all units, failed and suspended, divided by the number of failures. WeibullR has no separate exponential fit, so this is how to draw an exponential model on a probability plot. To check whether a constant failure rate is justified and to put confidence bounds on the MTBF, see [How to Fit an Exponential Model and Put Confidence Bounds on the MTBF](https://paulgovan.github.io/ReliaLearnR/articles/exponential-mtbf.html).
 
-### The 3-Parameter Weibull
+### The Three-Parameter Weibull
 
-The **[3-parameter Weibull]{.idx}** adds a [failure-free period]{.idx} $t_0$, the time before which no failures can occur:
+The **[three-parameter Weibull]{.idx}** adds a [failure-free period]{.idx} $t_0$, the time before which no failures can occur:
 
 $$R(t) = e^{-((t - t_0)/\eta)^\beta}$$
 
@@ -446,7 +446,7 @@ fit_3p <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "weibull3p"), col = "blac
 plot(fit_3p)
 ```
 
-This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the 3-parameter fit straightens them by measuring time from $t_0$.
+This example, from @Weibull, gives $\hat t_0 \approx 3.3$ time units, $\hat\beta \approx 0.85$, and $\hat\eta \approx 11.2$. On a standard Weibull plot, a failure-free period shows up as points that curve downward at low probabilities; the three-parameter fit straightens them by measuring time from $t_0$.
 
 ## Multi-Plots {#sec-lda-multiplots}
 
@@ -462,7 +462,7 @@ obj2 <- wblr.fit(wblr(failures, suspensions), col = "purple")
 plot.wblr(list(obj1, obj2))
 ```
 
-The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher beta and lower eta than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.
+The red model (without suspensions, $\hat\beta \approx 2.2$, $\hat\eta \approx 80$) has a higher $\hat\beta$ and lower $\hat\eta$ than the purple model (with suspensions, $\hat\beta \approx 2.0$, $\hat\eta \approx 95$). Adding suspensions shifts the fitted distribution to account for units that survived longer than the observed failures.
 
 ## Competing Failure Modes {#sec-lda-competing-modes}
 
@@ -503,7 +503,7 @@ Notice that the fitted shapes are not the true ones: Mode C was simulated with $
 
 ## Contour Plots {#sec-lda-contours}
 
-A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from [likelihood ratio bounds]{.idx} (`method.conf = "lrb"`). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:
+A **[contour plot]{.idx}** shows the joint confidence region for $\beta$ and $\eta$: the combinations of the two parameters that are consistent with the data. It is computed from [likelihood-ratio bounds]{.idx} (`method.conf = "lrb"`). Overlapping contours indicate that two distributions are not significantly different at the chosen confidence level. For the pump fleet, the contour is centered near $\hat\beta \approx 3.2$, $\hat\eta \approx 77.8$:
 
 ```{r}
 #| results: hide
@@ -540,13 +540,13 @@ All three contours overlap, so at 90% confidence the three failure modes are not
 
 **Key takeaways:**
 
-- The Weibull CDF: $R(t) = e^{-(t/\eta)^\beta}$.
+- The Weibull reliability function: $R(t) = e^{-(t/\eta)^\beta}$.
 - $\beta < 1$: decreasing rate (infant mortality); $\beta = 1$: constant (exponential); $\beta > 1$: increasing (wear-out).
 - At $t = \eta$: $F(\eta) = 63.2\%$ for any $\beta$.
 - Suspensions are units that did not fail; always include them in the analysis.
 - MRR and MLE can give noticeably different fits; choose the method from the data (MLE for small or censored samples), not from a fit statistic.
 - Goodness of fit: $r^2$ and prr for rank regression, log-likelihood for MLE; compare like with like, for example to choose between Weibull and lognormal.
 - Weibayes is appropriate for scarce data with prior knowledge of $\beta$.
-- 3-parameter Weibull handles failure-free periods.
+- The three-parameter Weibull handles failure-free periods.
 - Multi-plots and contour plots are powerful tools for comparing distributions.
 

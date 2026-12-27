@@ -2,20 +2,20 @@
 
 ## Introduction
 
-Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of non-repairable components, **[Repairable Systems Analysis]{.idx key="repairable systems"}** [@Ascher1984; @Meeker1998] models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the `ReliaGrowR` tools for fitting models, computing fleet-level exposure, and estimating the Mean Cumulative Function.
+Unlike life data analysis (@sec-lda), which focuses on the *time to first failure* of nonrepairable components, **[repairable systems analysis]{.idx key="repairable systems"}** [@Ascher1984; @Meeker1998] models the entire sequence of recurring failures on a single system or fleet. This chapter covers the foundational theory and the `ReliaGrowR` tools for fitting models, computing fleet-level exposure, and estimating the mean cumulative function.
 
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:
 
-- Define the distinction between repairable and non-repairable systems.
-- Explain the Homogeneous Poisson Process (HPP) and Non-Homogeneous Poisson Process (NHPP).
-- Describe the Power Law Process and its parameters.
+- Define the distinction between repairable and nonrepairable systems.
+- Explain the homogeneous Poisson process (HPP) and nonhomogeneous Poisson process (NHPP).
+- Describe the power-law process and its parameters.
 - Compute fleet-level exposure using `exposure()`.
-- Estimate the Mean Cumulative Function (MCF) using `mcf()`.
+- Estimate the mean cumulative function (MCF) using `mcf()`.
 - Fit and interpret the Crow-AMSAA model using `nhpp()` from ReliaGrowR.
-- Apply the Piecewise NHPP model to detect changes in failure behavior.
-- Forecast future failure counts from a fitted Power Law model.
+- Apply the piecewise NHPP model to detect changes in failure behavior.
+- Forecast future failure counts from a fitted power-law model.
 
 The `ReliaGrowR` package [@ReliaGrowR] provides functions for repairable systems analysis in R.
 
@@ -24,9 +24,9 @@ The `ReliaGrowR` package [@ReliaGrowR] provides functions for repairable systems
 library(ReliaGrowR)
 ```
 
-## Repairable vs Non-Repairable Systems
+## Repairable vs. Nonrepairable Systems
 
-A **non-repairable system** is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the *time to first failure*. Weibull analysis applies.
+A **nonrepairable system** is discarded after failure and replaced with a new, statistically identical unit. The unit of analysis is the *time to first failure*. Weibull analysis applies.
 
 A **repairable system** is restored to service after each failure and continues accumulating operating time. The unit of analysis is the *sequence of inter-failure times* or cumulative failure counts over the system's life.
 
@@ -88,9 +88,9 @@ legend("topleft", inset = c(0.02, 0.2),
        lwd = 2, lty = c(1, 1, 1, 2))
 ```
 
-## The Power Law Process
+## The Power-Law Process
 
-The **Power Law Process** is the most widely used NHPP for repairable systems:
+The **power-law process** is the most widely used NHPP for repairable systems:
 
 $$E[N(t)] = \lambda t^{\beta} \qquad \rho(t) = \lambda \beta t^{\beta-1}$$
 
@@ -98,7 +98,7 @@ $$E[N(t)] = \lambda t^{\beta} \qquad \rho(t) = \lambda \beta t^{\beta-1}$$
 
 - $\lambda > 0$, scale parameter; overall magnitude of the failure rate.
 - $\beta < 1$: decreasing intensity (system improving).
-- $\beta = 1$: constant intensity = HPP.
+- $\beta = 1$: constant intensity, which is an HPP.
 - $\beta > 1$: increasing intensity (system deteriorating).
 
 The **instantaneous MTBF** at time $t$:
@@ -115,7 +115,7 @@ $$\hat{\beta} = \frac{n}{\displaystyle\sum_{i=1}^{n} \ln(T/t_i)} \qquad \hat{\la
 A repairable system is observed to have an increasing failure rate over time. Which model is most appropriate?
 
 <details><summary>Answer</summary>
-**NHPP Power Law with $\beta > 1$**. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.
+**A power-law NHPP with $\beta > 1$**. An increasing intensity function is characteristic of a deteriorating system. HPP (constant rate) cannot capture this trend.
 </details>
 :::
 
@@ -154,9 +154,9 @@ Without normalizing by exposure, a system observed for twice as long will appear
 
 ## Mean Cumulative Function
 
-The **[Mean Cumulative Function (MCF)]{.idx key="Mean Cumulative Function"}** is a non-parametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.
+The **[mean cumulative function (MCF)]{.idx key="mean cumulative function"}** is a nonparametric estimate of the expected cumulative number of failures *per system* as a function of time. It makes no distributional assumptions and handles systems with different observation periods.
 
-The **Nelson-Aalen estimator** is a non-parametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):
+The **Nelson–Aalen estimator** is a nonparametric method that requires no distributional assumption and naturally handles systems with different observation lengths (administrative censoring):
 
 $$\hat{M}(t) = \sum_{t_j \leq t} \frac{d_j}{n_j}$$
 
@@ -172,12 +172,12 @@ mcf_result <- mcf(id = pump_data$id, time = pump_data$time,
                   end_time = end_times)
 plot(mcf_result,
      main = "Mean Cumulative Function: Industrial Pump Fleet",
-     xlab = "Operating Hours",
+     xlab = "Operating Time (h)",
      ylab = "Expected Cumulative Failures per System",
      legend_pos = "bottomright")
 ```
 
-The slope of the MCF reveals the recurrence trend: steepening = increasing failure rate; flattening = improving.
+The slope of the MCF reveals the recurrence trend: a steepening curve means an increasing failure rate, and a flattening one means improvement.
 
 ::: {.callout-note}
 ## Try It
@@ -200,7 +200,7 @@ time  <- c(400, 900, 1500,   300, 700, 1200, 1800,   600, 1400)
 event <- rep(1, 9)
 end_times2 <- c("1" = 2000, "2" = 2000, "3" = 2000)
 fit <- mcf(id = id, time = time, event = event, end_time = end_times2)
-plot(fit, main = "MCF Example", xlab = "Time (hours)", ylab = "MCF",
+plot(fit, main = "MCF Example", xlab = "Time (h)", ylab = "MCF",
      legend_pos = "right")
 ```
 </details>
@@ -208,7 +208,7 @@ plot(fit, main = "MCF Example", xlab = "Time (hours)", ylab = "MCF",
 
 ## NHPP Analysis with nhpp()
 
-The `nhpp()` function fits the Power Law Process (Crow-AMSAA model) [@Crow1975] to individual failure event data by maximum likelihood, returning estimates of $\lambda$ and $\beta$.
+The `nhpp()` function fits the power-law process (Crow-AMSAA model) [@Crow1975] to individual failure event data by maximum likelihood, returning estimates of $\lambda$ and $\beta$.
 
 A curve that bends downward (concave) indicates $\hat{\beta} < 1$, an improving system. Upward bending (convex) indicates $\hat{\beta} > 1$, a deteriorating system.
 
@@ -219,19 +219,19 @@ failure_times <- sort(pump_data$time[pump_data$event == 1])
 fit <- nhpp(time = failure_times, event = rep(1, length(failure_times)))
 plot(fit,
      main = "Crow-AMSAA Model: Industrial Pump Fleet",
-     xlab = "Operating Hours",
+     xlab = "Operating Time (h)",
      ylab = "Cumulative Failures")
 
 beta_hat <- fit$params$beta
 beta_se  <- fit$params_se$beta_se
 ```
 
-Here $\hat{\beta}$ = `r sprintf("%.2f", beta_hat)`, with a standard error of `r sprintf("%.2f", beta_se)`. The approximate 95% interval, $\hat{\beta} \pm 1.96\,\text{SE}$, runs from `r sprintf("%.2f", beta_hat - 1.96 * beta_se)` to `r sprintf("%.2f", beta_hat + 1.96 * beta_se)` and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet's failure rate is roughly constant, so an HPP describes it about as well as the Power Law. Detecting a modest improvement or deterioration would take more failures or a longer observation period.
+Here $\hat{\beta}$ = `r sprintf("%.2f", beta_hat)`, with a standard error of `r sprintf("%.2f", beta_se)`. The approximate 95% interval, $\hat{\beta} \pm 1.96\,\text{SE}$, runs from `r sprintf("%.2f", beta_hat - 1.96 * beta_se)` to `r sprintf("%.2f", beta_hat + 1.96 * beta_se)` and contains 1, and the curve is close to a straight line. These 14 failures show no evidence of a trend: the pump fleet's failure rate is roughly constant, so an HPP describes it about as well as the power-law model. Detecting a modest improvement or deterioration would take more failures or a longer observation period.
 
 ::: {.callout-note}
 ## Try It
 
-A compressor fleet recorded individual failure times across five systems. Fit a Power Law model using `nhpp()` with `method = "LS"`.
+A compressor fleet recorded individual failure times across five systems. Fit a power-law model using `nhpp()` with `method = "LS"`.
 
 ```{r}
 comp_times <- c(250, 800, 1400, 550, 1100, 1900, 700, 1350, 420, 1050, 1800)
@@ -245,14 +245,14 @@ comp_times <- c(250, 800, 1400, 550, 1100, 1900, 700, 1350, 420, 1050, 1800)
 fit <- nhpp(time = sort(comp_times),
             event = rep(1, length(comp_times)), method = "LS")
 plot(fit, main = "Crow-AMSAA: Compressor Fleet",
-     xlab = "Operating Hours", ylab = "Cumulative Failures")
+     xlab = "Operating Time (h)", ylab = "Cumulative Failures")
 ```
 </details>
 :::
 
 ## Piecewise NHPP
 
-The **Piecewise NHPP** [@Guo2010] fits a separate Power Law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):
+The **piecewise NHPP** [@Guo2010] fits a separate power law to each segment of the time axis, allowing for structural changes in failure behavior (overhauls, design modifications, operational changes):
 
 $$E[N(t)] = \begin{cases} \lambda_1 t^{\beta_1} & 0 < t \leq \tau \\ E[N(\tau)] + \lambda_2(t-\tau)^{\beta_2} & t > \tau \end{cases}$$
 
@@ -266,16 +266,16 @@ failures2 <- c(3, 4, 4, 5, 6, 6, 5, 3, 3, 2, 2, 2, 2, 1, 1)
 fit_pw <- nhpp(time = times2, event = failures2, breaks = 8000, method = "LS")
 plot(fit_pw,
      main = "Piecewise NHPP: Fleet Overhaul at Hour 8000",
-     xlab = "Cumulative Operating Hours",
+     xlab = "Cumulative Operating Time (h)",
      ylab = "Cumulative Failures")
 ```
 
-The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9,820.
+The first segment (pre-overhaul, steeper slope) gives way to a flatter or downward-bending second segment, confirming the overhaul reduced the failure rate. The fitted breakpoint may differ slightly from the input value; here it is estimated near hour 9820.
 
 ::: {.callout-tip}
 ## Review
 
-What is the primary reason to use a Piecewise NHPP instead of a single Crow-AMSAA model?
+What is the primary reason to use a piecewise NHPP instead of a single Crow-AMSAA model?
 
 <details><summary>Answer</summary>
 To account for a **known or suspected structural change** in the failure process (overhaul, design change, operational change). A piecewise model fits each segment independently, capturing the change in failure behavior.
@@ -292,7 +292,7 @@ To account for a **known or suspected structural change** in the failure process
 | $= 1$ | Constant failure rate | Random external shocks |
 | $> 1$ | Increasing failure rate | Wear-out, accumulating damage, aging |
 
-### Cumulative vs Instantaneous MTBF
+### Cumulative vs. Instantaneous MTBF
 
 - **Cumulative MTBF** = $T / N(T)$, the historical average over all observed failures.
 - **Instantaneous MTBF** at time $t$ = $1/\rho(t) = 1/(\hat{\lambda}\hat{\beta}\,t^{\hat{\beta}-1})$, the expected time to the *next* failure.
@@ -318,7 +318,7 @@ cat("Expected additional failures:", round(expected_add, 2), "\n")
 ::: {.callout-note}
 ## Try It
 
-A system has been operating for 5,000 hours. A Power Law fit yielded $\lambda = 0.0005$ and $\beta = 1.2$. Calculate the expected additional failures in the next 1,000 hours.
+A system has been operating for 5000 hours. A power-law fit yielded $\lambda = 0.0005$ and $\beta = 1.2$. Calculate the expected additional failures in the next 1000 hours.
 
 ```{r}
 lambda    <- 0.0005
@@ -343,7 +343,7 @@ cat("Expected additional failures:", round(expected_failures, 2), "\n")
 ::: {.callout-tip}
 ## Review
 
-A system has a fitted Power Law model with $\beta = 1.35$. What is the operational implication?
+A system has a fitted power-law model with $\beta = 1.35$. What is the operational implication?
 
 <details><summary>Answer</summary>
 The failure rate is **increasing**; wear-out or aging is occurring. The system may be approaching a major overhaul threshold. The instantaneous MTBF is below the cumulative historical average.
@@ -355,10 +355,10 @@ The failure rate is **increasing**; wear-out or aging is occurring. The system m
 **Key takeaways:**
 
 - Repairable systems analysis models the *sequence* of recurring failures, not just the first failure.
-- The **Power Law Process** ($E[N(t)] = \lambda t^\beta$) is the standard NHPP for repairable systems.
+- The **power-law process** ($E[N(t)] = \lambda t^\beta$) is the standard NHPP for repairable systems.
 - $\hat{\beta}$ determines whether the failure rate is improving ($< 1$), stable ($= 1$), or worsening ($> 1$).
 - `exposure()` computes fleet-level operating time at risk.
-- `mcf()` estimates cumulative failures per system non-parametrically (no distributional assumption).
+- `mcf()` estimates cumulative failures per system nonparametrically (no distributional assumption).
 - `nhpp()` fits the Crow-AMSAA model from individual failure times; add `breaks` for piecewise fitting.
 - Future failure counts: $E[\Delta N] = \hat{\lambda}(T + \Delta t)^{\hat{\beta}} - \hat{\lambda}\,T^{\hat{\beta}}$.
 

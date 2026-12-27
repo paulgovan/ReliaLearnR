@@ -246,9 +246,9 @@ reliagrow_mcp_tools <- function() {
 ```
 
 ::: {.callout-note}
-## What happens inside each tool
+## What Happens inside Each Tool
 
-Each `tool()` call takes a handler function, a `name`, a `description` that the AI reads to decide when to call the tool, and an `arguments` list of type descriptors (`type_string()`, `type_number()`, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame — no raw R objects. The AI sees the returned value as structured JSON. An argument marked `required = FALSE` may be left out, in which case the handler's default is used.
+Each `tool()` call takes a handler function, a `name`, a `description` that the AI reads to decide when to call the tool, and an `arguments` list of type descriptors (`type_string()`, `type_number()`, etc.) that tell the AI what to pass. The handler does the real work and returns a plain list or data frame—no raw R objects. The AI sees the returned value as structured JSON. An argument marked `required = FALSE` may be left out, in which case the handler's default is used.
 :::
 
 ## Define the Plotting Tools {#sec-mcp-plot-tools}
@@ -298,7 +298,7 @@ reliaplotr_mcp_tools <- function() {
         f   <- parse_vec(failures)
         fit <- duane(diff(c(0, t)), f)  # duane() sums the period lengths itself
         p   <- plotly_duane(fit, main = title,
-                            xlab = "Cumulative Time",
+                            xlab = "Cumulative Time (h)",
                             ylab = "Cumulative MTBF")
         save_plot(p, "duane_")
       },
@@ -315,7 +315,7 @@ reliaplotr_mcp_tools <- function() {
         f   <- parse_vec(failures)
         fit <- rga(t, f, times_type = "cumulative_failure_times")
         p   <- plotly_rga(fit, main = title,
-                          xlab = "Cumulative Time",
+                          xlab = "Cumulative Time (h)",
                           ylab = "Cumulative Failures")
         save_plot(p, "rga_")
       },
@@ -333,7 +333,7 @@ reliaplotr_mcp_tools <- function() {
         counts <- table(ft)
         fit <- nhpp(time = as.numeric(names(counts)), event = as.integer(counts))
         p   <- plotly_nhpp(fit, main = title,
-                           xlab = "Operating Hours",
+                           xlab = "Operating Time (h)",
                            ylab = "Cumulative Failures")
         save_plot(p, "nhpp_")
       },
@@ -359,7 +359,7 @@ reliaplotr_mcp_tools <- function() {
         result <- mcf(id = id, time = t, event = ev,
                       end_time = setNames(et, unique(id)))
         p <- plotly_mcf(result, main = title,
-                        xlab = "Operating Hours",
+                        xlab = "Operating Time (h)",
                         ylab = "Expected Cumulative Failures per System")
         save_plot(p, "mcf_")
       },
@@ -420,7 +420,7 @@ Running this script starts an MCP server on the standard-IO transport, ready to 
 }
 ```
 
-Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette and Claude will call them automatically when relevant.
+Restart Claude Desktop. The ReliaGrowR and ReliaPlotR tools will appear in the tool palette, and Claude will call them automatically when relevant.
 
 ## Connect Claude Code {#sec-mcp-code}
 
@@ -442,23 +442,23 @@ From that point, any Claude Code session will have access to the reliability too
 
 Once the server is connected, describe your data and what you want to know. The assistant decides which tools to call. The following conversations are illustrative.
 
-**Example 1 — Crow-AMSAA fit and interpretation:**
+**Example 1: Crow-AMSAA fit and interpretation:**
 
-> **You:** I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400 and 500 cumulative hours, I'd seen 3, 2, 2, 1 and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.
+> **You:** I ran a reliability growth test and counted failures every 100 hours. At 100, 200, 300, 400, and 500 cumulative hours, I'd seen 3, 2, 2, 1, and 1 new failures. Fit a Crow-AMSAA model and tell me whether reliability is improving.
 >
 > **Claude:** *(calls `fit_crow_amsaa`)* The fitted model gives **β = 0.69** and **λ = 0.126**, so the growth rate is **α = 1 − β = 0.31**. Because β < 1, cumulative failures are growing more slowly than linearly: reliability is **improving**. The corrective actions made during the test are working.
 
-**Example 2 — Forecasting and test-continuation decision:**
+**Example 2: Forecasting and test-continuation decision:**
 
 > **You:** Using the same data, predict cumulative failures at 600, 800, and 1000 hours, and tell me whether I should continue testing.
 >
 > **Claude:** *(calls `predict_growth`)* At 600 hours: **10.7 failures** (95% CI: 9.5–11.9). At 800 hours: **13.0** (CI: 11.3–15.0). At 1000 hours: **15.2** (CI: 12.9–17.9). Growth is still active (α = 0.31). If your target is no more than 18 cumulative failures at 1000 hours, you are on track even at the upper confidence bound. A target of 15 is not yet assured: the point forecast is just above it, so keep testing and refitting.
 
-**Example 3 — Interactive MCF plot for stakeholders:**
+**Example 3: Interactive MCF plot for stakeholders:**
 
-> **You:** I have a fleet of 3 pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.
+> **You:** I have a fleet of three pumps. IDs: 1,1,1,2,2,3,3. Times: 310,850,1620,420,1050,580,1890. All events are failures. End times: 3000,3000,3000. Generate an MCF plot I can share with the maintenance team.
 >
-> **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to `/var/folders/.../mcf_abc123.html`. Open that file in any web browser to explore it — hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1,890 hours, and no pump failed between then and the end of observation at 3,000 hours. That's no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.
+> **Claude:** *(calls `plot_mcf`)* Done. The interactive MCF plot has been saved to `/var/folders/.../mcf_abc123.html`. Open that file in any web browser to explore it—hover over any point to see the exact expected cumulative failures per system. The MCF climbs to about 2.3 failures per pump by 1890 hours, and no pump failed between then and the end of observation at 3000 hours. That's no sign of a failure rate that rises with age, but with only seven failures across three pumps, the confidence bounds are wide.
 
 ## Getting Help
 
