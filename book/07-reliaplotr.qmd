@@ -4,6 +4,7 @@ prefer-html: true
 
 ```{r}
 #| include: false
+knitr::opts_chunk$set(message = FALSE)
 if (!knitr::is_html_output(excludes = "epub")) knitr::opts_chunk$set(eval = FALSE)
 ```
 
@@ -12,25 +13,27 @@ if (!knitr::is_html_output(excludes = "epub")) knitr::opts_chunk$set(eval = FALS
 ::: {.content-visible unless-format="html"}
 ::: {.callout-note}
 ## HTML-Only Content
-This chapter produces interactive **plotly** charts that require a web browser. In this PDF/EPUB version the code is shown without output. View the [online version](https://paulgovan.github.io/ReliaLearnR/) for the live interactive plots.
+This chapter produces interactive **plotly** charts that require a web browser. In this PDF/EPUB version the plotting code is shown without output. View the [online version](https://paulgovan.github.io/ReliaLearnR/) for the live interactive plots.
 :::
 :::
 
 This guide shows how to turn a fitted reliability model into an [interactive plot]{.idx} with hover tooltips, zoom and pan controls, and a download button, using [ReliaPlotR]{.idx} [@ReliaPlotR]. It assumes you can already fit the models in @sec-lda, @sec-rt, @sec-alt, and @sec-rs. For when to use interactive rather than static plots, see [Choosing a Tool](index.qmd#sec-choosing-tool).
 
-Every ReliaPlotR function follows the same pattern: fit the model with `WeibullR`, `ReliaGrowR`, or `WeibullR.ALT` as usual, then pass the fitted object to the matching `plotly_*` function. Each function returns a standard [plotly]{.idx} object.
+Every plotting function follows the same pattern: fit the model with `WeibullR`, `ReliaGrowR`, or `WeibullR.ALT` as usual, then pass the fitted object to the matching `plotly_*` function. Each function returns a standard [plotly]{.idx} object. Six of the nine also accept a list of fitted objects and overlay them on one plot.
 
-| Function | Input object | Source package | Chapter |
-|---|---|---|:---:|
-| `plotly_wblr()` | `wblr` | WeibullR | @sec-lda |
-| `plotly_contour()` | `wblr` (with `lrb` bounds) | WeibullR | @sec-lda |
-| `plotly_duane()` | `duane` | ReliaGrowR | @sec-rt |
-| `plotly_rga()` | `rga` | ReliaGrowR | @sec-rt |
-| `plotly_alt()` | `alt.parallel` | WeibullR.ALT | @sec-alt |
-| `plotly_rel()` | `alt.fit` | WeibullR.ALT | @sec-alt |
-| `plotly_nhpp()` | `nhpp` | ReliaGrowR | @sec-rs |
-| `plotly_mcf()` | `mcf` | ReliaGrowR | @sec-rs |
-| `plotly_exposure()` | `exposure` | ReliaGrowR | @sec-rs |
+| Function | Input object | Source package | Accepts a list | Chapter |
+|--------------|--------------|----------|:-------:|:--------:|
+| `plotly_wblr()` | `wblr` | WeibullR | Yes | @sec-lda |
+| `plotly_contour()` | `wblr` (with `lrb` bounds) | WeibullR | Yes | @sec-lda |
+| `plotly_duane()` | `duane` | ReliaGrowR | No | @sec-rt |
+| `plotly_rga()` | `rga` | ReliaGrowR | Yes | @sec-rt |
+| `plotly_alt()` | `alt.parallel` | WeibullR.ALT | No | @sec-alt |
+| `plotly_rel()` | `alt.fit` | WeibullR.ALT | No | @sec-alt |
+| `plotly_nhpp()` | `nhpp` | ReliaGrowR | Yes | @sec-rs |
+| `plotly_mcf()` | `mcf` | ReliaGrowR | Yes | @sec-rs |
+| `plotly_exposure()` | `exposure` | ReliaGrowR | Yes | @sec-rs |
+
+Three more functions, `tidy_wblr()`, `tidy_rga()`, and `tidy_alt()`, return the numbers behind the plots as data frames (@sec-reliaplotr-tidy), and `reliapltr_mcp_server()` offers the same analyses to an AI assistant (@sec-reliaplotr-mcp).
 
 ## Install and Load the Packages {#sec-reliaplotr-install}
 
@@ -39,15 +42,22 @@ Every ReliaPlotR function follows the same pattern: fit the model with `WeibullR
 install.packages("ReliaPlotR")
 ```
 
+ReliaPlotR is available on CRAN: <https://CRAN.R-project.org/package=ReliaPlotR>. This chapter needs version 0.7 or later. To install the development version from GitHub instead:
+
 ```{r}
-#| message: false
+#| eval: false
+devtools::install_github("paulgovan/ReliaPlotR")
+```
+
+Then load ReliaPlotR and the packages that fit the models:
+
+```{r}
+#| eval: true
 library(ReliaPlotR)
 library(WeibullR)
 library(ReliaGrowR)
 library(WeibullR.ALT)
 ```
-
-ReliaPlotR is available on CRAN: <https://CRAN.R-project.org/package=ReliaPlotR>
 
 ## Plot Life Data Analysis Results {#sec-reliaplotr-lda}
 
@@ -66,7 +76,7 @@ plotly_wblr(obj, fitCol = "blue", confCol = "blue",
             main = "Weibull Probability Plot")
 ```
 
-Hover over any point to read off its exact time and cumulative probability. The results table (β, η, and a goodness-of-fit value: $r^2$ for rank regression, log-likelihood for MLE) appears in the lower right.
+Hover over any point to read off its exact time and cumulative probability, or over the line and bounds to read the fit. The plot doesn't show the parameter estimates; to get β, η, and the goodness of fit, use `tidy_wblr()` (@sec-reliaplotr-tidy).
 
 To show [suspensions]{.idx} on the plot, pass them with `susp`:
 
@@ -80,7 +90,50 @@ plotly_wblr(obj_susp, susp = suspensions,
             main = "Weibull Plot with Suspensions")
 ```
 
-To overlay two models, pass a list:
+For [interval-censored]{.idx key="censoring!interval"} data, fit the model with the `interval` argument of `wblr()` and color the inspection intervals with `intCol`. This is the parts-cracking example from @sec-lda [@Silkworth2020]:
+
+```{r}
+#| label: fig-wblr-interval
+#| fig-cap: "Interval-censored inspection data"
+#| warning: false
+inspection_data <- data.frame(
+  left  = c(0, 6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32),
+  right = c(6.12, 19.92, 29.64, 35.4, 39.72, 45.32, 52.32, 63.48),
+  qty   = c(5, 16, 12, 18, 18, 2, 6, 17)
+)
+inspection_susp <- data.frame(time = 63.48, event = 0, qty = 73)
+
+obj_int <- wblr(inspection_susp, interval = inspection_data)
+obj_int <- wblr.fit(obj_int, method.fit = "mle")
+obj_int <- wblr.conf(obj_int, method.conf = "fm")
+plotly_wblr(obj_int, susp = inspection_susp$time,
+            fitCol = "red", confCol = "red", intCol = "blue",
+            main = "Parts Cracking Inspection",
+            xlab = "Inspection Time", ylab = "Cumulative % Cracked")
+```
+
+For a [three-parameter Weibull]{.idx} model, set `dist = "weibull3p"` in `wblr.fit()`. The fitted line curves at early times, because it allows for a failure-free period at the start of life:
+
+```{r}
+#| label: fig-wblr-3p
+#| fig-cap: "Three-parameter Weibull fit"
+failures_3p <- c(25, 30, 42, 49, 55, 67, 73, 82, 90, 96, 101, 110, 120, 132, 145)
+obj_3p <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "weibull3p"))
+plotly_wblr(obj_3p, fitCol = "darkgreen", confCol = "darkgreen",
+            main = "Three-Parameter Weibull Plot")
+```
+
+For a [lognormal]{.idx key="lognormal distribution"} model, set `dist = "lognormal"`. The plot switches to lognormal probability paper, so points close to a straight line mean a good fit:
+
+```{r}
+#| label: fig-wblr-lognormal
+#| fig-cap: "Lognormal probability plot"
+obj_ln <- wblr.conf(wblr.fit(wblr(failures_3p), dist = "lognormal"))
+plotly_wblr(obj_ln, fitCol = "purple", confCol = "purple",
+            main = "Lognormal Probability Plot")
+```
+
+To overlay two models, pass a list. Click a legend entry to hide or show everything that belongs to that model. All the models in the list must use the same distribution, because Weibull and lognormal plots have different probability scales:
 
 ```{r}
 #| label: fig-wblr-multi
@@ -134,7 +187,7 @@ plotly_contour(list(c1, c2, c3),
 
 ## Plot Reliability Growth Results {#sec-reliaplotr-rga}
 
-These functions accept fitted objects from `ReliaGrowR`, the same objects plotted in @sec-rt.
+These functions accept fitted objects from `ReliaGrowR`, the same objects plotted in @sec-rt. As in that chapter, `times` holds the test hours in each period, and ReliaGrowR adds them up to get cumulative time.
 
 ### Duane Plot: `plotly_duane()`
 
@@ -167,7 +220,34 @@ plotly_rga(fit_rga,
            ylab = "Cumulative Failures")
 ```
 
-Hover over any data point to read the exact cumulative time and failure count. The fitted curve and confidence bounds can be toggled via the legend.
+Hover over any data point to read the exact cumulative time and failure count. To leave out the confidence bounds, set `showConf = FALSE`.
+
+For a [piecewise NHPP]{.idx}, fitted when a design change splits the test into phases (@sec-rt-piecewise), a vertical dotted line marks each breakpoint. Set its color with `breakCol`:
+
+```{r}
+#| label: fig-rga-piecewise
+#| fig-cap: "Piecewise NHPP with a known design change at 500 hours"
+times_pw    <- c(25, 55, 97, 146, 201, 268, 341, 423, 513, 609, 710, 820, 940, 1072, 1217)
+failures_pw <- c(1, 1, 2, 4, 4, 1, 1, 2, 1, 4, 1, 1, 3, 3, 4)
+
+fit_pw <- rga(times_pw, failures_pw, model_type = "Piecewise NHPP", breaks = 500)
+plotly_rga(fit_pw,
+           fitCol = "blue", confCol = "blue", breakCol = "red",
+           main = "Piecewise NHPP: Known Design Change",
+           xlab = "Cumulative Time (h)")
+```
+
+To compare two growth tests, pass a list of `rga` objects:
+
+```{r}
+#| label: fig-rga-multi
+#| fig-cap: "Overlay of two growth tests"
+fit_rga2 <- rga(times = c(50, 150, 250, 350, 450), failures = c(2, 1, 3, 1, 2))
+plotly_rga(list(fit_rga, fit_rga2),
+           cols = c("steelblue", "tomato"),
+           main = "Two Growth Tests",
+           xlab = "Cumulative Time (h)")
+```
 
 ## Plot Accelerated Life Testing Results {#sec-reliaplotr-alt}
 
@@ -187,7 +267,7 @@ set220 <- alt.data(t41$C220f, s = t41$C220s, stress = 220)
 
 arrobj <- alt.make(list(set170, set190, set220),
                    dist = "lognormal", alt.model = "arrhenius",
-                   method.fit = "mle-rba")
+                   method.fit = "mle-rba", view_dist_fits = FALSE)
 prlobj <- alt.parallel(arrobj, view_parallel_fits = FALSE)
 
 plotly_alt(prlobj,
@@ -196,7 +276,7 @@ plotly_alt(prlobj,
            ylab = "Probability of Failure")
 ```
 
-Each color represents a different temperature level. Hover to inspect unreliability at any time. Note: `plotly_alt()` requires a parallelized object from `alt.parallel()`.
+Each color represents a different temperature level; choose your own with `cols`, one color per level. Hover over a point to read its stress level, time, and probability, and click a legend entry to hide or show that level. To leave out the confidence bounds, set `showConf = FALSE`. Note: `plotly_alt()` requires a parallelized object from `alt.parallel()`.
 
 ### Life-Stress Relationship Plot: `plotly_rel()`
 
@@ -212,7 +292,30 @@ plotly_rel(lnrobj,
            ylab = "Time to Failure")
 ```
 
-Each line represents a percentile of the failure distribution (P10, P63.2, P90, etc.). Hover over any point to read the expected life at that stress level and percentile.
+The plot has three parts:
+
+- **Crosses**: the life estimated at each stress level. This is the characteristic life η for a Weibull fit, and the median life for a lognormal fit, as here.
+- **Red line**: the fitted life-stress relationship.
+- **Blue band**: the range between two percentiles of the failure distribution, by default the 10th and the 90th.
+
+Hover over any part to read the life at that stress. To draw other percentiles, list them in `percentiles`; to show only the fitted line, set `showPerc = FALSE`:
+
+```{r}
+#| label: fig-rel-percentiles
+#| fig-cap: "Life-stress relationship with the 5th, 50th, and 95th percentiles"
+plotly_rel(lnrobj,
+           percentiles = c(5, 50, 95),
+           fitCol = "darkgreen", percCol = "steelblue",
+           main = "Life-Stress Relationship: Custom Percentiles",
+           xlab = "Temperature (°C)",
+           ylab = "Time to Failure (h)")
+```
+
+::: {.callout-note}
+## Don't Read an Activation Energy from This Line
+
+With `alt.model = "arrhenius"`, `alt.fit()` fits log life as a straight line in the stress values you supply (here, °C), not in $1/T$. Over the range you tested, the two are usually close. To estimate the activation energy, or to extrapolate to use conditions, use the method in @sec-alt-activation-energy.
+:::
 
 ### Power-Law–Weibull ALT Plots
 
@@ -231,7 +334,8 @@ data36 <- alt.data(data_nelson$kV36, stress = 36)
 data38 <- alt.data(data_nelson$kV38, stress = 38)
 
 pwrobj <- alt.make(list(data26, data28, data30, data32, data34, data36, data38),
-                   dist = "weibull", alt.model = "power")
+                   dist = "weibull", alt.model = "power",
+                   view_dist_fits = FALSE)
 expobj <- alt.parallel(pwrobj, view_parallel_fits = FALSE)
 
 plotly_alt(expobj,
@@ -252,7 +356,7 @@ plotly_rel(pwrrobj,
 
 ## Plot Repairable Systems Results {#sec-reliaplotr-rs}
 
-These functions accept the fitted objects from `ReliaGrowR`, the same objects produced in @sec-rs. All three examples use the same `pump_data` fleet dataset.
+These functions accept the fitted objects from `ReliaGrowR`, the same objects produced in @sec-rs. The main examples use the same `pump_data` fleet dataset.
 
 ### Exposure Plot: `plotly_exposure()`
 
@@ -276,6 +380,8 @@ plotly_exposure(exp_result,
                 ylab = "Event Rate (failures / hour)")
 ```
 
+The event rate is the fleet's cumulative failures divided by its cumulative operating time. A rising rate suggests a deteriorating fleet; a flat or falling rate suggests stability or improvement.
+
 ### MCF Plot: `plotly_mcf()`
 
 Estimate the [mean cumulative function]{.idx} with `mcf()`, giving each system's end-of-observation time, and pass the result to [`plotly_mcf()`]{.idx}:
@@ -289,6 +395,21 @@ mcf_result <- mcf(id = pump_data$id, time = pump_data$time,
                   event = pump_data$event, end_time = end_times)
 plotly_mcf(mcf_result,
            main = "MCF: Industrial Pump Fleet",
+           xlab = "Operating Time (h)",
+           ylab = "Expected Cumulative Failures per System")
+```
+
+The shaded band shows the confidence bounds at each time. To compare two fleets, or the same fleet before and after a change, pass a list. Here, a second fleet of three pumps was observed for 2000 hours:
+
+```{r}
+#| label: fig-mcf-multi
+#| fig-cap: "Overlay of the MCFs of two fleets"
+fleet2 <- mcf(id       = c(1, 1, 1, 2, 2, 2, 2, 3, 3),
+              time     = c(400, 900, 1500, 300, 700, 1200, 1800, 600, 1400),
+              end_time = c("1" = 2000, "2" = 2000, "3" = 2000))
+plotly_mcf(list(mcf_result, fleet2),
+           cols = c("steelblue", "tomato"),
+           main = "MCF: Two Pump Fleets",
            xlab = "Operating Time (h)",
            ylab = "Expected Cumulative Failures per System")
 ```
@@ -307,6 +428,117 @@ plotly_nhpp(fit_nhpp,
             main = "Crow-AMSAA: Industrial Pump Fleet",
             xlab = "Operating Time (h)",
             ylab = "Cumulative Failures")
+```
+
+The points are the observed failures, and the line is the fitted model, so you can see where the model departs from the data. The default y-axis label is "Mean Cumulative Function", but this fit pools the whole fleet, so the plot shows fleet totals, and `ylab` says so.
+
+When an overhaul or design change shifts the failure process, fit a piecewise model with `breaks` and `method = "LS"`. This is the fleet overhaul from @sec-rs:
+
+```{r}
+#| label: fig-nhpp-piecewise
+#| fig-cap: "Piecewise NHPP plot with a fleet overhaul"
+overhaul_times    <- c(500, 1200, 2100, 3300, 4800, 6500, 8400, 9200, 10100, 11300,
+                       12800, 14500, 16400, 18500, 20800)
+overhaul_failures <- c(3, 4, 4, 5, 6, 6, 5, 3, 3, 2, 2, 2, 2, 1, 1)
+
+fit_overhaul <- nhpp(time = overhaul_times, event = overhaul_failures,
+                     breaks = 8000, method = "LS")
+plotly_nhpp(fit_overhaul,
+            fitCol = "steelblue", confCol = "steelblue", breakCol = "red",
+            main = "Piecewise NHPP: Fleet Overhaul",
+            xlab = "Cumulative Operating Time (h)",
+            ylab = "Cumulative Failures")
+```
+
+The dotted line is at about 9820 hours rather than 8000, because `nhpp()` treats `breaks` as a starting guess and estimates the breakpoint from the data. As with `plotly_mcf()`, pass a list of `nhpp` objects to overlay them.
+
+## Customize the Plots {#sec-reliaplotr-custom}
+
+All nine functions share the arguments for titles, labels, and the grid:
+
+```{r}
+#| label: fig-wblr-custom
+#| fig-cap: "Customized Weibull probability plot"
+plotly_wblr(obj,
+            main = "Pump Failures",
+            xlab = "Operating Time (h)",
+            ylab = "Failure Probability",
+            probCol = "darkred", fitCol = "steelblue", confCol = "steelblue",
+            signif = 4, showGrid = FALSE)
+```
+
+| Argument | What it sets | Functions |
+|----------|------------|----------------|
+| `main`, `xlab`, `ylab` | Title and axis labels | All |
+| `showGrid`, `gridCol` | Whether to draw the grid, and its color | All |
+| `signif` | Significant digits in the hover text | All |
+| `showConf` | Whether to draw the confidence bounds | All except `plotly_contour()`, `plotly_rel()`, and `plotly_exposure()` |
+| `fitCol` | Color of the fitted line or estimate | All except `plotly_contour()` and `plotly_alt()` |
+| `confCol` | Color of the confidence bounds | `plotly_wblr()`, `plotly_duane()`, `plotly_rga()`, `plotly_nhpp()`, `plotly_mcf()` |
+| `probCol`, `pointCol`, `ptCol` | Color of the data points | `plotly_wblr()`; `plotly_duane()`, `plotly_rga()`, and `plotly_nhpp()`; `plotly_rel()` |
+| `cols` | One color per model in a list (or per stress level) | The six functions that accept a list, and `plotly_alt()` |
+| `susp`, `showSusp`, `intCol` | Suspensions and inspection intervals | `plotly_wblr()` |
+| `breakCol` | Color of the breakpoint line | `plotly_rga()`, `plotly_nhpp()` |
+| `percentiles`, `showPerc`, `percCol` | Percentile band | `plotly_rel()` |
+| `showGoal`, `goalCol` | Marker for a test goal, if one was set in `alt.make()` | `plotly_rel()` |
+
+Because each result is a standard plotly object, you can also change anything else with plotly's own functions, such as `plotly::layout()`.
+
+## Extract the Results as Data Frames {#sec-reliaplotr-tidy}
+
+The plots show the fit, but a report usually needs the numbers too. Three functions take the same fitted objects and return [tidy data frames]{.idx}, ready to print as a table or save as a CSV file.
+
+[`tidy_wblr()`]{.idx} returns a list with two parts: `estimates`, with one row per model, and `bounds`, with the confidence bounds. Pass a list of models to compare them side by side:
+
+```{r}
+#| eval: true
+failures <- c(30, 49, 82, 90, 96)
+fit_weibull   <- wblr.conf(wblr.fit(wblr(failures), dist = "weibull"))
+fit_lognormal <- wblr.conf(wblr.fit(wblr(failures), dist = "lognormal"))
+
+est <- tidy_wblr(list(fit_weibull, fit_lognormal))$estimates
+est[, c("dist", "param1_name", "param1", "param2_name", "param2",
+        "gof_metric", "gof_value")]
+```
+
+The goodness of fit is $r^2$ for rank regression, the default, and the log-likelihood for MLE. Here, the Weibull has the higher $r^2$ (0.93, against 0.87 for the lognormal), so it fits these five failures better.
+
+[`tidy_rga()`]{.idx} returns `fitted`, with the observed and fitted cumulative failures and the bounds at each time, and `params`, with $\hat\lambda$ and $\hat\beta$:
+
+```{r}
+#| eval: true
+growth <- tidy_rga(rga(times    = c(100, 200, 300, 400, 500),
+                       failures = c(1, 2, 1, 3, 2)))
+growth$fitted
+growth$params
+```
+
+For a piecewise model, `params` holds only the first segment. Print the `rga` object to see them all.
+
+[`tidy_alt()`]{.idx} returns `parallel`, with the estimates at each stress level, and `relationship`, with the two coefficients of the fitted life-stress line. This example tests units at three temperatures:
+
+```{r}
+#| eval: true
+alt_sets <- list(
+  alt.data(c(248, 456, 528, 731, 813, 537), stress = 300),
+  alt.data(c(164, 176, 289),                stress = 350),
+  alt.data(c(88, 112, 152),                 stress = 400)
+)
+alt_obj <- alt.make(alt_sets, dist = "weibull", alt.model = "arrhenius",
+                    view_dist_fits = FALSE)
+alt_obj <- alt.fit(alt.parallel(alt_obj, view_parallel_fits = FALSE))
+alt_est <- tidy_alt(alt_obj)
+alt_est$parallel
+alt_est$relationship
+```
+
+For a Weibull model, `P1` is the characteristic life η at each stress level and `P2` is the shared shape β. For a lognormal model, `P1` is the log of the median life and `P2` is σ. The column `wt` is the weight given to each level in the fit.
+
+To save any of these tables, write it to a CSV file:
+
+```{r}
+#| eval: false
+write.csv(alt_est$parallel, "alt-estimates.csv", row.names = FALSE)
 ```
 
 ## Embed Plots in Reports and Dashboards {#sec-reliaplotr-embed}
@@ -346,9 +578,58 @@ server <- function(input, output) {
 shinyApp(ui, server)
 ```
 
-## Getting Help
+## Use ReliaPlotR from an AI Assistant {#sec-reliaplotr-mcp}
 
-All nine functions accept the same customization arguments for titles, axis labels, colors, and grid lines.
+ReliaPlotR includes a ready-made [MCP server]{.idx key="MCP (Model Context Protocol)!servers"}, which lets an AI assistant such as Claude Code fit models and draw plots for you. ReliaGrowR has one too, and together they cover all four kinds of analysis in this chapter. If you want to write your own tools instead, see @sec-mcp, which also explains what MCP is.
+
+1. Install the two packages that the servers need:
+
+```{r}
+#| eval: false
+install.packages(c("mcptools", "ellmer"))
+```
+
+2. In a terminal, register both servers with [Claude Code]{.idx}:
+
+```bash
+claude mcp add -s user reliapltr -- Rscript -e "ReliaPlotR::reliapltr_mcp_server()"
+claude mcp add -s user reliagrowr -- Rscript -e "ReliaGrowR::rga_mcp_server()"
+```
+
+3. Check that both are listed:
+
+```bash
+claude mcp list
+```
+
+4. Ask for an analysis in plain language, for example: "Five machines failed at 30, 49, 82, 90, and 96 hours. Fit a Weibull distribution and plot it."
+
+[`reliapltr_mcp_server()`]{.idx} offers five tools:
+
+| Tool | What it does |
+|------|----------------|
+| `fit_weibull` | Fits a Weibull (two- or three-parameter) or lognormal distribution, with or without suspensions, and returns the estimates |
+| `fit_alt` | Fits an ALT model across stress levels and returns the estimates and the life-stress coefficients |
+| `plot_weibull` | Returns a probability plot |
+| `plot_alt` | Returns an ALT probability plot and a life-stress plot |
+| `plot_rga` | Returns a Crow-AMSAA plot |
+
+The plotting tools return plotly charts as JSON text, which the assistant can save as an HTML file for you to open in a browser. Unlike `wblr.fit()`, the Weibull tools use MLE with likelihood-ratio bounds by default, so their estimates can differ from the rank regression fits in this chapter.
+
+[`rga_mcp_server()`]{.idx} offers eight more:
+
+| Tool | What it does |
+|------|----------------|
+| `rga` | Fits a Crow-AMSAA model |
+| `duane` | Fits a Duane model |
+| `nhpp` | Fits a power-law or log-linear NHPP |
+| `mcf` | Computes the mean cumulative function |
+| `predict_rga` | Forecasts cumulative failures |
+| `predict_duane` | Forecasts the MTBF |
+| `rdt` | Plans a reliability demonstration test |
+| `gof_rga` | Tests the goodness of fit of a Crow-AMSAA model |
+
+## Getting Help
 
 ```{r}
 #| eval: false
@@ -356,3 +637,5 @@ help(package = "ReliaPlotR")
 ```
 
 - CRAN page: <https://CRAN.R-project.org/package=ReliaPlotR>
+- Package site: <https://paulgovan.github.io/ReliaPlotR/>, with articles on [life data analysis](https://paulgovan.github.io/ReliaPlotR/articles/weibull.html), [accelerated life testing](https://paulgovan.github.io/ReliaPlotR/articles/alt.html), [reliability growth](https://paulgovan.github.io/ReliaPlotR/articles/rga.html), [repairable systems](https://paulgovan.github.io/ReliaPlotR/articles/repairable.html), and the [MCP tools](https://paulgovan.github.io/ReliaPlotR/articles/mcp.html)
+- Source code and issues: <https://github.com/paulgovan/ReliaPlotR>

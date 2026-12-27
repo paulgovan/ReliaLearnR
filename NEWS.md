@@ -1,3 +1,9 @@
+# ReliaLearnR (development version)
+
+* Companion book: the ReliaPlotR and ReliaShiny chapters now cover the same
+  material as the package sites (ReliaPlotR 0.7, ReliaShiny 0.5), and the
+  ReliaShiny steps match the app's current controls.
+
 # ReliaLearnR 0.5
 
 ## New Features

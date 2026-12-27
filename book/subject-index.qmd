@@ -9,7 +9,7 @@ Each term links to the chapters and sections where it is discussed.
 ## A {.unnumbered .unlisted}
 
 - **accelerated life testing**: @sec-alt, @sec-reliaplotr-alt, @sec-reliashiny-alt
-- **acceleration factor**: @sec-alt-af
+- **acceleration factor**: @sec-alt-af, @sec-reliashiny-alt
 - **activation energy**: @sec-alt-arrhenius
 - **AI assistant**: @sec-mcp
 - **Arrhenius model**: @sec-alt-arrhenius, @sec-reliaplotr-alt, @sec-reliashiny-alt
@@ -26,12 +26,12 @@ Each term links to the chapters and sections where it is discussed.
 ## C {.unnumbered .unlisted}
 
 - **censoring**: @sec-lda-censoring
-    - interval: @sec-lda-censoring
+    - interval: @sec-lda-censoring, @sec-reliaplotr-lda, @sec-reliashiny-lda
     - right: @sec-lda-censoring
-- **change point**: @sec-rt-piecewise
+- **change point**: @sec-rt-piecewise, @sec-reliashiny-rga
 - **characteristic life**: @sec-lda-distributions
 - **chunk options**: @sec-quarto-basic
-- **Claude Code**: @sec-mcp-code
+- **Claude Code**: @sec-reliaplotr-mcp, @sec-mcp-code
 - **Claude Desktop**: @sec-mcp-desktop
 - **code chunk**: @sec-quarto-basic
 - **common cause failure (CCF)**: @sec-rbd-ccf
@@ -52,6 +52,10 @@ Each term links to the chapters and sections where it is discussed.
 - `ellmer`: @sec-mcp-install
 - **exponential distribution**: @sec-ram-probability, @sec-lda-other-models
 - **exposure**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
+- `extract_alt_summ()`: @sec-reliashiny-extract
+- `extract_nhpp_summ()`: @sec-reliashiny-extract
+- `extract_rga_summ()`: @sec-reliashiny-extract
+- `extract_wblr_summ()`: @sec-reliashiny-extract
 
 ## F {.unnumbered .unlisted}
 
@@ -66,7 +70,7 @@ Each term links to the chapters and sections where it is discussed.
 ## G {.unnumbered .unlisted}
 
 - **goodness of fit**: @sec-lda-gof, @sec-reliashiny-lda
-- **grouped data**: @sec-lda-censoring
+- **grouped data**: @sec-lda-censoring, @sec-reliashiny-lda
 - **growth rate**: @sec-rt-duane
 
 ## I {.unnumbered .unlisted}
@@ -88,7 +92,7 @@ Each term links to the chapters and sections where it is discussed.
     - relationship plot: @sec-alt-relationship
 - **likelihood-ratio bounds**: @sec-lda-contours
 - **log-likelihood**: @sec-lda-gof
-- **lognormal distribution**: @sec-lda-distributions, @sec-lda-choosing-distribution
+- **lognormal distribution**: @sec-lda-distributions, @sec-lda-choosing-distribution, @sec-reliaplotr-lda
     - log-mean: @sec-lda-distributions
     - log-standard deviation: @sec-lda-distributions
 
@@ -96,6 +100,7 @@ Each term links to the chapters and sections where it is discussed.
 
 - **maintainability**: @sec-ram-definitions
 - **MCP (Model Context Protocol)**: @sec-mcp
+    - servers: @sec-reliaplotr-mcp
     - tools: @sec-mcp-analysis-tools
 - `mcptools`: @sec-mcp-install
 - **mean cumulative function**: @sec-rs, @sec-reliaplotr-rs, @sec-reliashiny-rs
@@ -121,7 +126,7 @@ Each term links to the chapters and sections where it is discussed.
     - MLE: @sec-lda-estimation, @sec-reliashiny-lda
     - MRR: @sec-lda-estimation, @sec-reliashiny-lda
 - **parameterized report**: @sec-quarto-params
-- **piecewise NHPP**: @sec-rt-piecewise
+- **piecewise NHPP**: @sec-rt-piecewise, @sec-reliaplotr-rga
 - **plotly**: @sec-reliaplotr
 - `plotly_alt()`: @sec-reliaplotr-alt
 - `plotly_contour()`: @sec-reliaplotr-lda
@@ -161,9 +166,11 @@ Each term links to the chapters and sections where it is discussed.
     - forecasting: @sec-rt-forecast
 - **ReliaGrowR**: @sec-mcp-analysis-tools
 - **ReliaPlotR**: @sec-reliaplotr, @sec-quarto-packages, @sec-mcp-plot-tools
+- `reliapltr_mcp_server()`: @sec-reliaplotr-mcp
 - **ReliaShiny**: @sec-reliashiny
 - **repairable systems**: @sec-rs, @sec-reliashiny-rs
 - **reproducibility**: @sec-quarto
+- `rga_mcp_server()`: @sec-reliaplotr-mcp
 
 ## S {.unnumbered .unlisted}
 
@@ -173,11 +180,15 @@ Each term links to the chapters and sections where it is discussed.
 - **shape parameter**: @sec-lda-distributions
 - **Shiny**: @sec-reliaplotr-embed, @sec-reliashiny
 - **stress exponent**: @sec-alt-power
-- **suspensions**: @sec-lda-censoring, @sec-reliaplotr-lda, @sec-reliashiny-lda
+- **suspensions**: @sec-lda-censoring, @sec-reliaplotr-lda, @sec-reliashiny-lda, @sec-reliashiny-upload
 
 ## T {.unnumbered .unlisted}
 
-- **three-parameter Weibull**: @sec-lda-other-models
+- **three-parameter Weibull**: @sec-lda-other-models, @sec-reliaplotr-lda
+- **tidy data frames**: @sec-reliaplotr-tidy
+- `tidy_alt()`: @sec-reliaplotr-tidy
+- `tidy_rga()`: @sec-reliaplotr-tidy
+- `tidy_wblr()`: @sec-reliaplotr-tidy
 
 ## W {.unnumbered .unlisted}
 

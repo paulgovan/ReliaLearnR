@@ -190,7 +190,7 @@ grViz("
 
 ## ReliaPlotR
 
-Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Drop-in replacements that return `plotly` objects embeddable in Quarto documents and Shiny apps.
+Interactive, plotly-based versions of every static plot produced by WeibullR, WeibullR.ALT, and ReliaGrowR. Each `plotly_*` function returns a `plotly` object that you can embed in Quarto documents and Shiny apps; each `tidy_*` function returns the results as data frames.
 
 ```{r}
 #| eval: false
@@ -206,9 +206,13 @@ library(ReliaPlotR)
 | `plotly_rga(obj)` | Interactive Crow-AMSAA plot | Ch. 7 |
 | `plotly_alt(obj)` | Interactive ALT probability plot | Ch. 7 |
 | `plotly_rel(obj)` | Interactive life-stress relationship plot | Ch. 7 |
-| `plotly_nhpp(obj)` | Interactive NHPP intensity (recurrence rate) plot | Ch. 7 |
+| `plotly_nhpp(obj)` | Interactive NHPP plot of cumulative failures with the fitted model | Ch. 7 |
 | `plotly_mcf(obj)` | Interactive mean cumulative function plot | Ch. 7 |
 | `plotly_exposure(obj)` | Interactive fleet exposure plot | Ch. 7 |
+| `tidy_wblr(obj)` | Estimates, goodness of fit, and confidence bounds of a life data model | Ch. 7 |
+| `tidy_rga(obj)` | Fitted values, bounds, and parameters of a Crow-AMSAA model | Ch. 7 |
+| `tidy_alt(obj)` | Estimates by stress level and life-stress coefficients of an ALT model | Ch. 7 |
+| `reliapltr_mcp_server()` | Start an MCP server for life data, ALT, and growth plots | Ch. 7 |
 
 **Example usage:**
 
@@ -238,6 +242,10 @@ library(ReliaShiny)
 | Function | Description | Chapter |
 |---|---|---|
 | `ReliaShiny()` | Launch the ReliaShiny web application in the default browser | Ch. 8 |
+| `extract_wblr_summ(obj)` | Summary table of a life data model | Ch. 8 |
+| `extract_rga_summ(obj)` | Summary table of a reliability growth model | Ch. 8 |
+| `extract_alt_summ(obj)` | Summary table of an ALT model | Ch. 8 |
+| `extract_nhpp_summ(obj)` | Summary table of an NHPP model | Ch. 8 |
 
 **Example usage:**
 
