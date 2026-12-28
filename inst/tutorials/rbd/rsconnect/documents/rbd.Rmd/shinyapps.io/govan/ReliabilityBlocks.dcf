@@ -5,9 +5,6 @@ account: govan
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 17388447
-bundleId: 12913054
+bundleId: 12975370
 url: https://govan.shinyapps.io/ReliabilityBlocks/
 version: 1
-asMultiple: FALSE
-asStatic: FALSE
-ignoredFiles: rbd.html

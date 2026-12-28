@@ -5,15 +5,56 @@ prefer-html: true
 ```{r}
 #| include: false
 knitr::opts_chunk$set(message = FALSE)
-if (!knitr::is_html_output(excludes = "epub")) knitr::opts_chunk$set(eval = FALSE)
+
+# The plots are interactive in HTML. For PDF and EPUB, photograph each one in
+# headless Chrome with webshot2 and insert the image instead.
+if (!knitr::is_html_output(excludes = "epub")) {
+
+  # If there is no regular Chrome, use the one that
+  # `quarto install chrome-headless-shell` provides
+  if (Sys.getenv("CHROMOTE_CHROME") == "" &&
+      is.null(suppressMessages(chromote::find_chrome()))) {
+    shell <- Sys.glob(file.path(
+      c("~/Library/Application Support/quarto", "~/.local/share/quarto"),
+      "chrome-headless-shell", "*", "chrome-headless-shell"
+    ))
+    if (length(shell) > 0) Sys.setenv(CHROMOTE_CHROME = shell[1])
+  }
+
+  # The print book has a limit on color figures, so the PDF shows a plot in gray
+  # unless its chunk sets `print_color: true`
+  static_plotly <- function(x, options, ...) {
+    x <- plotly::config(x, displayModeBar = FALSE)
+    if (knitr::is_latex_output() && !isTRUE(options$print_color)) {
+      x <- htmlwidgets::prependContent(
+        x, htmltools::tags$style("body { filter: grayscale(1); }")
+      )
+    }
+    page <- tempfile(fileext = ".html")
+    htmlwidgets::saveWidget(x, page, selfcontained = FALSE)
+
+    png <- knitr::fig_path(".png", options)
+    dir.create(dirname(png), recursive = TRUE, showWarnings = FALSE)
+    webshot2::webshot(page, png, selector = ".html-widget", delay = 0.5,
+                      vwidth = 672, vheight = 480, zoom = 4, quiet = TRUE)
+    knitr::include_graphics(png)
+  }
+
+  # A knit_print() method would come too late: knitr takes its own screenshot
+  # first, sized so that the text is unreadable
+  knitr::opts_chunk$set(render = function(x, options, ...) {
+    if (inherits(x, "plotly")) static_plotly(x, options, ...)
+    else knitr::knit_print(x, options = options, ...)
+  })
+}
 ```
 
 # How to Create Interactive Plots with ReliaPlotR {#sec-reliaplotr}
 
-::: {.content-visible unless-format="html"}
+::: {.content-visible unless-format="html:js"}
 ::: {.callout-note}
-## HTML-Only Content
-This chapter produces interactive **plotly** charts that require a web browser. In this PDF/EPUB version the plotting code is shown without output. View the [online version](https://paulgovan.github.io/ReliaLearnR/) for the live interactive plots.
+## Static Plots in This Edition
+The **plotly** charts in this chapter are interactive only in a web browser. This PDF/EPUB version shows a still image of each one, so you can't hover, zoom, or click the legend, and in the PDF most plots are in gray rather than the colors set in the code. For the live plots, see the [online version of this chapter](https://paulgovan.github.io/ReliaLearnR/book/07-reliaplotr.html).
 :::
 :::
 
@@ -69,7 +110,7 @@ To plot a [Weibull probability plot]{.idx}, pass any fitted `wblr` object, or a 
 
 ```{r}
 #| label: fig-wblr-single
-#| fig-cap: "Interactive Weibull probability plot with confidence bounds"
+#| fig-cap: "Weibull probability plot with confidence bounds"
 failures <- c(30, 49, 82, 90, 96)
 obj <- wblr.conf(wblr.fit(wblr(failures)))
 plotly_wblr(obj, fitCol = "blue", confCol = "blue",
@@ -137,6 +178,7 @@ To overlay two models, pass a list. Click a legend entry to hide or show everyth
 
 ```{r}
 #| label: fig-wblr-multi
+#| print_color: true
 #| fig-cap: "Multi-model overlay: with and without suspensions"
 obj1 <- wblr.conf(wblr.fit(wblr(failures,             col = "red")))
 obj2 <- wblr.conf(wblr.fit(wblr(failures, suspensions, col = "purple")))
@@ -151,7 +193,7 @@ To plot the [contour plot]{.idx} of the joint confidence region for $\beta$ and 
 
 ```{r}
 #| label: fig-contour
-#| fig-cap: "Interactive contour plot showing the 90% confidence region for β and η"
+#| fig-cap: "Contour plot showing the 90% confidence region for β and η"
 obj_lrb <- wblr.conf(wblr.fit(wblr(failures, col = "blue"), method.fit = "mle"),
                      method.conf = "lrb")
 plotly_contour(obj_lrb,
@@ -163,6 +205,7 @@ Hover to read off any (η, β) combination inside the confidence region. To comp
 
 ```{r}
 #| label: fig-contour-multi
+#| print_color: true
 #| fig-cap: "Overlaid contour plots for three competing failure modes"
 set.seed(123)
 data <- data.frame(
@@ -195,7 +238,7 @@ Pass a fitted [Duane model]{.idx} to [`plotly_duane()`]{.idx}:
 
 ```{r}
 #| label: fig-duane
-#| fig-cap: "Interactive Duane reliability growth plot"
+#| fig-cap: "Duane reliability growth plot"
 times    <- c(100, 200, 300, 400, 500)
 failures <- c(1, 2, 1, 3, 2)
 
@@ -212,7 +255,7 @@ Pass a fitted [Crow-AMSAA model]{.idx} to [`plotly_rga()`]{.idx}:
 
 ```{r}
 #| label: fig-rga
-#| fig-cap: "Interactive Crow-AMSAA cumulative failures plot"
+#| fig-cap: "Crow-AMSAA cumulative failures plot"
 fit_rga <- rga(times, failures)
 plotly_rga(fit_rga,
            main = "Crow-AMSAA Model",
@@ -241,6 +284,7 @@ To compare two growth tests, pass a list of `rga` objects:
 
 ```{r}
 #| label: fig-rga-multi
+#| print_color: true
 #| fig-cap: "Overlay of two growth tests"
 fit_rga2 <- rga(times = c(50, 150, 250, 350, 450), failures = c(2, 1, 3, 1, 2))
 plotly_rga(list(fit_rga, fit_rga2),
@@ -259,7 +303,8 @@ Parallelize the [accelerated life testing]{.idx} model with `alt.parallel()`, th
 
 ```{r}
 #| label: fig-alt
-#| fig-cap: "Interactive ALT probability plot: Arrhenius-Lognormal model (Class B insulation)"
+#| print_color: true
+#| fig-cap: "ALT probability plot: Arrhenius-Lognormal model (Class B insulation)"
 t41    <- NelsonData("table4.1")
 set170 <- alt.data(t41$C170f, s = t41$C170s, stress = 170)
 set190 <- alt.data(t41$C190f, s = t41$C190s, stress = 190)
@@ -284,7 +329,7 @@ To plot the [life-stress relationship]{.idx}, fit the parallelized object with `
 
 ```{r}
 #| label: fig-rel
-#| fig-cap: "Interactive life-stress relationship plot (Arrhenius-Lognormal)"
+#| fig-cap: "Life-stress relationship plot (Arrhenius-Lognormal)"
 lnrobj <- alt.fit(prlobj)
 plotly_rel(lnrobj,
            main = "Life-Stress Relationship: Arrhenius Model",
@@ -295,8 +340,8 @@ plotly_rel(lnrobj,
 The plot has three parts:
 
 - **Crosses**: the life estimated at each stress level. This is the characteristic life η for a Weibull fit, and the median life for a lognormal fit, as here.
-- **Red line**: the fitted life-stress relationship.
-- **Blue band**: the range between two percentiles of the failure distribution, by default the 10th and the 90th.
+- **Line** (red by default): the fitted life-stress relationship.
+- **Shaded band** (blue by default): the range between two percentiles of the failure distribution, by default the 10th and the 90th.
 
 Hover over any part to read the life at that stress. To draw other percentiles, list them in `percentiles`; to show only the fitted line, set `showPerc = FALSE`:
 
@@ -323,7 +368,8 @@ For nonthermal stress such as voltage, load, or pressure, use the [power-law mod
 
 ```{r}
 #| label: fig-alt-weibull
-#| fig-cap: "Interactive power-law–Weibull ALT probability plot (electrical insulating fluids)"
+#| print_color: true
+#| fig-cap: "Power-law–Weibull ALT probability plot (electrical insulating fluids)"
 data_nelson <- NelsonData("table3.1")
 data26 <- alt.data(data_nelson$kV26, stress = 26)
 data28 <- alt.data(data_nelson$kV28, stress = 28)
@@ -346,7 +392,7 @@ plotly_alt(expobj,
 
 ```{r}
 #| label: fig-rel-weibull
-#| fig-cap: "Interactive life-stress relationship plot (power-law–Weibull)"
+#| fig-cap: "Life-stress relationship plot (power-law–Weibull)"
 pwrrobj <- alt.fit(expobj)
 plotly_rel(pwrrobj,
            main = "Life-Stress Relationship: Power Law Model",
@@ -364,7 +410,7 @@ Compute the fleet [exposure]{.idx} with `exposure()` and pass the result to [`pl
 
 ```{r}
 #| label: fig-exposure
-#| fig-cap: "Interactive exposure plot showing fleet-level event rate"
+#| fig-cap: "Exposure plot showing fleet-level event rate"
 pump_data <- data.frame(
   id    = c(1, 1, 1,  2, 2, 2,  3, 3,  4, 4, 4, 4,  5, 5),
   time  = c(310, 850, 1620,  420, 1050, 2100,  580, 1890,
@@ -388,7 +434,7 @@ Estimate the [mean cumulative function]{.idx} with `mcf()`, giving each system's
 
 ```{r}
 #| label: fig-mcf
-#| fig-cap: "Interactive mean cumulative function plot with confidence bounds"
+#| fig-cap: "Mean cumulative function plot with confidence bounds"
 end_times  <- c("1" = 3000, "2" = 3000, "3" = 3000, "4" = 3000, "5" = 3000)
 
 mcf_result <- mcf(id = pump_data$id, time = pump_data$time,
@@ -403,6 +449,7 @@ The shaded band shows the confidence bounds at each time. To compare two fleets,
 
 ```{r}
 #| label: fig-mcf-multi
+#| print_color: true
 #| fig-cap: "Overlay of the MCFs of two fleets"
 fleet2 <- mcf(id       = c(1, 1, 1, 2, 2, 2, 2, 3, 3),
               time     = c(400, 900, 1500, 300, 700, 1200, 1800, 600, 1400),
@@ -420,7 +467,7 @@ To plot a parametric [NHPP]{.idx} fit, pool and sort the failure times across al
 
 ```{r}
 #| label: fig-nhpp
-#| fig-cap: "Interactive Crow-AMSAA NHPP plot: industrial pump fleet"
+#| fig-cap: "Crow-AMSAA NHPP plot: industrial pump fleet"
 failure_times <- sort(pump_data$time[pump_data$event == 1])
 
 fit_nhpp <- nhpp(time = failure_times, event = rep(1, length(failure_times)))
