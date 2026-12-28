@@ -106,7 +106,7 @@ The PDF edition is printed, possibly in black and white, and has a budget of **a
 - **Multi-series plots** must stay readable in gray: give each series its own `lty` and/or `pch` as well as its color, and include a legend. When color is the only cue (for example, plots that draw one curve per stress level), the plot needs color, so it counts toward the budget.
 - **Default package plots:** ReliaGrowR plots and plain `wblr` plots are already black and gray. `MLEw2p(..., show = TRUE)` draws in green, and WeibullR.ALT draws one color per stress level. Check this in the output instead of assuming it.
 - **Diagrams** (`DiagrammeR`/Graphviz) should carry meaning through shapes, not only fills.
-- **htmlwidgets** (DiagrammeR, plotly, ReliaPlotR) don't render in PDF or EPUB. Either give them a static PNG for those formats, as chapter 2 does with `show_rbd()`, or evaluate them only in HTML, as chapter 7 does. Chapter 2 creates its PNGs in `book/images/` only when they're missing, so after changing a diagram, delete its PNG, render, and commit the new image.
+- **htmlwidgets** (DiagrammeR, plotly, ReliaPlotR) don't render in PDF or EPUB. Either give them a static PNG for those formats, as chapter 2 does with `show_rbd()`, or take a screenshot of them during the render, as chapter 7 does with `static_plotly()`. Chapter 7 needs the `webshot2` package and Chrome (or `quarto install chrome-headless-shell`). Its plots print in gray unless the chunk sets `#| print_color: true`. Chapter 2 creates its PNGs in `book/images/` only when they're missing, so after changing a diagram, delete its PNG, render, and commit the new image.
 - Keep legends off the data, at both the HTML and the PDF figure size.
 
 **Counting color figures.** Before adding a color figure, check the current total. One quick way:
@@ -114,7 +114,7 @@ The PDF edition is printed, possibly in black and white, and has a budget of **a
 2. Run it with a `png()` device so every figure is saved as a file.
 3. Count the images in which more than a trace of pixels have `max(R,G,B) − min(R,G,B) > 0.15`.
 
-Remember that chapter 7's interactive plots aren't in print, and that WeibullR.ALT's `alt.make()` and `alt.parallel()` each draw a figure unless their `view_*` argument is `FALSE`.
+Remember that chapter 7's plots count only if their chunk sets `print_color: true` (six do), and that WeibullR.ALT's `alt.make()` and `alt.parallel()` each draw a figure unless their `view_*` argument is `FALSE`.
 
 ## 5. Adding a new chapter to the book
 
